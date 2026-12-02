@@ -345,3 +345,5 @@ dapat dinilai lengkap? Rekomendasi: Ya.
 - PR #28 penerimaan owner final (2026-11-25): CB-2 ACCEPTED WITH DISCLOSED LIMITATIONS; W05-ACC–W08-ACC;
   PR #28 ACC (21 varian revisi). Kurikulum diproduksi dan diterima 8/16 modul (64/128 jam). UW-26, UW-37 tetap
   OPEN; register 32/4/12/3/5 = 56; P 32/43. Merge menunggu kalimat otorisasi persis.
+- PR #28 merged 2026-11-25 (`5daf6ec`, oleh owner); diverifikasi MA-01 (2026-12-02). MA-01 (GitHub Bridge V2,
+  protokol multi-agent) dalam review; CB-3/CB-4 tetap NOT STARTED / NOT AUTHORIZED.

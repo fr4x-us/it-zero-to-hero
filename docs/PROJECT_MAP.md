@@ -9,7 +9,7 @@ sumber ada di §2. Path diperiksa terhadap `git ls-files` (CB-0.5, 2026-11-24).
 | Item | Nilai | Sumber |
 |---|---|---|
 | Fase | PERSIAPAN (dokumentasi perencanaan + kurikulum). Implementasi **tidak diizinkan** | [`CLAUDE.md`](../CLAUDE.md) |
-| Titik masuk sesi | [`HANDOFF_STATE.md`](HANDOFF_STATE.md) — §Checkpoint aktif | — |
+| Titik masuk sesi | [`AGENTS.md`](../AGENTS.md) (semua agen) → [`HANDOFF_STATE.md`](HANDOFF_STATE.md) — §Checkpoint aktif dan §Antrean multi-agent | [`MULTI_AGENT_PROTOCOL.md`](MULTI_AGENT_PROTOCOL.md) |
 | Gerbang | PLANNING CLEAR: NO · IMPLEMENTATION VERIFIED: NO · D-10 NOT AUTHORIZED · D-11 DEFERRED | [`BATCH_01_10_UNFINISHED_AUDIT.md`](BATCH_01_10_UNFINISHED_AUDIT.md) §23 (status aktif; §19–§22 historis) |
 
 ## 2. Prioritas sumber (bila bertentangan)
@@ -20,7 +20,7 @@ sumber ada di §2. Path diperiksa terhadap `git ls-files` (CB-0.5, 2026-11-24).
 4. Keputusan owner: [`DECISIONS_LOG.md`](DECISIONS_LOG.md) ↔ [`OWNER_DECISION_CHECKLIST.md`](OWNER_DECISION_CHECKLIST.md) (kolom "Keputusan final").
 5. Spesifikasi dan decision sheet (bagian yang diputuskan).
 6. Register audit dan roadmap (status).
-7. Dokumen alur kerja agen (peta ini, protokol token, registry skill).
+7. Dokumen alur kerja agen (`AGENTS.md`, peta ini, GITHUB_BRIDGE selain §5, MULTI_AGENT_PROTOCOL, protokol token, registry skill).
 8. Instruksi skill eksternal di `.claude/skills/` — **selalu kalah** dari 1–7 (TE-11).
 
 ## 3. Dokumen otoritatif dan tanggung jawabnya
@@ -33,12 +33,14 @@ sumber ada di §2. Path diperiksa terhadap `git ls-files` (CB-0.5, 2026-11-24).
 | [`OWNER_DECISION_CHECKLIST.md`](OWNER_DECISION_CHECKLIST.md) | Pertanyaan owner, rekomendasi, keputusan final |
 | [`BATCH_01_10_UNFINISHED_AUDIT.md`](BATCH_01_10_UNFINISHED_AUDIT.md) | Register UW-01–UW-56; jumlah status (bagian terakhir = berlaku) |
 | [`PLANNING_ROADMAP.md`](PLANNING_ROADMAP.md) | Jalur P/M/G/V, AC per butir, pertanyaan roadmap |
-| [`HANDOFF_STATE.md`](HANDOFF_STATE.md) | Riwayat PR, blocker, checkpoint aktif, langkah berikutnya |
-| [`GITHUB_BRIDGE.md`](GITHUB_BRIDGE.md) | Siklus PR, NO AUTO-MERGE, kalimat otorisasi |
+| [`HANDOFF_STATE.md`](HANDOFF_STATE.md) | Riwayat PR, blocker, checkpoint aktif, antrean multi-agent, langkah berikutnya (diperbarui lewat integrasi) |
+| [`AGENTS.md`](../AGENTS.md) | Titik masuk lintas AI (urutan baca; tanpa aturan sendiri) |
+| [`GITHUB_BRIDGE.md`](GITHUB_BRIDGE.md) | V2: peran owner/ChatGPT/Claude/Codex/Gemini, alur tugas, NO AUTO-MERGE dan kalimat otorisasi untuk semua agen |
+| [`MULTI_AGENT_PROTOCOL.md`](MULTI_AGENT_PROTOCOL.md) | Task ID, antrean, dependensi, kepemilikan berkas, branch, checkpoint per tugas, handoff, konflik, integrasi, gate MA-G01–MA-G10 |
 | [`QUALITY_GATES.md`](QUALITY_GATES.md) | Gerbang mutu dan bukti (EV) |
 | [`CROSS_SPEC_CONSISTENCY_REVIEW.md`](CROSS_SPEC_CONSISTENCY_REVIEW.md) | Ketegangan lintas spesifikasi (XS-C*) |
 | [`AGENT_SKILL_REGISTRY.md`](AGENT_SKILL_REGISTRY.md) | Skill agen: asal, versi, status aktivasi, rollback |
-| [`AGENT_TOKEN_EFFICIENCY_PROTOCOL.md`](AGENT_TOKEN_EFFICIENCY_PROTOCOL.md) | TE-01–TE-14, routing skill, kontrak checkpoint |
+| [`AGENT_TOKEN_EFFICIENCY_PROTOCOL.md`](AGENT_TOKEN_EFFICIENCY_PROTOCOL.md) | TE-01–TE-14 (TE-04: satu tugas aktif per agen, lingkup eksklusif), routing skill, kontrak checkpoint |
 
 ## 4. Kurikulum
 
@@ -78,8 +80,9 @@ Riwayat: [`PLANNING_HISTORY.md`](PLANNING_HISTORY.md), [`FINAL_PLANNING_READINES
 
 ## 6. Alur review dan merge
 
-Batch → satu PR ke `main` → laporan → **STOP** → review ChatGPT → owner
-mengirim "PR #X telah direview ChatGPT dan disetujui untuk merge." → Claude
+Tugas (task ID) → satu branch → satu PR ke `main` → laporan → **STOP** →
+review ChatGPT (Gemini bila owner meminta) → owner mengirim "PR #X telah
+direview ChatGPT dan disetujui untuk merge." → agen yang diminta
 memverifikasi nomor, status, SHA head, `mergeable_state`, checks → merge PR
 itu saja ([`GITHUB_BRIDGE.md`](GITHUB_BRIDGE.md) §5). Templat PR:
 [`.github/pull_request_template.md`](../.github/pull_request_template.md).
@@ -101,7 +104,7 @@ Semua rute dimulai dari `CLAUDE.md` + peta ini (TE-01).
 | R-07 | Konflik spesifikasi | `CROSS_SPEC_CONSISTENCY_REVIEW.md`; dua dokumen yang bertentangan | `DECISIONS_LOG.md` | Kurikulum | Konflik menyentuh dokumen terkunci | Entri XS-C* + usulan pertanyaan owner | Penyelesaian butuh keputusan owner |
 | R-08 | Keputusan owner | `OWNER_DECISION_CHECKLIST.md`; `DECISIONS_LOG.md` | Decision sheet terkait | Konten kurikulum | Keputusan mengubah status UW | Baris keputusan + sinkronisasi (sheet, roadmap, audit, handoff) | Teks owner ambigu → tanyakan; jangan memutuskan sendiri |
 | R-09 | Pembaruan audit | `BATCH_01_10_UNFINISHED_AUDIT.md` bagian terakhir; `PLANNING_ROADMAP.md` §2 | AC butir di roadmap | Kurikulum | Jumlah tidak cocok → hitung ulang dari tabel §2 roadmap | Bagian audit baru + jumlah dihitung ulang | AC tidak terpenuhi → jangan tandai COMPLETE |
-| R-10 | Handoff | `HANDOFF_STATE.md`; `git log`; PR terbuka | `DECISIONS_LOG.md` | Isi spesifikasi | — | Checkpoint aktif diperbarui (kontrak protokol §3) | Setelah PR dibuka → STOP |
+| R-10 | Handoff / integrasi | `HANDOFF_STATE.md`; `git log`; PR terbuka; MULTI_AGENT_PROTOCOL §7–§8 | `DECISIONS_LOG.md` | Isi spesifikasi | Tugas berpindah agen; berkas bersama perlu diubah | Checkpoint tugas di PR; checkpoint proyek + antrean hanya lewat tugas integrasi | Setelah PR dibuka → STOP |
 
 Kondisi yang selalu memicu inspeksi lebih luas: kontradiksi antardokumen,
 berkas berubah sejak dibaca, angka/maksimum/jumlah status tidak cocok, atau

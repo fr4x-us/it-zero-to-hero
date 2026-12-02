@@ -32,17 +32,26 @@ project owner explicitly approves a revision.
 6. Once authorized, use branches, tests, and checkpoints.
 
 ## Pull requests — NO AUTO-MERGE
-- After each batch: one PR to main, report, then STOP.
+- Applies to every agent (ChatGPT, Claude, Codex, Gemini, others).
+- After each task: one PR to main, report, then STOP.
 - Never merge a PR unless the user's new message explicitly says
   "PR #X telah direview ChatGPT dan disetujui untuk merge." for that PR.
 - Approval covers only the named PR. Silence is not approval.
 - Full rules: docs/GITHUB_BRIDGE.md §5.
 
+## Multi-agent (MA-01)
+- Cross-AI entrypoint: AGENTS.md. Roles: docs/GITHUB_BRIDGE.md §1 (V2).
+- Task IDs, queue, exclusive file ownership, branches, handoff, conflicts,
+  integration: docs/MULTI_AGENT_PROTOCOL.md.
+- One active task per agent; change only the task's exclusive paths.
+- docs/HANDOFF_STATE.md and other shared files change only through
+  coordinated integration (MULTI_AGENT_PROTOCOL §4.2, §8).
+
 ## Communication
 Use Indonesian for explanations and progress reports.
 
 ## Agent workflow (CB-0.5)
-- Start: CLAUDE.md → docs/PROJECT_MAP.md (routes R-01–R-10) →
+- Start: AGENTS.md → CLAUDE.md → docs/PROJECT_MAP.md (routes R-01–R-10) →
   docs/HANDOFF_STATE.md "Checkpoint aktif" → active task spec.
 - Source precedence: owner instruction > BLUEPRINT_LOCKED > this file and
   GITHUB_BRIDGE §5 > owner decisions > specs > audit/roadmap > agent docs >
@@ -55,7 +64,8 @@ Use Indonesian for explanations and progress reports.
   (failed validation, repeated failures), verification-before-completion
   (before any completion/PASS claim, audit COMPLETE, PR, handoff),
   receiving-code-review (review findings and revisions).
-- Checkpoints live in docs/HANDOFF_STATE.md (committed); never store
-  secrets there. Do not create root task_plan.md/findings.md/progress.md.
+- Project checkpoint lives in docs/HANDOFF_STATE.md (committed, updated via
+  integration); per-task checkpoint lives in the task PR description. Never
+  store secrets there. Do not create root task_plan.md/findings.md/progress.md.
 - Owner approval gates are unchanged: no merge without the exact sentence,
   no implementation, no W2–W16 production without authorization.
