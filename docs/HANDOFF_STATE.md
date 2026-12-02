@@ -4,7 +4,8 @@ Checkpoint utama proyek (lihat [GITHUB_BRIDGE.md](GITHUB_BRIDGE.md) V2 dan
 [MULTI_AGENT_PROTOCOL.md](MULTI_AGENT_PROTOCOL.md)). Hanya berisi fakta yang
 dapat dicek di repositori atau GitHub. Sejak MA-01 diperbarui **hanya lewat
 integrasi terkoordinasi** (tugas `INT`/`MA` yang diotorisasi owner);
-checkpoint per tugas ada di deskripsi PR tugas.
+checkpoint per tugas ada di deskripsi draft/PR tugas, atau sebelum PR ada di
+commit `Checkpoint MA:` yang sudah di-push (MULTI_AGENT_PROTOCOL §6 MA-C2).
 
 ## Status proyek
 
@@ -112,7 +113,7 @@ Kontrak field: [AGENT_TOKEN_EFFICIENCY_PROTOCOL.md](AGENT_TOKEN_EFFICIENCY_PROTO
 | Field | Nilai |
 |---|---|
 | Tugas aktif dan lingkup | MA-01 (Claude), revisi review independen putaran 1 (MA-F01–MA-F07): GitHub Bridge V2, `AGENTS.md`, `docs/MULTI_AGENT_PROTOCOL.md`, penyelarasan `CLAUDE.md`/PROJECT_MAP/TE-01–TE-14, sinkronisasi checkpoint PR #28. Dokumentasi saja; tanpa aplikasi, tanpa kurikulum, tanpa GitHub Actions |
-| Fase | PR #29 dibuka (head `37494f9`) → review independen REQUEST CHANGES → revisi PR #29 yang sama → STOP |
+| Fase | PR #29 dibuka (head `37494f9`) → review putaran 1 REQUEST CHANGES → revisi `2961afe` → review putaran 2 REQUEST CHANGES (MA-F06 sisa, MA-F08, MA-F09) → revisi PR #29 yang sama → STOP |
 | Selesai | PR #28 merged (`5daf6ec`, 2026-11-25, oleh owner); CB-1 ACCEPTED; CB-2 ACCEPTED WITH DISCLOSED LIMITATIONS; kurikulum diproduksi dan diterima 8/16 modul (64/128 jam) |
 | Sisa | Review delta PR #29 dan penerimaan owner (MA-G10); uji lintas platform MA-G07–MA-G09 belum dijalankan (MA-G09 berbasis peran: baca untuk ChatGPT/Gemini, tulis untuk Claude/Codex); kesiapan operasional multi-agent belum tercapai, jadi CB-3/CB-4 tetap tidak dapat diaktifkan; keputusan owner terbuka: OD-9/SB-12/UW-33, M-10/entri Boolean, huruf `Rp`; UW-26, UW-37 OPEN |
 | Berkas relevan | `AGENTS.md`, `CLAUDE.md`, `docs/GITHUB_BRIDGE.md`, `docs/MULTI_AGENT_PROTOCOL.md`, `docs/AGENT_TOKEN_EFFICIENCY_PROTOCOL.md`, `docs/PROJECT_MAP.md` |
@@ -133,8 +134,8 @@ Diubah hanya lewat tugas `INT`/`MA` yang diotorisasi.
 | ID | Status | Agen | Lingkup eksklusif | Dependensi | Otorisasi | Branch / PR |
 |---|---|---|---|---|---|---|
 | MA-01 | IN_REVIEW | Claude | `AGENTS.md`, `CLAUDE.md`, `docs/GITHUB_BRIDGE.md`, `docs/MULTI_AGENT_PROTOCOL.md`, `docs/AGENT_TOKEN_EFFICIENCY_PROTOCOL.md`, `docs/PROJECT_MAP.md`, `docs/HANDOFF_STATE.md`, `docs/DECISIONS_LOG.md`; catatan sinkronisasi PR #28 di `docs/PLANNING_ROADMAP.md`, `docs/CURRICULUM_PRODUCTION_PLAN.md`, `docs/BATCH_01_10_UNFINISHED_AUDIT.md` | PR #28 merged | Owner, TASK MA-01 (2026-12-02) | `planning/github-bridge-v2` / PR #29 |
-| CB-3 | PROPOSED (NOT AUTHORIZED) | Claude | `curriculum/mod-w09/`–`mod-w12/` | Kesiapan operasional multi-agent (semua MA-G01–MA-G10 PASS); quality gate kurikulum | — | — |
-| CB-4 | PROPOSED (NOT AUTHORIZED) | Codex | `curriculum/mod-w13/`–`mod-w16/` | Kesiapan operasional multi-agent (termasuk MA-G09 Codex); quality gate kurikulum; CB-3 kecuali owner memutuskan lain (protokol §3) | — | — |
+| CB-3 | PROPOSED (NOT AUTHORIZED) | Claude | `curriculum/mod-w09/`–`mod-w12/` | Kesiapan operasional multi-agent (semua MA-G01–MA-G10 PASS); reservasi lingkup (protokol §2.5); quality gate kurikulum | — | — |
+| CB-4 | PROPOSED (NOT AUTHORIZED) | Codex | `curriculum/mod-w13/`–`mod-w16/` | Kesiapan operasional multi-agent (termasuk MA-G09 Codex); reservasi lingkup (protokol §2.5); quality gate kurikulum; CB-3 kecuali owner memutuskan lain (protokol §3) | — | — |
 
 ## Blocker
 

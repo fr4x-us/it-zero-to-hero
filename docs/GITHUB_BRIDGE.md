@@ -38,11 +38,13 @@ Aturan `CLAUDE.md` berlaku untuk **semua** agen, bukan hanya Claude.
 ## 2. Alur satu tugas
 
 ```
-Owner ──(1) otorisasi task ID + agen + lingkup + dependensi (biasanya lewat prompt dari ChatGPT)──▶ Agen X
+Owner ──(0) Issue reservasi lingkup "Reservasi <task ID>" dari akun owner (MULTI_AGENT_PROTOCOL §2.5)
+Owner ──(1) otorisasi task ID + agen + lingkup + dependensi + nomor reservasi (biasanya lewat prompt dari ChatGPT)──▶ Agen X
 Agen X ──(2) AGENTS.md → CLAUDE.md → PROJECT_MAP → HANDOFF_STATE → spesifikasi tugas
 Agen X ──(3) satu branch dari main; commit pertama → push → draft PR (checkpoint tugas);
              commit + push di setiap transisi fase; hanya path lingkup tugas
-Agen X ──(4) PR siap review + laporan singkat → STOP (tanpa merge, §5)
+Agen X ──(4) deliverable selesai → PR siap review + laporan singkat → STOP (tanpa merge, §5);
+             draft PR adalah checkpoint, bukan pemicu STOP
 Owner → ChatGPT ──(5) review (Gemini bila owner meminta review independen)
   ├─ GAGAL → owner meneruskan instruksi revisi → agen yang sama merevisi PR yang sama → STOP
   └─ PASS  → owner mengirim kalimat otorisasi merge PR #X
@@ -51,9 +53,10 @@ Agen yang diminta ──(6) verifikasi & merge PR #X (§5.2) → STOP, kecuali i
 Owner ──(7) otorisasi integrasi (INT-NN) atau gabungkan integrasi ke tugas MA/INT berikutnya
 ```
 
-1. **Otorisasi.** Tugas dimulai hanya dari instruksi owner yang menyebut
-   task ID, agen, lingkup, dan dependensi; instruksi itu berlaku tanpa
-   menunggu antrean diperbarui (MULTI_AGENT_PROTOCOL §2.1).
+1. **Reservasi dan otorisasi.** Owner membuat Issue reservasi lingkup lebih
+   dulu (MULTI_AGENT_PROTOCOL §2.5), lalu mengotorisasi tugas dengan menyebut
+   task ID, agen, lingkup, dependensi, dan nomor reservasi; instruksi itu
+   berlaku tanpa menunggu antrean diperbarui (MULTI_AGENT_PROTOCOL §2.1).
 2. **Baca terarah.** Mulai dari [`AGENTS.md`](../AGENTS.md); baca hanya
    berkas yang disebut tugas (TE-01).
 3. **Satu PR per tugas, checkpoint persisten.** Push setelah commit pertama
@@ -62,7 +65,8 @@ Owner ──(7) otorisasi integrasi (INT-NN) atau gabungkan integrasi ke tugas M
    (MULTI_AGENT_PROTOCOL §6). Template [PR](../.github/pull_request_template.md)
    dipakai. `docs/HANDOFF_STATE.md` dan berkas bersama lain hanya diubah
    oleh tugas `INT`/`MA` yang diotorisasi.
-4. **Laporan dan STOP.**
+4. **Laporan dan STOP** saat deliverable selesai dan PR siap review. Draft
+   PR tidak memicu STOP (MULTI_AGENT_PROTOCOL §6 MA-C5).
 5. **Review.** Tidak ada agen yang auto-merge.
 6. **Merge** hanya dengan kalimat persis (§5); sesudahnya STOP kecuali
    tugas berikutnya diotorisasi eksplisit.
@@ -105,7 +109,8 @@ agen lain). Di bagian ini, "Claude" dibaca sebagai "agen mana pun".
 
 1. Jalankan pemeriksaan yang relevan.
 2. Commit perubahan ke branch kerja.
-3. Buat **satu** Pull Request ke `main`.
+3. Tandai **satu** Pull Request ke `main` siap review (draft PR yang sudah
+   ada dipakai; draft PR saja bukan akhir tugas).
 4. Laporkan URL PR, perubahan, hasil pemeriksaan, dan blocker.
 5. **STOP. Jangan merge PR tersebut.**
 

@@ -23,7 +23,7 @@ ini tidak mengklaim angka penghematan, dan handoff kuota bersifat manual
 | TE-11 | Keputusan proyek menang | Keputusan owner dan aturan proyek mengalahkan rekomendasi skill eksternal (lihat §4) |
 | TE-12 | Lanjut dari checkpoint terverifikasi | Jangan mengulang pekerjaan yang sudah selesai dan terverifikasi |
 | TE-13 | Pakai ulang bukti verifikasi | Boleh bila versi sumber, lingkup, dan asumsi tidak berubah; sebutkan commit sumber bukti |
-| TE-14 | Berhenti setelah deliverable | Setelah deliverable yang diotorisasi selesai (PR dibuka): STOP; jangan menambah pekerjaan atau mengambil tugas lain tanpa otorisasi |
+| TE-14 | Berhenti setelah deliverable | Setelah deliverable yang diotorisasi selesai dan PR siap review: STOP (draft PR adalah checkpoint, bukan pemicu STOP); jangan menambah pekerjaan atau mengambil tugas lain tanpa otorisasi |
 
 ## 2. Routing skill
 

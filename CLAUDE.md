@@ -44,10 +44,15 @@ project owner explicitly approves a revision.
 - Task IDs, queue, exclusive file ownership, branches, handoff, conflicts,
   integration: docs/MULTI_AGENT_PROTOCOL.md.
 - Tasks are authorized only by the owner (task ID, agent, scope,
-  dependencies); the queue in HANDOFF_STATE is a record, not a gate.
+  dependencies, scope-reservation Issue); the queue in HANDOFF_STATE is a
+  record, not a gate. The owner reserves the scope in a "Reservasi <task ID>"
+  Issue before authorizing; overlapping open reservations: lower Issue number
+  wins, the other task STOPs (MULTI_AGENT_PROTOCOL §2.5).
 - One active task per agent; change only the task's exclusive paths; at most
   one open PR per task. Push after the first commit, open a draft PR when
-  possible, and checkpoint at each phase (MULTI_AGENT_PROTOCOL §6).
+  possible, and checkpoint at each phase (MULTI_AGENT_PROTOCOL §6). A draft
+  PR is a checkpoint, not a STOP trigger; STOP when the deliverable is done
+  and the PR is ready for review.
 - CB-3/CB-4 activation requires all MA-G01–MA-G10 PASS, separate owner
   authorization, and curriculum quality gates (MULTI_AGENT_PROTOCOL §9.2).
 - docs/HANDOFF_STATE.md and other shared files change only through
@@ -71,7 +76,8 @@ Use Indonesian for explanations and progress reports.
   (before any completion/PASS claim, audit COMPLETE, PR, handoff),
   receiving-code-review (review findings and revisions).
 - Project checkpoint lives in docs/HANDOFF_STATE.md (committed, updated via
-  integration); per-task checkpoint lives in the task PR description. Never
+  integration); per-task checkpoint lives in the draft/task PR description or,
+  before a PR exists, in pushed `Checkpoint MA:` commits (MA-C2). Never
   store secrets there. Do not create root task_plan.md/findings.md/progress.md.
 - Owner approval gates are unchanged: no merge without the exact sentence,
   no implementation, no W2–W16 production without authorization.
