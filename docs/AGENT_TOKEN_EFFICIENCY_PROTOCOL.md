@@ -13,10 +13,10 @@ ini tidak mengklaim angka penghematan, dan handoff kuota bersifat manual
 | TE-01 | Muat konteks selektif | Mulai dari `AGENTS.md` → `CLAUDE.md` → [PROJECT_MAP.md](PROJECT_MAP.md) → [HANDOFF_STATE.md](HANDOFF_STATE.md) §Checkpoint aktif → spesifikasi tugas aktif. Ikuti rute R-01–R-10 di peta |
 | TE-02 | Kerja berbasis delta | Pakai checkpoint, `git diff`, `git log`, daftar berkas berubah; jangan membaca ulang seluruh repositori |
 | TE-03 | Hindari baca ulang | Baca ulang hanya bila konteks hilang, berkas berubah, ada kontradiksi, atau verifikasi tepat membutuhkannya |
-| TE-04 | Satu tugas aktif per agen, lingkup eksklusif | Setiap agen punya paling banyak satu tugas `ACTIVE`; lingkup berkas tugas tidak beririsan dengan tugas aktif lain (MULTI_AGENT_PROTOCOL §2 MA-Q2–MA-Q3, §4). Checkpoint proyek mencatat tugas aktif per agen di §Antrean |
+| TE-04 | Satu tugas aktif per agen, lingkup eksklusif | Setiap agen punya paling banyak satu tugas `ACTIVE`; lingkup berkas tugas tidak beririsan dengan tugas aktif lain (MULTI_AGENT_PROTOCOL §2.4 MA-Q2–MA-Q3, §4). Antrean di HANDOFF_STATE mencatat tugas per agen lewat integrasi |
 | TE-05 | Anti-loop | Setelah dua kegagalan setara: hentikan dan nilai ulang (skill systematic-debugging). Setelah tiga pendekatan yang berbeda secara material gagal: catat blocker di checkpoint dan laporkan. Jangan mengulang kegagalan identik tanpa bukti baru |
 | TE-06 | Pemuatan skill progresif | Muat hanya skill yang relevan (routing §2); jangan memuat keempat skill untuk setiap tugas |
-| TE-07 | Checkpoint | Perbarui checkpoint **tugas** (deskripsi PR) pada transisi fase, verifikasi penting, blocker, tanda pemadatan konteks, dan sebelum sesi berakhir; checkpoint **proyek** (HANDOFF_STATE) hanya lewat integrasi |
+| TE-07 | Checkpoint | Commit + push dan perbarui checkpoint **tugas** (draft PR, atau commit `Checkpoint MA:` sebelum PR ada) pada transisi fase, verifikasi penting, blocker, tanda pemadatan konteks, dan sebelum sesi berakhir; checkpoint **proyek** (HANDOFF_STATE) hanya lewat integrasi |
 | TE-08 | Laporan ringkas | Laporan: perubahan, bukti, blocker, aksi berikutnya. Bukti rinci disimpan di dokumen repositori |
 | TE-09 | Batch operasi independen | Gabungkan panggilan alat yang independen; hindari panggilan dan agen redundan |
 | TE-10 | Mutu didahulukan | Verifikasi dan konten wajib tidak pernah dilewati |
@@ -43,7 +43,8 @@ peta, dan checkpoint ada di dokumen ini, [PROJECT_MAP.md](PROJECT_MAP.md), dan
 Checkpoint **proyek** disimpan di [HANDOFF_STATE.md](HANDOFF_STATE.md) §Checkpoint aktif
 (berkas yang di-commit; bertahan setelah sesi berakhir dan pemadatan konteks) dan
 hanya diperbarui lewat integrasi terkoordinasi. Checkpoint **tugas** ditulis di
-deskripsi PR tugas dengan field yang sama (MULTI_AGENT_PROTOCOL §6).
+deskripsi draft PR tugas, atau sebelum PR ada di commit `Checkpoint MA:`, dengan field yang sama
+(MULTI_AGENT_PROTOCOL §6). Pemulihan hanya mungkin sampai checkpoint terakhir yang sudah di-push.
 Tanggung jawab `task_plan.md` / `findings.md` / `progress.md` dari Planning
 with Files upstream dipetakan ke dokumen yang ada (varian lokal mengikuti pemetaan ini); berkas itu **tidak** dibuat di root
 repositori:

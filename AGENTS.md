@@ -27,9 +27,15 @@ Standar bukti: [`docs/QUALITY_GATES.md`](docs/QUALITY_GATES.md) §1 (EV-1–EV-6
 
 ## Sebelum mengubah apa pun
 
-- Pastikan tugas Anda punya task ID, status `AUTHORIZED`, dan lingkup
-  eksklusif di antrean; bila tidak, STOP dan laporkan.
-- Kerjakan di branch tugas sendiri, ubah hanya path lingkup tugas, buka satu
-  PR, laporkan, lalu STOP. Jangan merge tanpa kalimat otorisasi persis dari
-  owner (GITHUB_BRIDGE §5).
+- Pastikan instruksi **owner** menyebut task ID, agen (Anda), lingkup
+  eksklusif, dan dependensi (MULTI_AGENT_PROTOCOL §2.1). Periksa irisan
+  lingkup terhadap antrean di `main` dan PR terbuka (MA-Q3). Bila tidak
+  terpenuhi, STOP dan laporkan.
+- Kerjakan di branch tugas sendiri dan ubah hanya path lingkup tugas. Push
+  setelah commit pertama, buka draft PR bila bisa, dan perbarui checkpoint di
+  setiap transisi fase (MULTI_AGENT_PROTOCOL §6). Paling banyak satu PR
+  terbuka per tugas.
+- Setelah PR siap: laporkan, lalu STOP. Jangan merge tanpa kalimat otorisasi
+  persis dari owner (GITHUB_BRIDGE §5). Jangan mengubah `HANDOFF_STATE.md`
+  atau berkas bersama lain kecuali tugas Anda `INT`/`MA` yang diotorisasi.
 - Komunikasi dan laporan memakai Bahasa Indonesia.

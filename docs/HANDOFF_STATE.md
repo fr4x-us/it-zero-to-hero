@@ -83,7 +83,7 @@ Rincian: [OWNER_DECISION_CHECKLIST.md](OWNER_DECISION_CHECKLIST.md),
 ## Tugas terakhir
 
 MA-01 (2026-12-02): GitHub Bridge V2 dan protokol multi-agent (PR dokumentasi
-`planning/github-bridge-v2`; belum di-merge). PR #28 terverifikasi merged
+`planning/github-bridge-v2`, PR #29; review putaran 1 REQUEST CHANGES, direvisi; belum di-merge). PR #28 terverifikasi merged
 (`5daf6ec`). Kurikulum diproduksi dan diterima 8/16 modul (64/128 jam).
 Jalur P 32/43 (74,4%, snapshot audit; tidak dihitung ulang di MA-01);
 register 32/4/12/3/5 = 56.
@@ -111,29 +111,30 @@ Kontrak field: [AGENT_TOKEN_EFFICIENCY_PROTOCOL.md](AGENT_TOKEN_EFFICIENCY_PROTO
 
 | Field | Nilai |
 |---|---|
-| Tugas aktif dan lingkup | MA-01 (Claude): GitHub Bridge V2, `AGENTS.md`, `docs/MULTI_AGENT_PROTOCOL.md`, penyelarasan `CLAUDE.md`/PROJECT_MAP/TE-01–TE-14, sinkronisasi checkpoint PR #28. Dokumentasi saja; tanpa aplikasi, tanpa kurikulum, tanpa GitHub Actions |
-| Fase | Dokumen ditulis → validasi dokumen → satu PR → STOP |
+| Tugas aktif dan lingkup | MA-01 (Claude), revisi review independen putaran 1 (MA-F01–MA-F07): GitHub Bridge V2, `AGENTS.md`, `docs/MULTI_AGENT_PROTOCOL.md`, penyelarasan `CLAUDE.md`/PROJECT_MAP/TE-01–TE-14, sinkronisasi checkpoint PR #28. Dokumentasi saja; tanpa aplikasi, tanpa kurikulum, tanpa GitHub Actions |
+| Fase | PR #29 dibuka (head `37494f9`) → review independen REQUEST CHANGES → revisi PR #29 yang sama → STOP |
 | Selesai | PR #28 merged (`5daf6ec`, 2026-11-25, oleh owner); CB-1 ACCEPTED; CB-2 ACCEPTED WITH DISCLOSED LIMITATIONS; kurikulum diproduksi dan diterima 8/16 modul (64/128 jam) |
-| Sisa | Review independen dan penerimaan owner MA-01 (MA-G10); uji lintas platform MA-G07–MA-G09 (handoff, pencegahan konflik, akses tiap kontributor) belum dijalankan; keputusan owner terbuka: OD-9/SB-12/UW-33, M-10/entri Boolean, huruf `Rp`; UW-26, UW-37 OPEN |
+| Sisa | Review delta PR #29 dan penerimaan owner (MA-G10); uji lintas platform MA-G07–MA-G09 belum dijalankan (MA-G09 berbasis peran: baca untuk ChatGPT/Gemini, tulis untuk Claude/Codex); kesiapan operasional multi-agent belum tercapai, jadi CB-3/CB-4 tetap tidak dapat diaktifkan; keputusan owner terbuka: OD-9/SB-12/UW-33, M-10/entri Boolean, huruf `Rp`; UW-26, UW-37 OPEN |
 | Berkas relevan | `AGENTS.md`, `CLAUDE.md`, `docs/GITHUB_BRIDGE.md`, `docs/MULTI_AGENT_PROTOCOL.md`, `docs/AGENT_TOKEN_EFFICIENCY_PROTOCOL.md`, `docs/PROJECT_MAP.md` |
 | Versi kerja | Branch `planning/github-bridge-v2` dari `main` = `5daf6ec584c7086cc14f80abba7867a094fd4d03`; versi terkini = head PR MA-01 |
 | Keputusan | Owner mengotorisasi MA-01 (persiapan multi-agent, satu PR dokumentasi). Peran: owner = otorisasi/keputusan final; ChatGPT = koordinator/auditor; Claude = Contributor A (calon CB-3); Codex = Contributor B (calon CB-4); Gemini = riset/reviewer independen |
-| Blocker | ChatGPT: create branch ditolak HTTP 403 (laporan owner) → akses tulis ChatGPT belum ada; akses Codex dan Gemini belum diverifikasi; CB-4 paralel dengan CB-3 butuh keputusan dependensi lintas modul (MULTI_AGENT_PROTOCOL §3) |
+| Blocker | Akses tulis Codex belum diverifikasi; akses baca Gemini belum diverifikasi; ChatGPT: baca PASS (review independen), tulis tidak ada (HTTP 403) dan tidak dipersyaratkan untuk perannya; CB-4 paralel dengan CB-3 butuh keputusan dependensi lintas modul (MULTI_AGENT_PROTOCOL §3) |
 | Pendekatan gagal | — |
 | Bukti verifikasi | `gh api repos/fr4x-us/it-zero-to-hero/pulls/28`: `merged: true`, `merge_commit_sha` `5daf6ec…`, `merged_by` `fr4x-us`; `origin/main` = `5daf6ec`; working tree bersih sebelum branch dibuat |
-| Aksi berikutnya yang diizinkan | Tidak ada tanpa instruksi owner. CB-3/CB-4 dan W9–W16 tetap NOT STARTED / NOT AUTHORIZED |
-| Kondisi berhenti | PR MA-01 dibuka → STOP; jangan merge |
+| Aksi berikutnya yang diizinkan | Tidak ada tanpa instruksi owner. CB-3/CB-4 dan W9–W16 tetap NOT STARTED / NOT AUTHORIZED; aktivasi butuh semua MA-G01–MA-G10 PASS + otorisasi owner terpisah + quality gate kurikulum |
+| Kondisi berhenti | PR #29 direvisi → STOP; jangan merge |
 
 ## Antrean multi-agent
 
-Aturan: [MULTI_AGENT_PROTOCOL.md](MULTI_AGENT_PROTOCOL.md) §2. Diubah hanya
-lewat integrasi.
+Aturan: [MULTI_AGENT_PROTOCOL.md](MULTI_AGENT_PROTOCOL.md) §2. **Catatan**, bukan gerbang:
+otorisasi berasal dari instruksi owner (MA-A1) dan dapat mendahului catatan ini.
+Diubah hanya lewat tugas `INT`/`MA` yang diotorisasi.
 
 | ID | Status | Agen | Lingkup eksklusif | Dependensi | Otorisasi | Branch / PR |
 |---|---|---|---|---|---|---|
-| MA-01 | IN_REVIEW | Claude | `AGENTS.md`, `CLAUDE.md`, `docs/GITHUB_BRIDGE.md`, `docs/MULTI_AGENT_PROTOCOL.md`, `docs/AGENT_TOKEN_EFFICIENCY_PROTOCOL.md`, `docs/PROJECT_MAP.md`, `docs/HANDOFF_STATE.md`, `docs/DECISIONS_LOG.md`; catatan sinkronisasi PR #28 di `docs/PLANNING_ROADMAP.md`, `docs/CURRICULUM_PRODUCTION_PLAN.md`, `docs/BATCH_01_10_UNFINISHED_AUDIT.md` | PR #28 merged | Owner, TASK MA-01 (2026-12-02) | `planning/github-bridge-v2` / PR MA-01 |
-| CB-3 | PROPOSED (NOT AUTHORIZED) | Claude | `curriculum/mod-w09/`–`mod-w12/` | MA-01 diterima; quality gate kurikulum | — | — |
-| CB-4 | PROPOSED (NOT AUTHORIZED) | Codex | `curriculum/mod-w13/`–`mod-w16/` | MA-01 diterima; MA-G09 Codex; CB-3 kecuali owner memutuskan lain (§3) | — | — |
+| MA-01 | IN_REVIEW | Claude | `AGENTS.md`, `CLAUDE.md`, `docs/GITHUB_BRIDGE.md`, `docs/MULTI_AGENT_PROTOCOL.md`, `docs/AGENT_TOKEN_EFFICIENCY_PROTOCOL.md`, `docs/PROJECT_MAP.md`, `docs/HANDOFF_STATE.md`, `docs/DECISIONS_LOG.md`; catatan sinkronisasi PR #28 di `docs/PLANNING_ROADMAP.md`, `docs/CURRICULUM_PRODUCTION_PLAN.md`, `docs/BATCH_01_10_UNFINISHED_AUDIT.md` | PR #28 merged | Owner, TASK MA-01 (2026-12-02) | `planning/github-bridge-v2` / PR #29 |
+| CB-3 | PROPOSED (NOT AUTHORIZED) | Claude | `curriculum/mod-w09/`–`mod-w12/` | Kesiapan operasional multi-agent (semua MA-G01–MA-G10 PASS); quality gate kurikulum | — | — |
+| CB-4 | PROPOSED (NOT AUTHORIZED) | Codex | `curriculum/mod-w13/`–`mod-w16/` | Kesiapan operasional multi-agent (termasuk MA-G09 Codex); quality gate kurikulum; CB-3 kecuali owner memutuskan lain (protokol §3) | — | — |
 
 ## Blocker
 
@@ -170,10 +171,10 @@ Selesai: B-2 (PR #7); B-3 (D-01, PR #18); B-7 (D-02, PR #19); B-9 (D-05, PR #19)
 
 ## Langkah berikutnya (usulan, menunggu owner)
 
-1. Review independen PR MA-01 → revisi bila ada temuan → kalimat otorisasi
+1. Review delta PR #29 → revisi bila ada temuan → kalimat otorisasi
    merge eksplisit bila PASS.
-2. Uji lintas AI yang belum dijalankan (MA-G07–MA-G09): akses tulis tiap
-   agen, handoff nyata, dan pencegahan konflik (instruksi di PR MA-01).
+2. Uji lintas AI yang belum dijalankan (MA-G07–MA-G09): akses berbasis peran,
+   handoff nyata, dan pencegahan konflik (instruksi di PR #29).
 3. Keputusan owner tentang dependensi CB-3 → CB-4 sebelum aktivasi paralel.
 4. Produksi W9–W16 (CB-3/CB-4) belum diizinkan; butuh otorisasi terpisah
    dan quality gate.

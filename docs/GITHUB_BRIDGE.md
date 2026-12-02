@@ -20,11 +20,16 @@ semua agen: [`AGENTS.md`](../AGENTS.md).
 | Pihak | Peran | Tidak boleh |
 |---|---|---|
 | **Owner (pengguna)** | Otorisasi dan keputusan final: mengaktifkan tugas, memutuskan keputusan OPEN, menerima konten, mengirim kalimat otorisasi merge (§5). | — |
-| **ChatGPT** | Koordinator dan auditor: menyusun prompt dan task ID, mengusulkan antrean dan lingkup berkas, me-review PR, memeriksa konsistensi lintas PR. Akses baca repositori; akses tulis belum terverifikasi (create branch HTTP 403, 2026-12-02). | Mengaktifkan tugas atau menganggap draf sebagai keputusan tanpa owner; merge tanpa §5. |
-| **Claude (Contributor A)** | Pelaksana tugas yang diotorisasi; calon penanggung jawab **CB-3** (W9–W12, belum diotorisasi). Satu tugas, satu branch, satu PR; verifikasi dan laporan Bahasa Indonesia. | Merge tanpa §5, mengubah blueprint, implementasi tanpa izin, mengklaim build/test tanpa log, menyentuh path di luar lingkup tugas. |
+| **ChatGPT** | Koordinator dan auditor: menyusun prompt dan task ID, mengusulkan tugas dan lingkup berkas, me-review PR, memeriksa konsistensi lintas PR. Peran ini hanya membutuhkan akses **baca** (MULTI_AGENT_PROTOCOL §9.3); akses baca PASS menurut review independen, create branch HTTP 403 (akses tulis tidak ada dan tidak dipersyaratkan). | Mengotorisasi atau mengaktifkan tugas; menganggap draf sebagai keputusan tanpa owner; merge tanpa §5. |
+| **Claude (Contributor A)** | Pelaksana tugas yang diotorisasi; calon penanggung jawab **CB-3** (W9–W12, belum diotorisasi). Satu tugas aktif; satu branch, paling banyak satu PR terbuka per tugas; checkpoint persisten; verifikasi dan laporan Bahasa Indonesia. Wajib membuktikan akses tulis (MA-G09). | Merge tanpa §5, mengubah blueprint, implementasi tanpa izin, mengklaim build/test tanpa log, menyentuh path di luar lingkup tugas. |
 | **Codex (Contributor B)** | Pelaksana tugas yang diotorisasi; calon penanggung jawab **CB-4** (W13–W16, belum diotorisasi). Aturan sama dengan Contributor A. | Sama dengan Contributor A. |
-| **Gemini** | Riset dan reviewer independen: riset sumber (`RS-NN`), review independen (`RV-NN`) bila diminta owner. Tidak menjadi pelaksana konten kecuali diotorisasi owner sebagai tugas tersendiri. | Mengubah berkas di luar tugas riset/review; merge tanpa §5. |
-| **GitHub** | Sumber kebenaran bersama: `main` = keadaan yang disetujui; PR = usulan dan bukti; `docs/HANDOFF_STATE.md` = checkpoint utama dan antrean (hanya lewat integrasi). | — |
+| **Gemini** | Riset dan reviewer independen: riset sumber (`RS-NN`), review independen (`RV-NN`) bila diminta owner; cukup akses **baca** terverifikasi. Tidak menjadi pelaksana konten kecuali diotorisasi owner sebagai tugas tersendiri (lalu wajib membuktikan akses tulis). | Mengubah berkas di luar tugas riset/review; merge tanpa §5. |
+| **GitHub** | Sumber kebenaran bersama: `main` = keadaan yang disetujui; PR = usulan dan bukti; `docs/HANDOFF_STATE.md` = checkpoint utama dan catatan antrean (hanya lewat integrasi). | — |
+
+Penugasan CB-3/CB-4 di atas hanya calon. Aktivasinya membutuhkan semua
+MA-G01–MA-G10 PASS, otorisasi owner terpisah, dan quality gate kurikulum
+([MULTI_AGENT_PROTOCOL.md](MULTI_AGENT_PROTOCOL.md) §9.2). Menerima dokumen
+Bridge V2 tidak sama dengan kesiapan operasional multi-agent.
 
 Hierarki sumber tetap: [`CLAUDE.md`](../CLAUDE.md) dan
 [`BLUEPRINT_LOCKED.md`](BLUEPRINT_LOCKED.md) di atas semua dokumen lain.
@@ -33,32 +38,38 @@ Aturan `CLAUDE.md` berlaku untuk **semua** agen, bukan hanya Claude.
 ## 2. Alur satu tugas
 
 ```
-Owner ──(1) otorisasi task ID + lingkup (biasanya lewat prompt dari ChatGPT)──▶ Agen X
+Owner ──(1) otorisasi task ID + agen + lingkup + dependensi (biasanya lewat prompt dari ChatGPT)──▶ Agen X
 Agen X ──(2) AGENTS.md → CLAUDE.md → PROJECT_MAP → HANDOFF_STATE → spesifikasi tugas
-Agen X ──(3) satu branch dari main, hanya path lingkup tugas, satu PR (checkpoint di PR)
-Agen X ──(4) laporan singkat → STOP (tanpa merge, §5)
+Agen X ──(3) satu branch dari main; commit pertama → push → draft PR (checkpoint tugas);
+             commit + push di setiap transisi fase; hanya path lingkup tugas
+Agen X ──(4) PR siap review + laporan singkat → STOP (tanpa merge, §5)
 Owner → ChatGPT ──(5) review (Gemini bila owner meminta review independen)
-  ├─ GAGAL → instruksi revisi → agen yang sama merevisi PR yang sama → STOP
+  ├─ GAGAL → owner meneruskan instruksi revisi → agen yang sama merevisi PR yang sama → STOP
   └─ PASS  → owner mengirim kalimat otorisasi merge PR #X
-Agen yang diminta ──(6) verifikasi & merge PR #X (§5.2) → STOP
-Owner ──(7) otorisasi integrasi (INT) bila HANDOFF_STATE/berkas bersama perlu diperbarui
+Agen yang diminta ──(6) verifikasi & merge PR #X (§5.2) → STOP, kecuali instruksi yang sama
+             juga mengotorisasi tugas berikutnya (task ID disebut) → kerjakan tugas itu saja
+Owner ──(7) otorisasi integrasi (INT-NN) atau gabungkan integrasi ke tugas MA/INT berikutnya
 ```
 
 1. **Otorisasi.** Tugas dimulai hanya dari instruksi owner yang menyebut
-   task ID dan lingkup (MULTI_AGENT_PROTOCOL §2).
+   task ID, agen, lingkup, dan dependensi; instruksi itu berlaku tanpa
+   menunggu antrean diperbarui (MULTI_AGENT_PROTOCOL §2.1).
 2. **Baca terarah.** Mulai dari [`AGENTS.md`](../AGENTS.md); baca hanya
    berkas yang disebut tugas (TE-01).
-3. **Satu PR per tugas.** Template
-   [PR](../.github/pull_request_template.md) dipakai; checkpoint tugas ada
-   di deskripsi PR. `docs/HANDOFF_STATE.md` dan berkas bersama lain hanya
-   diubah oleh tugas integrasi atau tugas MA yang diotorisasi.
+3. **Satu PR per tugas, checkpoint persisten.** Push setelah commit pertama
+   dan buka draft PR bila platform mengizinkan; checkpoint tugas ada di
+   deskripsi draft PR atau, sebelum PR ada, di commit `Checkpoint MA:`
+   (MULTI_AGENT_PROTOCOL §6). Template [PR](../.github/pull_request_template.md)
+   dipakai. `docs/HANDOFF_STATE.md` dan berkas bersama lain hanya diubah
+   oleh tugas `INT`/`MA` yang diotorisasi.
 4. **Laporan dan STOP.**
 5. **Review.** Tidak ada agen yang auto-merge.
-6. **Merge** hanya dengan kalimat persis (§5).
-7. **Integrasi.** Checkpoint utama diperbarui setelah merge lewat integrasi
+6. **Merge** hanya dengan kalimat persis (§5); sesudahnya STOP kecuali
+   tugas berikutnya diotorisasi eksplisit.
+7. **Integrasi.** Checkpoint utama dan antrean diperbarui lewat integrasi
    terkoordinasi (MULTI_AGENT_PROTOCOL §8.3).
 
-Branch: satu branch per tugas (MULTI_AGENT_PROTOCOL §5). Template Issue
+Branch: satu branch aktif dan paling banyak satu PR terbuka per task ID (MULTI_AGENT_PROTOCOL §5). Template Issue
 [`documentation_task.md`](../.github/ISSUE_TEMPLATE/documentation_task.md)
 tetap boleh dipakai.
 
@@ -70,7 +81,7 @@ tetap boleh dipakai.
 | T-2 | **Satu tugas, satu PR.** Kumpulkan perubahan satu task ID ke satu branch dan satu PR; hindari PR kecil beruntun untuk satu tujuan. |
 | T-3 | **Tidak mengulang audit.** Hasil audit yang sudah di-merge (mis. [ENVIRONMENT.md](ENVIRONMENT.md), [QUALITY_GATES.md](QUALITY_GATES.md), [PLANNING_HISTORY.md](PLANNING_HISTORY.md)) dianggap berlaku. Audit ulang hanya bila file sumbernya berubah sejak audit itu atau owner memintanya. |
 | T-4 | **Tidak memakai subagent tanpa kebutuhan.** Kerjakan langsung; subagent hanya bila owner meminta atau tugas benar-benar memerlukan pencarian luas paralel. |
-| T-5 | **Berhenti saat butuh owner.** Bila tugas memerlukan keputusan owner (keputusan OPEN, perubahan blueprint, izin implementasi, perubahan jaringan/lingkungan), hentikan, tulis blocker di PR dan `HANDOFF_STATE.md`, lalu laporkan singkat. |
+| T-5 | **Berhenti saat butuh owner.** Bila tugas memerlukan keputusan owner (keputusan OPEN, perubahan blueprint, izin implementasi, perubahan jaringan/lingkungan), hentikan, tulis blocker di checkpoint tugas (draft PR atau commit `Checkpoint MA:`), lalu laporkan singkat. Blocker masuk `HANDOFF_STATE.md` lewat integrasi. |
 | T-6 | **Laporan ringkas.** Laporkan file berubah, verifikasi PASS/FAIL, blocker, dan URL PR; jangan menyalin ulang isi dokumen ke chat. |
 | T-7 | **Keputusan minor tanpa bertanya.** Pilihan format atau penamaan yang tidak menyentuh blueprint diputuskan pelaksana dan disebut di PR. |
 
@@ -128,7 +139,10 @@ Pengguna → ChatGPT: review PR
   ├─ GAGAL → pengguna meneruskan instruksi revisi → agen merevisi PR → STOP
   └─ PASS  → pengguna meneruskan prompt berisi:
              persetujuan merge PR #X + instruksi merge/verifikasi + tugas berikutnya
-Agen: verifikasi & merge PR #X → kerjakan tugas berikutnya yang diotorisasi → PR baru → STOP
+Agen: verifikasi & merge PR #X → STOP
+      (atau, bila instruksi yang sama mengotorisasi tugas berikutnya dengan task ID:
+       kerjakan tugas itu → PR baru → STOP)
+Owner: otorisasi integrasi (INT-NN) bila checkpoint/antrean perlu diperbarui
 ```
 
 ## 6. Dokumen terkait

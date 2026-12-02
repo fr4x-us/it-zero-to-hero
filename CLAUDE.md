@@ -43,7 +43,13 @@ project owner explicitly approves a revision.
 - Cross-AI entrypoint: AGENTS.md. Roles: docs/GITHUB_BRIDGE.md §1 (V2).
 - Task IDs, queue, exclusive file ownership, branches, handoff, conflicts,
   integration: docs/MULTI_AGENT_PROTOCOL.md.
-- One active task per agent; change only the task's exclusive paths.
+- Tasks are authorized only by the owner (task ID, agent, scope,
+  dependencies); the queue in HANDOFF_STATE is a record, not a gate.
+- One active task per agent; change only the task's exclusive paths; at most
+  one open PR per task. Push after the first commit, open a draft PR when
+  possible, and checkpoint at each phase (MULTI_AGENT_PROTOCOL §6).
+- CB-3/CB-4 activation requires all MA-G01–MA-G10 PASS, separate owner
+  authorization, and curriculum quality gates (MULTI_AGENT_PROTOCOL §9.2).
 - docs/HANDOFF_STATE.md and other shared files change only through
   coordinated integration (MULTI_AGENT_PROTOCOL §4.2, §8).
 
