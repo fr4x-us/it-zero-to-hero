@@ -120,8 +120,8 @@ Kontrak field: [AGENT_TOKEN_EFFICIENCY_PROTOCOL.md](AGENT_TOKEN_EFFICIENCY_PROTO
 | Field | Nilai |
 |---|---|
 | Tugas aktif dan lingkup | MA-04 (Claude), reservasi Issue #32: revisi MA-G09 (Gemini opsional) di GITHUB_BRIDGE, MULTI_AGENT_PROTOCOL §9.3/VS-08, penyelarasan AGENTS/CLAUDE/PROJECT_MAP, sinkronisasi HANDOFF_STATE, pencatatan keputusan owner di DECISIONS_LOG. Dokumentasi saja |
-| Fase | Reservasi diverifikasi → dokumen direvisi → validasi → satu PR siap review → STOP |
-| Selesai | PR #28 merged (`5daf6ec`); PR #29 merged (`d77303d`); MA-03.1 PASS (PR #31, head `aab3678`, ditutup tanpa merge; Issue #30 ditutup); CB-1 ACCEPTED; CB-2 ACCEPTED WITH DISCLOSED LIMITATIONS; kurikulum diproduksi dan diterima 8/16 modul (64/128 jam) |
+| Fase | Reservasi diverifikasi → revisi → PR #33 (head `70e5da1`) → review REQUEST CHANGES (MA-F13) → revisi PR #33 yang sama → STOP |
+| Selesai | PR #28 merged (`5daf6ec`); PR #29 merged (`d77303d`); MA-03.1 `TEST_COMPLETED`/`PASS` (PR #31, head `aab3678`, ditutup tanpa merge; Issue #30 ditutup); CB-1 ACCEPTED; CB-2 ACCEPTED WITH DISCLOSED LIMITATIONS; kurikulum diproduksi dan diterima 8/16 modul (64/128 jam) |
 | Sisa | Review dan penerimaan MA-04; MA-G07 dan MA-G08 NOT RUN (MA-03.2–MA-03.5); MA-G09 efektif PASS hanya setelah revisi MA-04 diterima dan bukti ChatGPT (baca), Claude (tulis), Codex (tulis) diverifikasi; MA-G10 untuk MA-04; kesiapan operasional multi-agent belum tercapai; keputusan owner terbuka: OD-9/SB-12/UW-33, M-10/entri Boolean, huruf `Rp`; usulan reservasi hanya lewat UI owner (MA-02, menunggu keputusan); UW-26, UW-37 OPEN |
 | Berkas relevan | Lingkup Issue #32: `docs/GITHUB_BRIDGE.md`, `docs/MULTI_AGENT_PROTOCOL.md`, `docs/HANDOFF_STATE.md`, `docs/DECISIONS_LOG.md`, `docs/PROJECT_MAP.md`, `AGENTS.md`, `CLAUDE.md` |
 | Versi kerja | Branch `planning/ma-04-g09` dari `main` = `d77303dfb947d7fe559a96f618f2febaf7f64a13`; versi terkini = head PR MA-04 |
@@ -134,17 +134,18 @@ Kontrak field: [AGENT_TOKEN_EFFICIENCY_PROTOCOL.md](AGENT_TOKEN_EFFICIENCY_PROTO
 
 ## Antrean multi-agent
 
-Aturan: [MULTI_AGENT_PROTOCOL.md](MULTI_AGENT_PROTOCOL.md) §2. **Catatan**, bukan gerbang:
+Aturan: [MULTI_AGENT_PROTOCOL.md](MULTI_AGENT_PROTOCOL.md) §2. Status terminal: `DONE` (merge),
+`TEST_COMPLETED` + `PASS`/`FAIL` (pengujian scratch tanpa merge, §2.3a), `CANCELLED`. **Catatan**, bukan gerbang:
 otorisasi berasal dari instruksi owner (MA-A1) dan dapat mendahului catatan ini.
 Diubah hanya lewat tugas `INT`/`MA` yang diotorisasi.
 
 | ID | Status | Agen | Lingkup eksklusif | Dependensi | Otorisasi | Branch / PR |
 |---|---|---|---|---|---|---|
 | MA-01 | DONE | Claude | (berkas aturan, lihat PR #29) | PR #28 merged | Owner, TASK MA-01 (2026-12-02) | `planning/github-bridge-v2` / PR #29 merged `d77303d` |
-| MA-03.1 | DONE — PASS (uji MA-G09 Codex) | Codex | `docs/scratch/ma-test/03-1-codex/` | — | Owner; reservasi Issue #30 (ditutup) | `codex/ma-03-1-akses` / PR #31 ditutup tanpa merge |
+| MA-03.1 | TEST_COMPLETED — PASS (uji MA-G09 Codex; hasil tidak diubah) | Codex | `docs/scratch/ma-test/03-1-codex/` | — | Owner; reservasi Issue #30 (ditutup) | `codex/ma-03-1-akses` / PR #31 ditutup tanpa merge |
 | RV-01 | BLOCKED (laporan pengguna) | Gemini (opsional) | — (hanya baca) | — | Owner | — |
-| MA-04 | IN_REVIEW | Claude | `docs/GITHUB_BRIDGE.md`, `docs/MULTI_AGENT_PROTOCOL.md`, `docs/HANDOFF_STATE.md`, `docs/DECISIONS_LOG.md`, `docs/PROJECT_MAP.md`, `AGENTS.md`, `CLAUDE.md` | MA-01 DONE, MA-03.1 PASS | Owner; reservasi Issue #32 | `planning/ma-04-g09` / PR MA-04 |
-| MA-03.2–MA-03.5 | PROPOSED (NOT AUTHORIZED) | Claude, Codex | `docs/scratch/ma-test/03-2-…/`–`03-5-…/` (rancangan MA-02, komentar PR #29) | MA-03.1 PASS; reservasi per tugas | — | — |
+| MA-04 | IN_REVIEW | Claude | `docs/GITHUB_BRIDGE.md`, `docs/MULTI_AGENT_PROTOCOL.md`, `docs/HANDOFF_STATE.md`, `docs/DECISIONS_LOG.md`, `docs/PROJECT_MAP.md`, `AGENTS.md`, `CLAUDE.md` | MA-01 DONE, MA-03.1 `TEST_COMPLETED`/`PASS` | Owner; reservasi Issue #32 | `planning/ma-04-g09` / PR MA-04 |
+| MA-03.2–MA-03.5 | PROPOSED (NOT AUTHORIZED) | Claude, Codex | `docs/scratch/ma-test/03-2-…/`–`03-5-…/` (rancangan MA-02, komentar PR #29) | MA-03.1 `TEST_COMPLETED`/`PASS` (MA-T4); reservasi per tugas | — | — |
 | CB-3 | PROPOSED (NOT AUTHORIZED) | Claude | `curriculum/mod-w09/`–`mod-w12/` | Kesiapan operasional multi-agent (semua MA-G01–MA-G10 PASS); reservasi lingkup (protokol §2.5); quality gate kurikulum | — | — |
 | CB-4 | PROPOSED (NOT AUTHORIZED) | Codex | `curriculum/mod-w13/`–`mod-w16/` | Kesiapan operasional multi-agent (termasuk MA-G09 Codex); reservasi lingkup (protokol §2.5); quality gate kurikulum; CB-3 kecuali owner memutuskan lain (protokol §3) | — | — |
 
