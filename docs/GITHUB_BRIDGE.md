@@ -23,8 +23,10 @@ semua agen: [`AGENTS.md`](../AGENTS.md).
 | **ChatGPT** | Koordinator dan auditor: menyusun prompt dan task ID, mengusulkan tugas dan lingkup berkas, me-review PR, memeriksa konsistensi lintas PR. Peran ini hanya membutuhkan akses **baca** (MULTI_AGENT_PROTOCOL §9.3); akses baca PASS menurut review independen, create branch HTTP 403 (akses tulis tidak ada dan tidak dipersyaratkan). | Mengotorisasi atau mengaktifkan tugas; menganggap draf sebagai keputusan tanpa owner; merge tanpa §5. |
 | **Claude (Contributor A)** | Pelaksana tugas yang diotorisasi; calon penanggung jawab **CB-3** (W9–W12, belum diotorisasi). Satu tugas aktif; satu branch, paling banyak satu PR terbuka per tugas; checkpoint persisten; verifikasi dan laporan Bahasa Indonesia. Wajib membuktikan akses tulis (MA-G09). | Merge tanpa §5, mengubah blueprint, implementasi tanpa izin, mengklaim build/test tanpa log, menyentuh path di luar lingkup tugas. |
 | **Codex (Contributor B)** | Pelaksana tugas yang diotorisasi; calon penanggung jawab **CB-4** (W13–W16, belum diotorisasi). Aturan sama dengan Contributor A. | Sama dengan Contributor A. |
-| **Gemini** | Riset dan reviewer independen: riset sumber (`RS-NN`), review independen (`RV-NN`) bila diminta owner; cukup akses **baca** terverifikasi. Tidak menjadi pelaksana konten kecuali diotorisasi owner sebagai tugas tersendiri (lalu wajib membuktikan akses tulis). | Mengubah berkas di luar tugas riset/review; merge tanpa §5. |
+| **Gemini** | **Reviewer eksternal opsional** (keputusan owner MA-04, 2026-12-03): riset (`RS-NN`) atau review (`RV-NN`) hanya bila diminta owner. Bukan agen wajib dan bukan prasyarat MA-G09. Bila kelak diotorisasi sebagai reviewer atau kontributor aktif, aksesnya diverifikasi sesuai peran sebelum tugasnya `ACTIVE` (MULTI_AGENT_PROTOCOL §9.3). | Mengubah berkas di luar tugas riset/review; merge tanpa §5. |
 | **GitHub** | Sumber kebenaran bersama: `main` = keadaan yang disetujui; PR = usulan dan bukti; `docs/HANDOFF_STATE.md` = checkpoint utama dan catatan antrean (hanya lewat integrasi). | — |
+
+Agen wajib: **ChatGPT, Claude, Codex**. Gemini opsional.
 
 Penugasan CB-3/CB-4 di atas hanya calon. Aktivasinya membutuhkan semua
 MA-G01–MA-G10 PASS, otorisasi owner terpisah, dan quality gate kurikulum
@@ -45,7 +47,7 @@ Agen X ──(3) satu branch dari main; commit pertama → push → draft PR (ch
              commit + push di setiap transisi fase; hanya path lingkup tugas
 Agen X ──(4) deliverable selesai → PR siap review + laporan singkat → STOP (tanpa merge, §5);
              draft PR adalah checkpoint, bukan pemicu STOP
-Owner → ChatGPT ──(5) review (Gemini bila owner meminta review independen)
+Owner → ChatGPT ──(5) review (Gemini, opsional, bila owner meminta)
   ├─ GAGAL → owner meneruskan instruksi revisi → agen yang sama merevisi PR yang sama → STOP
   └─ PASS  → owner mengirim kalimat otorisasi merge PR #X
 Agen yang diminta ──(6) verifikasi & merge PR #X (§5.2) → STOP, kecuali instruksi yang sama

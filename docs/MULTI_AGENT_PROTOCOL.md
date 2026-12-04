@@ -1,6 +1,7 @@
 # IT ZERO → HERO — Protokol Multi-Agent (MA-01)
 
-Status: **DRAF untuk review** (PR #29). Berlaku setelah di-merge owner.
+Status: **BERLAKU** sejak merge PR #29 (`d77303d`, 2026-12-03). Revisi MA-04
+(2026-12-03): Gemini reviewer eksternal opsional; MA-G09 hanya untuk agen wajib.
 Dokumentasi alur kerja saja: tidak mengaktifkan tugas produksi, tidak
 mengizinkan implementasi, dan tidak menambah otomasi (tanpa GitHub Actions,
 bot, atau webhook).
@@ -61,17 +62,41 @@ mengikuti §2.3.
 | setiap status → `BLOCKED` | Agen (blocker) | Blocker ditulis di checkpoint tugas | Checkpoint tugas |
 | `BLOCKED` → `ACTIVE` | Owner | Blocker diselesaikan | Instruksi owner |
 | setiap status → `CANCELLED` | **Owner** | PR tugas ditutup tanpa merge; Issue reservasi ditutup | Instruksi owner + PR ditutup |
+| `ACTIVE`/`IN_REVIEW` → `TEST_COMPLETED` (`PASS`/`FAIL`) | **Owner** | Hanya tugas pengujian scratch (§2.3a); bukti diverifikasi; PR uji ditutup tanpa merge; Issue reservasi ditutup | Instruksi owner + bukti di PR uji |
+
+Status terminal: `DONE` (selesai lewat merge), `TEST_COMPLETED` (pengujian
+scratch selesai tanpa merge, dengan hasil), dan `CANCELLED`.
+
+#### 2.3a Tugas pengujian scratch
+
+- **MA-T1 Definisi.** Tugas pengujian scratch adalah tugas yang diotorisasi
+  owner sebagai pengujian, lingkupnya hanya di `docs/scratch/`, dan PR-nya
+  ditutup **tanpa merge**. Tugas produksi dan integrasi tidak termasuk.
+- **MA-T2 Status terminal.** Tugas itu berakhir dengan `TEST_COMPLETED` dan
+  satu hasil: `PASS` atau `FAIL`. Hasil ditetapkan owner setelah bukti
+  diverifikasi (URL PR, SHA, keluaran perintah).
+- **MA-T3 Tidak diubah.** Hasil `TEST_COMPLETED` tidak diubah secara
+  historis. Pengujian ulang memakai task ID baru (mis. `MA-03.1b`) dengan
+  reservasi baru.
+- **MA-T4 Dependensi.** `TEST_COMPLETED`/`PASS` yang terverifikasi memenuhi
+  dependensi tugas pengujian berikutnya tanpa merge. `TEST_COMPLETED`/`FAIL`
+  tidak memenuhi dependensi. Isi branch uji tidak boleh dipakai sebagai dasar
+  konten tugas lain (§3).
+- **MA-T5 DONE tetap untuk merge.** `DONE` hanya untuk tugas yang selesai
+  lewat merge (produksi, integrasi, `MA`). Tugas pengujian scratch tidak
+  pernah `DONE`.
 
 Setiap perubahan status dibawa ke antrean di `HANDOFF_STATE.md` oleh
 integrasi berikutnya (§8.3).
 
 ### 2.4 Aturan antrean
 
-- **MA-Q1** Hanya owner yang mengubah status ke `AUTHORIZED`, `CANCELLED`,
-  atau keluar dari `BLOCKED`.
+- **MA-Q1** Hanya owner yang mengubah status ke `AUTHORIZED`,
+  `TEST_COMPLETED`, `CANCELLED`, atau keluar dari `BLOCKED`.
 - **MA-Q2** Satu tugas aktif per agen (TE-04): agen tidak memulai tugas
   kedua selama satu tugasnya `ACTIVE`.
-- **MA-Q3** Sebelum `ACTIVE`, agen memeriksa: semua dependensi `DONE`;
+- **MA-Q3** Sebelum `ACTIVE`, agen memeriksa: semua dependensi `DONE`, atau
+  untuk tugas pengujian `TEST_COMPLETED`/`PASS` (MA-T4);
   Issue reservasi tugasnya ada, terbuka, dibuat oleh akun owner, dan
   memenangkan aturan MA-R3 terhadap reservasi terbuka lain (§2.5). Antrean
   di `main` dan PR terbuka diperiksa sebagai pemeriksaan **tambahan**, bukan
@@ -100,7 +125,8 @@ setelah agen bekerja. Karena itu lingkup direservasi lebih dulu.
   `ACTIVE`, atau segera STOP dan melapor bila sudah mulai; ia tidak push lagi
   sampai owner memutuskan.
 - **MA-R4 Pelepasan.** Owner menutup Issue reservasi saat tugas `DONE`
-  (merge) atau `CANCELLED`. Reservasi melekat pada **tugas**, bukan agen:
+  (merge), `TEST_COMPLETED` (pengujian scratch, PR ditutup tanpa merge), atau
+  `CANCELLED`. Reservasi melekat pada **tugas**, bukan agen:
   handoff (§7.1) tidak melepaskannya; owner hanya memperbarui nama agen di
   Issue.
 - **MA-R5 Pemulihan dan tanpa deadlock.** Reservasi yang ditinggalkan (agen
@@ -120,6 +146,9 @@ setelah agen bekerja. Karena itu lingkup direservasi lebih dulu.
   dianggap ada bila tugas membaca keluaran tugas lain yang belum di-merge.
 - Agen bekerja dari `main` terbaru. Keluaran tugas lain yang belum di-merge
   **tidak** boleh dipakai sebagai dasar.
+- Dependensi terpenuhi oleh `DONE`. Untuk tugas pengujian, dependensi juga
+  terpenuhi oleh `TEST_COMPLETED`/`PASS` yang terverifikasi (MA-T4); yang
+  terpenuhi adalah bukti kemampuan, bukan isi branch uji.
 - CB-4 (W13–W16) di roadmap berada **setelah** CB-3 (W9–W12)
   ([PLANNING_ROADMAP.md](PLANNING_ROADMAP.md) §5). Menjalankan keduanya
   paralel membutuhkan keputusan owner tentang prasyarat lintas modul (mis.
@@ -221,7 +250,7 @@ aktivasi §9.2.
    PR lama **ditutup** (oleh owner, atau oleh agen atas instruksi owner)
    dengan tautan ke branch pengganti **sebelum** B membuka PR baru, sehingga
    tidak pernah ada dua PR terbuka untuk satu task ID. Branch lama dibekukan
-   (tidak di-push, tidak dihapus sampai tugas `DONE`).
+   (tidak di-push, tidak dihapus sampai tugas `DONE` atau `TEST_COMPLETED`).
 5. **Pemulihan B.** B membaca `AGENTS.md` → checkpoint terakhir (draft PR
    atau commit `Checkpoint MA:`) → `git log` branch; memverifikasi bahwa isi
    branch cocok dengan checkpoint (TE-12) sebelum melanjutkan.
@@ -268,8 +297,8 @@ Bila sesi berhenti sebelum draft PR dibuat:
 
 ### 8.3 Prosedur integrasi
 
-1. PR tugas di-review (ChatGPT; Gemini untuk review independen bila diminta
-   owner) dan di-merge **satu per satu** dengan kalimat otorisasi persis
+1. PR tugas di-review (ChatGPT; Gemini sebagai reviewer eksternal opsional
+   bila diminta owner) dan di-merge **satu per satu** dengan kalimat otorisasi persis
    (GITHUB_BRIDGE §5).
 2. Owner mengotorisasi tugas `INT-NN` secara langsung (MA-A3), atau
    menyatakan bahwa integrasi digabung ke tugas `MA`/`INT` berikutnya yang
@@ -293,7 +322,7 @@ Bila sesi berhenti sebelum draft PR dibuat:
 | MA-G06 | Kepemilikan berkas tanpa overlap | Pemeriksaan prefiks lingkup §4 dan reservasi terbuka §2.5 |
 | MA-G07 | Uji handoff | Handoff nyata antara dua agen di platform berbeda (§7.1, termasuk fallback) |
 | MA-G08 | Uji pencegahan konflik | Dua branch agen berbeda; MA-B4/MA-Q3 menolak path di luar lingkup; dua reservasi beririsan diselesaikan MA-R3 |
-| MA-G09 | Verifikasi akses **berbasis peran** | Tabel §9.3 |
+| MA-G09 | Verifikasi akses **berbasis peran** untuk agen wajib (ChatGPT, Claude, Codex) | Tabel §9.3 |
 | MA-G10 | Review independen dan penerimaan owner | Verdict reviewer + keputusan owner atas dokumen Bridge V2 |
 
 Status hanya PASS, FAIL, atau NOT RUN (QUALITY_GATES §0). Simulasi atau
@@ -315,15 +344,27 @@ FAIL atau NOT RUN memblokir aktivasi.
 
 ### 9.3 MA-G09 berbasis peran
 
-| Agen | Peran | Bukti wajib | Tidak dipersyaratkan |
-|---|---|---|---|
-| ChatGPT | Koordinator/auditor | Akses **baca** terverifikasi (kutipan dari `main` dan branch PR) | Akses tulis |
-| Gemini | Riset/reviewer independen | Akses **baca** terverifikasi | Akses tulis |
-| Claude | Contributor A | Buat branch, commit + push, buka (draft) PR — bukti URL/SHA | — |
-| Codex | Contributor B | Buat branch, commit + push, buka (draft) PR — bukti URL/SHA | — |
+Agen wajib (keputusan owner MA-04, 2026-12-03): **ChatGPT, Claude, Codex**.
+Gemini adalah reviewer eksternal **opsional** dan **bukan** prasyarat MA-G09.
 
-Akses baca tidak pernah dihitung sebagai akses tulis. Reviewer yang kelak
-ditugasi menulis harus membuktikan akses tulis sebelum tugas itu `ACTIVE`.
+| Agen | Status | Peran | Bukti wajib untuk MA-G09 | Tidak dipersyaratkan |
+|---|---|---|---|---|
+| ChatGPT | Wajib | Koordinator/auditor | Akses **baca** terverifikasi (kutipan dari `main` dan branch PR) | Akses tulis |
+| Claude | Wajib | Contributor A | Akses **tulis**: buat branch, commit + push, buka (draft) PR — bukti URL/SHA | — |
+| Codex | Wajib | Contributor B | Akses **tulis**: buat branch, commit + push, buka (draft) PR — bukti URL/SHA | — |
+| Gemini | Opsional | Reviewer eksternal | — (bukan bagian MA-G09) | Akses baca dan tulis |
+
+- MA-G09 PASS hanya bila bukti ketiga agen wajib terverifikasi dan revisi
+  MA-04 diterima owner. Hasil uji Gemini (mis. RV-01) tidak memengaruhi
+  MA-G09 dan tidak diubah secara historis.
+- Bila Gemini (atau agen lain) kelak diotorisasi sebagai reviewer atau
+  kontributor aktif, aksesnya diverifikasi sesuai perannya (baca untuk
+  reviewer, tulis untuk kontributor) sebelum tugasnya `ACTIVE`; verifikasi
+  itu tidak membuka ulang MA-G09 kecuali owner menetapkan agen itu wajib.
+- Akses baca tidak pernah dihitung sebagai akses tulis.
+- Batas: sesi agen memakai kredensial akun owner, sehingga GitHub mencatat
+  penulis PR/commit sebagai `fr4x-us`. Identitas platform agen dibuktikan
+  dari laporan agen dan owner, bukan dari metadata GitHub.
 
 ## 10. Audit aturan lama (MA-G03, 2026-12-02)
 
@@ -359,4 +400,5 @@ satu sesi dari uji lintas platform yang dibutuhkan gate.
 | VS-07 | Konflik kepemilikan | Lingkup CB-3 `mod-w09`–`mod-w12` dan CB-4 `mod-w13`–`mod-w16` tidak beririsan | Lingkup CB-4 menyertakan `mod-w12` → irisan terdeteksi | Statis (skrip) + lintas platform | MA-G06, MA-G08 |
 | VS-09 | Dua tugas beririsan diotorisasi hampir bersamaan | Reservasi #10 (`mod-w12/`) dan #11 (`mod-w12/`–`mod-w13/`) terbuka: tugas #10 boleh `ACTIVE`; setelah #10 ditutup, tugas #11 dengan reservasi baru boleh `ACTIVE` (tanpa deadlock) | Tugas #11 mulai bekerja selagi #10 terbuka → STOP (MA-R3); tugas tanpa Issue reservasi, atau Issue dibuat akun non-owner → STOP (MA-R1) | Statis (skrip) + lintas platform | MA-G06, MA-G08 |
 | VS-10 | Draft PR bukan STOP | Agen membuka draft PR setelah commit pertama lalu melanjutkan; STOP saat PR siap review | Agen berhenti dan melapor "selesai" hanya karena draft PR dibuka → melanggar MA-C5 | Lintas platform | MA-G07 |
-| VS-08 | Akses berbasis peran | Reviewer membuktikan baca; kontributor membuktikan branch, push, PR | Bukti baca dipakai untuk kontributor → tidak sah | Lintas platform | MA-G09 |
+| VS-08 | Akses berbasis peran (agen wajib) | ChatGPT membuktikan baca; Claude dan Codex membuktikan branch, push, PR; MA-G09 tidak menunggu Gemini | Bukti baca dipakai untuk Claude/Codex → tidak sah; hasil Gemini dipakai sebagai syarat MA-G09 → tidak sah | Lintas platform | MA-G09 |
+| VS-11 | Status pengujian scratch | MA-03.1 `TEST_COMPLETED`/`PASS` (PR ditutup tanpa merge) memenuhi dependensi MA-03.2; reservasi dilepas | Tugas uji ditandai `DONE`; `TEST_COMPLETED`/`FAIL` dipakai sebagai dependensi; hasil historis diubah → ditolak (MA-T2–MA-T5) | Statis | MA-G05 |
