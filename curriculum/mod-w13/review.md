@@ -3,7 +3,7 @@
 | Field | Nilai |
 |---|---|
 | Penyusun dan reviewer mandiri | Codex Contributor B · CB-4.1 · 6 Desember 2026 |
-| Dasar | Reservasi #57; baseline `7f01f2a977db0d0e721e86047de24fd130ea6149`; D-31, D-33, I54:K-1–K-5 |
+| Dasar | Reservasi #57; baseline produksi `7f01f2a977db0d0e721e86047de24fd130ea6149`; INT-04 terintegrasi melalui `483ed8454eb8d2f5984cf56cd708a34e48083cef`; D-31, D-33, I54:K-1–K-5 |
 | Dokumentasi | PRODUCED · konten dan bukti modul tercakup di bawah |
 | Review independen dan penerimaan owner | NOT RUN · belum diterima |
 | Runtime Android dan isolasi aplikasi | NOT VERIFIED · termasuk kompatibilitas SQLite perangkat dan LB-6/S-04. Workspace tidak menjalankan prototipe Android |
@@ -50,6 +50,21 @@ di luar nominal. XP: 4×5 pelajaran + 4×10 latihan + 50+70+50+25 komponen
 | QC-11 | PASS | V-L menampilkan fixture **terlihat** dan kebutuhan hasil, tanpa query acuan atau keluaran tersembunyi. Kunci, query acuan, dan fixture tersembunyi ada di V-E. Contoh non-skor memakai skema lain; umpan balik tersembunyi menyebut status dan kelas kasus saja. |
 | QC-12 | N/A | Tidak ada satuan penyimpanan, prefix biner, atau konversi GB/GiB di W13. |
 | QC-13 | PASS jalur; semantik mandiri | 35/35 konsep PASS, 0 OPEN, 0 GAP; register kesetaraan 6/6 dari penulis. Setiap konsep mempunyai satu lokasi wajib AB atau proyek tetap, sehingga pemilihan VA-2 tidak dapat menghindari konsep. Penghapusan bukti pada tiap baris secara terpisah menghasilkan 35/35 GAP. Anotasi cakupan dan kesetaraan bukan hasil reviewer independen. |
+
+### W13-F01 — Proyeksi dan alias pada s02
+
+SQLite desktop mengembalikan kolom `id, ukuran` untuk varian A dan
+`kode, panjang` untuk varian B. Nama kolom sumber tetap `nilai` dan
+`jarak`. Pada kedua varian, baris tepat di batas lolos bila status sesuai,
+sedangkan baris berstatus terlarang, di luar batas, atau dengan predikat
+`NULL` tersaring. Jadi kedua varian menilai proyeksi, batas inklusif,
+negasi, dan logika `NULL` dengan pola yang setara.
+
+Opsi `e` varian B dikoreksi dan versi butir B menjadi `2.0`. Bukti
+bernilai QC-13 tetap A:`b` dan B:`e`. Simulasi seluruh 32 kombinasi
+pilihan per varian menghasilkan distribusi yang sama: 16 skor nol,
+10 skor satu, 5 skor dua, dan 1 skor penuh. Hanya himpunan kunci tepat
+mendapat tiga poin, termasuk `b, c, e` pada varian B.
 
 ### Bukti jembatan ke W16 (KA-04, KA-10.7/10.8)
 

@@ -10,7 +10,7 @@ required_concepts:
 - DISTINCT termasuk satu representasi NULL
 format: CE-S2
 max_points: 3
-content_version: '1.0'
+content_version: '2.0'
 validation:
 - 'CE-V1: kosong → 0.'
 - 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
@@ -47,7 +47,7 @@ variants:
   credit_rule: Skor max(0, benar dipilih − salah dipilih); penuh hanya himpunan tepat (D-23).
 - item_id: item-w13-c-s02-b
   variant_id: mod-w13.concept.s02.vB
-  item_version: '1.0'
+  item_version: '2.0'
   stem: Kueri `SELECT kode, jarak AS panjang FROM rute WHERE jarak <= 8 AND NOT (status = 'tutup')`. Pilih
     semua yang benar.
   options:
@@ -60,7 +60,7 @@ variants:
   - id: d
     text: Alias mengubah nama kolom di tabel rute.
   - id: e
-    text: Hasil mempunyai dua kolom, kedua diberi alias panjang.
+    text: 'Hasil memiliki dua kolom: kode dan panjang. Alias panjang hanya berlaku untuk jarak pada hasil kueri.'
   key:
   - b
   - c

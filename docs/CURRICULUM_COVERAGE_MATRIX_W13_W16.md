@@ -152,7 +152,7 @@ W13:
       B:
       - e
     alternatives: []
-    note: Opsi memprediksi jumlah/label kolom tanpa mengubah tabel.
+    note: Opsi A:b menilai proyeksi dua kolom dan alias ukuran tanpa mengubah tabel. Opsi B:e menilai keluaran kode dan panjang, dengan alias panjang hanya untuk jarak.
   - slot: s02
     concept: Batas filter dengan AND, OR, NOT
     class: inti
