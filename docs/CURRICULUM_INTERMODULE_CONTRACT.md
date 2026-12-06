@@ -459,4 +459,3 @@ lingkup** (berkas di atas tidak termasuk Issue #54): diusulkan satu tugas
 `INT` terpisah (mis. INT-04, reservasi baru dari owner) sebelum atau
 bersamaan dengan CB-3.1/CB-4.1 — lingkupnya tidak beririsan dengan lingkup
 CB, sehingga tidak menahan paralelisme.
-
