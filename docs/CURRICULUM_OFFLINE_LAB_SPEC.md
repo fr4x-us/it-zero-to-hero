@@ -77,9 +77,9 @@ Kolom "Runtime" menunjukkan apakah lab minggu itu bergantung pada O-04
 | 11 | 3 | Kondisi | Percabangan | ✓ | ✓ | Python | **Ya (O-04)** |
 | 12 | 3 | Loop, fungsi, debugging | Perulangan, fungsi, menemukan bug | ✓ | ✓ | Python | **Ya (O-04)** |
 | 13 | 4 | Database dan SQL | Query dasar | ✓ | ✓ | SQL di database latihan terpisah | Tidak (SQLite; lihat §6) |
-| 14 | 4 | HTML/CSS | Struktur dan gaya halaman | ✓ | ✓ | HTML/CSS | Tidak Python; penilaian render **OPEN** (§6) |
-| 15 | 4 | Git/GitHub | Konsep versi, commit, branch | ✓ | ✓ | Simulasi alur Git | Tidak Python; bentuk simulasi **OPEN** (§6) |
-| 16 | 4 | Capstone | Menggabungkan keterampilan | ✓ | — | Proyek akhir | **Kemungkinan (OPEN)** |
+| 14 | 4 | HTML/CSS | Struktur dan gaya halaman | ✓ | ✓ | HTML/CSS | Tidak Python; penilaian struktur HV-A, render tidak dinilai (**D-31**; §6) |
+| 15 | 4 | Git/GitHub | Konsep versi, commit, branch | ✓ | ✓ | Simulasi alur Git | Tidak Python; simulasi keadaan GS-A (**D-31**; §6) |
+| 16 | 4 | Capstone | Menggabungkan keterampilan | ✓ | — | Proyek akhir | **Ya (O-04)** untuk bagian Python; SQL dan Git tidak (capstone **D-33**: Python W9–W12 + SQL W13 + Git W15) |
 
 Komponen penilaian per minggu/modul:
 
@@ -168,13 +168,13 @@ penerimaan risikonya **OPEN** (owner).
 | Numerik, biner, Boolean | 5–6 | Tidak | Evaluator pasti (konversi, tabel kebenaran) |
 | Urutan langkah, flowchart, trace table | 7–8 | Tidak | Penilaian objektif (LB-7); format editor flowchart **OPEN** |
 | Python | 9–12 | **Ya** | Bergantung hasil PY:F-01–F-15; **belum terbukti** |
-| SQL | 13 | Tidak (SQLite platform) | Database latihan terpisah dan sementara (LB-6); dialek dan dataset **OPEN** (B01 M-10); B01 meminta tidak mengasumsikan sandbox SQL sebelum diuji |
-| HTML/CSS | 14 | Tidak | Penilaian struktur (parsing) vs render visual; render butuh WebView, yang menurut B01 tidak boleh diasumsikan sebelum diuji → **OPEN** |
-| Git | 15 | Tidak | Tidak ada Git CLI di Android; lab berupa simulasi konsep → bentuk **OPEN** |
-| Capstone | 16 | Kemungkinan | Isi **OPEN** (B01 M-09) |
+| SQL | 13 | Tidak (SQLite platform) | Database latihan terpisah dan sementara (LB-6); dialek SQLite dan dataset toko **diputuskan D-31** (SQ-1–SQ-9); mekanisme isolasi di aplikasi tetap NOT VERIFIED (B01 meminta tidak mengasumsikan sandbox SQL sebelum diuji) |
+| HTML/CSS | 14 | Tidak | Penilaian struktur (parsing) **diputuskan D-31** (HV-A, HT-1–HT-5); render/pratinjau tidak dinilai; WebView tanpa jaringan tetap NOT VERIFIED |
+| Git | 15 | Tidak | Tidak ada Git CLI di Android; simulasi keadaan **diputuskan D-31** (GS-A, GT-1–GT-4); GitHub nyata opsional dan tidak dinilai |
+| Capstone | 16 | Ya, untuk bagian Python | Isi **diputuskan D-33** (tema "Pencatat Sesi Belajar", CD-1–CD-5, CR-1–CR-6, MC-1–MC-4, CG-B); antarmuka kontrak KA-10 |
 
 Temuan: **minggu 1–8 dan 13–15 tidak bergantung pada O-04**. Hanya
-minggu 9–12 dan kemungkinan 16 yang terblokir bila runtime Python gagal.
+minggu 9–12 dan bagian Python capstone W16 yang terblokir bila runtime Python gagal.
 
 Bila O-04 gagal (kondisi eskalasi di `PYTHON_OFFLINE_FEASIBILITY_PLAN.md`
 §7), alternatif untuk minggu 9–12 harus diputuskan owner karena memengaruhi
@@ -317,3 +317,17 @@ menunjuk dokumen yang menjabarkan kriteria, **bukan** menutup gap.
 | CU-6 (LX) | **D-35**; kebijakan umpan balik test tersembunyi → CU-6-Q13 (OPEN) |
 | K-13 konten | *Historis (saat ditulis):* W1 diproduksi, belum diterima; W2–W16 belum ditulis. **Status aktif (2026-11-24, CB-2):** W1–W4 diterima secara historis (W01-ACC–W04-ACC; 14 varian revisi D-39 di W1–W4 PENDING (TPL-01a)); W5–W8 diproduksi, menunggu review independen dan penerimaan owner; W9–W16 belum dimulai; audit cakupan D-39 W1–W8: [CURRICULUM_COVERAGE_MATRIX_W01_W08.md](CURRICULUM_COVERAGE_MATRIX_W01_W08.md) — lihat [CURRICULUM_PRODUCTION_PLAN.md](CURRICULUM_PRODUCTION_PLAN.md) §4 |
 | CC-07 lab non-kode | Diterapkan sebagai contoh terlihat bernilai 0 + pemeriksaan bernilai yang disembunyikan sampai evaluasi (TPL-10) |
+
+## 16. Status INT-02 (2026-12-06, Issue #54)
+
+Teks "OPEN" di §5, §6, dan §10 yang telah diputuskan dibaca sesuai keputusan
+yang berlaku: CU-3/CU-5 (D-30), CU-6 (D-24, D-35, D-36, D-38), CU-7 (D-31),
+CU-9 (D-33), CU-10 (D-34), CU-11 (D-32), CU-4 (D-28). CU-8 (alternatif minggu
+9–12 bila O-04 gagal) tetap ditunda ke milestone (D-22). CU-1 (rumusan tujuan
+belajar) tetap PROPOSED; modul memakai pola penyusun yang diterima di W1–W8.
+
+| Butir | Status |
+|---|---|
+| Kontrak antarmodul W9–W16 | [CURRICULUM_INTERMODULE_CONTRACT.md](CURRICULUM_INTERMODULE_CONTRACT.md) KA-01–KA-10: subset Python per minggu (W11/W12 dirinci, I54:K-3), kontrak I/O lab Python + test fungsi (I54:K-2, revisi R-A: keluaran float W9 diizinkan dengan fixture sederhana yang diverifikasi CPython desktop), SQL W13 → W16, Git GS-A W15 → W16, antarmuka capstone |
+| Produksi | I54:K-1: W9–W12 (CB-3) ∥ W13–W15 (CB-4a); W16 (CB-4b) setelah W9–W12, W13, W15 merged dan diterima. Semua NOT STARTED / NOT AUTHORIZED |
+| Validasi dokumentasi | I54:K-4: CPython dan SQLite **desktop** untuk kunci, fixture, dan solusi acuan (`docs/validation/check_w09_w16.py`). O-04, LB-2, PY:F-01–F-15 tetap **NOT VERIFIED**; tidak ada klaim runtime Android |

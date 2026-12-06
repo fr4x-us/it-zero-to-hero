@@ -1,0 +1,36 @@
+# Registri modul W9–W16 (INT-02, Issue #54). Sumber mesin untuk check_w09_w16.py dan build_matrix_w09_w16.py.
+# Dasar: urutan terkunci (BL:15–24, D-01 M-02), HA-A (D-32), D-30 (struktur), I54:K-1 (paralel), I54:K-5 (matriks terpisah).
+# Diubah hanya lewat tugas INT/MA (MULTI_AGENT_PROTOCOL §4.2). Bukan klaim bahwa modul sudah ada.
+contract_version: '1.0'
+ha_a_minutes:          # D-32 HA-A dalam menit; kunci = nama field module.yaml schedule.allocation_minutes
+  phase-3: {material_and_practice: 150, theory_exam_and_review: 45, laboratory: 150, mini_project: 90, concept_explanation: 30, scheduled_review_and_remedial_preparation: 15}
+  phase-4: {material_and_practice: 150, theory_exam_and_review: 45, laboratory: 150, mini_project: 90, concept_explanation: 30, scheduled_review_and_remedial_preparation: 15}
+  capstone: {material_and_practice: 45, theory_exam_and_review: 30, laboratory: 60, mini_project: 300, concept_explanation: 30, scheduled_review_and_remedial_preparation: 15}
+theory:                # OP-5 A.3/A.4 (D-26)
+  standard: {slot_count: 20, difficulty_counts: {D1: 8, D2: 8, D3: 4}, max_points: 56, max_standard_minutes: 33}
+  capstone: {slot_count: 10, difficulty_counts: {D1: 4, D2: 4, D3: 2}, max_points: 28, max_standard_minutes: 18}
+modules:
+  '09': {title: 'Dasar Python', phase: phase-3, hours: phase-3, theory: standard, batch: CB-3, task: CB-3.1, agent: Claude, lab_kinds: [python], prerequisite: mod-w08, matrix: W09_W12}
+  '10': {title: 'Variabel dan Tipe Data', phase: phase-3, hours: phase-3, theory: standard, batch: CB-3, task: CB-3.2, agent: Claude, lab_kinds: [python], prerequisite: mod-w09, matrix: W09_W12}
+  '11': {title: 'Kondisi', phase: phase-3, hours: phase-3, theory: standard, batch: CB-3, task: CB-3.3, agent: Claude, lab_kinds: [python], prerequisite: mod-w10, matrix: W09_W12}
+  '12': {title: 'Loop, Fungsi, dan Debugging', phase: phase-3, hours: phase-3, theory: standard, batch: CB-3, task: CB-3.4, agent: Claude, lab_kinds: [python], prerequisite: mod-w11, matrix: W09_W12}
+  '13': {title: 'Database dan SQL', phase: phase-4, hours: phase-4, theory: standard, batch: CB-4a, task: CB-4.1, agent: Codex, lab_kinds: [sql], prerequisite: mod-w12, matrix: W13_W16}
+  '14': {title: 'HTML dan CSS', phase: phase-4, hours: phase-4, theory: standard, batch: CB-4a, task: CB-4.2, agent: Codex, lab_kinds: [html], prerequisite: mod-w13, matrix: W13_W16}
+  '15': {title: 'Git dan GitHub', phase: phase-4, hours: phase-4, theory: standard, batch: CB-4a, task: CB-4.3, agent: Codex, lab_kinds: [git], prerequisite: mod-w14, matrix: W13_W16}
+  '16': {title: 'Capstone', phase: phase-4, hours: capstone, theory: capstone, batch: CB-4b, task: CB-4.4, agent: Codex, lab_kinds: [python, sql, git], prerequisite: mod-w15, matrix: W13_W16,
+         production_depends_on: [mod-w09, mod-w10, mod-w11, mod-w12, mod-w13, mod-w15]}
+matrices:              # I54:K-5: kepemilikan eksklusif; data cakupan di blok YAML dokumen milik agen
+  W09_W12: {file: docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md, owner: Claude, batch: CB-3, modules: ['09', '10', '11', '12']}
+  W13_W16: {file: docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md, owner: Codex, batch: [CB-4a, CB-4b], modules: ['13', '14', '15', '16']}
+scopes:                # lingkup eksklusif usulan per tugas (MULTI_AGENT_PROTOCOL §4.3, §12); diperiksa tanpa irisan prefiks
+  CB-3.1: [curriculum/mod-w09/]
+  CB-3.2: [curriculum/mod-w10/]
+  CB-3.3: [curriculum/mod-w11/]
+  CB-3.4: [curriculum/mod-w12/]
+  CB-4.1: [curriculum/mod-w13/]
+  CB-4.2: [curriculum/mod-w14/]
+  CB-4.3: [curriculum/mod-w15/]
+  CB-4.4: [curriculum/mod-w16/]
+shared_by_batch:       # dipegang berurutan oleh subtugas batch yang sama (tidak pernah oleh dua agen)
+  docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md: [CB-3.1, CB-3.2, CB-3.3, CB-3.4]
+  docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md: [CB-4.1, CB-4.2, CB-4.3, CB-4.4]
