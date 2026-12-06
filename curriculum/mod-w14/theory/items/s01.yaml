@@ -1,0 +1,51 @@
+slot_id: mod-w14.theory.s01
+competency: comp-w14-doc-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s01-a
+  variant_id: mod-w14.theory.s01.vA
+  item_version: '1.0'
+  stem: Nama tab harus “Arsip”, tetapi judul isi “Koleksi Foto”. Elemen yang menamai tab adalah …
+  options:
+  - id: a
+    text: title pada head
+  - id: b
+    text: h1 pada main
+  - id: c
+    text: nav pada header
+  - id: d
+    text: lang pada html
+  key: a
+  distractor_rationale:
+    b: Ini judul isi.
+    c: Ini kelompok navigasi.
+    d: Ini bahasa dokumen.
+  explanation: Title menyediakan nama dokumen pada tab.
+  option_order: urutan tetap
+- item_id: item-w14-t-s01-b
+  variant_id: mod-w14.theory.s01.vB
+  item_version: '1.0'
+  stem: Tab harus menampilkan “Pusat Kegiatan”, dan judul isi tetap “Jadwal”. Tempat untuk “Pusat Kegiatan” adalah
+    …
+  options:
+  - id: a
+    text: h2 pada bagian jadwal
+  - id: b
+    text: atribut lang
+  - id: c
+    text: title pada head
+  - id: d
+    text: footer
+  key: c
+  distractor_rationale:
+    a: Ini judul bagian.
+    b: Ini bahasa utama.
+    d: Ini informasi penutup.
+  explanation: Title dan heading punya peran berbeda.
+  option_order: urutan tetap

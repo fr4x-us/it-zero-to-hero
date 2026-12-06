@@ -1,0 +1,52 @@
+slot_id: mod-w14.theory.s14
+competency: comp-w14-layout-01
+format: TF-4
+difficulty: D3
+max_points: 4
+estimated_seconds: 150
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s14-a
+  variant_id: mod-w14.theory.s14.vA
+  item_version: '1.0'
+  stem: 'Dua artikel .kartu berada di dalam .brosur. .brosur memakai display: block dan .kartu memakai display:
+    flex; gap: 10px. Perbaiki agar artikel menjadi item flex, boleh membungkus, dan berjarak 10 px.'
+  options:
+  - id: a
+    text: Tambahkan wrap hanya pada .kartu
+  - id: b
+    text: Pindahkan gap saja ke .brosur
+  - id: c
+    text: Tambahkan flex pada h2
+  - id: d
+    text: 'Pada .brosur tetapkan display: flex; flex-wrap: wrap; gap: 10px'
+  key: d
+  distractor_rationale:
+    a: Hubungan antarartikel belum ditata.
+    b: Wadah tetap block.
+    c: Judul tidak membungkus kartu.
+  explanation: Wadah artikel memerlukan ketiga deklarasi.
+  option_order: urutan tetap
+- item_id: item-w14-t-s14-b
+  variant_id: mod-w14.theory.s14.vB
+  item_version: '1.0'
+  stem: 'Dua artikel .panel berada di dalam .pameran. .pameran memakai display: block dan .panel memakai display:
+    flex; gap: 14px. Perbaiki agar panel menjadi item flex, boleh membungkus, dan berjarak 14 px.'
+  options:
+  - id: a
+    text: Ubah gap pada .panel saja
+  - id: b
+    text: 'Pada .pameran tetapkan display: flex; flex-wrap: wrap; gap: 14px'
+  - id: c
+    text: Tambahkan flex pada judul panel
+  - id: d
+    text: Tambahkan wrap tetapi biarkan block
+  key: b
+  distractor_rationale:
+    a: Jarak antar panel belum diatur.
+    c: Wadah tetap block.
+    d: Flex belum aktif.
+  explanation: Atur flex di wadah panel.
+  option_order: urutan tetap

@@ -1,0 +1,58 @@
+slot_id: mod-w14.theory.s02
+competency: comp-w14-doc-01
+format: TF-2
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s02-a
+  variant_id: mod-w14.theory.s02.vA
+  item_version: '1.0'
+  stem: Susun kerangka pengumuman. Pilih semua pernyataan yang benar.
+  options:
+  - id: a
+    text: Deklarasi doctype mendahului html.
+  - id: b
+    text: Bahasa utama ditulis pada lang di html.
+  - id: c
+    text: h1 di head menggantikan title.
+  - id: d
+    text: Isi pengumuman berada di body.
+  - id: e
+    text: Dua bagian memerlukan dua body.
+  key:
+  - a
+  - b
+  - d
+  distractor_rationale:
+    c: Title adalah metadata.
+    e: Satu body menampung beberapa bagian.
+  explanation: Deklarasi, atribut bahasa, dan body punya fungsi berbeda.
+  option_order: urutan tetap
+- item_id: item-w14-t-s02-b
+  variant_id: mod-w14.theory.s02.vB
+  item_version: '1.0'
+  stem: Susun kerangka panduan. Pilih semua pernyataan yang benar.
+  options:
+  - id: a
+    text: Isi panduan ditulis di head.
+  - id: b
+    text: Gunakan satu body untuk semua bagian.
+  - id: c
+    text: Tentukan lang di elemen html.
+  - id: d
+    text: Nama tab berasal dari h1 di head.
+  - id: e
+    text: Letakkan doctype sebelum html.
+  key:
+  - b
+  - c
+  - e
+  distractor_rationale:
+    a: Isi dibaca di body.
+    d: Nama tab berasal dari title.
+  explanation: Gunakan deklarasi awal, akar berbahasa, dan satu body.
+  option_order: urutan tetap

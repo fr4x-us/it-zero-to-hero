@@ -1,0 +1,28 @@
+slot_id: mod-w14.theory.s18
+competency: comp-w14-verify-01
+format: TF-3
+difficulty: D1
+max_points: 2
+estimated_seconds: 60
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s18-a
+  variant_id: mod-w14.theory.s18.vA
+  item_version: '1.0'
+  stem: Di sumber ada satu elemen h1, satu h2, dan tulisan “h1” dalam paragraf. Berapa elemen h1 dihitung? Tulis
+    angka.
+  accepted_answers:
+  - '1'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Teks literal tidak dihitung sebagai elemen.
+- item_id: item-w14-t-s18-b
+  variant_id: mod-w14.theory.s18.vB
+  item_version: '1.0'
+  stem: Di sumber ada satu elemen h1, satu title, dan kata “h1” pada tautan. Berapa elemen h1 dihitung? Tulis
+    angka.
+  accepted_answers:
+  - '1'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Title dan tulisan pada tautan tidak termasuk.

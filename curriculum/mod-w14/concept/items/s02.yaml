@@ -1,0 +1,70 @@
+slot_id: mod-w14.concept.s02
+competency: comp-w14-content-01
+required_concepts:
+- Tautan navigasi bersarang di nav
+- Fragmen href harus cocok dengan ID tujuan
+- Pilihan ol atau ul mengikuti makna urutan
+- Tautan internal memiliki atribut href
+format: CE-S2
+max_points: 3
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID jawaban mentah, earned, maksimum, penanda validasi, dan versi soal pada attempt.'
+- 'CE-V7: kunci hilang atau konten rusak → EVALUATION_ERROR.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w14-c-s02-a
+  variant_id: mod-w14.concept.s02.vA
+  item_version: '1.0'
+  stem: Halaman Orientasi memiliki tiga a di nav dan satu a di footer. Tujuan jam ber-ID jam. Prosedur registrasi
+    punya tiga langkah berurutan. Pilih yang benar.
+  options:
+  - id: a
+    text: Jumlah tautan di nav adalah empat.
+  - id: b
+    text: Tiga tautan di nav adalah bagian kelompok navigasi.
+  - id: c
+    text: href="#waktu" menuju ID jam.
+  - id: d
+    text: href="#jam" menuju ID jam.
+  - id: e
+    text: Prosedur dapat disusun sebagai ol berisi li.
+  key:
+  - b
+  - d
+  - e
+  distractor_rationale:
+    a: Tautan footer di luar nav.
+    c: Fragmen jam dan waktu tidak sama.
+  option_order: urutan tetap
+  feedback: Hitung lokasi tautan, cocokkan fragmen, lalu pilih jenis daftar.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
+- item_id: item-w14-c-s02-b
+  variant_id: mod-w14.concept.s02.vB
+  item_version: '1.0'
+  stem: Halaman Pameran memiliki tiga a di nav dan satu a di main setelah nav. Tujuan ruang ber-ID ruang. Tur
+    berurutan melalui tiga titik. Pilih yang benar.
+  options:
+  - id: a
+    text: Nav memiliki tiga tautan.
+  - id: b
+    text: Tautan di main menjadikan nav punya empat tautan.
+  - id: c
+    text: href="#ruang" menuju ID ruang.
+  - id: d
+    text: href="#lokasi" sudah cukup untuk ID ruang.
+  - id: e
+    text: Rute dapat disusun sebagai ol dengan li untuk tiap titik.
+  key:
+  - a
+  - c
+  - e
+  distractor_rationale:
+    b: Tautan itu berada di luar nav.
+    d: Fragmen lokasi berbeda dari ID ruang.
+  option_order: urutan tetap
+  feedback: Nesting, pasangan fragmen/ID, serta makna daftar diuji terpisah.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).

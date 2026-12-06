@@ -1,0 +1,58 @@
+slot_id: mod-w14.theory.s19
+competency: comp-w14-verify-01
+format: TF-5
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s19-a
+  variant_id: mod-w14.theory.s19.vA
+  item_version: '1.0'
+  stem: Urutkan diagnosis dari syarat tiga tautan dalam nav hingga verifikasi ulang.
+  items:
+  - id: a
+    text: Ulangi pemeriksaan nesting.
+  - id: b
+    text: Baca syarat dan tentukan induk.
+  - id: c
+    text: Pindahkan tautan yang di luar nav.
+  - id: d
+    text: Temukan letak tautan pada sumber yang gagal.
+  display_order:
+  - a
+  - b
+  - c
+  - d
+  accepted_sequences:
+  - - b
+    - d
+    - c
+    - a
+  explanation: Tentukan syarat, lokalisasi penyebab, perbaiki, lalu uji ulang.
+- item_id: item-w14-t-s19-b
+  variant_id: mod-w14.theory.s19.vB
+  item_version: '1.0'
+  stem: Urutkan diagnosis dari syarat alt terisi untuk gambar informatif hingga verifikasi ulang.
+  items:
+  - id: a
+    text: Isi alt kosong dengan deskripsi informatif.
+  - id: b
+    text: Ulangi pemeriksaan atribut pada setiap gambar.
+  - id: c
+    text: Tentukan atribut yang diuji dari syarat.
+  - id: d
+    text: Temukan gambar yang alt-nya kosong.
+  display_order:
+  - a
+  - b
+  - c
+  - d
+  accepted_sequences:
+  - - c
+    - d
+    - a
+    - b
+  explanation: Pemeriksaan awal mendahului perubahan dan uji ulang.

@@ -1,0 +1,68 @@
+slot_id: mod-w14.concept.s01
+competency: comp-w14-doc-01
+required_concepts:
+- Deklarasi doctype mendahului akar HTML
+- Atribut lang menandai bahasa utama di html
+- Title menamai dokumen dan h1 menamai isi
+- Tepat satu h1 untuk judul utama
+format: CE-S2
+max_points: 3
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID jawaban mentah, earned, maksimum, penanda validasi, dan versi soal pada attempt.'
+- 'CE-V7: kunci hilang atau konten rusak → EVALUATION_ERROR.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w14-c-s01-a
+  variant_id: mod-w14.concept.s01.vA
+  item_version: '1.0'
+  stem: Halaman jadwal kebun ditulis dalam bahasa Indonesia. Pilih pernyataan kerangka yang benar.
+  options:
+  - id: a
+    text: Deklarasi doctype ditulis sebelum html.
+  - id: b
+    text: Atribut bahasa cukup ditulis pada p pertama.
+  - id: c
+    text: Lang pada html menyatakan bahasa utama.
+  - id: d
+    text: Isi utama ditempatkan di head.
+  - id: e
+    text: Title pada head menamai tab, h1 pada body menamai isi.
+  key:
+  - a
+  - c
+  - e
+  distractor_rationale:
+    b: Penanda bahasa utama diletakkan pada akar.
+    d: Konten utama ditulis di body.
+  option_order: urutan tetap
+  feedback: Pisahkan deklarasi, akar dan kepala dokumen dari isi.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
+- item_id: item-w14-c-s01-b
+  variant_id: mod-w14.concept.s01.vB
+  item_version: '1.0'
+  stem: Halaman tur museum berbahasa Indonesia sedang disusun. Pilih pernyataan kerangka yang benar.
+  options:
+  - id: a
+    text: Judul utama h1 seharusnya berada di head.
+  - id: b
+    text: Deklarasi doctype mendahului elemen html.
+  - id: c
+    text: Isi lang pada html dengan kode bahasa yang sesuai.
+  - id: d
+    text: Setiap ruangan membutuhkan satu body sendiri.
+  - id: e
+    text: Title di head menamai tab, h1 di body memberi judul utama di halaman.
+  key:
+  - b
+  - c
+  - e
+  distractor_rationale:
+    a: h1 berada di isi.
+    d: Gunakan satu body untuk topik yang berbeda.
+  option_order: urutan tetap
+  feedback: Nama tab, judul isi, dan bahasa dokumen mempunyai fungsi terpisah.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).

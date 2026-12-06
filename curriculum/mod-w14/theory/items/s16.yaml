@@ -1,0 +1,28 @@
+slot_id: mod-w14.theory.s16
+competency: comp-w14-layout-01
+format: TF-3
+difficulty: D2
+max_points: 3
+estimated_seconds: 90
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s16-a
+  variant_id: mod-w14.theory.s16.vA
+  item_version: '1.0'
+  stem: Wadah flex memiliki dua div anak langsung. Div pertama berisi dua artikel dan div kedua satu artikel.
+    Berapa item flex langsung ada pada wadah? Tulis angka.
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Kedua div menjadi item; artikel satu tingkat lebih dalam.
+- item_id: item-w14-t-s16-b
+  variant_id: mod-w14.theory.s16.vB
+  item_version: '1.0'
+  stem: Wadah flex memiliki satu artikel langsung dan satu div langsung yang membungkus dua artikel. Berapa item
+    flex langsung pada wadah? Tulis angka.
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Artikel pertama dan div adalah anak langsung.

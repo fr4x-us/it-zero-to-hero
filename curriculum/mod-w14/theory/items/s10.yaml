@@ -1,0 +1,28 @@
+slot_id: mod-w14.theory.s10
+competency: comp-w14-style-01
+format: TF-3
+difficulty: D3
+max_points: 4
+estimated_seconds: 120
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s10-a
+  variant_id: mod-w14.theory.s10.vA
+  item_version: '1.0'
+  stem: 'Untuk content-box: isi 120 px, padding 8 px tiap sisi, border 2 px tiap sisi, margin 5 px tiap sisi.
+    Berapa lebar sampai tepi luar border dalam px? Tulis angka.'
+  accepted_answers:
+  - '140'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: 120 + 16 + 4 = 140; margin di luar.
+- item_id: item-w14-t-s10-b
+  variant_id: mod-w14.theory.s10.vB
+  item_version: '1.0'
+  stem: 'Untuk content-box: isi 100 px, padding 10 px tiap sisi, border 3 px tiap sisi, margin 4 px tiap sisi.
+    Berapa lebar sampai tepi luar border dalam px? Tulis angka.'
+  accepted_answers:
+  - '126'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: 100 + 20 + 6 = 126; margin di luar.

@@ -1,0 +1,50 @@
+slot_id: mod-w14.theory.s11
+competency: comp-w14-style-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s11-a
+  variant_id: mod-w14.theory.s11.vA
+  item_version: '1.0'
+  stem: Atribut kedua paragraf adalah class="pengumuman". Selektor kelas yang cocok adalah …
+  options:
+  - id: a
+    text: '#pengumuman'
+  - id: b
+    text: .pengumuman
+  - id: c
+    text: pengumuman
+  - id: d
+    text: .paragraf
+  key: b
+  distractor_rationale:
+    a: Ini menarget ID.
+    c: Ini mencari nama tag.
+    d: Nama kelas berbeda.
+  explanation: Titik menandai kelas.
+  option_order: urutan tetap
+- item_id: item-w14-t-s11-b
+  variant_id: mod-w14.theory.s11.vB
+  item_version: '1.0'
+  stem: Atribut kedua artikel adalah class="agenda". Selektor kelas yang cocok adalah …
+  options:
+  - id: a
+    text: agenda
+  - id: b
+    text: '#agenda'
+  - id: c
+    text: .artikel
+  - id: d
+    text: .agenda
+  key: d
+  distractor_rationale:
+    a: Ini nama tag.
+    b: Ini selektor ID.
+    c: Kelas itu tidak ada.
+  explanation: Titik ada di CSS, bukan nilai atribut class.
+  option_order: urutan tetap

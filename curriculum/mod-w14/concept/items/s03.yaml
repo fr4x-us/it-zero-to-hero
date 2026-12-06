@@ -1,0 +1,69 @@
+slot_id: mod-w14.concept.s03
+competency: comp-w14-data-01
+required_concepts:
+- Alternatif teks menjelaskan fungsi gambar informatif
+- Kepala th menjelaskan kolom data td
+- Label for menunjuk ID kontrol yang sesuai
+format: CE-S2
+max_points: 3
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID jawaban mentah, earned, maksimum, penanda validasi, dan versi soal pada attempt.'
+- 'CE-V7: kunci hilang atau konten rusak → EVALUATION_ERROR.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w14-c-s03-a
+  variant_id: mod-w14.concept.s03.vA
+  item_version: '1.0'
+  stem: Panel kunjungan menampilkan peta yang menunjukkan pintu timur, tabel Hari/Ruang, dan input id="nama" name="pengunjung".
+    Pilih yang benar.
+  options:
+  - id: a
+    text: Alt “Pintu masuk berada di sisi timur” menyampaikan informasi yang berguna.
+  - id: b
+    text: Alt “peta.png” sudah memberi arah pintu.
+  - id: c
+    text: Tandai Hari dan Ruang dengan th, nilai tiap kunjungan dengan td.
+  - id: d
+    text: Ganti th dengan td yang dicetak tebal agar sama secara struktur.
+  - id: e
+    text: Label Nama memakai for="nama".
+  key:
+  - a
+  - c
+  - e
+  distractor_rationale:
+    b: Nama berkas tidak menjelaskan arah.
+    d: Cetak tebal tidak mengubah peran elemen.
+  option_order: urutan tetap
+  feedback: Uji makna alternatif, hubungan tabel, serta pasangan for dan id.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
+- item_id: item-w14-c-s03-b
+  variant_id: mod-w14.concept.s03.vB
+  item_version: '1.0'
+  stem: Panel kebun menampilkan denah dengan jalur pendek di sisi utara, tabel Jam/Kegiatan dan input id="hari"
+    name="pilihan". Pilih yang benar.
+  options:
+  - id: a
+    text: Hilangkan informasi jalur dari alt karena src sudah ada.
+  - id: b
+    text: Alt “Jalur pendek berada di sisi utara” memberi informasi penting.
+  - id: c
+    text: Teks placeholder cukup untuk menautkan label.
+  - id: d
+    text: Tandai Jam dan Kegiatan sebagai th, dan data jadwal sebagai td.
+  - id: e
+    text: Label Hari memakai for="hari".
+  key:
+  - b
+  - d
+  - e
+  distractor_rationale:
+    a: Src hanya lokasi aset.
+    c: Hubungan eksplisit memerlukan for dan ID.
+  option_order: urutan tetap
+  feedback: Bukti tabel, label, serta alternatif gambar memiliki fungsi yang berbeda.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).

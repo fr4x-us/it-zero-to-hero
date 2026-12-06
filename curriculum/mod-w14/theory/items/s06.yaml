@@ -1,0 +1,28 @@
+slot_id: mod-w14.theory.s06
+competency: comp-w14-content-01
+format: TF-3
+difficulty: D2
+max_points: 3
+estimated_seconds: 90
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s06-a
+  variant_id: mod-w14.theory.s06.vA
+  item_version: '1.0'
+  stem: 'ID tujuan jam, petugas, kontak. Fragmen tautan #jam, #peta, #kontak. Berapa tautan yang punya tujuan
+    pada halaman? Tulis angka.'
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: jam dan kontak cocok; peta tidak tersedia.
+- item_id: item-w14-t-s06-b
+  variant_id: mod-w14.theory.s06.vB
+  item_version: '1.0'
+  stem: 'ID tujuan lokasi, materi, jadwal. Fragmen tautan #lokasi, #materi, #peta. Berapa tautan yang punya tujuan?
+    Tulis angka.'
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: lokasi dan materi ada dalam daftar ID.
