@@ -20,15 +20,19 @@ materi, soal, kunci, atau fixture modul mana pun.
 | D-33 ([PROJECT_RUBRIC_DECISION_SHEETS.md](PROJECT_RUBRIC_DECISION_SHEETS.md)) | MR-A, brief A.3 W9–W15, capstone CD-1–CD-5, B.1a, CR-1–CR-6, MC-1–MC-4, CG-B, CP-1–CP-6 |
 | D-24, D-35, D-36 ([CU6_LAB_SCORING_DECISION_SHEET.md](CU6_LAB_SCORING_DECISION_SHEET.md)) | Kode hasil per test, `Σ tᵢ ≤ 3.000 ms`, isolasi LX-6, umpan balik test tersembunyi HF-A |
 | D-39, QC-13 ([CURRICULUM_TEMPLATES_CB0.md](CURRICULUM_TEMPLATES_CB0.md) §3b) | Cakupan konsep wajib hibrida |
-| K-1–K-5 + revisi K-2 (R-A) (Issue #54; [DECISIONS_LOG.md](DECISIONS_LOG.md)) | Produksi paralel, kontrak I/O, kontrak topik, CPython/SQLite desktop untuk validasi, matriks terpisah |
+| I54:K-1–K-5 + revisi I54:K-2 (R-A) (Issue #54; [DECISIONS_LOG.md](DECISIONS_LOG.md)) | Produksi paralel, kontrak I/O, kontrak topik, CPython/SQLite desktop untuk validasi, matriks terpisah |
+
+**Kode ID.** Keputusan owner Issue #54 ditulis `I54:K-1`–`I54:K-5` dan
+`I54:K-2 R-A` (aturan rujukan UW-44, DECISIONS_LOG): `K-1`–`K-5` tanpa kode
+di DECISIONS_LOG §Catatan konsistensi adalah ID lama yang berbeda.
 
 Urutan prioritas bila ada pertentangan: instruksi owner > blueprint >
 keputusan owner D-xx/K-x > **kontrak ini** > templat CB-0 > catatan penyusun.
 Kontrak ini **tidak** mengubah keputusan terkunci; setiap butir yang
-melampaui teks keputusan ditandai "rincian kontrak (K-3)" dan hanya
+melampaui teks keputusan ditandai "rincian kontrak (I54:K-3)" dan hanya
 mempersempit atau merinci, tidak memperluas.
 
-**Konflik kebijakan yang ditemukan dan diselesaikan:** rekomendasi awal K-2
+**Konflik kebijakan yang ditemukan dan diselesaikan:** rekomendasi awal I54:K-2
 ("keluaran W9 memakai bilangan bulat atau `//`; float hanya setelah format
 W10") bertentangan dengan D-32 (PB-A: W9 memuat `/` dan `float()`) dan D-33
 (brief W9 "kalkulator konversi satuan" memakai `float()`). Owner memilih
@@ -37,7 +41,7 @@ dengan fixture yang representasi float-nya sederhana dan diverifikasi
 CPython desktop; `round()`/f-string tidak diwajibkan di W9 (KA-02.6).
 
 **Batas verifikasi.** Validasi kontrak dan butir memakai CPython dan SQLite
-**desktop** (K-4) sebagai alat review dokumentasi. Itu **bukan** verifikasi
+**desktop** (I54:K-4) sebagai alat review dokumentasi. Itu **bukan** verifikasi
 runtime Android: O-04, LB-2, PY:F-01–F-15, mekanisme SQL/WebView/simulator Git
 di aplikasi tetap **NOT VERIFIED**.
 
@@ -52,16 +56,16 @@ konsistensi dokumen ↔ berkas mesin diperiksa otomatis (`test_w09_w16.py`).
 
 | ID | Kontrak | Pemasok → pemakai | Dasar | Diperiksa otomatis oleh |
 |---|---|---|---|---|
-| KA-01 | Subset Python per minggu (sintaks, builtin, metode) dan larangan global | W9→W10→W11→W12→W16 | D-32 PB-A; K-3 | `w916_lib.python_topic_errors` (AST) pada solusi acuan dan blok `code` |
-| KA-02 | Kontrak I/O lab Python: stdin, normalisasi stdout, `input()` tanpa prompt, float (R-A) | W9–W12, W16 | K-2 (revisi R-A); D-24 §5; D-36 | `normalize_stdout`, `float_token_errors`, eksekusi solusi acuan CPython |
-| KA-03 | Kontrak test fungsi (pemanggilan, nilai kembali, tipe) | W12→W16 | K-2; D-33 CR-2 | `run_python_call` + perbandingan nilai dan tipe |
+| KA-01 | Subset Python per minggu (sintaks, builtin, metode) dan larangan global | W9→W10→W11→W12→W16 | D-32 PB-A; I54:K-3 | `w916_lib.python_topic_errors` (AST) pada solusi acuan dan blok `code` |
+| KA-02 | Kontrak I/O lab Python: stdin, normalisasi stdout, `input()` tanpa prompt, float (R-A) | W9–W12, W16 | I54:K-2 (revisi R-A); D-24 §5; D-36 | `normalize_stdout`, `float_token_errors`, eksekusi solusi acuan CPython |
+| KA-03 | Kontrak test fungsi (pemanggilan, nilai kembali, tipe) | W12→W16 | I54:K-2; D-33 CR-2 | `run_python_call` + perbandingan nilai dan tipe |
 | KA-04 | Fitur SQL wajib diajarkan W13 dan format pemeriksaan SQL | W13→W16 | D-31 SQ-1–SQ-9; D-33 CD-2/B.1a | `sql_check_errors` (SQLite desktop), deteksi tie-break |
 | KA-05 | GS-A: subset perintah, nama branch/berkas, aturan keadaan | W15→W16 | D-31 GT-1–GT-4; D-33 CD-4/CR-5 | Simulator `GitModel` + aturan keadaan |
 | KA-06 | Jembatan notasi W8 (`A[i]` mulai 1, `←`) → Python (indeks 0, `=`) | W8→W9/W10 | D-01 M-02; W8 `module.yaml` `notation` | Pemeriksaan keberadaan jembatan di pelajaran (STRUKTUR) |
 | KA-07 | Pemetaan Boolean W6 → `True`/`False`, `and`/`or`/`not` | W6→W10/W11 | D-32 (W10 `bool`, W11 kondisi) | Pemeriksaan keberadaan jembatan di pelajaran (STRUKTUR) |
 | KA-08 | Pesan error: nama tipe + nomor baris; tanpa `try`/`except`; versi Python tidak dikunci | W9–W12, W16 | D-32; D-33 CD-1; O-04 OPEN | AST (larangan `Try`), pemindai teks pesan error spesifik versi |
 | KA-09 | Glosarium istilah Indonesia–Inggris bersama | W9–W16 | CC-03 (CA-07) | Glosarium pelajaran memakai istilah kanonik (STRUKTUR) |
-| KA-10 | Antarmuka capstone: fungsi, tipe kembali, urutan laporan, cakupan validasi tanggal | W10/W11/W12/W13/W15→W16 | D-33 CD-1–CD-5, CR-1–CR-6; K-3 | Pemeriksaan rubrik W16 + AST topik W9–W12 |
+| KA-10 | Antarmuka capstone: fungsi, tipe kembali, urutan laporan, cakupan validasi tanggal | W10/W11/W12/W13/W15→W16 | D-33 CD-1–CD-5, CR-1–CR-6; I54:K-3 | Pemeriksaan rubrik W16 + AST topik W9–W12 |
 
 Bagian berikut adalah isi normatif; "wajib" berarti PR modul ditolak bila
 tidak dipenuhi.
@@ -77,8 +81,8 @@ boleh **menyebut** konsep berikutnya sebagai pratinjau tanpa menilainya.
 |---|---|---|---|---|
 | W9 | Pernyataan ekspresi, pemberian nilai `=`, nama variabel, literal `int`/`float`/`str`, operator `+ - * / // % **` dan unary `-`/`+`, komentar `#` | `print`, `input`, `int`, `float` | — | PB-A W9 topik 1–7 |
 | W10 | Indeks dan slicing `[ ]`, literal list `[...]` dan dict `{k: v}`, f-string (termasuk penentu format `:.Nf` sebagai bagian f-string), operator keanggotaan `in` | `type`, `str`, `bool`, `len` | `upper`, `strip`, `split`, `isdigit`, `append`, `keys`, `values` | PB-A W10 topik 1–7 |
-| W11 | `if`, `if`–`else`, `if`–`elif`–`else`, kondisi bersarang; perbandingan `== != < <= > >=`; logika `and`, `or`, `not`; `not in` | — | — | Kerangka W11 "Kondisi" (D-01 M-02); rincian kontrak (K-3) |
-| W12 | `while`, `for` (atas list, string, `range`), pemberian nilai gabungan `+=`/`-=`, fungsi `def` tingkat modul dengan parameter posisi dan `return`; debugging (membaca traceback, penelusuran dengan `print`, kasus uji) | `range` | — | Kerangka W12 "Loop, fungsi, debugging" (D-01 M-02); brief W12 (D-33); rincian kontrak (K-3) |
+| W11 | `if`, `if`–`else`, `if`–`elif`–`else`, kondisi bersarang; perbandingan `== != < <= > >=`; logika `and`, `or`, `not`; `not in` | — | — | Kerangka W11 "Kondisi" (D-01 M-02); rincian kontrak (I54:K-3) |
+| W12 | `while`, `for` (atas list, string, `range`), pemberian nilai gabungan `+=`/`-=`, fungsi `def` tingkat modul dengan parameter posisi dan `return`; debugging (membaca traceback, penelusuran dengan `print`, kasus uji) | `range` | — | Kerangka W12 "Loop, fungsi, debugging" (D-01 M-02); brief W12 (D-33); rincian kontrak (I54:K-3) |
 | W13–W15 | Tidak ada Python baru (SQL, HTML/CSS, Git) | — | — | Kerangka fase 4 |
 | W16 | Gabungan W9–W12; **tanpa** topik Python baru | — | — | D-33 CD-1; CP-5 |
 
@@ -106,7 +110,7 @@ keduanya dikecualikan dari pemeriksaan subset.
 
 Berkas mesin: `topic_contract.yaml` → `python.weeks` dan `python.forbidden_nodes`.
 
-## 3. KA-02 — Kontrak I/O lab Python (K-2, revisi R-A)
+## 3. KA-02 — Kontrak I/O lab Python (I54:K-2, revisi R-A)
 
 | ID | Aturan |
 |---|---|
@@ -115,7 +119,7 @@ Berkas mesin: `topic_contract.yaml` → `python.weeks` dan `python.forbidden_nod
 | KA-02.3 | Normalisasi stdout sebelum dibandingkan (pelajar dan acuan diperlakukan sama): `\r\n` dan `\r` → `\n`; spasi/tab di **akhir setiap baris** dibuang; baris kosong di **akhir** keluaran dibuang. Spasi di awal dan di tengah baris, huruf besar/kecil, dan tanda baca **signifikan**. Lalu dibandingkan persis dengan `expected_stdout` (juga dinormalisasi) |
 | KA-02.4 | stderr tidak dibandingkan. Error runtime/sintaks = `FAIL_ERROR`; batas waktu = `FAIL_TIMEOUT`; > 64 KB = `FAIL_OUTPUT_LIMIT` (CU-6 §5, D-24); tidak ada kode hasil baru |
 | KA-02.5 | Setiap test lab kode memiliki `test_index` (1..n, berurutan, deterministik), `visibility` (`visible`/`hidden`), `t_ms` (bilangan bulat > 0) dengan `Σ t_ms ≤ 3.000` per varian aktivitas (D-24/D-35), dan `points` bilangan bulat ≥ 1. Test `hidden` wajib `case_description` yang tidak memuat baris stdin atau baris output yang diharapkan (D-36 HF-A) |
-| KA-02.6 | **Float (R-A).** Keluaran float diizinkan sejak W9. Fixture dipilih agar setiap bilangan desimal pada output yang diharapkan berbentuk sederhana: tanpa notasi eksponen dan **paling banyak 3 angka di belakang titik** (mis. `150.0`, `2.5`, `0.125`; bukan `98.60000000000001`). Kesesuaian dibuktikan dengan **menjalankan solusi acuan di CPython desktop** (K-4) dan membandingkan hasilnya dengan `expected_stdout`. `round()` dan f-string **tidak** diwajibkan di W9; f-string (termasuk `:.Nf`) mulai W10; `round()` tidak termasuk subset (KA-01) |
+| KA-02.6 | **Float (R-A).** Keluaran float diizinkan sejak W9. Fixture dipilih agar setiap bilangan desimal pada output yang diharapkan berbentuk sederhana: tanpa notasi eksponen dan **paling banyak 3 angka di belakang titik** (mis. `150.0`, `2.5`, `0.125`; bukan `98.60000000000001`). Kesesuaian dibuktikan dengan **menjalankan solusi acuan di CPython desktop** (I54:K-4) dan membandingkan hasilnya dengan `expected_stdout`. `round()` dan f-string **tidak** diwajibkan di W9; f-string (termasuk `:.Nf`) mulai W10; `round()` tidak termasuk subset (KA-01) |
 | KA-02.7 | Tanpa keacakan, waktu nyata, berkas, atau jaringan dalam lab bernilai (LB-5, D-08). Lab kode tidak memakai `import` (KA-01) |
 | KA-02.8 | Setiap test memiliki solusi acuan (`reference_solution`, khusus penilai, V-E) yang lulus semua test bernilainya di CPython desktop; dan setiap varian memiliki minimal satu `negative_examples` (program salah yang masuk akal) yang **gagal** pada minimal satu test bernilai, agar test tidak lolos untuk program yang hanya mencetak nilai tetap |
 | KA-02.9 | Konten benar di mode TB-B dan TB-A (LX-6): setiap test menjalankan program dari awal dengan stdin sendiri; test tidak bergantung pada test lain |
@@ -264,7 +268,7 @@ Indonesianya harus kanonik (dan sebaliknya).
 ## 11. KA-10 — Antarmuka capstone W16
 
 D-33 menetapkan tema, deliverable, rubrik, dan nama fungsi. Rincian berikut
-(K-3) menetapkan **tipe dan perilaku** agar W10–W12 mengajarkan semua yang
+(I54:K-3) menetapkan **tipe dan perilaku** agar W10–W12 mengajarkan semua yang
 dibutuhkan dan W16 tidak memakai topik baru.
 
 | ID | Aturan |
@@ -276,15 +280,15 @@ dibutuhkan dan W16 tidak memakai topik baru.
 | KA-10.5 | Pengecekan dan akumulasi memakai `if k in d` / pemberian nilai (W10–W11) dan perulangan `for` (W12); tanpa `get`, `items`, `sum`, `max`, `sorted` (KA-01) |
 | KA-10.6 | Kasus CR-3 (baris kosong, kolom kurang, menit bukan angka, tanggal salah format, data kosong) diuji lewat KA-10.1–KA-10.4 tanpa exception |
 | KA-10.7 | SQL CD-2 (Q1–Q3) memakai skema B.1a dan fitur KA-04; Git CD-4/CR-5 memakai KA-05 |
-| KA-10.8 | Topik yang dibutuhkan capstone dan modul yang wajib menilainya: `split`, `strip`, `isdigit`, `len`, indeks/slicing teks, dict, list, `append`, f-string (W10); kondisi dan `and`/`or`/`not` (W11); `for`, `def`/`return` (W12); `SUM`/`GROUP BY`/`LEFT JOIN`/`IS NULL`/`ORDER BY`/`LIMIT` (W13); GS-A (W15). W16 diproduksi hanya setelah modul pemasok ini `DONE` (merged) dan diterima (K-1) |
+| KA-10.8 | Topik yang dibutuhkan capstone dan modul yang wajib menilainya: `split`, `strip`, `isdigit`, `len`, indeks/slicing teks, dict, list, `append`, f-string (W10); kondisi dan `and`/`or`/`not` (W11); `for`, `def`/`return` (W12); `SUM`/`GROUP BY`/`LEFT JOIN`/`IS NULL`/`ORDER BY`/`LIMIT` (W13); GS-A (W15). W16 diproduksi hanya setelah modul pemasok ini `DONE` (merged) dan diterima (I54:K-1) |
 
-## 12. Ketergantungan produksi (K-1) dan kepemilikan (K-5)
+## 12. Ketergantungan produksi (I54:K-1) dan kepemilikan (I54:K-5)
 
 | Tugas | Agen | Lingkup eksklusif | Boleh mulai | Bergantung pada kontrak |
 |---|---|---|---|---|
 | CB-3.1–CB-3.4 (W9–W12) | Claude | `curriculum/mod-w09/`–`mod-w12/`, `docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md` | Setelah INT-02 merged + otorisasi owner + reservasi per subtugas | KA-01–KA-03, KA-06–KA-09; KA-10.8 (W10–W12 wajib mengajarkan kebutuhan capstone) |
-| CB-4.1–CB-4.3 (W13–W15) | Codex | `curriculum/mod-w13/`–`mod-w15/`, `docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md` | Sama; **paralel** dengan CB-3 (K-1) | KA-04, KA-05, KA-09; tidak mengasumsikan pengetahuan Python |
-| CB-4.4 (W16, CB-4b) | Codex | `curriculum/mod-w16/`, `docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md` | Hanya setelah W9–W12, W13, dan W15 **DONE** (merged), diterima owner, dan dijangkarkan INT-03 (K-1, MA-P11) | KA-01–KA-05, KA-08, KA-10 |
+| CB-4.1–CB-4.3 (W13–W15) | Codex | `curriculum/mod-w13/`–`mod-w15/`, `docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md` | Sama; **paralel** dengan CB-3 (I54:K-1) | KA-04, KA-05, KA-09; tidak mengasumsikan pengetahuan Python |
+| CB-4.4 (W16, CB-4b) | Codex | `curriculum/mod-w16/`, `docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md` | Hanya setelah W9–W12, W13, dan W15 **DONE** (merged), diterima owner, dan dijangkarkan INT-03 (I54:K-1, MA-P11) | KA-01–KA-05, KA-08, KA-10 |
 
 Prosedur reservasi, satu PR per modul, checkpoint, review, dan integrasi:
 [MULTI_AGENT_PROTOCOL.md](MULTI_AGENT_PROTOCOL.md) §12.
@@ -300,7 +304,7 @@ Codex:  CB-4.1 W13 → CB-4.2 W14 → CB-4.3 W15 ──────────�
 - PR modul tidak menulis penerimaannya; INT-03 mencatat penerimaan atomik (DECISIONS_LOG + jangkar + `module.yaml`).
 - W16 ditolak validator sampai jangkar W9–W12, W13, W15 ada; CB-R sesudah W16, bukan prasyaratnya (tanpa siklus).
 
-## 13. Kontrak validasi dokumentasi (K-4)
+## 13. Kontrak validasi dokumentasi (I54:K-4)
 
 | Status modul (validator) | Arti | Boleh diklaim |
 |---|---|---|
@@ -417,5 +421,42 @@ variants:
 | RB-2 | Setiap kriteria MR-A (K1 60, K2 20, K3 10, K4 10) wajib ada dan punya butir bernilai; ID unik; `points` bilangan bulat ≥ 1; Σ butir = anggaran (MR-8, A.2a). Kriteria tanpa butir = FAIL |
 | RB-3 | K1 wajib memuat minimal satu pemeriksaan berjenis (`kind`) sesuai `project_kind`; butir non-kode K2/K3 wajib `rule`; K4 wajib kunci di antara opsi |
 | RB-4 | Setiap pemeriksaan berjenis wajib terdefinisi lengkap: `python_io` (`stdin` daftar, `expected_stdout` tidak kosong), `python_call` (`function`, `args` daftar, `expected_return` bukan `null`), `sql_*` (`expected_rows` visible + hidden; `sql_state` + `check_table`), `html_rules` (`rules` tidak kosong), `git_state` (`rule`) |
-| RB-5 | Capstone: `criteria` tepat CR-1–CR-6 dengan poin D-33; setiap butir di unit `python`/`sql`/`git` dan di `criteria` wajib `criterion`; Σ poin per kriteria = D-33 (kriteria tanpa butir = 0 = FAIL); CR-1 hanya test `buat_laporan`; CR-2 test fungsi `parse_line` 4, `validasi` 4, `total_per_modul` 4, `buat_laporan` 3; CR-3 Python 10 + SQL 10; CR-5 Git 10 (D-33 B.2); MC-1–MC-4 terisi |
+| RB-5 | Capstone: `criteria` tepat CR-1–CR-6 dengan poin D-33; setiap butir di unit `python`/`sql`/`git` dan di `criteria` wajib `criterion`; Σ poin per kriteria = D-33 (kriteria tanpa butir = 0 = FAIL). Komposisi persis D-33 B.2: CR-1 = 7 test `buat_laporan` × 5 poin; CR-2 = test fungsi `parse_line` 4, `validasi` 4, `total_per_modul` 4, `buat_laporan` 3; CR-3 = Python 5 kasus × 2 poin + SQL query 1/2/3 = 3/4/3; CR-4 = 5 field README × 2 poin; CR-5 = Git 3 + 3 + 2 + 2; MC-1–MC-4 terisi |
 | RB-6 | Unit capstone tanpa test = FAIL; unit yang belum ditulis = PARTIAL |
+
+## Lampiran B — Audit dokumen di luar lingkup Issue #54 (INT02-F05)
+
+Audit baca-saja pada `main` `eb86a06`. Berkas ini **tidak** diubah INT-02
+(di luar reservasi #54). Kelas: **A** konflik normatif yang memblokir
+aktivasi paralel; **B** ketertinggalan informasional yang tidak memblokir
+(sumber berprioritas lebih tinggi sudah menyelesaikannya); **C** tindak lanjut
+setelah produksi. Prioritas sumber: CLAUDE.md (owner > blueprint > CLAUDE.md
++ GITHUB_BRIDGE §5 > keputusan owner > spesifikasi > audit/roadmap > dokumen
+agen).
+
+| # | Kelas | Path, bagian | Kutipan singkat | Dampak | Usulan perubahan |
+|---|---|---|---|---|---|
+| B16-01 | B | `docs/PLANNING_ROADMAP.md` §9 (jalur kritis) | "W9–W12 (CB-3, runtime NOT VERIFIED) → W13–W16 (CB-4, capstone)" | Menyiratkan CB-4 setelah CB-3; tidak berlaku karena I54:K-1 (keputusan owner) dan MULTI_AGENT_PROTOCOL §3 menggantikan urutan itu secara eksplisit | Ganti menjadi "W9–W12 (CB-3) ∥ W13–W15 (CB-4a) → INT-03 jangkar → W16 (CB-4b) → CB-R", rujuk I54:K-1 dan MA-P11 |
+| B16-02 | B | `docs/PLANNING_ROADMAP.md` §16 (status) | "protokol multi-agent) dalam review; CB-3/CB-4 tetap NOT STARTED" | Status MA-01 basi (PR #29 merged; kesiapan 10/10 diterima, Issue #52) | Tambah butir status INT-01 ACCEPTED, 10/10, INT-02 |
+| B16-03 | B | `docs/GITHUB_BRIDGE.md` §1 (baris Codex) | "calon penanggung jawab **CB-4** (W13–W16, belum diotorisasi)" | Tetap benar (CB-4a dan CB-4b sama-sama Codex), tetapi tidak menyebut pembagian CB-4a/CB-4b dan dependensi W16 | Tambah "(CB-4a W13–W15 paralel dengan CB-3; CB-4b W16 setelah INT-03, I54:K-1)" |
+| B16-04 | B | `CLAUDE.md` §Multi-agent (MA-01) | "CB-3/CB-4 activation requires all MA-G01–MA-G10 PASS, separate owner authorization, and curriculum quality gates" | Konsisten; belum merujuk kontrak antarmodul, MA-P1–MA-P11, dan reservasi per subtugas | Tambah satu butir: produksi W9–W16 mengikuti `docs/CURRICULUM_INTERMODULE_CONTRACT.md` dan MULTI_AGENT_PROTOCOL §12 (satu PR per modul, `check_w09_w16.py --require NN` = PASS) |
+| B16-05 | B | `AGENTS.md` §Urutan baca butir 4 | "task ID, antrean, dependensi, kepemilikan berkas, branch, handoff, konflik, integrasi" | Konsisten; tidak menyebut §12 dan kontrak | Tambah "produksi kurikulum paralel (§12)" dan rujukan kontrak untuk tugas CB |
+| B16-06 | B | `docs/CURRICULUM_TEMPLATES_CB0.md` TPL-19 | "CQ-01–CQ-20 dan QC-01–QC-12 (§3b)" | Inkonsistensi internal: §3b sendiri menyatakan "TPL-19 … mencakup CQ-01–CQ-20 **dan** QC-01–QC-13"; review W5–W8 sudah memuat QC-13; validator W9–W16 mewajibkan QC-13 | Ubah menjadi "QC-01–QC-13" |
+| B16-07 | B | `docs/CURRICULUM_TEMPLATES_CB0.md` §3b baris QC-13 (kolom bukti) | "Baris matriks cakupan per konsep … ([CURRICULUM_COVERAGE_MATRIX_W01_W08.md]…)" | Hanya menyebut matriks W1–W8; bila diikuti harfiah, agen CB dapat menyunting matriks W1–W8 (berkas bersama). I54:K-5 (keputusan owner, prioritas lebih tinggi), MA-P7, dan §13 kontrak menetapkan matriks W9–W12/W13–W16 | Tambah "W9–W16: matriks batch milik agen (I54:K-5), `docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md` / `…_W13_W16.md`" |
+| B16-08 | B | `docs/CURRICULUM_TEMPLATES_CB0.md` TPL-10 | "`t_ms` per test (lab kode) … `hidden_test_feedback` … `case_description`" | Konsisten; belum memuat field wajib Lampiran A (`lab_kind`, `kind`, `reference_solution`, `negative_examples`, `stdin`/`expected_stdout`, `function`/`args`/`expected_return`, SQL/HTML/Git). Lampiran A hanya menambah field (tidak mengubah arti field lama) | Tambah baris "Lab kode/SQL/HTML/Git W9–W16: field Lampiran A kontrak antarmodul" |
+| B16-09 | B | `docs/CU6_LAB_SCORING_DECISION_SHEET.md` §5 | "`PASS` \| Output cocok dengan keluaran yang diharapkan" | "Cocok" tidak didefinisikan; KA-02.3 menetapkan normalisasi sesuai I54:K-2 (keputusan owner); tidak ada kode hasil baru | Tambah rujukan "cocok = setelah normalisasi KA-02.3" |
+| B16-10 | B | `docs/CURRICULUM_CONTENT_DECISION_SHEETS.md` §E.1 | "metode umum (`upper`, `strip`, `split`, `isdigit`)"; "f-string" | KA-01 membaca daftar W10 sebagai tertutup dan memasukkan penentu format `:.Nf` sebagai bagian f-string; W11/W12 dirinci kontrak (I54:K-3) | Tambah rujukan "rincian W9–W12: KA-01" |
+| B16-11 | B | `docs/PROJECT_RUBRIC_DECISION_SHEETS.md` §B.1–B.2 | "`buat_laporan(records)`"; "CR-1 … (7 test × 5 poin)"; heading "(usulan)" | Tipe kembali dan urutan laporan belum tertulis (KA-10 merinci, I54:K-3); komposisi B.2 kini diperiksa persis (RB-5); heading "(usulan)" basi sejak D-33 | Tambah rujukan KA-10 dan RB-5; ubah "(usulan)" menjadi "(D-33)" |
+| B16-12 | B | `docs/OWNER_DECISION_CHECKLIST.md` §Ringkasan dan bagian keputusan | Ringkasan hanya D-01–D-11; tidak ada MA-02, kesiapan 10/10, I54:K-1–K-5, R-A; §D-02 "DECISIONS_LOG K-1" | Keputusan lengkap ada di DECISIONS_LOG (sumber setara); "K-1" di §D-02 merujuk ID lama, kini dibedakan dengan kode `I54:` | Tambah bagian keputusan MA-02, kesiapan 10/10, I54:K-1–K-5 + R-A; tulis rujukan lama sebagai "DECISIONS_LOG §Catatan konsistensi K-1" |
+| B16-13 | C | `docs/OWNER_DECISION_CHECKLIST.md`, `docs/PLANNING_ROADMAP.md` (UW-26, UW-37, jalur P) | Penerimaan sampai W08-ACC; "UW-26, UW-37 OPEN" | Baris W09-ACC–W16-ACC dan penghitung 64/64 baru ada setelah modul diterima | Dicatat INT-03 (jangkar) dan CB-R (MA-P9) |
+| B16-14 | C | `docs/CURRICULUM_TEMPLATES_CB0.md` §5 | "CB0-AC-08 \| Diterima owner \| — \| **Belum**" | Tidak terkait produksi W9–W16; status CB-0 global | Ditinjau saat CB-R |
+
+**Hasil:** 0 temuan kelas A, 12 kelas B, 2 kelas C. Tidak ada konflik normatif
+yang memblokir aktivasi paralel karena setiap ketertinggalan B diselesaikan
+oleh sumber berprioritas lebih tinggi (keputusan owner I54:K-1–K-5) atau oleh
+kontrak/protokol yang lebih baru. Penyelarasan kelas B butuh **perluasan
+lingkup** (berkas di atas tidak termasuk Issue #54): diusulkan satu tugas
+`INT` terpisah (mis. INT-04, reservasi baru dari owner) sebelum atau
+bersamaan dengan CB-3.1/CB-4.1 — lingkupnya tidak beririsan dengan lingkup
+CB, sehingga tidak menahan paralelisme.
+

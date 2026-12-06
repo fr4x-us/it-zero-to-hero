@@ -171,27 +171,37 @@ def make_module(root, m):
         rb = {'component': f'mod-w{m}.project', 'max_points': 100, 'functions': TOPIC['capstone']['functions'],
               'mandatory_criteria': {f'MC-{i}': 'SINTETIS' for i in range(1, 5)},
               'criteria': {k: {'points': p} for k, p in TOPIC['capstone']['rubric_points'].items()}}
-        rb['criteria']['CR-4']['checks'] = [{'id': 'mod-w16.project.CR-4.c01', 'rule': 'SINTETIS', 'points': 10, 'criterion': 'CR-4'}]
+        rb['criteria']['CR-4']['checks'] = [{'id': f'mod-w16.project.CR-4.c{j:02d}', 'rule': 'SINTETIS field README', 'points': 2, 'criterion': 'CR-4'} for j in range(1, 6)]
         rb['criteria']['CR-6']['items'] = [{'id': 'mod-w16.project.CR-6.q1', 'points': 10, 'criterion': 'CR-6'}]
         call = lambda j, f, a, e, p, cr, vis='visible': {'check_id': f'mod-w16.project.py.c{j:02d}', 'kind': 'python_call', 'test_index': j, 'visibility': vis,
-                                                         't_ms': 300, 'function': f, 'args': a, 'expected_return': e, 'points': p, 'criterion': cr,
+                                                         't_ms': 150, 'function': f, 'args': a, 'expected_return': e, 'points': p, 'criterion': cr,
                                                          **({'case_description': 'SINTETIS: kasus data campuran'} if vis == 'hidden' else {})}
         recs = [{'tanggal': '2026-01-05', 'modul': 'W09', 'menit': '30'}, {'tanggal': '2026-01-06', 'modul': 'W10', 'menit': '20'},
                 {'tanggal': '2026-01-07', 'modul': 'W09', 'menit': '15'}, {'tanggal': '2026-13-07', 'modul': 'W99', 'menit': 'x'}]
-        pchecks = [call(1, 'buat_laporan', [recs], ['W09: 45 menit', 'W10: 20 menit'], 35, 'CR-1', 'hidden'),
-                   call(2, 'parse_line', ['2026-01-05;W09;30'], recs[0], 4, 'CR-2'),
-                   call(3, 'validasi', [recs[0]], True, 4, 'CR-2'),
-                   call(4, 'total_per_modul', [recs[:2]], {'W09': 30, 'W10': 20}, 4, 'CR-2'),
-                   call(5, 'buat_laporan', [recs[:1]], ['W09: 30 menit'], 3, 'CR-2'),
-                   call(6, 'validasi', [{}], False, 5, 'CR-3'), call(7, 'total_per_modul', [[]], {}, 5, 'CR-3')]
+        bad = [{'tanggal': '2026-01-08', 'modul': 'W11', 'menit': 'x'}, {'tanggal': '2026/01/09', 'modul': 'W11', 'menit': '5'}]
+        cr1 = [([recs], ['W09: 45 menit', 'W10: 20 menit']), ([recs[:1]], ['W09: 30 menit']), ([recs[1:2]], ['W10: 20 menit']), ([[]], []),
+               ([recs[3:]], []), ([recs[:2]], ['W09: 30 menit', 'W10: 20 menit']), ([recs[1:3]], ['W10: 20 menit', 'W09: 15 menit'])]
+        pchecks = [call(i + 1, 'buat_laporan', a, e, 5, 'CR-1', 'hidden') for i, (a, e) in enumerate(cr1)]
+        pchecks += [call(8, 'parse_line', ['2026-01-05;W09;30'], recs[0], 4, 'CR-2'), call(9, 'validasi', [recs[0]], True, 4, 'CR-2'),
+                    call(10, 'total_per_modul', [recs[:2]], {'W09': 30, 'W10': 20}, 4, 'CR-2'), call(11, 'buat_laporan', [recs[:1]], ['W09: 30 menit'], 3, 'CR-2'),
+                    call(12, 'validasi', [{}], False, 2, 'CR-3'), call(13, 'parse_line', ['a;b'], {}, 2, 'CR-3'), call(14, 'validasi', [bad[0]], False, 2, 'CR-3'),
+                    call(15, 'validasi', [bad[1]], False, 2, 'CR-3'), call(16, 'total_per_modul', [[]], {}, 2, 'CR-3')]
         sch = TOPIC['sql']['capstone_schema']
         fx = {'visible': ["INSERT INTO modul VALUES ('W09', 'Python')", "INSERT INTO modul VALUES ('W10', 'Tipe')", "INSERT INTO sesi VALUES (1, '2026-01-05', 'W09', 30)"],
               'hidden': ["INSERT INTO modul VALUES ('W11', 'Kondisi')", "INSERT INTO modul VALUES ('W12', 'Loop')", "INSERT INTO sesi VALUES (1, '2026-01-05', 'W12', 25)"]}
         q2 = 'SELECT modul.kode, modul.nama FROM modul LEFT JOIN sesi ON sesi.kode_modul = modul.kode WHERE sesi.id IS NULL ORDER BY modul.kode ASC'
         rb['python'] = {'reference_solution': CAP_REF, 'negative_examples': [{'name': 'tanpa validasi', 'code': CAP_REF.replace('        if validasi(r):\n', '        if True:\n')}], 'checks': pchecks}
-        rb['sql'] = {'schema_sql': sch, 'fixtures': fx, 'checks': [{'check_id': 'mod-w16.project.sql.c01', 'kind': 'sql_query', 'reference_query': q2, 'order_required': True,
-                     'expected_rows': {'visible': [['W10', 'Tipe']], 'hidden': [['W11', 'Kondisi']]}, 'negative_examples': ['SELECT kode, nama FROM modul ORDER BY kode'], 'points': 10, 'criterion': 'CR-3'}]}
-        rb['git'] = {'reference_steps': GIT_REF, 'negative_steps': [GIT_REF[:4]], 'checks': [{'check_id': 'mod-w16.project.git.c01', 'kind': 'git_state', 'rule': GIT_RULES[2], 'points': 10, 'criterion': 'CR-5'}]}
+        q1 = 'SELECT kode_modul, SUM(menit) AS total_menit FROM sesi GROUP BY kode_modul ORDER BY kode_modul ASC'
+        q3 = 'SELECT tanggal, SUM(menit) AS total_menit FROM sesi GROUP BY tanggal ORDER BY total_menit DESC, tanggal ASC LIMIT 3'
+        sq = lambda j, q, vis, hid, neg, p: {'check_id': f'mod-w16.project.sql.c{j:02d}', 'kind': 'sql_query', 'reference_query': q, 'order_required': True,
+                                             'expected_rows': {'visible': vis, 'hidden': hid}, 'negative_examples': [neg], 'points': p, 'criterion': 'CR-3'}
+        rb['sql'] = {'schema_sql': sch, 'fixtures': fx, 'checks': [
+            sq(1, q1, [['W09', 30]], [['W12', 25]], 'SELECT kode_modul, COUNT(*) FROM sesi GROUP BY kode_modul ORDER BY kode_modul', 3),
+            sq(2, q2, [['W10', 'Tipe']], [['W11', 'Kondisi']], 'SELECT kode, nama FROM modul ORDER BY kode', 4),
+            sq(3, q3, [['2026-01-05', 30]], [['2026-01-05', 25]], 'SELECT tanggal, 0 AS total_menit FROM sesi ORDER BY tanggal ASC LIMIT 3', 3)]}
+        gr = [(GIT_RULES[0], 3), (GIT_RULES[2], 3), (GIT_RULES[3], 2), ({'type': 'file_equals', 'branch': 'main', 'file': 'README.txt', 'content': 'dua\n'}, 2)]
+        rb['git'] = {'reference_steps': GIT_REF, 'negative_steps': [GIT_REF[:4]],
+                     'checks': [{'check_id': f'mod-w16.project.git.c{j:02d}', 'kind': 'git_state', 'rule': ru, 'points': pt, 'criterion': 'CR-5'} for j, (ru, pt) in enumerate(gr, 1)]}
         dump(d / 'project/rubric.yaml', rb)
     else:
         if kind == 'python':
@@ -271,7 +281,7 @@ def main():
     titles = {'09': 'Dasar Python', '10': 'Variabel dan Tipe Data', '11': 'Kondisi', '12': 'Loop, Fungsi, dan Debugging', '13': 'Database dan SQL', '14': 'HTML dan CSS', '15': 'Git dan GitHub', '16': 'Capstone'}
     rep.check({m: x['title'] for m, x in REG['modules'].items()} == titles, 'registri: urutan dan judul terkunci W9–W16 (BL:15–24)')
     rep.check(all(REG['modules'][m]['agent'] == 'Claude' for m in ('09', '10', '11', '12')) and all(REG['modules'][m]['agent'] == 'Codex' for m in ('13', '14', '15', '16')), 'registri: CB-3 Claude, CB-4 Codex')
-    rep.check(REG['modules']['16']['production_depends_on'] == ['mod-w09', 'mod-w10', 'mod-w11', 'mod-w12', 'mod-w13', 'mod-w15'], 'registri: CB-4b bergantung W9–W12, W13, W15 (K-1)')
+    rep.check(REG['modules']['16']['production_depends_on'] == ['mod-w09', 'mod-w10', 'mod-w11', 'mod-w12', 'mod-w13', 'mod-w15'], 'registri: CB-4b bergantung W9–W12, W13, W15 (I54:K-1)')
     for t in ('W9–W12', 'W13', 'W15'): rep.check(t in doc.split('## 12.')[1].split('## 13.')[0], f'kontrak §12: dependensi CB-4b memuat {t}')
     # isolasi lingkup: prefiks tanpa irisan, tidak menyentuh W1–W8 atau berkas bersama
     sc = [(t, p) for t, ps in REG['scopes'].items() for p in ps]
@@ -280,7 +290,7 @@ def main():
     shared = ['docs/validation/', 'docs/HANDOFF_STATE.md', 'docs/DECISIONS_LOG.md', 'docs/CURRICULUM_INTERMODULE_CONTRACT.md', 'docs/BLUEPRINT_LOCKED.md']
     rep.check(all(not p.startswith(s) and not s.startswith(p) for _, p in sc for s in shared), 'isolasi: lingkup CB tidak memuat berkas bersama')
     rep.check(set(REG['shared_by_batch']['docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md']) == {'CB-3.1', 'CB-3.2', 'CB-3.3', 'CB-3.4'}
-              and set(REG['shared_by_batch']['docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md']) == {'CB-4.1', 'CB-4.2', 'CB-4.3', 'CB-4.4'}, 'isolasi: matriks dipegang satu batch/agen (K-5)')
+              and set(REG['shared_by_batch']['docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md']) == {'CB-4.1', 'CB-4.2', 'CB-4.3', 'CB-4.4'}, 'isolasi: matriks dipegang satu batch/agen (I54:K-5)')
     # ---- 2. unit pemeriksa ----
     rep.check(W.normalize_stdout('a  \r\nb\t\n\n') == 'a\nb' and W.normalize_stdout(' a') == ' a', 'KA-02.3: normalisasi stdout (akhir baris/akhir keluaran saja)', 'HITUNG')
     rep.check(not W.float_token_errors('150.0\n2.5\n0.125') and W.float_token_errors('98.60000000000001') and W.float_token_errors('1e3'), 'KA-02.6 R-A: float sederhana diterima; artefak/eksponen ditolak', 'HITUNG')
@@ -358,7 +368,7 @@ def main():
             r = status(root, dr, m); rep.check(r.status == 'PASS', f'positif: modul sintetis W{m} ({REG["modules"][m]["lab_kinds"][0]}) → PASS ({r.status}) {r.errors[:3]} {r.missing[:2]}')
         anc_ok = {d[-2:]: {} for d in REG['modules']['16']['production_depends_on']}
         r = status(root, dr, '16', anchors=anc_ok); rep.check(r.status == 'PASS', f'positif: capstone sintetis W16 dengan dependensi diterima → PASS ({r.status}) {r.errors[:3]} {r.missing[:2]}')
-        r = status(root, dr, '16', anchors={}); rep.check(r.status == 'FAIL' and any('K-1' in e for e in r.errors), 'negatif: W16 sebelum dependensi diterima → FAIL (K-1)')
+        r = status(root, dr, '16', anchors={}); rep.check(r.status == 'FAIL' and any('I54:K-1' in e for e in r.errors), 'negatif: W16 sebelum dependensi diterima → FAIL (I54:K-1)')
         part = {k: v for k, v in anc_ok.items() if k != '15'}
         r = status(root, dr, '16', anchors=part); rep.check(r.status == 'FAIL' and any('mod-w15' in e for e in r.errors) and not any('mod-w13' in e for e in r.errors),
                                                           'F02: W16 dengan jangkar W15 belum ada → FAIL hanya untuk W15 (INT-03 belum lengkap)')
@@ -418,7 +428,7 @@ def main():
             ('capstone fungsi CD-1 tidak lengkap', '16', ('project/rubric.yaml', lambda d: d.update(functions=['parse_line'])), 'FAIL'),
             ('capstone skema SQL ≠ B.1a', '16', ('project/rubric.yaml', lambda d: d['sql'].update(schema_sql=d['sql']['schema_sql'].replace('menit INTEGER', 'menit REAL'))), 'FAIL'),
             ('capstone solusi memakai sorted (KA-10.5)', '16', ('project/rubric.yaml', lambda d: d['python'].update(reference_solution=d['python']['reference_solution'].replace('for k in t.keys():', 'for k in sorted(t.keys()):'))), 'FAIL'),
-            ('capstone test tipe salah (False vs 0)', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][5].update(expected_return=0)), 'FAIL'),
+            ('capstone test tipe salah (False vs 0)', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][11].update(expected_return=0)), 'FAIL'),
         ]
         for label, m, change, want in muts:
             mt = tmp / 'mut'; shutil.rmtree(mt, ignore_errors=True); shutil.copytree(root, mt)
@@ -449,14 +459,17 @@ def main():
             ('capstone unit python tanpa test', '16', ('project/rubric.yaml', lambda d: d['python'].update(checks=[])), 'FAIL', 'tanpa pemeriksaan bernilai'),
             ('capstone unit git tanpa test', '16', ('project/rubric.yaml', lambda d: d['git'].update(checks=[])), 'FAIL', 'tanpa pemeriksaan bernilai'),
             ('capstone unit sql hilang', '16', ('project/rubric.yaml', lambda d: d.pop('sql')), 'FAIL', 'CR-3 harus Python 10 + SQL 10'),
-            ('capstone expected_return hilang', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][1].pop('expected_return')), 'FAIL', 'expected_return hilang'),
-            ('capstone expected_return null', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][1].update(expected_return=None)), 'FAIL', 'expected_return hilang/null'),
-            ('capstone test tanpa criterion', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][6].pop('criterion')), 'FAIL', 'criterion'),
+            ('capstone expected_return hilang', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][7].pop('expected_return')), 'FAIL', 'expected_return hilang'),
+            ('capstone expected_return null', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][7].update(expected_return=None)), 'FAIL', 'expected_return hilang/null'),
+            ('capstone test tanpa criterion', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][15].pop('criterion')), 'FAIL', 'criterion'),
             ('capstone CR-6 tanpa butir bernilai', '16', ('project/rubric.yaml', lambda d: d['criteria']['CR-6'].pop('items')), 'FAIL', 'kriteria tanpa butir bernilai = 0'),
-            ('capstone CR-2 tanpa test validasi', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][2].update(function='parse_line', args=['2026-01-05;W09;30'], expected_return={'tanggal': '2026-01-05', 'modul': 'W09', 'menit': '30'})), 'FAIL', 'CR-2 per fungsi'),
+            ('capstone CR-2 tanpa test validasi', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][8].update(function='parse_line', args=['2026-01-05;W09;30'], expected_return={'tanggal': '2026-01-05', 'modul': 'W09', 'menit': '30'})), 'FAIL', 'CR-2 per fungsi'),
             ('capstone CR-1 bukan buat_laporan', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][0].update(function='parse_line', args=['a;b;c'], expected_return={'tanggal': 'a', 'modul': 'b', 'menit': 'c'})), 'FAIL', 'CR-1 hanya test buat_laporan'),
             ('capstone poin nol', '16', ('project/rubric.yaml', lambda d: d['criteria']['CR-4']['checks'][0].update(points=0)), 'FAIL', 'points harus bilangan bulat'),
             ('capstone MC kosong', '16', ('project/rubric.yaml', lambda d: d['mandatory_criteria'].update({'MC-2': ''})), 'FAIL', 'MC-1–MC-4'),
+            ('capstone SQL 3/4/3 tertukar (Σ tetap)', '16', ('project/rubric.yaml', lambda d: (d['sql']['checks'][0].update(points=4), d['sql']['checks'][1].update(points=3))), 'FAIL', 'query 1/2/3 = 3/4/3'),
+            ('capstone CR-5 komposisi 4/2/2/2 (Σ tetap)', '16', ('project/rubric.yaml', lambda d: (d['git']['checks'][0].update(points=4), d['git']['checks'][1].update(points=2))), 'FAIL', 'CR-5 = 3 + 3 + 2 + 2'),
+            ('capstone CR-1 6 test (Σ tetap)', '16', ('project/rubric.yaml', lambda d: (d['python']['checks'][0].update(points=10), d['python']['checks'][6].update(criterion='CR-4', points=2), d['criteria']['CR-4']['checks'].pop())), 'FAIL', 'CR-1 = 7 test × 5 poin'),
             ('capstone kriteria tambahan', '16', ('project/rubric.yaml', lambda d: d['criteria'].update({'CR-7': {'points': 0}})), 'FAIL', 'di luar CR-1–CR-6'),
         ]
         for label, m, change, want, frag in f04:

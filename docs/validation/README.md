@@ -47,9 +47,9 @@ penerimaan.
 | `coverage_data.py`, `coverage_elements.py`, `equivalence_notes.py`, `matrix_header.md`, `build_matrix.py` | Cakupan D-39 (bukti jalur QC-13 a/b, validasi referensi lokasi, simulasi VA-2; R5-01 elemen bernilai tepat per varian divalidasi keberadaan dan kelayakan dinilai, 11 uji positif/negatif; R6-03 integritas kunci 28 uji; simulasi VA-2 di bawah kontrak atomik VA-4a: 5 skenario sah + 2 riwayat tidak sah ditolak, pemeriksaan induksi dan asumsi vA/vB) dan register kesetaraan 48 slot |
 | `run_all.py`, `expected/run_all.txt` | Menjalankan semua pemeriksaan; mode resmi. Bagian W1–W8 dibandingkan dengan `expected/run_all.txt`; bagian W9–W16 (INT-02) dinilai dari exit status agar penambahan modul tidak mengubah berkas bersama |
 | `modules_w09_w16.yaml`, `topic_contract.yaml` | INT-02: registri W9–W16 (urutan, fase, HA-A, batch, agen, lingkup, matriks) dan berkas mesin kontrak KA-01–KA-10 ([CURRICULUM_INTERMODULE_CONTRACT.md](../CURRICULUM_INTERMODULE_CONTRACT.md)) |
-| `w916_lib.py` | INT-02: pemeriksa AST subset Python per minggu (KA-01/KA-08), normalisasi stdout dan aturan float R-A (KA-02), eksekusi solusi acuan di **CPython desktop** (K-4), evaluator SQL di **SQLite desktop** (SQ-4–SQ-9, deteksi tie-break), model HTML/CSS HV-A, model Git GS-A |
+| `w916_lib.py` | INT-02: pemeriksa AST subset Python per minggu (KA-01/KA-08), normalisasi stdout dan aturan float R-A (KA-02), eksekusi solusi acuan di **CPython desktop** (I54:K-4), evaluator SQL di **SQLite desktop** (SQ-4–SQ-9, deteksi tie-break), model HTML/CSS HV-A, model Git GS-A |
 | `check_w09_w16.py` | INT-02: penemuan modul W9–W16 dan status `NOT_PRODUCED`/`PARTIAL`/`FAIL`/`PASS` (kontrak §13; tanpa PASS palsu); `--require NN` untuk PR modul |
-| `build_matrix_w09_w16.py` | INT-02 (K-5): ringkasan otomatis matriks cakupan W9–W12 (milik Claude) dan W13–W16 (milik Codex) dari blok DATA-CAKUPAN; menolak klaim cakupan modul yang belum diproduksi. Mode check (bawaan) membaca kedua matriks; `--write --matrix W09_W12 --agent Claude` atau `--write --matrix W13_W16 --agent Codex` hanya menulis matriks pemiliknya dan menolak kombinasi lain (INT02-F01; pengaman prosedural, bukan pembatasan teknis) |
+| `build_matrix_w09_w16.py` | INT-02 (I54:K-5): ringkasan otomatis matriks cakupan W9–W12 (milik Claude) dan W13–W16 (milik Codex) dari blok DATA-CAKUPAN; menolak klaim cakupan modul yang belum diproduksi. Mode check (bawaan) membaca kedua matriks; `--write --matrix W09_W12 --agent Claude` atau `--write --matrix W13_W16 --agent Codex` hanya menulis matriks pemiliknya dan menolak kombinasi lain (INT02-F01; pengaman prosedural, bukan pembatasan teknis) |
 | `test_w09_w16.py` | INT-02: uji konsistensi kontrak, isolasi lingkup, unit pemeriksa, dan modul **sintetis sementara** (dibangkitkan di direktori temp, tidak di-commit) untuk uji positif/negatif |
 | `test_provenance.py` | R4-08: uji mode resmi pada klon sementara |
 
@@ -98,7 +98,7 @@ perubahan jangkar harus terlihat di diff PR dan direview.
 ## W9–W16 (INT-02) — batas
 
 - CPython dan SQLite yang dipakai adalah versi **desktop** di lingkungan
-  penulis (izin owner K-4) untuk memvalidasi kunci, fixture, dan solusi acuan.
+  penulis (izin owner I54:K-4) untuk memvalidasi kunci, fixture, dan solusi acuan.
   Itu **bukan** verifikasi runtime Android: O-04, LB-2, PY:F-01–F-15 tetap
   NOT VERIFIED.
 - Eksekusi kode dari berkas kurikulum memakai subproses `python -I` di

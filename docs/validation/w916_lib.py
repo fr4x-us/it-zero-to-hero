@@ -1,6 +1,6 @@
 """Pustaka pemeriksa DOKUMENTASI W9–W16 (INT-02, Issue #54; kontrak docs/CURRICULUM_INTERMODULE_CONTRACT.md).
 
-Bukan evaluator aplikasi dan bukan verifikasi runtime Android (O-04, LB-2 tetap NOT VERIFIED). Owner K-4 mengizinkan
+Bukan evaluator aplikasi dan bukan verifikasi runtime Android (O-04, LB-2 tetap NOT VERIFIED). Owner I54:K-4 mengizinkan
 CPython dan SQLite DESKTOP untuk memvalidasi kunci, fixture, dan solusi acuan kurikulum. Model HTML (HV-A) dan Git
 (GS-A) di sini adalah model dokumentasi deterministik, sejenis interpreter flowchart W8 di check_keys.py.
 
@@ -100,7 +100,7 @@ def float_token_errors(text, maxdec=None):
 def version_phrase_errors(text):
     return [f'frasa pesan error spesifik versi dinilai: {p!r} (KA-08.2)' for p in TOPIC['python']['version_specific_error_phrases'] if p in text]
 
-# ---------------- eksekusi CPython desktop (K-4) ----------------
+# ---------------- eksekusi CPython desktop (I54:K-4) ----------------
 _CALL = r'''
 import json, sys
 def enc(v):

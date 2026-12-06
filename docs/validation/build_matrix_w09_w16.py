@@ -1,10 +1,10 @@
-"""Bagian ringkasan otomatis matriks cakupan W9–W16 (K-5; INT-02, Issue #54).
+"""Bagian ringkasan otomatis matriks cakupan W9–W16 (I54:K-5; INT-02, Issue #54).
 
 Data cakupan ditulis tangan oleh agen pemilik di blok DATA-CAKUPAN dokumen matriksnya. Skrip ini menghitung status
 per modul dan menulis/memeriksa bagian RINGKASAN-OTOMATIS. Tidak ada klaim cakupan untuk modul yang belum diproduksi.
 
   python3 docs/validation/build_matrix_w09_w16.py           # --check (default): baca KEDUA matriks; ringkasan = hasil hitung
-  python3 docs/validation/build_matrix_w09_w16.py --write --matrix W09_W12 --agent Claude   # hanya pemilik (K-5)
+  python3 docs/validation/build_matrix_w09_w16.py --write --matrix W09_W12 --agent Claude   # hanya pemilik (I54:K-5)
   python3 docs/validation/build_matrix_w09_w16.py --write --matrix W13_W16 --agent Codex
 
 INT02-F01: --write wajib menyebut tepat satu matriks dan agen pemiliknya (registri modules_w09_w16.yaml → matrices).
@@ -52,7 +52,7 @@ def main(argv=None, root=CUR, docroot=ROOT):
             print(f'  DITOLAK --write: --matrix wajib salah satu {sorted(C.REG["matrices"])} (didapat {target!r}); tidak ada berkas ditulis')
             return False
         if agent != meta['owner']:
-            print(f'  DITOLAK --write: matriks {target} milik {meta["owner"]} (K-5); agen {agent!r} tidak boleh menulisnya; tidak ada berkas ditulis')
+            print(f'  DITOLAK --write: matriks {target} milik {meta["owner"]} (I54:K-5); agen {agent!r} tidak boleh menulisnya; tidak ada berkas ditulis')
             return False
     res, _ = C.run(root, docroot, quiet=True)
     for key, meta in C.REG['matrices'].items():
@@ -61,7 +61,7 @@ def main(argv=None, root=CUR, docroot=ROOT):
         txt = f.read_text(encoding='utf-8')
         data, why = C.coverage_data(key, docroot)
         rep.check(data is not None, f'{meta["file"]}: blok DATA-CAKUPAN terbaca ({why})')
-        rep.check(f'Pemilik eksklusif: **{meta["owner"]}**' in txt, f'{meta["file"]}: pernyataan pemilik eksklusif {meta["owner"]} (K-5)')
+        rep.check(f'Pemilik eksklusif: **{meta["owner"]}**' in txt, f'{meta["file"]}: pernyataan pemilik eksklusif {meta["owner"]} (I54:K-5)')
         new = render(key, res, data)
         old = section(txt)
         if not rep.check(old is not None, f'{meta["file"]}: penanda RINGKASAN-OTOMATIS ada'): continue

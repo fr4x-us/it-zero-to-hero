@@ -3,12 +3,12 @@
 Status: **KERANGKA** (INT-02, Issue #54, 2026-12-06). Belum ada modul W13–W16
 yang diproduksi; dokumen ini **tidak** mengklaim cakupan apa pun.
 
-Pemilik eksklusif: **Codex** (CB-4a dan CB-4b; keputusan owner K-5). Dokumen ini
+Pemilik eksklusif: **Codex** (CB-4a dan CB-4b; keputusan owner I54:K-5). Dokumen ini
 dipegang berurutan oleh subtugas CB-4.1–CB-4.4 (W13 → W16) dan tidak pernah diubah agen lain
 (MULTI_AGENT_PROTOCOL §12). Matriks W1–W8 tetap di
 [CURRICULUM_COVERAGE_MATRIX_W01_W08.md](CURRICULUM_COVERAGE_MATRIX_W01_W08.md).
 
-Catatan K-1: baris W16 (CB-4b) baru boleh diisi setelah W9–W12, W13, dan W15
+Catatan I54:K-1: baris W16 (CB-4b) baru boleh diisi setelah W9–W12, W13, dan W15
 merged, diterima owner, dan dijangkarkan oleh INT-03 (MULTI_AGENT_PROTOCOL
 MA-P11); validator menolak W16 yang diproduksi lebih awal.
 

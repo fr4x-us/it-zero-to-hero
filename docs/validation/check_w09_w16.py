@@ -417,6 +417,14 @@ def check_project(r, root, m, comp):
         if cr2 != CAP_CR2: r.err(f'capstone CR-2 per fungsi {cr2} ≠ D-33 {CAP_CR2}')
         if split.get(('CR-3', 'python'), 0) != 10 or split.get(('CR-3', 'sql'), 0) != 10: r.err('capstone CR-3 harus Python 10 + SQL 10 (D-33 B.2)')
         if split.get(('CR-5', 'git'), 0) != 10: r.err('capstone CR-5 harus 10 poin dari keadaan Git (D-33 B.2)')
+        # komposisi rinci D-33 B.2 (INT02-F04): jumlah dan poin per butir
+        pts = lambda cr, u: [x.get('points') for x in (((units.get(u) or {}).get('checks') or []) if u in units else ((crit.get(cr) or {}).get('checks') or []) + ((crit.get(cr) or {}).get('items') or [])) if x.get('criterion') == cr]
+        comp_want = [('CR-1', 'python', [5] * 7, 'CR-1 = 7 test × 5 poin'), ('CR-3', 'python', [2] * 5, 'CR-3 Python = 5 kasus × 2 poin'),
+                     ('CR-3', 'sql', [3, 4, 3], 'CR-3 SQL = query 1/2/3 = 3/4/3 poin'), ('CR-4', 'crit', [2] * 5, 'CR-4 = 5 field README × 2 poin'),
+                     ('CR-5', 'git', [2, 2, 3, 3], 'CR-5 = 3 + 3 + 2 + 2 poin')]
+        for cr, u, w, why in comp_want:
+            got = pts(cr, u)
+            if (sorted(got) if cr == 'CR-5' else got) != w: r.err(f'capstone {why} (D-33 B.2); didapat {got}')
         for kind, unit in units.items():
             if not unit: r.miss(f'capstone: bagian {kind} rubrik belum ada'); continue
             check_scored_unit(r, unit, m, unit.get('checks') or [], kind, f'capstone {kind}')
@@ -485,7 +493,7 @@ def check_review(r, root, m):
     miss = [f'QC-{i:02d}' for i in range(1, 14) if f'QC-{i:02d}' not in t]
     if miss: r.err(f'review.md tanpa {miss} (TPL-19)')
 
-# ---------------- QC-13: cakupan (data di matriks milik agen, K-5) ----------------
+# ---------------- QC-13: cakupan (data di matriks milik agen, I54:K-5) ----------------
 def coverage_data(matrix_key, docroot=ROOT):
     f = docroot / REG['matrices'][matrix_key]['file']
     if not f.exists(): return None, f'{f.name} tidak ada'
@@ -632,7 +640,7 @@ def check_coverage(r, root, m, data):
     """Kembalikan ringkasan {PASS, OPEN, GAP, eq_PASS, eq_OPEN} atau None bila data belum ada."""
     md = (data or {}).get(f'W{m}')
     if not md or not md.get('concepts'):
-        r.miss('data cakupan QC-13 belum ada di matriks (K-5)'); return None
+        r.miss('data cakupan QC-13 belum ada di matriks (I54:K-5)'); return None
     out = {'PASS': 0, 'OPEN': 0, 'GAP': 0, 'eq_PASS': 0, 'eq_OPEN': 0}
     rows = [x for x in md.get('concepts') or [] if isinstance(x, dict)]
     slots = [f's{i:02d}' for i in range(1, 7)]
@@ -695,7 +703,7 @@ def key_balance(r, root, m):
 
 def production_dependency_errors(m, anchors):
     deps = REG['modules'][m].get('production_depends_on') or []
-    return [f'CB-4b W16 diproduksi sebelum {d} diterima dan merged (K-1)' for d in deps if d[-2:] not in anchors]
+    return [f'CB-4b W16 diproduksi sebelum {d} diterima dan merged (I54:K-1)' for d in deps if d[-2:] not in anchors]
 
 # ---------------- utama ----------------
 def check_module(m, root=CUR, docroot=ROOT, anchors=None, decision_log=None, git=None, data_cache=None):

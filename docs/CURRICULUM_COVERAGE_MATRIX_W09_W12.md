@@ -3,7 +3,7 @@
 Status: **KERANGKA** (INT-02, Issue #54, 2026-12-06). Belum ada modul W9–W12
 yang diproduksi; dokumen ini **tidak** mengklaim cakupan apa pun.
 
-Pemilik eksklusif: **Claude** (CB-3; keputusan owner K-5). Dokumen ini
+Pemilik eksklusif: **Claude** (CB-3; keputusan owner I54:K-5). Dokumen ini
 dipegang berurutan oleh subtugas CB-3.1–CB-3.4 (W9 → W12) dan tidak pernah diubah agen lain
 (MULTI_AGENT_PROTOCOL §12). Matriks W1–W8 tetap di
 [CURRICULUM_COVERAGE_MATRIX_W01_W08.md](CURRICULUM_COVERAGE_MATRIX_W01_W08.md).

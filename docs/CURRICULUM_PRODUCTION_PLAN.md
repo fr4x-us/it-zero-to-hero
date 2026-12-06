@@ -32,12 +32,12 @@ angka dasar di W9; W10 tanpa percabangan/exception; tidak ada `try`/`except`
 di W9–W12 maupun capstone)
 ([CURRICULUM_CONTENT_DECISION_SHEETS.md](CURRICULUM_CONTENT_DECISION_SHEETS.md) §E).
 
-**Ketergantungan produksi (keputusan owner K-1, 2026-12-06, Issue #54).**
+**Ketergantungan produksi (keputusan owner I54:K-1, 2026-12-06, Issue #54).**
 W12 → W13 adalah unlock linear pelajar (D-04), bukan dependensi konsep; karena
 itu CB-3 (W9–W12) dan CB-4a (W13–W15) boleh diproduksi paralel. W16 (CB-4b)
 memakai W9–W12, W13, dan W15 sehingga baru diproduksi setelah modul itu
-merged dan diterima owner (kontrak KA-10.8). Rincian topik W11/W12 (K-3),
-kontrak I/O Python (K-2, revisi R-A: keluaran float W9 diizinkan dengan
+merged dan diterima owner (kontrak KA-10.8). Rincian topik W11/W12 (I54:K-3),
+kontrak I/O Python (I54:K-2, revisi R-A: keluaran float W9 diizinkan dengan
 fixture sederhana yang diverifikasi CPython desktop), dan antarmuka capstone:
 [CURRICULUM_INTERMODULE_CONTRACT.md](CURRICULUM_INTERMODULE_CONTRACT.md).
 
@@ -176,10 +176,10 @@ Perpanjangan aksesibilitas, remedial, dan review opsional berada di luar
 | CB-1a | W1 modul acuan ([curriculum/mod-w01/](../curriculum/mod-w01/module.yaml)) | **ACCEPTED** (W01-ACC, 2026-11-24; penerimaan terbatas, §4.2) |
 | CB-1b | W2–W4 (12 komponen) | **ACCEPTED** (W02-ACC–W04-ACC, 2026-11-24; PR #27 merged `846051f`; review terarah dengan batas yang diungkapkan, §4.3) |
 | CB-2 | W5–W8 (16 komponen) | **ACCEPTED WITH DISCLOSED LIMITATIONS** (W05-ACC–W08-ACC, 2026-11-25; PR #28 merged `5daf6ec`) |
-| CB-3 | W9–W12 (16 komponen; subtugas CB-3.1–CB-3.4, Claude); diterima sebagai perencanaan, runtime NOT VERIFIED (RM:RV-1–RV-3) | NOT STARTED / NOT AUTHORIZED; umpan balik test tersembunyi mengikuti D-36; kontrak KA-01–KA-03, KA-06–KA-10; boleh paralel dengan CB-4a (K-1) |
-| CB-4a | W13–W15 (12 komponen; subtugas CB-4.1–CB-4.3, Codex) | NOT STARTED / NOT AUTHORIZED; kontrak KA-04, KA-05, KA-09; boleh paralel dengan CB-3 (K-1) |
+| CB-3 | W9–W12 (16 komponen; subtugas CB-3.1–CB-3.4, Claude); diterima sebagai perencanaan, runtime NOT VERIFIED (RM:RV-1–RV-3) | NOT STARTED / NOT AUTHORIZED; umpan balik test tersembunyi mengikuti D-36; kontrak KA-01–KA-03, KA-06–KA-10; boleh paralel dengan CB-4a (I54:K-1) |
+| CB-4a | W13–W15 (12 komponen; subtugas CB-4.1–CB-4.3, Codex) | NOT STARTED / NOT AUTHORIZED; kontrak KA-04, KA-05, KA-09; boleh paralel dengan CB-3 (I54:K-1) |
 | INT-03 | Jangkar penerimaan W9–W12, W13, W15 (W14 opsional) | NOT STARTED / NOT AUTHORIZED; setelah modul itu diterima, sebelum CB-4b (MULTI_AGENT_PROTOCOL MA-P11) |
-| CB-4b | W16 capstone (4 komponen; subtugas CB-4.4, Codex) | NOT STARTED / NOT AUTHORIZED; baru setelah W9–W12, W13, W15 merged dan diterima serta INT-03 mencatat jangkarnya (K-1, KA-10.8, MA-P11); lab kode W16 mengikuti D-36 |
+| CB-4b | W16 capstone (4 komponen; subtugas CB-4.4, Codex) | NOT STARTED / NOT AUTHORIZED; baru setelah W9–W12, W13, W15 merged dan diterima serta INT-03 mencatat jangkarnya (I54:K-1, KA-10.8, MA-P11); lab kode W16 mengikuti D-36 |
 | CB-R | Review dan penerimaan seluruh 64 komponen oleh owner | NOT STARTED |
 
 Setiap batch = satu PR dokumentasi; status sel §4 menjadi "diterima" hanya
@@ -254,7 +254,7 @@ CU-6-Q13 (D-36).
 | Masih terbuka | Dampak |
 |---|---|
 | Verifikasi implementasi D-36 (umpan balik test tersembunyi) | Field TPL-10 untuk lab kode W9–W12, W16; kebijakan sudah diputuskan |
-| Otorisasi owner per subtugas CB-3/CB-4 (MA-A1, MA-P2) | Kontrak (K-1–K-5, R-A) dan validator W9–W16 disiapkan INT-02; produksi belum diizinkan |
+| Otorisasi owner per subtugas CB-3/CB-4 (MA-A1, MA-P2) | Kontrak (I54:K-1–K-5, R-A) dan validator W9–W16 disiapkan INT-02; produksi belum diizinkan |
 | Runtime Python (O-04, UW-12, NOT VERIFIED) | Tidak memblokir penerimaan perencanaan (RM:RV-1) |
 
 Peta lengkap: [PLANNING_ROADMAP.md](PLANNING_ROADMAP.md) §5.3.
