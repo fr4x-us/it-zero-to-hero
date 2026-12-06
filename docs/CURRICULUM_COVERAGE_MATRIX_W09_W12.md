@@ -17,9 +17,19 @@ dipegang berurutan oleh subtugas CB-3.1–CB-3.4 (W9 → W12) dan tidak pernah d
   (a) satu lokasi wajib yang menilai konsep pada semua varian yang dapat
   dipilih (concept vA+vB, teori vA+vB, lab vA+vB, atau proyek `*`), atau
   (b) bukti berkorelasi VA-2 dalam satu komponen (gabungan varian A dan B).
-- **Bukti semantik** ("lokasi benar-benar menilai konsep") adalah penilaian
-  penulis, ditandai `semantic: kuat|lemah`, dan dicatat terpisah. Konsep yang
-  hanya terbukti dengan lokasi `lemah` berstatus OPEN, bukan PASS.
+- **Bukti semantik** ("lokasi benar-benar menilai konsep") adalah **anotasi
+  penulis**, ditandai eksplisit `semantic: kuat|lemah` (lokasi lain) dan
+  `concept_semantic: kuat|lemah` (slot concept), dan dicatat terpisah dari
+  bukti jalur. **Fail closed** (INT02-F03): bukti tanpa anotasi semantik
+  eksplisit tidak dihitung dan membuat validasi FAIL; konsep yang hanya
+  terbukti dengan bukti `lemah` berstatus OPEN, bukan PASS.
+- Anotasi penulis **bukan** review semantik independen. Data cakupan tidak
+  boleh memuat `independent_review` selain `NOT_RUN`; hasil review independen
+  dicatat reviewer di PR dan penerimaan owner, bukan di blok data ini.
+- Ditolak validator: slot tidak dikenal, baris konsep atau register ganda,
+  rentang lokasi terbalik (`c05–c03`), lokasi tanpa poin atau tanpa kunci,
+  anotasi elemen pada format yang dinilai otomatis (TF-1/TF-3/TF-4/TF-5,
+  CE-S1/CE-S5), dan elemen yang tidak ada di butir.
 - Konsep yang hanya disebut di stem, pengecoh pilihan tunggal, baris CE-S5
   yang benar, umpan balik, pelajaran, atau remedial **tidak** dihitung.
 - Status modul dari validator: `NOT_PRODUCED`, `PARTIAL`, `FAIL`, `PASS`
@@ -31,8 +41,13 @@ dipegang berurutan oleh subtugas CB-3.1–CB-3.4 (W9 → W12) dan tidak pernah d
 1. Isi blok `DATA-CAKUPAN` untuk modul yang sedang diproduksi saja: satu baris
    per konsep wajib, urutan sama dengan `required_concepts` setiap slot
    concept, dan satu entri register kesetaraan per slot s01–s06.
-2. Jalankan `python3 docs/validation/build_matrix_w09_w16.py --write`, lalu
-   `python3 docs/validation/check_w09_w16.py --require NN` (harus `PASS`).
+2. Jalankan `python3 docs/validation/build_matrix_w09_w16.py --write --matrix W09_W12 --agent Claude`
+   (hanya pemilik; skrip menolak matriks atau agen lain dan tidak pernah menulis
+   matriks agen lain, walau ringkasannya basi), lalu
+   `python3 docs/validation/build_matrix_w09_w16.py` (mode check membaca kedua
+   matriks) dan `python3 docs/validation/check_w09_w16.py --require NN` (harus `PASS`).
+   Opsi `--agent` adalah pengaman prosedural terhadap salah tulis, bukan
+   pembatasan teknis (MA-R7); kepatuhan tetap diperiksa MA-B4 di PR.
 3. Jangan mengisi data untuk modul yang belum diproduksi (validator menolak
    klaim palsu).
 
@@ -43,7 +58,9 @@ Skema satu baris konsep:
   concept: "teks persis dari required_concepts"
   class: inti                    # inti | pendukung
   concept_variants: AB           # AB | A | B | '' (tidak dinilai langsung di slot concept)
-  alternatives:                  # lokasi wajib lain
+  concept_semantic: kuat         # wajib bila concept_variants tidak kosong: kuat | lemah (anotasi penulis)
+  concept_elements: {A: [b], B: [c]}   # wajib untuk CE-S2/CE-S3/CE-S4 (ID opsi/item/pasangan kiri); dilarang untuk CE-S1/CE-S5
+  alternatives:                  # lokasi wajib lain; `semantic` WAJIB eksplisit
     - {component: theory, location: s05, variants: AB, semantic: kuat}
     - {component: lab, location: act-02.c03–c05, variants: AB, semantic: kuat}
     - {component: project, location: K1.c04, variants: '*', semantic: kuat}

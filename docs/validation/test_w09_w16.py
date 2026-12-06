@@ -179,8 +179,11 @@ def make_module(root, m):
         recs = [{'tanggal': '2026-01-05', 'modul': 'W09', 'menit': '30'}, {'tanggal': '2026-01-06', 'modul': 'W10', 'menit': '20'},
                 {'tanggal': '2026-01-07', 'modul': 'W09', 'menit': '15'}, {'tanggal': '2026-13-07', 'modul': 'W99', 'menit': 'x'}]
         pchecks = [call(1, 'buat_laporan', [recs], ['W09: 45 menit', 'W10: 20 menit'], 35, 'CR-1', 'hidden'),
-                   call(2, 'parse_line', ['2026-01-05;W09;30'], recs[0], 15, 'CR-2'),
-                   call(3, 'validasi', [{}], False, 5, 'CR-3'), call(4, 'total_per_modul', [[]], {}, 5, 'CR-3')]
+                   call(2, 'parse_line', ['2026-01-05;W09;30'], recs[0], 4, 'CR-2'),
+                   call(3, 'validasi', [recs[0]], True, 4, 'CR-2'),
+                   call(4, 'total_per_modul', [recs[:2]], {'W09': 30, 'W10': 20}, 4, 'CR-2'),
+                   call(5, 'buat_laporan', [recs[:1]], ['W09: 30 menit'], 3, 'CR-2'),
+                   call(6, 'validasi', [{}], False, 5, 'CR-3'), call(7, 'total_per_modul', [[]], {}, 5, 'CR-3')]
         sch = TOPIC['sql']['capstone_schema']
         fx = {'visible': ["INSERT INTO modul VALUES ('W09', 'Python')", "INSERT INTO modul VALUES ('W10', 'Tipe')", "INSERT INTO sesi VALUES (1, '2026-01-05', 'W09', 30)"],
               'hidden': ["INSERT INTO modul VALUES ('W11', 'Kondisi')", "INSERT INTO modul VALUES ('W12', 'Loop')", "INSERT INTO sesi VALUES (1, '2026-01-05', 'W12', 25)"]}
@@ -221,7 +224,7 @@ def make_module(root, m):
         (d / f'lessons/les-{i:02d}.md').write_text('---\n' + yaml.safe_dump(fm, allow_unicode=True) + '---\n\n# SINTETIS\n\n```python\nx = 1\nprint(x)\n```\n\n## Glosarium\n\n| Istilah | Bahasa Inggris | Arti |\n|---|---|---|\n| variabel | variable | SINTETIS |\n', encoding='utf-8')
 
 def coverage_rows(m):
-    return {'concepts': [{'slot': f's{i:02d}', 'concept': f'konsep sintetis s{i:02d}', 'class': 'inti', 'concept_variants': 'AB', 'alternatives': []} for i in range(1, 7)],
+    return {'concepts': [{'slot': f's{i:02d}', 'concept': f'konsep sintetis s{i:02d}', 'class': 'inti', 'concept_variants': 'AB', 'concept_semantic': 'kuat', 'alternatives': []} for i in range(1, 7)],
             'equivalence': [{'slot': f's{i:02d}', 'competency_core': 'SINTETIS', 'vA': 'S', 'vB': 'S', 'comparison': 'S', 'status': 'PASS'} for i in range(1, 7)]}
 
 def make_docroot(tmp, filled):
@@ -356,6 +359,12 @@ def main():
         anc_ok = {d[-2:]: {} for d in REG['modules']['16']['production_depends_on']}
         r = status(root, dr, '16', anchors=anc_ok); rep.check(r.status == 'PASS', f'positif: capstone sintetis W16 dengan dependensi diterima → PASS ({r.status}) {r.errors[:3]} {r.missing[:2]}')
         r = status(root, dr, '16', anchors={}); rep.check(r.status == 'FAIL' and any('K-1' in e for e in r.errors), 'negatif: W16 sebelum dependensi diterima → FAIL (K-1)')
+        part = {k: v for k, v in anc_ok.items() if k != '15'}
+        r = status(root, dr, '16', anchors=part); rep.check(r.status == 'FAIL' and any('mod-w15' in e for e in r.errors) and not any('mod-w13' in e for e in r.errors),
+                                                          'F02: W16 dengan jangkar W15 belum ada → FAIL hanya untuk W15 (INT-03 belum lengkap)')
+        rep.check('14' not in anc_ok and status(root, dr, '16', anchors=anc_ok).status == 'PASS', 'F02: jangkar W14 bukan prasyarat W16 (MA-P11)')
+        rep.check(status(root, dr, '10', anchors={}).status == 'PASS' and status(root, dr, '14', anchors={}).status == 'PASS',
+                  'F02: modul berikutnya dalam aliran (W10, W14) tidak butuh jangkar modul sebelumnya (MA-P11)')
         r = status(root, dr, '12'); rep.check(r.status == 'NOT_PRODUCED', 'W12 tanpa folder → NOT_PRODUCED meski modul lain ada')
         # mutasi negatif: (label, modul, berkas, fungsi, status yang diharapkan)
         def drop(k): return lambda d: d.pop(k)
@@ -409,7 +418,7 @@ def main():
             ('capstone fungsi CD-1 tidak lengkap', '16', ('project/rubric.yaml', lambda d: d.update(functions=['parse_line'])), 'FAIL'),
             ('capstone skema SQL ≠ B.1a', '16', ('project/rubric.yaml', lambda d: d['sql'].update(schema_sql=d['sql']['schema_sql'].replace('menit INTEGER', 'menit REAL'))), 'FAIL'),
             ('capstone solusi memakai sorted (KA-10.5)', '16', ('project/rubric.yaml', lambda d: d['python'].update(reference_solution=d['python']['reference_solution'].replace('for k in t.keys():', 'for k in sorted(t.keys()):'))), 'FAIL'),
-            ('capstone test tipe salah (True vs 1)', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][2].update(expected_return=0)), 'FAIL'),
+            ('capstone test tipe salah (False vs 0)', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][5].update(expected_return=0)), 'FAIL'),
         ]
         for label, m, change, want in muts:
             mt = tmp / 'mut'; shutil.rmtree(mt, ignore_errors=True); shutil.copytree(root, mt)
@@ -417,24 +426,110 @@ def main():
             else: mutate(mt, m, change[0], change[1])
             rr = status(mt, dr, m, anchors=anc_ok if m == '16' else {})
             rep.check(rr.status == want, f'negatif: {label} → {want} (didapat {rr.status}; {(rr.errors or rr.missing)[:2]})')
-        # cakupan: GAP → FAIL, OPEN → PARTIAL, konsep tidak cocok → FAIL
-        for label, fn, want in [('cakupan GAP', lambda c: c['concepts'][0].update(concept_variants='A'), 'FAIL'),
-                                ('cakupan OPEN (semantik lemah)', lambda c: c['concepts'][0].update(concept_variants='', alternatives=[{'component': 'theory', 'location': 's01', 'variants': 'AB', 'semantic': 'lemah'}]), 'PARTIAL'),
-                                ('cakupan bukti (b) berkorelasi', lambda c: c['concepts'][0].update(concept_variants='', alternatives=[{'component': 'theory', 'location': 's01', 'variants': 'A'}, {'component': 'theory', 'location': 's02', 'variants': 'B'}]), 'PASS'),
-                                ('cakupan lokasi tidak ada', lambda c: c['concepts'][0]['alternatives'].append({'component': 'lab', 'location': 'act-01.c09', 'variants': 'AB'}), 'FAIL'),
-                                ('cakupan konsep ≠ required_concepts', lambda c: c['concepts'][0].update(concept='lain'), 'FAIL'),
-                                ('register kesetaraan hilang', lambda c: c['equivalence'].pop(), 'PARTIAL')]:
+        # INT02-F04: kelengkapan rubrik dan unit penilaian (status + potongan pesan wajib)
+        def K(d, k): return d['criteria'][k]
+        def lab0v(f): return lambda d: f(d['variants'][0])
+        f04 = [
+            ('K2 tanpa butir bernilai', '09', ('project/rubric.yaml', lambda d: K(d, 'K2').update(checks=[])), 'FAIL', 'kriteria tanpa butir bernilai'),
+            ('K4 tanpa butir bernilai', '09', ('project/rubric.yaml', lambda d: K(d, 'K4').update(items=[])), 'FAIL', 'kriteria tanpa butir bernilai'),
+            ('kriteria K3 hilang', '09', ('project/rubric.yaml', lambda d: d['criteria'].pop('K3')), 'FAIL', 'kriteria tidak ada'),
+            ('poin nol di K2 (Σ tetap)', '09', ('project/rubric.yaml', lambda d: K(d, 'K2')['checks'].extend([dict(K(d, 'K2')['checks'][0], id='mod-w09.project.K2.c02', points=0)])), 'FAIL', 'points harus bilangan bulat'),
+            ('butir K3 tanpa rule/kind', '09', ('project/rubric.yaml', lambda d: K(d, 'K3')['checks'][0].pop('rule')), 'FAIL', 'tanpa rule/kind'),
+            ('K4 kunci bukan opsi', '09', ('project/rubric.yaml', lambda d: K(d, 'K4')['items'][0].update(key='z')), 'FAIL', 'kunci K4 bukan opsi'),
+            ('project_kind tidak sesuai modul (W9 sql)', '09', ('project/rubric.yaml', lambda d: d.update(project_kind='sql')), 'FAIL', 'tidak sesuai modul'),
+            ('project_kind tidak sesuai modul (W13 python)', '13', ('project/rubric.yaml', lambda d: d.update(project_kind='python')), 'FAIL', 'tidak sesuai modul'),
+            ('project_kind belum ditetapkan', '09', ('project/rubric.yaml', lambda d: d.pop('project_kind')), 'PARTIAL', 'project_kind belum'),
+            ('K1 tanpa pemeriksaan berjenis kode', '09', ('project/rubric.yaml', lambda d: [c.pop('kind') or c.update(rule='SINTETIS') for c in K(d, 'K1')['checks']]), 'FAIL', 'K1: tanpa pemeriksaan berjenis'),
+            ('expected_stdout hilang (proyek)', '09', ('project/rubric.yaml', lambda d: K(d, 'K1')['checks'][0].pop('expected_stdout')), 'FAIL', 'expected_stdout hilang'),
+            ('expected_stdout hilang (lab)', '09', ('lab/act-02/checks.yaml', lab0v(lambda v: v['checks'][0].pop('expected_stdout'))), 'FAIL', 'expected_stdout hilang'),
+            ('stdin bukan daftar', '09', ('lab/act-02/checks.yaml', lab0v(lambda v: v['checks'][0].update(stdin='1.5'))), 'FAIL', 'stdin harus daftar'),
+            ('expected_rows hidden hilang (SQL)', '13', ('lab/act-01/checks.yaml', lab0v(lambda v: v['checks'][0]['expected_rows'].pop('hidden'))), 'FAIL', 'expected_rows visible+hidden hilang'),
+            ('Git tanpa rule', '15', ('lab/act-01/checks.yaml', lab0v(lambda v: v['checks'][0].pop('rule'))), 'FAIL', 'tanpa rule'),
+            ('lab varian tanpa pemeriksaan', '09', ('lab/act-03/checks.yaml', lab0v(lambda v: v.update(checks=[]))), 'PARTIAL', 'belum ada pemeriksaan'),
+            ('capstone unit python tanpa test', '16', ('project/rubric.yaml', lambda d: d['python'].update(checks=[])), 'FAIL', 'tanpa pemeriksaan bernilai'),
+            ('capstone unit git tanpa test', '16', ('project/rubric.yaml', lambda d: d['git'].update(checks=[])), 'FAIL', 'tanpa pemeriksaan bernilai'),
+            ('capstone unit sql hilang', '16', ('project/rubric.yaml', lambda d: d.pop('sql')), 'FAIL', 'CR-3 harus Python 10 + SQL 10'),
+            ('capstone expected_return hilang', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][1].pop('expected_return')), 'FAIL', 'expected_return hilang'),
+            ('capstone expected_return null', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][1].update(expected_return=None)), 'FAIL', 'expected_return hilang/null'),
+            ('capstone test tanpa criterion', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][6].pop('criterion')), 'FAIL', 'criterion'),
+            ('capstone CR-6 tanpa butir bernilai', '16', ('project/rubric.yaml', lambda d: d['criteria']['CR-6'].pop('items')), 'FAIL', 'kriteria tanpa butir bernilai = 0'),
+            ('capstone CR-2 tanpa test validasi', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][2].update(function='parse_line', args=['2026-01-05;W09;30'], expected_return={'tanggal': '2026-01-05', 'modul': 'W09', 'menit': '30'})), 'FAIL', 'CR-2 per fungsi'),
+            ('capstone CR-1 bukan buat_laporan', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][0].update(function='parse_line', args=['a;b;c'], expected_return={'tanggal': 'a', 'modul': 'b', 'menit': 'c'})), 'FAIL', 'CR-1 hanya test buat_laporan'),
+            ('capstone poin nol', '16', ('project/rubric.yaml', lambda d: d['criteria']['CR-4']['checks'][0].update(points=0)), 'FAIL', 'points harus bilangan bulat'),
+            ('capstone MC kosong', '16', ('project/rubric.yaml', lambda d: d['mandatory_criteria'].update({'MC-2': ''})), 'FAIL', 'MC-1–MC-4'),
+            ('capstone kriteria tambahan', '16', ('project/rubric.yaml', lambda d: d['criteria'].update({'CR-7': {'points': 0}})), 'FAIL', 'di luar CR-1–CR-6'),
+        ]
+        for label, m, change, want, frag in f04:
+            mt = tmp / 'mut'; shutil.rmtree(mt, ignore_errors=True); shutil.copytree(root, mt)
+            mutate(mt, m, change[0], change[1])
+            rr = status(mt, dr, m, anchors=anc_ok if m == '16' else {}); msgs = ' | '.join(rr.errors + rr.missing)
+            rep.check(rr.status == want and frag in msgs, f'F04: {label} → {want} (didapat {rr.status}; {msgs[:160]})')
+        # cakupan QC-13 (INT02-F03: fail closed). (label, mutasi baris W09, status, potongan pesan yang wajib muncul)
+        def alt(**k): return dict({'component': 'theory', 'location': 's01', 'variants': 'AB', 'semantic': 'kuat'}, **k)
+        def c0(c): return c['concepts'][0]
+        cov_cases = [
+            ('GAP (hanya varian A)', lambda c: c0(c).update(concept_variants='A'), 'FAIL', 'GAP'),
+            ('OPEN (hanya lokasi semantik lemah)', lambda c: c0(c).update(concept_variants='', concept_semantic=None, alternatives=[alt(semantic='lemah')]), 'PARTIAL', 'OPEN'),
+            ('bukti (b) berkorelasi beranotasi kuat', lambda c: c0(c).update(concept_variants='', concept_semantic=None, alternatives=[alt(variants='A'), alt(location='s02', variants='B')]), 'PASS', None),
+            ('bukti lab AB kuat tanpa concept', lambda c: c0(c).update(concept_variants='', concept_semantic=None, alternatives=[alt(component='lab', location='act-01.c01–c02')]), 'PASS', None),
+            ('bukti proyek * kuat', lambda c: c0(c).update(concept_variants='', concept_semantic=None, alternatives=[alt(component='project', location='K1.c01', variants='*')]), 'PASS', None),
+            ('semantic alternatif hilang (tidak dianggap kuat)', lambda c: c0(c).update(concept_variants='', concept_semantic=None, alternatives=[{'component': 'theory', 'location': 's01', 'variants': 'AB'}]), 'FAIL', 'semantic wajib eksplisit'),
+            ('semantic alternatif tidak sah', lambda c: c0(c).update(concept_variants='', concept_semantic=None, alternatives=[alt(semantic='sedang')]), 'FAIL', 'semantic wajib eksplisit'),
+            ('concept_semantic hilang', lambda c: c0(c).pop('concept_semantic'), 'FAIL', 'concept_semantic wajib'),
+            ('concept_semantic lemah saja', lambda c: c0(c).update(concept_semantic='lemah'), 'PARTIAL', 'OPEN'),
+            ('elemen pada CE-S1 ditolak', lambda c: c0(c).update(concept_elements={'A': ['a'], 'B': ['a']}), 'FAIL', 'anotasi elemen ditolak'),
+            ('concept_elements tanpa concept_variants', lambda c: c0(c).update(concept_variants='', concept_semantic=None, concept_elements={'A': ['a']}, alternatives=[alt()]), 'FAIL', 'concept_elements tanpa concept_variants'),
+            ('rentang lab terbalik', lambda c: c0(c)['alternatives'].append(alt(component='lab', location='act-01.c02–c01')), 'FAIL', 'rentang terbalik'),
+            ('rentang proyek terbalik', lambda c: c0(c)['alternatives'].append(alt(component='project', location='K1.c02–c01', variants='*')), 'FAIL', 'rentang terbalik'),
+            ('lokasi lab tidak ada', lambda c: c0(c)['alternatives'].append(alt(component='lab', location='act-01.c09')), 'FAIL', 'tidak ada/tanpa poin'),
+            ('lokasi proyek tidak ada', lambda c: c0(c)['alternatives'].append(alt(component='project', location='K1.c09', variants='*')), 'FAIL', 'kriteria tidak ada'),
+            ('slot teori tidak dikenal (s21)', lambda c: c0(c)['alternatives'].append(alt(location='s21')), 'FAIL', 'slot tidak dikenal'),
+            ('varian lokasi tidak sah', lambda c: c0(c)['alternatives'].append(alt(variants='C')), 'FAIL', 'tidak sah'),
+            ('elemen pada TF-1 ditolak', lambda c: c0(c)['alternatives'].append(alt(elements={'A': ['b'], 'B': ['b']})), 'FAIL', 'anotasi elemen ditolak'),
+            ('slot concept tidak dikenal (s07)', lambda c: c['concepts'].append(dict(c0(c), slot='s07')), 'FAIL', 'slot tidak dikenal'),
+            ('baris konsep ganda', lambda c: c['concepts'].insert(1, dict(c0(c))), 'FAIL', 'baris ganda'),
+            ('konsep ≠ required_concepts', lambda c: c0(c).update(concept='lain'), 'FAIL', 'required_concepts'),
+            ('penulis mengisi independent_review', lambda c: c0(c).update(independent_review='PASS'), 'FAIL', 'independent_review'),
+            ('register kesetaraan hilang', lambda c: c['equivalence'].pop(), 'PARTIAL', 'register kesetaraan'),
+            ('register kesetaraan ganda', lambda c: c['equivalence'].append(dict(c['equivalence'][0])), 'FAIL', 'entri ganda'),
+            ('register slot tidak dikenal', lambda c: c['equivalence'].append(dict(c['equivalence'][0], slot='s09')), 'FAIL', 'slot tidak dikenal'),
+            ('register status bukan PASS/OPEN', lambda c: c['equivalence'][0].update(status='OK'), 'FAIL', 'bukan PASS/OPEN'),
+            ('register self-certified independen', lambda c: c['equivalence'][0].update(independent_review='PASS'), 'FAIL', 'independent_review'),
+        ]
+        for label, fn, want, frag in cov_cases:
             cv = copy.deepcopy(filled); fn(cv['09']); d2 = make_docroot(tmp / 'dx', cv)
-            rr = status(root, d2, '09'); rep.check(rr.status == want, f'QC-13: {label} → {want} (didapat {rr.status}; {(rr.errors or rr.missing)[:1]})')
+            rr = status(root, d2, '09'); msgs = ' | '.join(rr.errors + rr.missing)
+            rep.check(rr.status == want and (frag is None or frag in msgs), f'QC-13: {label} → {want} (didapat {rr.status}; {msgs[:160]})')
+        rep.check(C.coverage_verdict({'concept_variants': 'AB'})[0] == 'GAP' and C.coverage_verdict({'concept_variants': 'AB', 'concept_semantic': 'kuat'})[0] == 'PASS',
+                  'QC-13 unit: concept_variants tanpa concept_semantic tidak dihitung (fail closed)')
+        rep.check(C.coverage_verdict({'alternatives': [{'component': 'lab', 'variants': 'AB'}]})[0] == 'GAP', 'QC-13 unit: alternatif tanpa semantic tidak dihitung (fail closed)')
         # matriks: klaim data untuk modul belum diproduksi ditolak; ringkasan basi ditolak
+        W1, W2 = 'docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md', 'docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md'
+        q = lambda: contextlib.redirect_stdout(io.StringIO())
         cv = {'12': coverage_rows('12')}; d3 = make_docroot(tmp / 'd3', cv)
-        with contextlib.redirect_stdout(io.StringIO()): BM.main(['--write'], root, d3); ok_claim = BM.main([], root, d3)
+        with q(): BM.main(['--write', '--matrix', 'W09_W12', '--agent', 'Claude'], root, d3); ok_claim = BM.main([], root, d3)
         rep.check(ok_claim is False, 'matriks: data cakupan untuk W12 yang belum diproduksi ditolak (klaim palsu)')
         d4 = make_docroot(tmp / 'd4', filled)
-        with contextlib.redirect_stdout(io.StringIO()): stale = BM.main([], root, d4)
+        with q(): stale = BM.main([], root, d4)
         rep.check(stale is False, 'matriks: ringkasan yang belum ditulis ulang ditolak (basi)')
-        with contextlib.redirect_stdout(io.StringIO()): BM.main(['--write'], root, d4); fresh = BM.main([], root, d4)
-        rep.check(fresh is True, 'matriks: ringkasan setelah --write diterima')
+        # INT02-F01: --write hanya untuk satu matriks milik agen; matriks lain tidak berubah walau basi
+        snap = lambda: ((d4 / W1).read_bytes(), (d4 / W2).read_bytes())
+        before = snap()
+        for argv, why in [(['--write'], 'tanpa --matrix'), (['--write', '--matrix', 'W09_W12'], 'tanpa --agent'),
+                          (['--write', '--matrix', 'W09_W12', '--agent', 'Codex'], 'Codex menulis W09_W12'),
+                          (['--write', '--matrix', 'W13_W16', '--agent', 'Claude'], 'Claude menulis W13_W16'),
+                          (['--write', '--matrix', 'W99', '--agent', 'Claude'], 'matriks tak dikenal')]:
+            with q(): okw = BM.main(argv, root, d4)
+            rep.check(okw is False and snap() == before, f'F01: --write ditolak tanpa menulis apa pun ({why})')
+        with q(): okc = BM.main(['--write', '--matrix', 'W09_W12', '--agent', 'Claude'], root, d4)
+        after = snap()
+        rep.check(okc is True and after[0] != before[0] and after[1] == before[1], 'F01: Claude menulis W09_W12; W13_W16 (basi) tetap byte-identik')
+        with q(): mixed = BM.main([], root, d4)
+        rep.check(mixed is False, 'F01: mode check membaca kedua matriks; W13_W16 yang basi tetap terdeteksi')
+        with q(): okx = BM.main(['--write', '--matrix', 'W13_W16', '--agent', 'Codex'], root, d4)
+        rep.check(okx is True and snap()[0] == after[0] and snap()[1] != after[1], 'F01: Codex menulis W13_W16; W09_W12 tetap byte-identik')
+        with q(): fresh = BM.main([], root, d4)
+        rep.check(fresh is True, 'matriks: ringkasan kedua pemilik setelah --write diterima')
     return rep.done()
 
 if __name__ == '__main__':

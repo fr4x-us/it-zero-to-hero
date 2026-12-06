@@ -176,7 +176,9 @@ Diubah hanya lewat tugas `INT`/`MA` yang diotorisasi.
 | INT-02 | IN_REVIEW | Claude | Lingkup Issue #54 (lihat §Checkpoint aktif) | INT-01 DONE; MA-G01–MA-G10 PASS | Owner; reservasi #54 | `claude/int-02-paralel` / PR #55 |
 | CB-3.1–CB-3.4 (W9–W12) | PROPOSED (NOT AUTHORIZED) | Claude | `curriculum/mod-w09/` … `mod-w12/` (satu per subtugas) + `docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md` (berurutan, K-5) | INT-02 DONE; otorisasi owner terpisah + reservasi per subtugas (MULTI_AGENT_PROTOCOL §12); quality gate kurikulum; urutan W9 → W12 | — | — |
 | CB-4.1–CB-4.3 (W13–W15, CB-4a) | PROPOSED (NOT AUTHORIZED) | Codex | `curriculum/mod-w13/` … `mod-w15/` + `docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md` (berurutan, K-5) | Sama; **paralel** dengan CB-3 (K-1) | — | — |
-| CB-4.4 (W16, CB-4b) | PROPOSED (NOT AUTHORIZED) | Codex | `curriculum/mod-w16/` + `docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md` | W9–W12, W13, W15 DONE (merged) **dan** diterima owner (K-1, KA-10.8) | — | — |
+| INT-03 (jangkar penerimaan) | PROPOSED (NOT AUTHORIZED) | Agen yang sedang tidak memegang subtugas | `docs/validation/trust/acceptance_anchors.yaml`, `docs/DECISIONS_LOG.md`, `docs/HANDOFF_STATE.md`, `curriculum/mod-wNN/module.yaml` modul yang diterima | W9–W12, W13, W15 DONE (merged) dan diterima owner (MULTI_AGENT_PROTOCOL §12 MA-P8, MA-P11) | — | — |
+| CB-4.4 (W16, CB-4b) | PROPOSED (NOT AUTHORIZED) | Codex | `curriculum/mod-w16/` + `docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md` | W9–W12, W13, W15 DONE (merged) **dan** diterima owner (K-1, KA-10.8) **dan** INT-03 DONE (jangkar tercatat) | — | — |
+| CB-R (integrasi akhir) | PROPOSED (NOT AUTHORIZED) | — | Berkas status bersama + jangkar W16 (dan W14 bila belum) | CB-4.4 DONE dan diterima (MA-P9); bukan prasyarat W16 | — | — |
 
 ## Status gate MA (dicatat INT-02 dari bukti Issue #52, 2026-12-06)
 
@@ -255,8 +257,11 @@ Selesai: B-2 (PR #7); B-3 (D-01, PR #18); B-7 (D-02, PR #19); B-9 (D-05, PR #19)
 2. Bila INT-02 diterima: owner membuat reservasi per subtugas lalu memberi
    otorisasi terpisah, mis. **CB-3.1 (W9, Claude)** dan **CB-4.1 (W13, Codex)**
    paralel (MULTI_AGENT_PROTOCOL §12, MA-P1–MA-P10).
-3. Tugas `INT` berikutnya: sinkronisasi dokumen B-16, jangkar penerimaan
-   modul W9+ setelah diterima (MA-P8), dan pencatatan hasil INT-02 (MA-I3).
+3. Tugas `INT` berikutnya yang diotorisasi: sinkronisasi dokumen B-16 (lihat
+   klasifikasi A/B/C di kontrak Lampiran B) dan pencatatan hasil INT-02 (MA-I3).
+   INT-03 (jangkar penerimaan W9–W13, W15) dijadwalkan setelah modul itu
+   diterima dan sebelum CB-4.4 (MA-P11); tidak ada tugas jangkar di antara
+   modul dalam satu aliran.
 4. Keputusan owner yang tetap terbuka: OD-9/SB-12/UW-33; M-10/entri Boolean;
    huruf `Rp`.
 5. Implementasi aplikasi tetap tidak diizinkan.

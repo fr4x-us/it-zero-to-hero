@@ -178,7 +178,8 @@ Perpanjangan aksesibilitas, remedial, dan review opsional berada di luar
 | CB-2 | W5–W8 (16 komponen) | **ACCEPTED WITH DISCLOSED LIMITATIONS** (W05-ACC–W08-ACC, 2026-11-25; PR #28 merged `5daf6ec`) |
 | CB-3 | W9–W12 (16 komponen; subtugas CB-3.1–CB-3.4, Claude); diterima sebagai perencanaan, runtime NOT VERIFIED (RM:RV-1–RV-3) | NOT STARTED / NOT AUTHORIZED; umpan balik test tersembunyi mengikuti D-36; kontrak KA-01–KA-03, KA-06–KA-10; boleh paralel dengan CB-4a (K-1) |
 | CB-4a | W13–W15 (12 komponen; subtugas CB-4.1–CB-4.3, Codex) | NOT STARTED / NOT AUTHORIZED; kontrak KA-04, KA-05, KA-09; boleh paralel dengan CB-3 (K-1) |
-| CB-4b | W16 capstone (4 komponen; subtugas CB-4.4, Codex) | NOT STARTED / NOT AUTHORIZED; baru setelah W9–W12, W13, W15 merged dan diterima (K-1, KA-10.8); lab kode W16 mengikuti D-36 |
+| INT-03 | Jangkar penerimaan W9–W12, W13, W15 (W14 opsional) | NOT STARTED / NOT AUTHORIZED; setelah modul itu diterima, sebelum CB-4b (MULTI_AGENT_PROTOCOL MA-P11) |
+| CB-4b | W16 capstone (4 komponen; subtugas CB-4.4, Codex) | NOT STARTED / NOT AUTHORIZED; baru setelah W9–W12, W13, W15 merged dan diterima serta INT-03 mencatat jangkarnya (K-1, KA-10.8, MA-P11); lab kode W16 mengikuti D-36 |
 | CB-R | Review dan penerimaan seluruh 64 komponen oleh owner | NOT STARTED |
 
 Setiap batch = satu PR dokumentasi; status sel §4 menjadi "diterima" hanya

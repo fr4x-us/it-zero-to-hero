@@ -284,10 +284,21 @@ dibutuhkan dan W16 tidak memakai topik baru.
 |---|---|---|---|---|
 | CB-3.1–CB-3.4 (W9–W12) | Claude | `curriculum/mod-w09/`–`mod-w12/`, `docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md` | Setelah INT-02 merged + otorisasi owner + reservasi per subtugas | KA-01–KA-03, KA-06–KA-09; KA-10.8 (W10–W12 wajib mengajarkan kebutuhan capstone) |
 | CB-4.1–CB-4.3 (W13–W15) | Codex | `curriculum/mod-w13/`–`mod-w15/`, `docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md` | Sama; **paralel** dengan CB-3 (K-1) | KA-04, KA-05, KA-09; tidak mengasumsikan pengetahuan Python |
-| CB-4.4 (W16, CB-4b) | Codex | `curriculum/mod-w16/`, `docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md` | Hanya setelah W9–W12, W13, dan W15 **DONE** (merged) dan diterima owner (K-1) | KA-01–KA-05, KA-08, KA-10 |
+| CB-4.4 (W16, CB-4b) | Codex | `curriculum/mod-w16/`, `docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md` | Hanya setelah W9–W12, W13, dan W15 **DONE** (merged), diterima owner, dan dijangkarkan INT-03 (K-1, MA-P11) | KA-01–KA-05, KA-08, KA-10 |
 
 Prosedur reservasi, satu PR per modul, checkpoint, review, dan integrasi:
 [MULTI_AGENT_PROTOCOL.md](MULTI_AGENT_PROTOCOL.md) §12.
+
+**Jadwal integrasi jangkar penerimaan (INT02-F02, MA-P8/MA-P11):**
+
+```
+Claude: CB-3.1 W9 → CB-3.2 W10 → CB-3.3 W11 → CB-3.4 W12 ─┐
+Codex:  CB-4.1 W13 → CB-4.2 W14 → CB-4.3 W15 ─────────────┼─► INT-03 jangkar (W9–W13, W15; W14 opsional) ─► CB-4.4 W16 ─► CB-R (jangkar W16 [+W14], 64/64)
+```
+
+- Antarmodul dalam satu aliran hanya butuh PR sebelumnya merged, **tanpa** jangkar.
+- PR modul tidak menulis penerimaannya; INT-03 mencatat penerimaan atomik (DECISIONS_LOG + jangkar + `module.yaml`).
+- W16 ditolak validator sampai jangkar W9–W12, W13, W15 ada; CB-R sesudah W16, bukan prasyaratnya (tanpa siklus).
 
 ## 13. Kontrak validasi dokumentasi (K-4)
 
@@ -397,3 +408,14 @@ variants:
         rule: {type: commit_count, branch: main, op: ">=", value: 4}
         # jenis lain: branch_exists, branch_own_commits, merged, no_conflict_markers, file_equals
 ```
+
+### A.5 Rubrik proyek W9–W15 dan capstone W16 (INT02-F04)
+
+| ID | Aturan (validator: FAIL bila dilanggar, PARTIAL bila bukti belum ada) |
+|---|---|
+| RB-1 | W9–W15: `project_kind` wajib sama dengan jenis modul (W9–W12 `python`, W13 `sql`, W14 `html`, W15 `git`; brief D-33 A.3). Belum ditetapkan = PARTIAL; tidak sesuai = FAIL |
+| RB-2 | Setiap kriteria MR-A (K1 60, K2 20, K3 10, K4 10) wajib ada dan punya butir bernilai; ID unik; `points` bilangan bulat ≥ 1; Σ butir = anggaran (MR-8, A.2a). Kriteria tanpa butir = FAIL |
+| RB-3 | K1 wajib memuat minimal satu pemeriksaan berjenis (`kind`) sesuai `project_kind`; butir non-kode K2/K3 wajib `rule`; K4 wajib kunci di antara opsi |
+| RB-4 | Setiap pemeriksaan berjenis wajib terdefinisi lengkap: `python_io` (`stdin` daftar, `expected_stdout` tidak kosong), `python_call` (`function`, `args` daftar, `expected_return` bukan `null`), `sql_*` (`expected_rows` visible + hidden; `sql_state` + `check_table`), `html_rules` (`rules` tidak kosong), `git_state` (`rule`) |
+| RB-5 | Capstone: `criteria` tepat CR-1–CR-6 dengan poin D-33; setiap butir di unit `python`/`sql`/`git` dan di `criteria` wajib `criterion`; Σ poin per kriteria = D-33 (kriteria tanpa butir = 0 = FAIL); CR-1 hanya test `buat_laporan`; CR-2 test fungsi `parse_line` 4, `validasi` 4, `total_per_modul` 4, `buat_laporan` 3; CR-3 Python 10 + SQL 10; CR-5 Git 10 (D-33 B.2); MC-1–MC-4 terisi |
+| RB-6 | Unit capstone tanpa test = FAIL; unit yang belum ditulis = PARTIAL |

@@ -18,7 +18,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).parent))
 from lib import ROOT, CUR
 import w916_lib as W
-from build_matrix import item_key_errors, project_key_errors
+from build_matrix import item_key_errors
 
 REG, TOPIC = W.REG, W.TOPIC
 BASE_S = {'TF-1': 45, 'TF-2': 75, 'TF-3': 60, 'TF-4': 90, 'TF-5': 75}
@@ -85,8 +85,15 @@ def check_module_yaml(r, M, m, anchors, decision_log, git):
         r.err(f'status.runtime_verified = {st.get("runtime_verified")!r}: verifikasi runtime Android tidak boleh diklaim (O-04, LB-2)')
     # TPL-01a + R6-01: penerimaan hanya sah dengan jangkar tepercaya terpisah
     from check_acceptance import trust_errors
-    terr, _ = trust_errors(m, M, anchors, decision_log, git)
+    terr, trusted = trust_errors(m, M, anchors, decision_log, git)
     for e in terr: r.err(f'penerimaan: {e}')
+    if trusted and r.root == CUR:
+        # TPL-01a untuk modul W9+ yang sudah berjangkar (dicatat tugas INT jangkar, MA-P8/MA-P11): isi yang diterima tidak
+        # boleh berubah diam-diam; fungsi yang sama dengan W1–W8 (check_acceptance.validate, diuji di sana).
+        import check_acceptance as A
+        acc = M.get('acceptance') or {}
+        errs, _ = A.validate(m, A.current_variants(m), A.baseline_variants(m, trusted), acc, A.current_shared(m), A.baseline_shared(m, trusted))
+        for e in errs: r.err(f'penerimaan TPL-01a: {e}')
     los = M.get('learning_objectives') or []
     comps = [lo.get('competency') for lo in los]
     if len(los) != 6: r.err(f'learning_objectives {len(los)} ≠ 6 (1 LO ↔ 1 kompetensi ↔ 1 slot concept)')
@@ -290,10 +297,38 @@ def check_git_variant(r, var, checks, label):
 
 KIND_OF = {'python': ('python_io', 'python_call'), 'sql': ('sql_query', 'sql_state'), 'html': ('html_rules',), 'git': ('git_state',)}
 
+def scored_check_errors(c):
+    """INT02-F04: definisi satu pemeriksaan bernilai lengkap (tanpa definisi = FAIL, bukan PASS)."""
+    cid, k, e = _cid(c), c.get('kind'), []
+    p = c.get('points')
+    if not isinstance(p, int) or isinstance(p, bool) or p < 1: e.append(f'{cid}: points harus bilangan bulat ≥ 1')
+    if k == 'python_io':
+        if not isinstance(c.get('stdin'), list): e.append(f'{cid}: stdin harus daftar baris (KA-02.1)')
+        if not isinstance(c.get('expected_stdout'), str) or not c['expected_stdout'].strip(): e.append(f'{cid}: expected_stdout hilang/kosong (KA-02.3)')
+    elif k == 'python_call':
+        if not isinstance(c.get('function'), str) or not c['function']: e.append(f'{cid}: function hilang (KA-03.1)')
+        if not isinstance(c.get('args'), list): e.append(f'{cid}: args harus daftar (KA-03.2)')
+        if 'expected_return' not in c or c['expected_return'] is None: e.append(f'{cid}: expected_return hilang/null (KA-03.2)')
+    elif k in ('sql_query', 'sql_state'):
+        er = c.get('expected_rows')
+        if not isinstance(er, dict) or not all(isinstance(er.get(x), list) for x in ('visible', 'hidden')): e.append(f'{cid}: expected_rows visible+hidden hilang (KA-04.4)')
+        if k == 'sql_state' and not c.get('check_table'): e.append(f'{cid}: sql_state tanpa check_table (SQ-8)')
+    elif k == 'html_rules':
+        if not isinstance(c.get('rules'), list) or not c['rules']: e.append(f'{cid}: tanpa rules (HT-2)')
+    elif k == 'git_state':
+        if not isinstance(c.get('rule'), dict) or not c['rule'].get('type'): e.append(f'{cid}: tanpa rule (GT-3)')
+    return e
+
 def check_scored_unit(r, unit, m, checks, kind, label):
     """Satu varian lab atau satu rubrik proyek yang memuat pemeriksaan berjenis kode/SQL/HTML/Git."""
+    if not checks: r.err(f'{label}: tanpa pemeriksaan bernilai (INT02-F04)'); return
     bad = [_cid(c) for c in checks if c.get('kind') not in KIND_OF[kind]]
     if bad: r.err(f'{label}: pemeriksaan tanpa kind yang sah untuk {kind}: {bad[:3]}'); return
+    ids = [_cid(c) for c in checks]
+    if len(set(ids)) != len(ids): r.err(f'{label}: ID pemeriksaan ganda')
+    defs = [e for c in checks for e in scored_check_errors(c)]
+    for e in defs: r.err(e)
+    if defs: return
     if kind == 'python': check_python_variant(r, unit, m, checks, label, any(c.get('kind') == 'python_call' for c in checks))
     elif kind == 'sql': check_sql_variant(r, unit, m, checks, label)
     elif kind == 'html': check_html_variant(r, unit, checks, label)
@@ -330,6 +365,24 @@ def check_lab(r, root, m, comp):
     if amax and sum(amax) != lab.get('max_points'): r.err(f'Σ activity_max_points {sum(amax)} ≠ lab max_points {lab.get("max_points")}')
 
 # ---------------- proyek ----------------
+CAP_CR2 = {'parse_line': 4, 'validasi': 4, 'total_per_modul': 4, 'buat_laporan': 3}   # D-33 B.2 CR-2
+
+def _rubric_checks(r, K, c, want_points, need_items=False):
+    """Kriteria MR-A: wajib punya butir bernilai, poin bulat ≥ 1, ID unik, Σ = anggaran (MR-8)."""
+    xs = (c.get('items') if need_items else c.get('checks')) or []
+    if not xs: r.err(f'rubrik {K}: kriteria tanpa butir bernilai (INT02-F04)'); return []
+    ids = [x.get('id') for x in xs]
+    if not all(ids) or len(set(ids)) != len(ids): r.err(f'rubrik {K}: ID butir hilang/ganda')
+    for x in xs:
+        p = x.get('points')
+        if not isinstance(p, int) or isinstance(p, bool) or p < 1: r.err(f'rubrik {x.get("id")}: points harus bilangan bulat ≥ 1')
+        if need_items:
+            if not isinstance(x.get('options'), dict) or x.get('key') not in (x.get('options') or {}): r.err(f'rubrik {x.get("id")}: kunci K4 bukan opsi')
+        elif not x.get('kind') and not str(x.get('rule', '')).strip(): r.err(f'rubrik {x.get("id")}: tanpa rule/kind (pemeriksaan tidak terdefinisi)')
+    s = sum(x.get('points') if isinstance(x.get('points'), int) else 0 for x in xs)
+    if s != want_points: r.err(f'rubrik {K}: Σ butir {s} ≠ {want_points} (MR-8/A.2a)')
+    return xs
+
 def check_project(r, root, m, comp):
     rb = _load(root, f'mod-w{m}/project/rubric.yaml')
     if rb is None: return
@@ -340,18 +393,30 @@ def check_project(r, root, m, comp):
         want = TOPIC['capstone']['rubric_points']
         got = {k: (crit.get(k) or {}).get('points') for k in want}
         if got != want: r.err(f'capstone CR-1–CR-6 {got} ≠ D-33 {want}')
+        extra = sorted(set(crit) - set(want))
+        if extra: r.err(f'capstone: kriteria di luar CR-1–CR-6 {extra}')
         mc = rb.get('mandatory_criteria') or {}
-        if sorted(mc) != TOPIC['capstone']['mandatory_criteria']: r.err(f'capstone MC-1–MC-4 tidak lengkap: {sorted(mc)}')
+        if sorted(mc) != TOPIC['capstone']['mandatory_criteria'] or not all(str(v).strip() for v in mc.values()): r.err(f'capstone MC-1–MC-4 tidak lengkap/kosong: {sorted(mc)}')
         if rb.get('functions') != TOPIC['capstone']['functions']: r.err(f'capstone functions {rb.get("functions")} ≠ CD-1 {TOPIC["capstone"]["functions"]}')
         if (rb.get('sql') or {}).get('schema_sql') and ' '.join(rb['sql']['schema_sql'].split()) != ' '.join(TOPIC['sql']['capstone_schema'].split()):
             r.err('capstone schema_sql ≠ B.1a (KA-04.3)')
         units = {'python': rb.get('python'), 'sql': rb.get('sql'), 'git': rb.get('git')}
-        per = {k: 0 for k in want}
-        for unit in [u for u in units.values() if u] + [crit.get(k) or {} for k in want]:
+        per = {k: 0 for k in want}; split = {}; cr2 = {}
+        for uname, unit in [(k, u) for k, u in units.items() if u] + [(k, crit.get(k) or {}) for k in want]:
             for x in (unit.get('checks') or []) + (unit.get('items') or []):
-                if x.get('criterion') in per: per[x['criterion']] += x.get('points') or 0
-                elif x.get('criterion') is not None: r.err(f'{_cid(x)}: criterion {x.get("criterion")!r} bukan CR-1–CR-6')
-        if any(per.values()) and per != want: r.err(f'capstone: Σ poin pemeriksaan per kriteria {per} ≠ {want} (CR-1–CR-6)')
+                p = x.get('points'); p = p if isinstance(p, int) and not isinstance(p, bool) else 0
+                if p < 1: r.err(f'{_cid(x)}: points harus bilangan bulat ≥ 1')
+                cr = x.get('criterion')
+                if cr not in per: r.err(f'{_cid(x)}: criterion {cr!r} wajib salah satu CR-1–CR-6'); continue
+                per[cr] += p; split[(cr, uname)] = split.get((cr, uname), 0) + p
+                if cr == 'CR-1' and (uname != 'python' or x.get('function') != 'buat_laporan'): r.err(f'{_cid(x)}: CR-1 hanya test buat_laporan (D-33 B.2)')
+                if cr == 'CR-2':
+                    if uname != 'python' or x.get('kind') != 'python_call': r.err(f'{_cid(x)}: CR-2 hanya test fungsi (D-33 B.2)')
+                    else: cr2[x.get('function')] = cr2.get(x.get('function'), 0) + p
+        if per != want: r.err(f'capstone: Σ poin pemeriksaan per kriteria {per} ≠ {want} (CR-1–CR-6; kriteria tanpa butir bernilai = 0)')
+        if cr2 != CAP_CR2: r.err(f'capstone CR-2 per fungsi {cr2} ≠ D-33 {CAP_CR2}')
+        if split.get(('CR-3', 'python'), 0) != 10 or split.get(('CR-3', 'sql'), 0) != 10: r.err('capstone CR-3 harus Python 10 + SQL 10 (D-33 B.2)')
+        if split.get(('CR-5', 'git'), 0) != 10: r.err('capstone CR-5 harus 10 poin dari keadaan Git (D-33 B.2)')
         for kind, unit in units.items():
             if not unit: r.miss(f'capstone: bagian {kind} rubrik belum ada'); continue
             check_scored_unit(r, unit, m, unit.get('checks') or [], kind, f'capstone {kind}')
@@ -360,27 +425,20 @@ def check_project(r, root, m, comp):
                 if sorted(defined) != sorted(TOPIC['capstone']['functions']): r.err(f'capstone: fungsi acuan {defined} ≠ CD-1')
         return
     for K, b in MR_A.items():
-        c = crit.get(K) or {}
+        c = crit.get(K)
+        if not isinstance(c, dict): r.err(f'rubrik {K}: kriteria tidak ada (MR-A)'); continue
         if c.get('points') != b: r.err(f'rubrik {K} {c.get("points")} ≠ MR-A {b}')
-        if K != 'K4':
-            s = sum(x.get('points') or 0 for x in c.get('checks') or [])
-            if c.get('checks') and s != b: r.err(f'rubrik {K}: Σ pemeriksaan {s} ≠ {b} (MR-8)')
-    k4 = (crit.get('K4') or {}).get('items') or []
-    if k4 and sum(q.get('points') or 0 for q in k4) != 10: r.err('rubrik K4: Σ ≠ 10 (A.2a)')
-    if all(K in crit and isinstance(crit[K], dict) and (crit[K].get('checks') if K != 'K4' else crit[K].get('items')) for K in MR_A):
-        try:
-            for e in project_key_errors(rb): r.err(f'rubrik: {e}')
-        except Exception as ex:
-            r.err(f'rubrik: struktur tidak dapat diperiksa ({type(ex).__name__})')
+        _rubric_checks(r, K, c, b, need_items=(K == 'K4'))
+    want_kind = REG['modules'][m]['lab_kinds'][0]
     kind = rb.get('project_kind')
-    if kind in KIND_OF:
-        coded = [c for K in ('K1', 'K2', 'K3') for c in (crit.get(K) or {}).get('checks') or [] if c.get('kind')]
-        if not coded: r.miss(f'rubrik {kind}: belum ada pemeriksaan berjenis {KIND_OF[kind]}')
-        else: check_scored_unit(r, rb, m, coded, kind, f'proyek W{m}')
-    elif kind is not None:
-        r.err(f'project_kind {kind!r} tidak dikenal')
-    else:
-        r.miss('rubrik: project_kind belum ditetapkan (python/sql/html/git)')
+    if kind is None:
+        r.miss(f'rubrik: project_kind belum ditetapkan (W{m} = {want_kind})'); return
+    if kind != want_kind:
+        r.err(f'project_kind {kind!r} tidak sesuai modul W{m} ({want_kind}; brief D-33 A.3)'); return
+    coded = [c for K in ('K1', 'K2', 'K3') for c in ((crit.get(K) or {}).get('checks') or []) if c.get('kind')]
+    if not [c for c in ((crit.get('K1') or {}).get('checks') or []) if c.get('kind')]:
+        r.err(f'rubrik K1: tanpa pemeriksaan berjenis {KIND_OF[kind]} (kebenaran nilai harus diuji objektif)')
+    if coded: check_scored_unit(r, rb, m, coded, kind, f'proyek W{m}')
 
 # ---------------- pelajaran, review, glosarium, jembatan ----------------
 FM = re.compile(r'\A---\n(.*?)\n---\n', re.S)
@@ -442,57 +500,133 @@ def coverage_data(matrix_key, docroot=ROOT):
 def _covers(c):
     return {'*'} if c == '*' else set(c or '')
 
+SEM = ('kuat', 'lemah')
+NEED = {'concept': {'A', 'B'}, 'theory': {'A', 'B'}, 'lab': {'A', 'B'}, 'project': {'*'}}
+
 def coverage_verdict(row):
-    """QC-13 a/b (sama dengan build_matrix.verdict untuk W1–W8): PASS hanya dengan bukti jalur dari lokasi semantik kuat."""
-    def proof(alts):
+    """QC-13 a/b, FAIL CLOSED (INT02-F03): hanya bukti dengan `semantic`/`concept_semantic` = 'kuat' yang EKSPLISIT
+    dihitung kuat. Bukti tanpa anotasi semantik tidak dihitung sama sekali (bukan dianggap kuat).
+    'kuat'/'lemah' adalah ANOTASI PENULIS, bukan review semantik independen."""
+    ev = []
+    if row.get('concept_variants'):
+        ev.append(('concept', _covers(row['concept_variants']), row.get('concept_semantic')))
+    for a in row.get('alternatives') or []:
+        if isinstance(a, dict) and a.get('component') in NEED:
+            ev.append((a['component'], _covers(a.get('variants')), a.get('semantic')))
+    def proof(items):
         comp = {}
-        if row.get('concept_variants'): comp.setdefault('concept', []).append(_covers(row['concept_variants']))
-        for a in alts: comp.setdefault(a['component'], []).append(_covers(a['variants']))
-        need = {'concept': {'A', 'B'}, 'theory': {'A', 'B'}, 'lab': {'A', 'B'}, 'project': {'*'}}
-        if any(s >= need[c] for c, ls in comp.items() for s in ls): return '(a)'
-        if any(set().union(*ls) >= need[c] for c, ls in comp.items()): return '(b)'
+        for c, s, _ in items: comp.setdefault(c, []).append(s)
+        if any(s >= NEED[c] for c, ls in comp.items() for s in ls): return '(a)'
+        if any(set().union(*ls) >= NEED[c] for c, ls in comp.items()): return '(b)'
         return None
-    alts = row.get('alternatives') or []
-    p = proof([a for a in alts if a.get('semantic', 'kuat') == 'kuat'])
+    p = proof([x for x in ev if x[2] == 'kuat'])
     if p: return 'PASS', p
-    if proof(alts): return 'OPEN', 'hanya bukti semantik lemah'
-    return 'GAP', 'tidak ada bukti (a) atau (b)'
+    if proof([x for x in ev if x[2] in SEM]): return 'OPEN', 'hanya bukti semantik lemah (anotasi penulis)'
+    return 'GAP', 'tidak ada bukti (a) atau (b) beranotasi semantik eksplisit'
+
+def _range(loc, pat):
+    """Kembalikan (prefiks, daftar nomor) atau pesan kesalahan untuk lokasi `X.cNN` / `X.cNN–cMM`."""
+    mm = re.fullmatch(pat + r'\.c(\d\d)(?:–c(\d\d))?', loc)
+    if not mm: return None, 'bentuk lokasi tidak sah'
+    a, b = int(mm.group(2)), int(mm.group(3) or mm.group(2))
+    if b < a: return None, f'rentang terbalik c{a:02d}–c{b:02d}'
+    if mm.group(3) and b == a: return None, 'rentang satu titik ditulis sebagai rentang'
+    return mm.group(1), list(range(a, b + 1))
+
+def _scored(c):
+    """Pemeriksaan bernilai: poin bulat ≥ 1 dan memiliki kunci/aturan penilaian."""
+    p = c.get('points')
+    if not isinstance(p, int) or isinstance(p, bool) or p < 1: return False
+    keys = ('expected', 'accepted_answers', 'accepted_sequences', 'expected_stdout', 'expected_return', 'expected_rows', 'rules', 'rule', 'key')
+    return any(c.get(k) not in (None, [], '', {}) for k in keys) or ('expected_return' in c)
 
 def _resolve(root, m, a):
+    if not isinstance(a, dict): return 'lokasi bukan pemetaan'
     comp, loc, var = a.get('component'), str(a.get('location', '')), a.get('variants')
     if comp == 'theory':
+        n = REG['theory'][REG['modules'][m]['theory']]['slot_count']
+        if not re.fullmatch(r's\d\d', loc) or not 1 <= int(loc[1:]) <= n: return f'teori {loc}: slot tidak dikenal (s01–s{n:02d})'
         it = _load(root, f'mod-w{m}/theory/items/{loc}.yaml')
-        if not it or not isinstance(it.get('variants'), list): return f'teori {loc} tidak ada'
+        if not it or not isinstance(it.get('variants'), list) or len(it['variants']) != 2: return f'teori {loc} tidak ada/varian tidak lengkap'
         if var not in ('AB', 'A', 'B'): return f'teori {loc}: varian {var!r} tidak sah'
+        mp = it.get('max_points')
+        if not isinstance(mp, int) or isinstance(mp, bool) or mp < 1: return f'teori {loc}: tanpa poin'
+        el = a.get('elements')
         if it.get('format') == 'TF-2':
-            el = a.get('elements') or {}
+            el = el or {}
+            if set(el) != set(var): return f'teori {loc}: elemen TF-2 harus dianotasi tepat untuk varian {var}'
             for x in var:
                 v = it['variants']['AB'.index(x)]; ids = el.get(x) or []
-                if not ids or any(i not in [o.get('id') for o in v.get('options') or []] for i in ids): return f'teori {loc} v{x}: elemen TF-2 tidak dianotasi/tidak ada'
+                if not ids or any(i not in [o.get('id') for o in v.get('options') or []] for i in ids): return f'teori {loc} v{x}: elemen TF-2 tidak ada'
+        elif el:
+            return f'teori {loc}: {it.get("format")} hanya kunci/jawaban yang dihitung; anotasi elemen ditolak'
         return None
     if comp == 'lab':
-        mm = re.fullmatch(r'(act-0[1-3])\.c(\d\d)(?:–c(\d\d))?', loc)
-        if not mm or var not in ('AB', 'A', 'B'): return f'lab {loc}: lokasi/varian tidak sah'
-        d = _load(root, f'mod-w{m}/lab/{mm.group(1)}/checks.yaml')
+        act, ns = _range(loc, r'(act-0[1-3])')
+        if act is None: return f'lab {loc}: {ns}'
+        if var not in ('AB', 'A', 'B'): return f'lab {loc}: varian {var!r} tidak sah'
+        d = _load(root, f'mod-w{m}/lab/{act}/checks.yaml')
         if not d: return f'lab {loc}: berkas tidak ada'
         for x in var:
             v = [v for v in d.get('variants') or [] if str(v.get('variant_id', '')).endswith('.v' + x)]
             have = {str(c.get('check_id', '')).split('.')[-1]: c for c in (v[0].get('checks') if v else []) or []}
-            for n in range(int(mm.group(2)), int(mm.group(3) or mm.group(2)) + 1):
+            for n in ns:
                 c = have.get(f'c{n:02d}')
-                if not c or not c.get('points'): return f'lab {loc} v{x} c{n:02d}: pemeriksaan tidak ada/tanpa poin'
+                if not c or not _scored(c): return f'lab {loc} v{x} c{n:02d}: pemeriksaan tidak ada/tanpa poin/tanpa kunci'
         return None
     if comp == 'project':
-        rb = _load(root, f'mod-w{m}/project/rubric.yaml') or {}
         if var != '*': return f'proyek {loc}: varian harus "*" (MPV-A)'
-        ids = set()
+        rb = _load(root, f'mod-w{m}/project/rubric.yaml') or {}
+        pts = {}
         for K, c in (rb.get('criteria') or {}).items():
-            for x in (c or {}).get('checks') or []: ids.add(str(x.get('id') or x.get('check_id') or '').split('project.')[-1])
-            for x in (c or {}).get('items') or []: ids.add(str(x.get('id', '')).split('project.')[-1])
+            for x in ((c or {}).get('checks') or []) + ((c or {}).get('items') or []):
+                pts[str(x.get('id') or x.get('check_id') or '').split('project.')[-1]] = x
         for unit in ('python', 'sql', 'git'):
-            for x in ((rb.get(unit) or {}).get('checks') or []): ids.add(str(x.get('check_id', '')).split('project.')[-1])
-        return None if loc in ids else f'proyek {loc}: kriteria tidak ada'
+            for x in ((rb.get(unit) or {}).get('checks') or []): pts[str(x.get('check_id', '')).split('project.')[-1]] = x
+        if re.fullmatch(r'[A-Z][\w-]*\.q\d+', loc):
+            ids = [loc]
+        else:
+            pre, ns = _range(loc, r'([A-Z][\w-]*|py|sql|git)')
+            if pre is None: return f'proyek {loc}: {ns}'
+            ids = [f'{pre}.c{n:02d}' for n in ns]
+        for i in ids:
+            x = pts.get(i)
+            if x is None: return f'proyek {i}: kriteria tidak ada'
+            p = x.get('points')
+            if not isinstance(p, int) or isinstance(p, bool) or p < 1: return f'proyek {i}: tanpa poin'
+        return None
     return f'komponen {comp!r} tidak dikenal'
+
+def _concept_elements_errors(it, row):
+    """Bukti concept_variants (INT02-F03): CE-S2/S3/S4 wajib elemen bernilai per varian; CE-S1/CE-S5 otomatis
+    (kunci / baris salah + koreksi), anotasi elemen ditolak (sama dengan aturan W1–W8 build_matrix.concept_elements)."""
+    cv = row.get('concept_variants') or ''; fmt = it.get('format'); el = row.get('concept_elements')
+    if not cv:
+        return ['concept_elements tanpa concept_variants'] if el else []
+    err = []
+    if row.get('concept_semantic') not in SEM: err.append('concept_semantic wajib eksplisit kuat/lemah bila concept_variants diisi (fail closed)')
+    vs = it.get('variants') or []
+    if len(vs) != 2: return err + ['butir concept tidak memiliki dua varian']
+    if fmt in ('CE-S1', 'CE-S5'):
+        if el: err.append(f'{fmt}: anotasi elemen ditolak (kunci/baris salah ditentukan otomatis)')
+        for x in cv:
+            v = vs['AB'.index(x)]
+            if fmt == 'CE-S1' and not v.get('key'): err.append(f'v{x}: CE-S1 tanpa kunci')
+            if fmt == 'CE-S5' and not (v.get('error_line') and v.get('correction_key')): err.append(f'v{x}: CE-S5 tanpa baris salah/koreksi')
+        return err
+    el = el or {}
+    if set(el) != set(cv): err.append(f'concept_elements harus tepat untuk varian {cv} (ada {sorted(el)})')
+    for x in cv:
+        v = vs['AB'.index(x)]
+        pool = {'CE-S2': [o.get('id') for o in v.get('options') or []], 'CE-S3': [i.get('id') for i in v.get('items') or []],
+                'CE-S4': [l.get('id') for l in v.get('left') or [] if l.get('id') in (v.get('key_mapping') or {})]}.get(fmt, [])
+        ids = el.get(x) or []
+        if not ids or any(i not in pool for i in ids): err.append(f'v{x}: elemen {ids} tidak ada/tidak dinilai di {fmt}')
+    return err
+
+def _self_certified(obj):
+    v = obj.get('independent_review') if isinstance(obj, dict) else None
+    return v is not None and v != 'NOT_RUN'
 
 def check_coverage(r, root, m, data):
     """Kembalikan ringkasan {PASS, OPEN, GAP, eq_PASS, eq_OPEN} atau None bila data belum ada."""
@@ -500,24 +634,41 @@ def check_coverage(r, root, m, data):
     if not md or not md.get('concepts'):
         r.miss('data cakupan QC-13 belum ada di matriks (K-5)'); return None
     out = {'PASS': 0, 'OPEN': 0, 'GAP': 0, 'eq_PASS': 0, 'eq_OPEN': 0}
-    rows = md.get('concepts') or []
-    for i in range(1, 7):
-        sid = f's{i:02d}'; it = _load(root, f'mod-w{m}/concept/items/{sid}.yaml') or {}
+    rows = [x for x in md.get('concepts') or [] if isinstance(x, dict)]
+    slots = [f's{i:02d}' for i in range(1, 7)]
+    items = {sid: (_load(root, f'mod-w{m}/concept/items/{sid}.yaml') or {}) for sid in slots}
+    for sid in slots:
         got = [x.get('concept') for x in rows if x.get('slot') == sid]
-        if got != (it.get('required_concepts') or []): r.err(f'cakupan {sid}: konsep data {got} ≠ required_concepts berkas (D-39 no. 10)')
+        if got != (items[sid].get('required_concepts') or []): r.err(f'cakupan {sid}: konsep data {got} ≠ required_concepts berkas (D-39 no. 10)')
+    seen = set()
     for row in rows:
-        if row.get('class') not in ('inti', 'pendukung'): r.err(f'cakupan {row.get("concept")}: kelas harus inti/pendukung')
-        if row.get('concept_variants') not in ('AB', 'A', 'B', ''): r.err(f'cakupan {row.get("concept")}: concept_variants tidak sah')
+        tag = f'{row.get("slot")} "{row.get("concept")}"'
+        if row.get('slot') not in slots: r.err(f'cakupan {tag}: slot tidak dikenal (s01–s06)'); continue
+        if (row.get('slot'), row.get('concept')) in seen: r.err(f'cakupan {tag}: baris ganda')
+        seen.add((row.get('slot'), row.get('concept')))
+        if row.get('class') not in ('inti', 'pendukung'): r.err(f'cakupan {tag}: kelas harus inti/pendukung')
+        if row.get('concept_variants') not in ('AB', 'A', 'B', ''): r.err(f'cakupan {tag}: concept_variants tidak sah'); continue
+        for e in _concept_elements_errors(items[row['slot']], row): r.err(f'cakupan {tag}: {e}')
+        if _self_certified(row): r.err(f'cakupan {tag}: independent_review tidak boleh diisi penulis (anotasi penulis ≠ review semantik independen)')
         for a in row.get('alternatives') or []:
             e = _resolve(root, m, a)
-            if e: r.err(f'cakupan {row.get("concept")}: {e}')
-            if a.get('semantic', 'kuat') not in ('kuat', 'lemah'): r.err(f'cakupan {row.get("concept")}: semantic harus kuat/lemah')
+            if e: r.err(f'cakupan {tag}: {e}')
+            if not isinstance(a, dict) or a.get('semantic') not in SEM:
+                r.err(f'cakupan {tag}: semantic wajib eksplisit kuat/lemah pada {a!r} (fail closed; tidak dianggap kuat)')
         v, _ = coverage_verdict(row); out[v] += 1
-        if v == 'GAP': r.err(f'cakupan GAP: {row.get("slot")} "{row.get("concept")}" (QC-13)')
-        if v == 'OPEN': r.miss(f'cakupan OPEN (semantik lemah): {row.get("slot")} "{row.get("concept")}"')
-    eq = {e.get('slot'): e for e in md.get('equivalence') or []}
-    for i in range(1, 7):
-        sid = f's{i:02d}'; e = eq.get(sid)
+        if v == 'GAP': r.err(f'cakupan GAP: {tag} (QC-13)')
+        if v == 'OPEN': r.miss(f'cakupan OPEN (semantik lemah): {tag}')
+    eqs = [e for e in md.get('equivalence') or [] if isinstance(e, dict)]
+    cnt = {}
+    for e in eqs:
+        cnt[e.get('slot')] = cnt.get(e.get('slot'), 0) + 1
+        if e.get('slot') not in slots: r.err(f'register kesetaraan: slot tidak dikenal {e.get("slot")!r}')
+        if _self_certified(e): r.err(f'register kesetaraan {e.get("slot")}: independent_review tidak boleh diisi penulis')
+    for s, k in cnt.items():
+        if k > 1: r.err(f'register kesetaraan {s}: entri ganda ({k})')
+    eq = {e.get('slot'): e for e in eqs}
+    for sid in slots:
+        e = eq.get(sid)
         if not e: r.miss(f'register kesetaraan {sid} belum ada (QC-04/VA-1)'); continue
         for k in ('competency_core', 'vA', 'vB', 'comparison'):
             if not str(e.get(k, '')).strip(): r.err(f'register kesetaraan {sid}: {k} kosong')
@@ -549,7 +700,7 @@ def production_dependency_errors(m, anchors):
 # ---------------- utama ----------------
 def check_module(m, root=CUR, docroot=ROOT, anchors=None, decision_log=None, git=None, data_cache=None):
     from check_acceptance import load_anchors, Git
-    r = Result(m); root = Path(root)
+    r = Result(m); root = Path(root); r.root = root
     if not (root / f'mod-w{m}').is_dir():
         r.counts['exists'] = False; return r
     r.counts['exists'] = True
