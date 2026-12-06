@@ -592,10 +592,12 @@ W14:
     concept_elements:
       A:
       - d
+      - e
       B:
       - a
+      - d
     alternatives: []
-    note: Kedua opsi menguji pilihan daftar berdasarkan skenario yang berurutan.
+    note: A:d dan B:a memberi kredit untuk ol pada langkah yang berurutan dan ul pada pilihan yang bebas urutan. A:e dan B:d mengurangi kredit jika pelajar memakai ol untuk dua daftar hanya karena setiap daftar memiliki beberapa item.
   - slot: s02
     concept: Atribut href terisi pada tautan navigasi
     class: pendukung
@@ -711,7 +713,7 @@ W14:
       B:
       - a
     alternatives: []
-    note: Bukti mengaitkan deklarasi wadah dengan item langsung.
+    note: A:c dan B:a memberi kredit untuk display flex pada wadah serta membedakan artikel atau panel yang menjadi item langsung dari judul yang berada di dalamnya. Teori s16 juga menguji penghitungan anak langsung pada pohon yang lebih dalam.
   - slot: s05
     concept: Flex-wrap mengizinkan pindah jalur ketika ruang kurang
     class: inti
@@ -775,7 +777,7 @@ W14:
     competency_core: Navigasi, fragmen, dan daftar
     vA: Audit navigasi orientasi
     vB: Audit navigasi pameran
-    comparison: Keduanya melacak keturunan nav, memasangkan fragmen/ID, dan memilih daftar langkah.
+    comparison: Keduanya menghitung tiga tautan dalam nav, memasangkan fragmen dengan ID, serta memilih ol untuk dua langkah yang urutannya bermakna dan ul untuk tiga pilihan tanpa urutan. Masing-masing memuat tiga opsi benar dari lima dan mengecoh berdasarkan jumlah item.
     status: PASS
     independent_review: NOT_RUN
   - slot: s03
@@ -796,7 +798,7 @@ W14:
     competency_core: Wadah, item, pembungkusan, dan jarak
     vA: Tentukan flex untuk artikel deret
     vB: Tentukan flex untuk panel pita
-    comparison: Tiga pilihan benar dari lima, dengan tuntutan yang sama pada konteks berbeda.
+    comparison: Kedua varian membedakan item langsung dari judul yang bersarang, menilai izin pembungkusan dan jarak antaritem, serta memakai tiga pilihan benar dari lima.
     status: PASS
     independent_review: NOT_RUN
   - slot: s06

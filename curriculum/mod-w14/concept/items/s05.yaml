@@ -6,7 +6,7 @@ required_concepts:
 - Gap memberi jarak antaritem flex
 format: CE-S2
 max_points: 3
-content_version: '1.0'
+content_version: '2.0'
 validation:
 - 'CE-V1: kosong → 0.'
 - 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
@@ -17,16 +17,16 @@ feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
 variants:
 - item_id: item-w14-c-s05-a
   variant_id: mod-w14.concept.s05.vA
-  item_version: '1.0'
-  stem: Dua artikel adalah anak langsung div class="deret". Tata kartu berjarak dan boleh pindah baris. Pilih
-    yang benar.
+  item_version: '2.0'
+  stem: Dua artikel adalah anak langsung div class="deret". Setiap artikel memiliki satu judul di dalamnya.
+    Tata kartu berjarak dan boleh pindah baris. Pilih semua pernyataan yang benar.
   options:
   - id: a
     text: 'Flex-wrap: wrap pada .deret mengizinkan baris baru bila perlu.'
   - id: b
     text: Aktifkan flex hanya pada setiap artikel untuk menata artikel bersaudara.
   - id: c
-    text: 'Display: flex pada .deret membuat kedua artikel menjadi item langsung.'
+    text: 'Display: flex pada .deret menjadikan kedua artikel sebagai item flex. Judul di dalamnya tidak menjadi item flex .deret.'
   - id: d
     text: Gap pada .deret memberi jarak antarartikel.
   - id: e
@@ -39,16 +39,17 @@ variants:
     b: Wadah artikel yang perlu flex.
     e: Jumlah baris bergantung pada ukuran.
   option_order: urutan tetap
-  feedback: Tentukan wadah dahulu, kemudian pembungkusan dan jarak antaritem.
+  feedback: Flex pada wadah menata artikel sebagai anak langsung. Judul tetap isi artikel. Atur pembungkusan
+    dan jarak antaritem pada wadah.
   credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
 - item_id: item-w14-c-s05-b
   variant_id: mod-w14.concept.s05.vB
-  item_version: '1.0'
-  stem: Tiga panel adalah anak langsung section class="pita". Panel harus berjarak dan boleh pindah baris. Pilih
-    yang benar.
+  item_version: '2.0'
+  stem: Tiga panel adalah anak langsung section class="pita". Setiap panel memiliki satu judul di dalamnya.
+    Panel harus berjarak dan boleh pindah baris. Pilih semua pernyataan yang benar.
   options:
   - id: a
-    text: 'Display: flex pada .pita membuat tiga panel menjadi item langsung.'
+    text: 'Display: flex pada .pita menjadikan ketiga panel sebagai item flex. Judul di dalamnya tidak menjadi item flex .pita.'
   - id: b
     text: 'Flex-wrap: wrap pada .pita membolehkan pembungkusan saat ruang menyempit.'
   - id: c
@@ -65,5 +66,6 @@ variants:
     e: Judul tidak membungkus panel.
     c: Padding mengatur ruang di dalam panel.
   option_order: urutan tetap
-  feedback: Anak langsung, pembungkusan, dan jarak memiliki bukti terpisah.
+  feedback: Flex pada wadah menata panel sebagai anak langsung. Judul tetap isi panel. Atur pembungkusan
+    dan jarak antaritem pada wadah.
   credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).

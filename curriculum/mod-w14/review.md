@@ -5,7 +5,7 @@
 | Tugas | CB-4.2 · reservasi #62 · Codex Contributor B |
 | Basis | main `6313d085ca59d2fed051fd6f60dfb164840502d3`; W13 diterima melalui #58 |
 | Keputusan | D-31 HT-1–HT-5; D-33 halaman profil statis; D-39 QC-13 |
-| Status | PRODUCED, review mandiri penulis. Review independen dan penerimaan owner menunggu. |
+| Status | PRODUCED, review mandiri penulis. Temuan W14-F01 pada revisi sebelumnya ditindaklanjuti. Review atas revisi ini dan penerimaan owner menunggu. |
 | Runtime | Model parser desktop HV-A. WebView Android offline, isolasi, dan render perangkat NOT VERIFIED. |
 | Uji pelajar | NOT RUN. Durasi adalah estimasi dengan alokasi HA-A. |
 
@@ -57,6 +57,40 @@ Audit ini memeriksa contoh yang disusun, sedangkan skor HV-A mengikuti
 kelompok aturan eksplisit. Atribut terisi tidak membuktikan bahwa
 nilainya tepat atau teksnya bermakna. Parser desktop tidak membuktikan
 computed layout, aksesibilitas perangkat, atau isolasi offline Android.
+
+## Tindak lanjut W14-F01 dan audit ulang seluruh konsep
+
+Sebelumnya, opsi yang dirujuk pada s02 menilai `ol` saja. Revisi menilai
+`ol` untuk langkah yang urutannya bermakna dan `ul` untuk pilihan yang
+bebas urutan. A:`d` dan B:`a` benar hanya jika kedua jenis daftar dipilih
+sesuai konteks. A:`e` dan B:`d` memberi penalti bila pelajar memilih `ol`
+berdasarkan jumlah item. Kedua varian tetap menilai nesting navigasi dan
+pasangan fragmen/ID. Tiga dari lima opsi benar, dengan kunci A `a,c,d`
+dan B `a,b,e` serta aturan kredit CE-S2 tetap.
+
+Audit menemukan peluang penguatan serupa pada s05. A:`c` dan B:`a`
+sekarang membedakan artikel atau panel yang merupakan anak langsung
+wadah flex dari judul yang bersarang di dalamnya. Bukti pembungkusan dan
+jarak antaritem tetap dinilai dengan opsi terpisah. Teori s16 tetap
+menguji jumlah anak langsung pada struktur yang lebih dalam. Versi kedua
+berkas dan kedua variannya naik ke `2.0` sesuai TPL-17 karena makna yang
+dinilai diperluas. ID, kompetensi, kunci, dan maksimum tetap.
+
+| Kelompok | Konsep diperiksa | Bukti semantik yang dapat diberi skor |
+|---|---:|---|
+| s01 | 4 | Kedua varian memilih doctype sebelum akar, `lang` pada akar, dan peran title/h1. Lab 1 C03 menguji tepat satu h1 di body. |
+| s02 | 4 | Kedua varian menghitung tautan di nav, mencocokkan fragmen/ID, dan menentukan ol/ul menurut fungsi. Lab 1 C04 menguji href terisi. |
+| s03 | 3 | Kedua varian memilih alt sesuai informasi, membedakan th/td, dan mencocokkan for dengan ID kontrol. |
+| s04 | 5 | Kedua varian memasangkan kelas, padding, border, dan margin. Teori s10 menghitung lebar luar border dari lebar isi, padding, dan border. |
+| s05 | 3 | Kedua varian menentukan wadah flex dan item langsung, memilih wrap saat ruang kurang, dan menentukan jarak antaritem melalui gap. |
+| s06 | 3 | Kedua varian CE-S5 mengoreksi klaim nesting dari jumlah global. Proyek K4.q5 memilih bukti deklarasi, dan teori s19 menempatkan uji ulang setelah koreksi. |
+
+Pemeriksaan penulis mencakup 22 konsep dan tidak menemukan celah serupa
+selain penguatan s02 dan s05. Pengujian skor mencakup seluruh 128 pilihan
+valid pada kedua pasangan revisi. Setiap varian memiliki distribusi yang
+sama: 16 pilihan berskor nol, 10 berskor satu, 5 berskor dua, dan 1
+berskor tiga. Hasil jalur tetap 22 PASS, 0 OPEN, dan 0 GAP. Blok cakupan
+W13 dipertahankan identik.
 
 ## Bukti QA per jenis isi
 

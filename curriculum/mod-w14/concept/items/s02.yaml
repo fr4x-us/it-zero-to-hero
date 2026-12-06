@@ -7,7 +7,7 @@ required_concepts:
 - Atribut href terisi pada tautan navigasi
 format: CE-S2
 max_points: 3
-content_version: '1.0'
+content_version: '2.0'
 validation:
 - 'CE-V1: kosong → 0.'
 - 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
@@ -18,44 +18,47 @@ feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
 variants:
 - item_id: item-w14-c-s02-a
   variant_id: mod-w14.concept.s02.vA
-  item_version: '1.0'
-  stem: Halaman Orientasi memiliki tiga a di nav dan satu a di footer. Tujuan jam ber-ID jam. Prosedur registrasi
-    punya tiga langkah berurutan. Pilih yang benar.
+  item_version: '2.0'
+  stem: Halaman Orientasi memiliki tiga tautan di nav dan satu tautan di footer yang berada di luar nav. Bagian jam
+    ber-ID jam. Peserta harus mengambil formulir sebelum mengisinya. Tiga pilihan loket boleh dibaca dalam urutan
+    apa pun. Pilih semua pernyataan yang benar.
   options:
   - id: a
-    text: Tiga tautan di nav adalah bagian kelompok navigasi.
+    text: Nav memuat tiga dari empat tautan pada halaman.
   - id: b
     text: href="#waktu" menuju ID jam.
   - id: c
     text: href="#jam" menuju ID jam.
   - id: d
-    text: Prosedur dapat disusun sebagai ol berisi li.
+    text: Gunakan ol untuk langkah registrasi dan ul untuk pilihan loket.
   - id: e
-    text: Jumlah tautan di nav adalah empat.
+    text: Gunakan ol untuk kedua daftar karena keduanya memiliki lebih dari satu item.
   key:
   - a
   - c
   - d
   distractor_rationale:
-    e: Tautan footer di luar nav.
+    e: Jumlah item tidak menentukan jenis daftar. Pilihan loket tidak memiliki urutan yang bermakna, sehingga cocok memakai ul.
     b: Fragmen jam dan waktu tidak sama.
   option_order: urutan tetap
-  feedback: Hitung lokasi tautan, cocokkan fragmen, lalu pilih jenis daftar.
+  feedback: Hitung hanya tautan di nav dan cocokkan fragmen dengan ID tujuan. Gunakan ol jika langkah harus diikuti
+    menurut urutan dan ul jika pilihan dapat dibaca dalam urutan apa pun.
   credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
 - item_id: item-w14-c-s02-b
   variant_id: mod-w14.concept.s02.vB
-  item_version: '1.0'
-  stem: Halaman Pameran memiliki tiga a di nav dan satu a di main setelah nav. Tujuan ruang ber-ID ruang. Tur
-    berurutan melalui tiga titik. Pilih yang benar.
+  item_version: '2.0'
+  stem: Halaman Pameran memiliki tiga tautan di nav dan satu tautan di main yang berada di luar nav. Bagian ruang
+    ber-ID ruang. Pengunjung harus melewati loket sebelum memasuki ruang pameran. Tiga pilihan suvenir boleh
+    dibaca dalam urutan apa pun. Pilih semua pernyataan yang benar.
   options:
   - id: a
-    text: Rute dapat disusun sebagai ol dengan li untuk tiap titik.
+    text: Gunakan ol untuk langkah tur dan ul untuk pilihan suvenir.
   - id: b
-    text: Nav memiliki tiga tautan.
+    text: Nav memuat tiga dari empat tautan pada halaman.
   - id: c
     text: href="#lokasi" sudah cukup untuk ID ruang.
   - id: d
-    text: Tautan di main menjadikan nav punya empat tautan.
+    text: Gunakan ol untuk kedua daftar karena keduanya memiliki lebih dari satu item.
   - id: e
     text: href="#ruang" menuju ID ruang.
   key:
@@ -63,8 +66,9 @@ variants:
   - b
   - e
   distractor_rationale:
-    d: Tautan itu berada di luar nav.
+    d: Jumlah item tidak menentukan jenis daftar. Pilihan suvenir tidak memiliki urutan yang bermakna, sehingga cocok memakai ul.
     c: Fragmen lokasi berbeda dari ID ruang.
   option_order: urutan tetap
-  feedback: Nesting, pasangan fragmen/ID, serta makna daftar diuji terpisah.
+  feedback: Hitung hanya tautan di nav dan cocokkan fragmen dengan ID tujuan. Gunakan ol jika langkah harus diikuti
+    menurut urutan dan ul jika pilihan dapat dibaca dalam urutan apa pun.
   credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
