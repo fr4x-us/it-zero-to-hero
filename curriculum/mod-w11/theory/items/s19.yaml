@@ -11,17 +11,17 @@ variants:
 - item_id: item-w11-t-s19-a
   variant_id: mod-w11.theory.s19.vA
   item_version: '1.0'
-  stem: Untuk masukan mana (karakter ASCII) program berikut mencetak `bukan bilangan bulat`?
+  stem: Untuk masukan mana (karakter ASCII) program berikut mencetak `isi dengan angka`?
   code: |
     teks = input().strip()
     if teks.isdigit():
-        nilai = int(teks)
-        if nilai <= 100:
-            print("nilai", nilai)
+        umur = int(teks)
+        if umur <= 120:
+            print("umur dicatat", umur)
         else:
-            print("di luar rentang")
+            print("umur tidak wajar")
     else:
-        print("bukan bilangan bulat")
+        print("isi dengan angka")
   options:
   - id: a
     text: '`"-5"`'
@@ -34,16 +34,16 @@ variants:
   key: a
   scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
   distractor_rationale:
-    b: Semua karakternya digit, jadi lolos `isdigit()`; program mencetak `di luar rentang`
-    c: '`strip()` membuang spasi tepi; `"7"` valid dan dicetak `nilai 7`'
-    d: '`"0"` adalah digit; program mencetak `nilai 0`'
+    b: Semua karakternya digit, jadi lolos `isdigit()`; program mencetak `umur tidak wajar`
+    c: '`strip()` membuang spasi tepi; `"7"` valid dan dicetak `umur dicatat 7`'
+    d: '`"0"` adalah digit; program mencetak `umur dicatat 0`'
   explanation: '`isdigit()` bernilai True hanya bila teks (setelah `strip()`) tidak kosong dan semua karakternya
     digit 0–9 (untuk ASCII). Tanda `-` bukan digit, jadi `"-5"` ditolak **sebelum** `int()` dijalankan. `"150"`
-    lolos `isdigit()` lalu ditolak pemeriksaan rentang.'
+    lolos `isdigit()` lalu ditolak pemeriksaan `umur <= 120`.'
 - item_id: item-w11-t-s19-b
   variant_id: mod-w11.theory.s19.vB
   item_version: '1.0'
-  stem: Untuk masukan mana (karakter ASCII) program berikut mencetak `bukan bilangan bulat`?
+  stem: Untuk masukan mana (karakter ASCII) program berikut mencetak `isi dengan angka`?
   code: |
     teks = input().strip()
     if teks.isdigit():
@@ -53,7 +53,7 @@ variants:
         else:
             print("jumlah nol")
     else:
-        print("bukan bilangan bulat")
+        print("isi dengan angka")
   options:
   - id: a
     text: '`"0"`'
