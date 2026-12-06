@@ -1,0 +1,50 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s11
+competency: comp-w09-var-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s11-a
+  variant_id: mod-w09.theory.s11.vA
+  item_version: '1.0'
+  stem: Di W8 kita menulis `n ← 5`. Bagaimana menuliskannya di Python?
+  options:
+  - id: a
+    text: '`n == 5`'
+  - id: b
+    text: '`5 = n`'
+  - id: c
+    text: '`n = 5`'
+  - id: d
+    text: '`n ← 5`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`==` adalah perbandingan (W11), bukan pemberian nilai'
+    b: Nama variabel harus di kiri
+    d: '`←` adalah notasi kertas W8, bukan sintaks Python'
+  explanation: Python memakai `=` untuk pemberian nilai; nama variabel di kiri, nilai di kanan.
+- item_id: item-w09-t-s11-b
+  variant_id: mod-w09.theory.s11.vB
+  item_version: '1.0'
+  stem: Apa arti `=` pada pernyataan `total = 0` di Python?
+  options:
+  - id: a
+    text: Memeriksa apakah `total` sama dengan 0
+  - id: b
+    text: Menyimpan nilai 0 ke variabel `total`
+  - id: c
+    text: Menghapus variabel `total`
+  - id: d
+    text: Mencetak nilai `total`
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Pemeriksaan kesamaan memakai `==` (W11)
+    c: Tidak ada yang dihapus
+    d: Mencetak memakai `print`
+  explanation: '`=` menyimpan nilai di kanan ke variabel di kiri (pemberian nilai), sama dengan `←` di W8.'

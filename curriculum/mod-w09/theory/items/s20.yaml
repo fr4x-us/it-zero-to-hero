@@ -1,0 +1,58 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s20
+competency: comp-w09-error-01
+format: TF-2
+difficulty: D3
+max_points: 4
+estimated_seconds: 135
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s20-a
+  variant_id: mod-w09.theory.s20.vA
+  item_version: '1.0'
+  stem: Setiap pilihan adalah program satu baris. Pilih **semua** yang menghasilkan **SyntaxError**.
+  options:
+  - id: a
+    text: '`print("halo")`'
+  - id: b
+    text: '`print("halo)`'
+  - id: c
+    text: '`print(5 +)`'
+  - id: d
+    text: '`x = 3`'
+  - id: e
+    text: '`print(x y)`'
+  key:
+  - b
+  - c
+  - e
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Sah
+    d: Sah
+  explanation: Tanda kutip/kurung tidak lengkap dan operator tanpa operand melanggar aturan penulisan.
+- item_id: item-w09-t-s20-b
+  variant_id: mod-w09.theory.s20.vB
+  item_version: '1.0'
+  stem: Setiap pilihan adalah program satu baris. Pilih **semua** yang menghasilkan **SyntaxError**.
+  options:
+  - id: a
+    text: '`print(10))`'
+  - id: b
+    text: '`y = 2 * 3`'
+  - id: c
+    text: '`print("ok")`'
+  - id: d
+    text: '`= 5`'
+  - id: e
+    text: '`print(7 * )`'
+  key:
+  - a
+  - d
+  - e
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Sah
+    c: Sah
+  explanation: Kurung berlebih, pemberian nilai tanpa nama, dan operator tanpa operand melanggar aturan penulisan.

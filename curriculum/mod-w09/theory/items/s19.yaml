@@ -1,0 +1,68 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s19
+competency: comp-w09-error-01
+format: TF-1
+difficulty: D3
+max_points: 4
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s19-a
+  variant_id: mod-w09.theory.s19.vA
+  item_version: '1.0'
+  stem: Program berikut dijalankan dengan input `5000` lalu `3`. Penelusuran balik melaporkan baris berapa dan jenis
+    error apa?
+  code: |
+    harga = int(input())
+    jumlah = int(input())
+    total = harga * jumlh
+    print(total)
+  input_lines:
+  - '5000'
+  - '3'
+  options:
+  - id: a
+    text: Baris 2, ValueError
+  - id: b
+    text: Baris 3, NameError
+  - id: c
+    text: Baris 4, NameError
+  - id: d
+    text: Baris 3, SyntaxError
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Input `3` adalah bilangan bulat yang sah
+    c: Error terjadi lebih dulu di baris 3
+    d: Penulisannya sah; nama `jumlh` baru diperiksa saat dijalankan
+  explanation: Baris 1–2 berhasil; baris 3 memakai `jumlh` (salah eja dari `jumlah`) → NameError di baris 3.
+- item_id: item-w09-t-s19-b
+  variant_id: mod-w09.theory.s19.vB
+  item_version: '1.0'
+  stem: Program berikut dijalankan dengan input `4` lalu `lima`. Penelusuran balik melaporkan baris berapa dan jenis
+    error apa?
+  code: |
+    a = int(input())
+    b = int(input())
+    c = a + b
+    print(c)
+  input_lines:
+  - '4'
+  - lima
+  options:
+  - id: a
+    text: Baris 1, ValueError
+  - id: b
+    text: Baris 3, NameError
+  - id: c
+    text: Baris 2, SyntaxError
+  - id: d
+    text: Baris 2, ValueError
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Input baris pertama `4` sah
+    b: Program berhenti lebih dulu di baris 2
+    c: Penulisan program sah; masalahnya nilai input
+  explanation: Baris 1 berhasil; baris 2 mencoba `int("lima")` → ValueError di baris 2.

@@ -1,0 +1,82 @@
+# W9 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.concept.s03
+competency: comp-w09-arith-01
+required_concepts:
+- '% menghasilkan sisa pembagian'
+- 'prioritas operator: ** lalu * / // %, lalu + -'
+format: CE-S5
+max_points: 4
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w09-c-s03-a
+  variant_id: mod-w09.concept.s03.vA
+  item_version: '1.0'
+  stem: Catatan siswa tentang operator Python berikut. **Satu** baris salah. Temukan barisnya dan pilih perbaikannya.
+  lines:
+  - id: '1'
+    text: '`7 / 2` menghasilkan `3.5`'
+  - id: '2'
+    text: '`7 // 2` menghasilkan `3`'
+  - id: '3'
+    text: '`7 % 2` menghasilkan `3`'
+  - id: '4'
+    text: '`2 ** 3` menghasilkan `8`'
+  - id: '5'
+    text: Perkalian dikerjakan sebelum penjumlahan
+  error_line: '3'
+  correction_options:
+  - id: a
+    text: '`7 % 2` menghasilkan `1`, yaitu sisa pembagian'
+  - id: b
+    text: '`7 % 2` menghasilkan `3.5`'
+  - id: c
+    text: '`7 % 2` menghasilkan `0`'
+  - id: d
+    text: '`%` berarti persen'
+  correction_key: a
+  distractor_rationale:
+    b: Itu `7 / 2`
+    c: Sisanya 1
+    d: '`%` adalah operator sisa di Python'
+  credit_rule: 'P = 4: baris salah dan perbaikan benar = 4; hanya baris salah benar = 2; selain itu 0 (CE-S5)'
+  feedback: '`%` menghasilkan sisa: 7 = 3 × 2 + 1.'
+- item_id: item-w09-c-s03-b
+  variant_id: mod-w09.concept.s03.vB
+  item_version: '1.0'
+  stem: Catatan siswa tentang operator Python berikut. **Satu** baris salah. Temukan barisnya dan pilih perbaikannya.
+  lines:
+  - id: '1'
+    text: '`10 // 3` menghasilkan `3`'
+  - id: '2'
+    text: '`10 % 3` menghasilkan `1`'
+  - id: '3'
+    text: '`2 + 3 * 2` menghasilkan `10`'
+  - id: '4'
+    text: '`(2 + 3) * 2` menghasilkan `10`'
+  - id: '5'
+    text: '`10 / 4` menghasilkan `2.5`'
+  error_line: '3'
+  correction_options:
+  - id: a
+    text: '`2 + 3 * 2` menghasilkan `12`'
+  - id: b
+    text: '`2 + 3 * 2` menghasilkan `7`'
+  - id: c
+    text: '`2 + 3 * 2` dikerjakan dari kiri ke kanan'
+  - id: d
+    text: '`2 + 3 * 2` menghasilkan `8` karena `*` dikerjakan sebelum `+`'
+  correction_key: d
+  distractor_rationale:
+    a: Tidak ada urutan yang menghasilkan 12
+    b: 3 × 2 = 6, lalu 2 + 6 = 8
+    c: Prioritas operator berlaku, bukan urutan kiri ke kanan
+  credit_rule: 'P = 4: baris salah dan perbaikan benar = 4; hanya baris salah benar = 2; selain itu 0 (CE-S5)'
+  feedback: '`*` dikerjakan sebelum `+`: 3 × 2 = 6, lalu 2 + 6 = 8.'

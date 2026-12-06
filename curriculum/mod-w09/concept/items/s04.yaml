@@ -1,0 +1,59 @@
+# W9 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.concept.s04
+competency: comp-w09-var-01
+required_concepts:
+- pemberian nilai menyimpan nilai ke variabel
+- ruas kanan dihitung lebih dulu dengan nilai lama
+- nilai lama diganti nilai baru
+format: CE-S1
+max_points: 3
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w09-c-s04-a
+  variant_id: mod-w09.concept.s04.vA
+  item_version: '1.0'
+  stem: Mengapa setelah `skor = 70` lalu `skor = 85`, pernyataan `print(skor)` mencetak `85`?
+  options:
+  - id: a
+    text: Python menjumlahkan kedua nilai
+  - id: b
+    text: Variabel menyimpan satu nilai; pemberian nilai yang baru mengganti nilai lama
+  - id: c
+    text: Pemberian nilai pertama diabaikan
+  - id: d
+    text: '`print` selalu mencetak nilai terbesar'
+  key: b
+  distractor_rationale:
+    a: Tidak ada penjumlahan
+    c: Keduanya dijalankan berurutan; yang kedua mengganti
+    d: print mencetak isi variabel saat itu
+  credit_rule: 3 bila pilihan = kunci; selain itu 0
+  feedback: Variabel seperti kotak bernama berisi satu nilai; isi diganti saat diberi nilai baru.
+- item_id: item-w09-c-s04-b
+  variant_id: mod-w09.concept.s04.vB
+  item_version: '1.0'
+  stem: Mengapa `x = x + 1` sah di Python walaupun tidak masuk akal sebagai persamaan matematika?
+  options:
+  - id: a
+    text: Python mengabaikan `x` di ruas kanan
+  - id: b
+    text: '`=` berarti "sama dengan" seperti di matematika'
+  - id: c
+    text: Ruas kanan dihitung lebih dulu memakai nilai `x` yang lama, lalu hasilnya disimpan ke `x`
+  - id: d
+    text: '`x` otomatis menjadi 1'
+  key: c
+  distractor_rationale:
+    a: Nilai x lama dipakai
+    b: '`=` adalah pemberian nilai'
+    d: x menjadi nilai lama + 1
+  credit_rule: 3 bila pilihan = kunci; selain itu 0
+  feedback: '`=` adalah pemberian nilai (seperti `←` W8), bukan persamaan.'

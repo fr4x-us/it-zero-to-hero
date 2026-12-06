@@ -1,0 +1,62 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s10
+competency: comp-w09-arith-01
+format: TF-4
+difficulty: D3
+max_points: 4
+estimated_seconds: 150
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s10-a
+  variant_id: mod-w09.theory.s10.vA
+  item_version: '1.0'
+  stem: Telusuri program berikut. Apa tiga baris outputnya (dipisah `/`)?
+  code: |
+    a = 7
+    b = 2
+    print(a / b)
+    print(a // b)
+    print(a % b)
+  options:
+  - id: a
+    text: '`3.5 / 3 / 1`'
+  - id: b
+    text: '`3 / 3 / 1`'
+  - id: c
+    text: '`3.5 / 3.5 / 1`'
+  - id: d
+    text: '`3.5 / 3 / 0.5`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: '`/` tidak membulatkan'
+    c: '`//` membuang bagian desimal'
+    d: '`%` adalah sisa bilangan bulat, 7 − 3 × 2 = 1'
+  explanation: '`/` selalu menghasilkan bilangan desimal (3.5); `//` hasil bagi bulat (3); `%` sisa (1).'
+- item_id: item-w09-t-s10-b
+  variant_id: mod-w09.theory.s10.vB
+  item_version: '1.0'
+  stem: Telusuri program berikut. Apa tiga baris outputnya (dipisah `/`)?
+  code: |
+    x = 9
+    y = 4
+    print(x / y)
+    print(x // y)
+    print(x % y)
+  options:
+  - id: a
+    text: '`2 / 2 / 1`'
+  - id: b
+    text: '`2.25 / 2.25 / 1`'
+  - id: c
+    text: '`2.25 / 2 / 1`'
+  - id: d
+    text: '`2.25 / 2 / 0.25`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`/` tidak membulatkan'
+    b: '`//` membuang bagian desimal'
+    d: '`%` adalah sisa bilangan bulat, 9 − 2 × 4 = 1'
+  explanation: '`/` menghasilkan 2.25; `//` hasil bagi bulat 2; `%` sisa 1.'

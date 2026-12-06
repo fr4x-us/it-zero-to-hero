@@ -1,0 +1,34 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s05
+competency: comp-w09-print-01
+format: TF-3
+difficulty: D1
+max_points: 2
+estimated_seconds: 60
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s05-a
+  variant_id: mod-w09.theory.s05.vA
+  item_version: '1.0'
+  stem: Tulis output program berikut persis seperti yang tampil.
+  code: |
+    print("Nilai", 7 + 2)
+  accepted_answers:
+  - Nilai 9
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil dan spasi di tengah dibedakan; tanda kutip tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: '`print` dengan beberapa argumen memisahkan argumen dengan satu spasi; ekspresi dihitung lebih dulu.'
+- item_id: item-w09-t-s05-b
+  variant_id: mod-w09.theory.s05.vB
+  item_version: '1.0'
+  stem: Tulis output program berikut persis seperti yang tampil.
+  code: |
+    print("Jumlah:", 10 - 4)
+  accepted_answers:
+  - 'Jumlah: 6'
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil dan spasi di tengah dibedakan; tanda kutip tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: '`print` memisahkan argumen dengan satu spasi; 10 - 4 dihitung menjadi 6.'

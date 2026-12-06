@@ -1,0 +1,45 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s16
+competency: comp-w09-input-01
+format: TF-3
+difficulty: D3
+max_points: 4
+estimated_seconds: 120
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s16-a
+  variant_id: mod-w09.theory.s16.vA
+  item_version: '1.0'
+  stem: Pelajar mengetik `2.5` lalu `4`. Tulis output program berikut persis seperti yang tampil.
+  code: |
+    a = float(input())
+    b = int(input())
+    print(a * b + 1)
+  input_lines:
+  - '2.5'
+  - '4'
+  accepted_answers:
+  - '11.0'
+  normalization: Buang spasi di awal dan akhir isian; tulis bilangan persis seperti keluaran Python (titik sebagai
+    pemisah desimal, tanpa pemisah ribuan); `11` atau `11,0` tidak sama dengan `11.0`
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: a = 2.5, b = 4; 2.5 × 4 + 1 = 11.0; hasil melibatkan bilangan desimal sehingga ditulis `11.0`.
+- item_id: item-w09-t-s16-b
+  variant_id: mod-w09.theory.s16.vB
+  item_version: '1.0'
+  stem: Pelajar mengetik `7` lalu `0.5`. Tulis output program berikut persis seperti yang tampil.
+  code: |
+    p = int(input())
+    q = float(input())
+    print(p / 2 + q)
+  input_lines:
+  - '7'
+  - '0.5'
+  accepted_answers:
+  - '4.0'
+  normalization: Buang spasi di awal dan akhir isian; tulis bilangan persis seperti keluaran Python (titik sebagai
+    pemisah desimal, tanpa pemisah ribuan); `4` atau `4,0` tidak sama dengan `4.0`
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: p = 7, q = 0.5; 7 / 2 = 3.5; 3.5 + 0.5 = 4.0; `/` menghasilkan bilangan desimal sehingga ditulis
+    `4.0`.

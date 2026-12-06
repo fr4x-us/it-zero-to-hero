@@ -1,0 +1,71 @@
+# W9 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.concept.s01
+competency: comp-w09-program-01
+required_concepts:
+- kode disimpan sebagai program sebelum dijalankan
+- interpreter menjalankan baris berurutan dari atas
+- program selesai setelah baris terakhir dijalankan
+format: CE-S3
+max_points: 3
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w09-c-s01-a
+  variant_id: mod-w09.concept.s01.vA
+  item_version: '1.0'
+  stem: Program dua baris `print("A")` lalu `print("B")` dijalankan di aplikasi. Urutkan apa yang terjadi.
+  items:
+  - id: A
+    text: Kode ditulis di editor dan disimpan sebagai program
+  - id: B
+    text: Interpreter menjalankan baris 1 sehingga `A` tampil
+  - id: C
+    text: Interpreter menjalankan baris 2 sehingga `B` tampil
+  - id: D
+    text: Program selesai karena tidak ada baris lagi
+  display_order:
+  - C
+  - A
+  - D
+  - B
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  credit_rule: Skor = jumlah pasangan berurutan (x_i, x_{i+1}) yang juga berurutan di SATU urutan diterima; maksimum
+    atas urutan diterima; pasangan dari urutan berbeda tidak digabung (CE-S3a–S3c)
+  feedback: Program disimpan, lalu interpreter menjalankan baris dari atas ke bawah sampai baris terakhir.
+- item_id: item-w09-c-s01-b
+  variant_id: mod-w09.concept.s01.vB
+  item_version: '1.0'
+  stem: Program dua baris `x = 2` lalu `print(x)` dijalankan di aplikasi. Urutkan apa yang terjadi.
+  items:
+  - id: A
+    text: Kode ditulis di editor dan disimpan sebagai program
+  - id: B
+    text: Interpreter menjalankan baris 1 sehingga nilai 2 disimpan di `x`
+  - id: C
+    text: Interpreter menjalankan baris 2 sehingga isi `x`, yaitu `2`, tampil
+  - id: D
+    text: Program selesai karena tidak ada baris lagi
+  display_order:
+  - B
+  - D
+  - A
+  - C
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  credit_rule: Skor = jumlah pasangan berurutan (x_i, x_{i+1}) yang juga berurutan di SATU urutan diterima; maksimum
+    atas urutan diterima; pasangan dari urutan berbeda tidak digabung (CE-S3a–S3c)
+  feedback: Baris 1 harus dijalankan sebelum baris 2 dapat memakai `x`.

@@ -1,0 +1,155 @@
+# W9 — blueprint ujian teori (OP-5, D-26)
+module_id: mod-w09
+component: mod-w09.theory
+content_version: '1.0'
+slot_count: 20
+difficulty_counts:
+  D1: 8
+  D2: 8
+  D3: 4
+format_counts:
+  TF-1: 10
+  TF-2: 3
+  TF-3: 4
+  TF-4: 2
+  TF-5: 1
+competency_counts:
+  comp-w09-program-01: 3
+  comp-w09-print-01: 3
+  comp-w09-arith-01: 4
+  comp-w09-var-01: 3
+  comp-w09-input-01: 4
+  comp-w09-error-01: 3
+max_points: 56
+duration:
+  S_seconds: 1650
+  S_buffer_seconds: 1815
+  standard_minutes: 33
+  accessibility_TA_B_minutes: 50
+  scheduled_feedback_review_minutes: 12
+  U_allocation_minutes: 45
+option_order_policy: Urutan opsi ditulis tetap oleh penyusun (tanpa pengacakan); posisi kunci diseimbangkan di seluruh
+  bank (generator menempatkan kunci pada huruf sasaran)
+code_policy: Kode di field `code` hanya memakai subset W9 (KA-01); input contoh di `input_lines`, satu nilai per
+  baris (KA-02.1)
+slots:
+- slot: s01
+  competency: comp-w09-program-01
+  format: TF-1
+  difficulty: D1
+  points: 2
+  estimated_seconds: 45
+- slot: s02
+  competency: comp-w09-program-01
+  format: TF-2
+  difficulty: D1
+  points: 2
+  estimated_seconds: 75
+- slot: s03
+  competency: comp-w09-program-01
+  format: TF-1
+  difficulty: D2
+  points: 3
+  estimated_seconds: 75
+- slot: s04
+  competency: comp-w09-print-01
+  format: TF-1
+  difficulty: D1
+  points: 2
+  estimated_seconds: 45
+- slot: s05
+  competency: comp-w09-print-01
+  format: TF-3
+  difficulty: D1
+  points: 2
+  estimated_seconds: 60
+- slot: s06
+  competency: comp-w09-print-01
+  format: TF-1
+  difficulty: D2
+  points: 3
+  estimated_seconds: 75
+- slot: s07
+  competency: comp-w09-arith-01
+  format: TF-3
+  difficulty: D1
+  points: 2
+  estimated_seconds: 60
+- slot: s08
+  competency: comp-w09-arith-01
+  format: TF-1
+  difficulty: D1
+  points: 2
+  estimated_seconds: 45
+- slot: s09
+  competency: comp-w09-arith-01
+  format: TF-3
+  difficulty: D2
+  points: 3
+  estimated_seconds: 90
+- slot: s10
+  competency: comp-w09-arith-01
+  format: TF-4
+  difficulty: D3
+  points: 4
+  estimated_seconds: 150
+- slot: s11
+  competency: comp-w09-var-01
+  format: TF-1
+  difficulty: D1
+  points: 2
+  estimated_seconds: 45
+- slot: s12
+  competency: comp-w09-var-01
+  format: TF-4
+  difficulty: D2
+  points: 3
+  estimated_seconds: 120
+- slot: s13
+  competency: comp-w09-var-01
+  format: TF-5
+  difficulty: D2
+  points: 3
+  estimated_seconds: 105
+- slot: s14
+  competency: comp-w09-input-01
+  format: TF-1
+  difficulty: D2
+  points: 3
+  estimated_seconds: 75
+- slot: s15
+  competency: comp-w09-input-01
+  format: TF-2
+  difficulty: D2
+  points: 3
+  estimated_seconds: 105
+- slot: s16
+  competency: comp-w09-input-01
+  format: TF-3
+  difficulty: D3
+  points: 4
+  estimated_seconds: 120
+- slot: s17
+  competency: comp-w09-input-01
+  format: TF-1
+  difficulty: D2
+  points: 3
+  estimated_seconds: 75
+- slot: s18
+  competency: comp-w09-error-01
+  format: TF-1
+  difficulty: D1
+  points: 2
+  estimated_seconds: 45
+- slot: s19
+  competency: comp-w09-error-01
+  format: TF-1
+  difficulty: D3
+  points: 4
+  estimated_seconds: 105
+- slot: s20
+  competency: comp-w09-error-01
+  format: TF-2
+  difficulty: D3
+  points: 4
+  estimated_seconds: 135
