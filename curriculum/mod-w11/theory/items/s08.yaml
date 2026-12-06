@@ -1,0 +1,55 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s08
+competency: comp-w11-logic-01
+format: TF-1
+difficulty: D3
+max_points: 4
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s08-a
+  variant_id: mod-w11.theory.s08.vA
+  item_version: '1.0'
+  stem: Variabel `t` berisi teks `"12a"`. Baris mana yang **tidak** menghentikan program dengan error?
+  options:
+  - id: a
+    text: '`print(int(t) > 5 and t.isdigit())`'
+  - id: b
+    text: '`print(t.isdigit() and int(t) > 5)`'
+  - id: c
+    text: '`print(t.isdigit() or int(t) > 5)`'
+  - id: d
+    text: '`print(int(t) > 5)`'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`int(t)` dihitung lebih dulu karena berada di kiri, dan `int("12a")` menghasilkan ValueError'
+    c: '`or` tetap menghitung operand kanan bila operand kiri `False`, sehingga `int("12a")` dijalankan → ValueError'
+    d: '`int("12a")` menghasilkan ValueError'
+  explanation: '`and` menghitung operand kiri lebih dulu. Bila operand kiri `False`, operand kanan **tidak dihitung**
+    (evaluasi hubung-singkat). `t.isdigit()` bernilai `False`, sehingga `int(t)` tidak pernah dijalankan dan keluarannya
+    `False`.'
+- item_id: item-w11-t-s08-b
+  variant_id: mod-w11.theory.s08.vB
+  item_version: '1.0'
+  stem: Variabel `b` berisi list `["W11"]` (hasil `split(";")` pada baris tanpa tanda `;`). Baris mana yang **tidak**
+    menghentikan program dengan error?
+  options:
+  - id: a
+    text: '`print(b[1] == "30" and len(b) == 2)`'
+  - id: b
+    text: '`print(b[1] == "30")`'
+  - id: c
+    text: '`print(len(b) == 2 or b[1] == "30")`'
+  - id: d
+    text: '`print(len(b) == 2 and b[1] == "30")`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`b[1]` dibaca lebih dulu karena berada di kiri; list hanya punya indeks 0 → IndexError'
+    b: List hanya punya indeks 0 → IndexError
+    c: '`or` tetap menghitung operand kanan bila operand kiri `False`, sehingga `b[1]` dibaca → IndexError'
+  explanation: '`and` menghitung operand kiri lebih dulu. Bila operand kiri `False`, operand kanan **tidak dihitung**
+    (evaluasi hubung-singkat). `len(b) == 2` bernilai `False`, sehingga `b[1]` tidak pernah dibaca dan keluarannya
+    `False`.'

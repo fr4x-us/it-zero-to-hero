@@ -1,0 +1,60 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s05
+competency: comp-w11-logic-01
+format: TF-2
+difficulty: D1
+max_points: 2
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s05-a
+  variant_id: mod-w11.theory.s05.vA
+  item_version: '1.0'
+  stem: Di W6, `1 AND 0 = 0`, `1 OR 0 = 1`, dan `NOT 1 = 0`. Pilih **semua** pernyataan Python yang benar.
+  options:
+  - id: a
+    text: '`True and False` bernilai `False`'
+  - id: b
+    text: '`not True` bernilai `True`'
+  - id: c
+    text: '`True or False` bernilai `True`'
+  - id: d
+    text: '`False or False` bernilai `True`'
+  - id: e
+    text: '`not False` bernilai `True`'
+  key:
+  - a
+  - c
+  - e
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: '`not` membalik nilai: `not True` bernilai `False`'
+    d: '`or` bernilai `True` hanya bila sedikitnya satu operand `True`'
+  explanation: '`and` bernilai `True` hanya bila kedua operand `True`; `or` bernilai `True` bila sedikitnya satu
+    operand `True`; `not` membalik nilai. Sama dengan tabel kebenaran W6 (1 = `True`, 0 = `False`).'
+- item_id: item-w11-t-s05-b
+  variant_id: mod-w11.theory.s05.vB
+  item_version: '1.0'
+  stem: Di W6, `0 AND 1 = 0`, `0 OR 1 = 1`, dan `NOT 0 = 1`. Pilih **semua** pernyataan Python yang benar.
+  options:
+  - id: a
+    text: '`False and True` bernilai `True`'
+  - id: b
+    text: '`True and True` bernilai `True`'
+  - id: c
+    text: '`not True` bernilai `False`'
+  - id: d
+    text: '`False or True` bernilai `True`'
+  - id: e
+    text: '`True or True` bernilai `False`'
+  key:
+  - b
+  - c
+  - d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`and` bernilai `True` hanya bila **kedua** operand `True`'
+    e: '`or` bernilai `True` bila sedikitnya satu operand `True`, termasuk bila keduanya `True`'
+  explanation: '`and` bernilai `True` hanya bila kedua operand `True`; `or` bernilai `True` bila sedikitnya satu
+    operand `True`; `not` membalik nilai. Sama dengan tabel kebenaran W6 (1 = `True`, 0 = `False`).'

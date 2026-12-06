@@ -1,0 +1,75 @@
+# W11 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.concept.s02
+competency: comp-w11-logic-01
+required_concepts:
+- perbandingan dikelompokkan sebelum operator logika
+- not dikelompokkan sebelum and
+- and dikelompokkan sebelum or
+format: CE-S3
+max_points: 3
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w11-c-s02-a
+  variant_id: mod-w11.concept.s02.vA
+  item_version: '1.0'
+  stem: Python membaca `not x > 5 or y == 2 and z` dengan menambahkan kurung sesuai prioritas operator (yang mengikat
+    paling kuat lebih dulu). Urutkan langkah penambahan kurung itu.
+  items:
+  - id: A
+    text: 'Kurung pada perbandingan: `(x > 5)` dan `(y == 2)`'
+  - id: B
+    text: 'Kurung pada `not`: `(not (x > 5))`'
+  - id: C
+    text: 'Kurung pada `and`: `((y == 2) and z)`'
+  - id: D
+    text: Kurung pada `or` yang menggabungkan kedua bagian
+  display_order:
+  - C
+  - A
+  - D
+  - B
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  credit_rule: Skor = jumlah pasangan berurutan (x_i, x_{i+1}) yang juga berurutan di SATU urutan diterima; maksimum
+    atas urutan diterima; pasangan dari urutan berbeda tidak digabung (CE-S3a–S3c)
+  feedback: 'Prioritas: perbandingan → `not` → `and` → `or`. Hasilnya `(not (x > 5)) or ((y == 2) and z)`. Urutan
+    ini menentukan pengelompokan; Python tetap menghitung dari kiri dan dapat melewati operand kanan (hubung-singkat).'
+- item_id: item-w11-c-s02-b
+  variant_id: mod-w11.concept.s02.vB
+  item_version: '1.0'
+  stem: Python membaca `a == 1 or not b < 3 and c` dengan menambahkan kurung sesuai prioritas operator (yang mengikat
+    paling kuat lebih dulu). Urutkan langkah penambahan kurung itu.
+  items:
+  - id: A
+    text: 'Kurung pada perbandingan: `(a == 1)` dan `(b < 3)`'
+  - id: B
+    text: 'Kurung pada `not`: `(not (b < 3))`'
+  - id: C
+    text: 'Kurung pada `and`: `((not (b < 3)) and c)`'
+  - id: D
+    text: Kurung pada `or` yang menggabungkan kedua bagian
+  display_order:
+  - B
+  - D
+  - A
+  - C
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  credit_rule: Skor = jumlah pasangan berurutan (x_i, x_{i+1}) yang juga berurutan di SATU urutan diterima; maksimum
+    atas urutan diterima; pasangan dari urutan berbeda tidak digabung (CE-S3a–S3c)
+  feedback: 'Prioritas: perbandingan → `not` → `and` → `or`. Hasilnya `(a == 1) or ((not (b < 3)) and c)`. Urutan
+    ini menentukan pengelompokan; Python tetap menghitung dari kiri dan dapat melewati operand kanan (hubung-singkat).'

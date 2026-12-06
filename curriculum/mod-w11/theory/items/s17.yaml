@@ -1,0 +1,81 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s17
+competency: comp-w11-nested-01
+format: TF-4
+difficulty: D2
+max_points: 3
+estimated_seconds: 120
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s17-a
+  variant_id: mod-w11.theory.s17.vA
+  item_version: '1.0'
+  stem: Telusuri program berikut dengan masukan `18` lalu `lupa`. Apa outputnya (baris dipisah ` / `)?
+  code: |
+    umur = int(input())
+    kartu = input().strip()
+    if umur >= 17:
+        if kartu == "ada":
+            print("boleh masuk")
+        else:
+            print("bawa kartu pelajar")
+    else:
+        print("belum cukup umur")
+    print("selesai")
+  input_lines:
+  - '18'
+  - lupa
+  options:
+  - id: a
+    text: '`belum cukup umur / selesai`'
+  - id: b
+    text: '`boleh masuk / selesai`'
+  - id: c
+    text: '`bawa kartu pelajar / selesai`'
+  - id: d
+    text: '`bawa kartu pelajar / belum cukup umur / selesai`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`else` terakhir sejajar dengan `if umur >= 17`, jadi hanya untuk umur di bawah 17'
+    b: '`"lupa" == "ada"` bernilai False'
+    d: Kondisi luar True, jadi `else` luar dilewati
+  explanation: '`18 >= 17` True, jadi `if` dalam diperiksa. `"lupa" == "ada"` False, jadi `else` **dalam** (yang
+    sejajar dengan `if kartu == "ada"`) dijalankan. `else` terakhir sejajar dengan `if umur >= 17` dan dilewati.'
+- item_id: item-w11-t-s17-b
+  variant_id: mod-w11.theory.s17.vB
+  item_version: '1.0'
+  stem: Telusuri program berikut dengan masukan `rahasia` lalu `tidak`. Apa outputnya (baris dipisah ` / `)?
+  code: |
+    sandi = input().strip()
+    aktif = input().strip()
+    if sandi == "rahasia":
+        if aktif == "ya":
+            print("masuk")
+        else:
+            print("akun nonaktif")
+    else:
+        print("sandi salah")
+    print("selesai")
+  input_lines:
+  - rahasia
+  - tidak
+  options:
+  - id: a
+    text: '`akun nonaktif / selesai`'
+  - id: b
+    text: '`sandi salah / selesai`'
+  - id: c
+    text: '`masuk / selesai`'
+  - id: d
+    text: '`akun nonaktif / sandi salah / selesai`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: '`else` terakhir sejajar dengan `if sandi == "rahasia"`, jadi hanya untuk sandi yang berbeda'
+    c: '`"tidak" == "ya"` bernilai False'
+    d: Kondisi luar True, jadi `else` luar dilewati
+  explanation: '`"rahasia" == "rahasia"` True, jadi `if` dalam diperiksa. `"tidak" == "ya"` False, jadi `else` **dalam**
+    (yang sejajar dengan `if aktif == "ya"`) dijalankan. `else` terakhir sejajar dengan `if sandi == "rahasia"`
+    dan dilewati.'

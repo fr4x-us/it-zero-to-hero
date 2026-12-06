@@ -1,0 +1,53 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s04
+competency: comp-w11-compare-01
+format: TF-1
+difficulty: D3
+max_points: 4
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s04-a
+  variant_id: mod-w11.theory.s04.vA
+  item_version: '1.0'
+  stem: Apa output `print("Zebra" < "apel")`?
+  options:
+  - id: a
+    text: '`False`, karena huruf Z ada setelah huruf a dalam abjad'
+  - id: b
+    text: Program berhenti dengan TypeError
+  - id: c
+    text: '`True`'
+  - id: d
+    text: '`"apel"`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: 'Python membandingkan kode karakter: `"Z"` (90) lebih kecil daripada `"a"` (97)'
+    b: Dua teks boleh dibandingkan urutannya; TypeError terjadi bila teks dibandingkan urutannya dengan bilangan
+    d: Operator perbandingan menghasilkan `bool`, bukan salah satu teks
+  explanation: Teks dibandingkan karakter demi karakter menurut **kode karakter**, bukan menurut abjad kamus. Kode
+    `"Z"` adalah 90 dan kode `"a"` adalah 97, jadi `"Zebra" < "apel"` bernilai `True`. Untuk karakter ASCII, semua
+    huruf besar berkode lebih kecil daripada huruf kecil.
+- item_id: item-w11-t-s04-b
+  variant_id: mod-w11.theory.s04.vB
+  item_version: '1.0'
+  stem: Apa output `print("10" < "9")`?
+  options:
+  - id: a
+    text: '`True`'
+  - id: b
+    text: '`False`, karena 10 lebih besar daripada 9'
+  - id: c
+    text: Program berhenti dengan TypeError
+  - id: d
+    text: Program berhenti dengan ValueError
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Nilainya teks; yang dibandingkan karakter `"1"` dan `"9"`, bukan bilangan 10 dan 9
+    c: Dua teks boleh dibandingkan urutannya
+    d: Tidak ada konversi teks ke bilangan
+  explanation: Keduanya **teks**, jadi dibandingkan karakter demi karakter menurut kode karakter, bukan sebagai
+    bilangan. Karakter pertama `"1"` (kode 49) lebih kecil daripada `"9"` (kode 57), jadi hasilnya `True`.

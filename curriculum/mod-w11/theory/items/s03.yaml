@@ -1,0 +1,65 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s03
+competency: comp-w11-if-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s03-a
+  variant_id: mod-w11.theory.s03.vA
+  item_version: '1.0'
+  stem: Baris berapa yang membuat program berikut berhenti dengan **SyntaxError** (sebelum ada baris yang dijalankan)?
+  code: |
+    x = int(input())
+    if x = 5:
+        print("lima")
+    print("selesai")
+  code_intentionally_invalid: true
+  options:
+  - id: a
+    text: Baris 1
+  - id: b
+    text: Baris 2
+  - id: c
+    text: Baris 3
+  - id: d
+    text: Tidak ada; program mencetak `lima` lalu `selesai` untuk masukan 5
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Baris 1 sah. SyntaxError diperiksa sebelum program dijalankan, jadi `input()` belum dipanggil
+    c: Baris 3 sah; kesalahannya ada di kondisi `if`
+    d: '`x = 5` adalah pemberian nilai, bukan perbandingan; di dalam `if` harus `==`'
+  explanation: Di dalam kondisi `if`, perbandingan "sama dengan" ditulis `==`. Tanda `=` adalah pemberian nilai
+    dan tidak boleh dipakai sebagai kondisi, sehingga baris 2 SyntaxError dan program tidak dijalankan sama sekali.
+- item_id: item-w11-t-s03-b
+  variant_id: mod-w11.theory.s03.vB
+  item_version: '1.0'
+  stem: Baris berapa yang membuat program berikut berhenti dengan **SyntaxError** (sebelum ada baris yang dijalankan)?
+  code: |
+    stok = int(input())
+    print("cek stok")
+    if stok = 0:
+        print("habis")
+  code_intentionally_invalid: true
+  options:
+  - id: a
+    text: Tidak ada; program mencetak `cek stok` lalu `habis` untuk masukan 0
+  - id: b
+    text: Baris 1
+  - id: c
+    text: Baris 2
+  - id: d
+    text: Baris 3
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`stok = 0` adalah pemberian nilai, bukan perbandingan; di dalam `if` harus `==`'
+    b: Baris 1 sah. SyntaxError diperiksa sebelum program dijalankan, jadi `input()` belum dipanggil
+    c: Baris 2 sah; kesalahannya ada di kondisi `if`
+  explanation: Di dalam kondisi `if`, perbandingan "sama dengan" ditulis `==`. Tanda `=` adalah pemberian nilai
+    dan tidak boleh dipakai sebagai kondisi, sehingga baris 3 SyntaxError dan program tidak dijalankan sama sekali
+    (baris 2 pun tidak mencetak).

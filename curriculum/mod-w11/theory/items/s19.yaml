@@ -1,0 +1,74 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s19
+competency: comp-w11-validate-01
+format: TF-1
+difficulty: D3
+max_points: 4
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s19-a
+  variant_id: mod-w11.theory.s19.vA
+  item_version: '1.0'
+  stem: Untuk masukan mana (karakter ASCII) program berikut mencetak `bukan bilangan bulat`?
+  code: |
+    teks = input().strip()
+    if teks.isdigit():
+        nilai = int(teks)
+        if nilai <= 100:
+            print("nilai", nilai)
+        else:
+            print("di luar rentang")
+    else:
+        print("bukan bilangan bulat")
+  options:
+  - id: a
+    text: '`"-5"`'
+  - id: b
+    text: '`"150"`'
+  - id: c
+    text: '`" 7 "` (dengan spasi)'
+  - id: d
+    text: '`"0"`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Semua karakternya digit, jadi lolos `isdigit()`; program mencetak `di luar rentang`
+    c: '`strip()` membuang spasi tepi; `"7"` valid dan dicetak `nilai 7`'
+    d: '`"0"` adalah digit; program mencetak `nilai 0`'
+  explanation: '`isdigit()` bernilai True hanya bila teks (setelah `strip()`) tidak kosong dan semua karakternya
+    digit 0–9 (untuk ASCII). Tanda `-` bukan digit, jadi `"-5"` ditolak **sebelum** `int()` dijalankan. `"150"`
+    lolos `isdigit()` lalu ditolak pemeriksaan rentang.'
+- item_id: item-w11-t-s19-b
+  variant_id: mod-w11.theory.s19.vB
+  item_version: '1.0'
+  stem: Untuk masukan mana (karakter ASCII) program berikut mencetak `bukan bilangan bulat`?
+  code: |
+    teks = input().strip()
+    if teks.isdigit():
+        jumlah = int(teks)
+        if jumlah > 0:
+            print("dipesan", jumlah)
+        else:
+            print("jumlah nol")
+    else:
+        print("bukan bilangan bulat")
+  options:
+  - id: a
+    text: '`"0"`'
+  - id: b
+    text: '`" 12 "` (dengan spasi)'
+  - id: c
+    text: '`"12.0"`'
+  - id: d
+    text: '`"012"`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Semua karakternya digit, jadi lolos `isdigit()`; program mencetak `jumlah nol`
+    b: '`strip()` membuang spasi tepi; `"12"` valid dan dicetak `dipesan 12`'
+    d: Semua karakternya digit; `int("012")` bernilai 12 dan dicetak `dipesan 12`
+  explanation: '`isdigit()` bernilai True hanya bila teks (setelah `strip()`) tidak kosong dan semua karakternya
+    digit 0–9 (untuk ASCII). Titik bukan digit, jadi `"12.0"` ditolak **sebelum** `int()` dijalankan. `"0"` lolos
+    `isdigit()` lalu ditolak pemeriksaan `jumlah > 0`.'

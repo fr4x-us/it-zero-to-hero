@@ -1,0 +1,103 @@
+# W11 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.concept.s03
+competency: comp-w11-if-01
+required_concepts:
+- blok if dijalankan hanya bila kondisinya True
+- baris yang menjorok sama di bawah if membentuk satu blok
+format: CE-S5
+max_points: 4
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w11-c-s03-a
+  variant_id: mod-w11.concept.s03.vA
+  item_version: '1.0'
+  stem: Seorang siswa menjelaskan apa yang terjadi saat program berikut dijalankan dengan masukan `70`. Temukan
+    baris penjelasan yang salah, lalu pilih koreksinya.
+  code: |
+    nilai = int(input())
+    if nilai >= 75:
+        print("tuntas")
+        print("lanjut ke bab berikut")
+    print("nilai dicatat")
+  input_lines:
+  - '70'
+  lines:
+  - id: '1'
+    text: '`nilai >= 75` bernilai `False` untuk masukan 70'
+  - id: '2'
+    text: Karena kondisinya `False`, blok if tidak dijalankan
+  - id: '3'
+    text: '`print("lanjut ke bab berikut")` tetap dijalankan karena ditulis di baris terpisah dari `print("tuntas")`'
+  - id: '4'
+    text: '`print("nilai dicatat")` dijalankan karena tidak menjorok (di luar blok if)'
+  - id: '5'
+    text: Keluaran program hanya `nilai dicatat`
+  error_line: '3'
+  correction_options:
+  - id: a
+    text: Baris itu tetap dijalankan karena setiap `print` selalu dijalankan
+  - id: b
+    text: Baris itu menjorok sama dengan `print("tuntas")`, jadi termasuk blok if dan ikut dilewati
+  - id: c
+    text: Baris itu menyebabkan IndentationError karena blok if hanya boleh berisi satu baris
+  - id: d
+    text: Baris itu dijalankan karena 70 lebih dari 0
+  correction_key: b
+  distractor_rationale:
+    a: '`print` di dalam blok if hanya dijalankan bila kondisinya True'
+    c: Blok boleh berisi banyak baris selama indentasinya sama
+    d: Yang menentukan adalah kondisi `nilai >= 75`, bukan apakah nilai positif
+  credit_rule: 'P = 4: baris salah dan perbaikan benar = 4; hanya baris salah benar = 2; selain itu 0 (CE-S5)'
+  feedback: Semua baris yang menjorok sama di bawah `if` membentuk satu blok. Blok itu dijalankan seluruhnya bila
+    kondisinya True dan dilewati seluruhnya bila False.
+- item_id: item-w11-c-s03-b
+  variant_id: mod-w11.concept.s03.vB
+  item_version: '1.0'
+  stem: Seorang siswa menjelaskan apa yang terjadi saat program berikut dijalankan dengan masukan `15000`. Temukan
+    baris penjelasan yang salah, lalu pilih koreksinya.
+  code: |
+    saldo = int(input())
+    if saldo < 10000:
+        print("saldo rendah")
+        print("isi ulang disarankan")
+    print("transaksi selesai")
+  input_lines:
+  - '15000'
+  lines:
+  - id: '1'
+    text: '`saldo < 10000` bernilai `False` untuk masukan 15000'
+  - id: '2'
+    text: Karena kondisinya `False`, blok if tidak dijalankan
+  - id: '3'
+    text: '`print("isi ulang disarankan")` tetap dijalankan karena ditulis di baris terpisah dari `print("saldo
+      rendah")`'
+  - id: '4'
+    text: '`print("transaksi selesai")` dijalankan karena tidak menjorok (di luar blok if)'
+  - id: '5'
+    text: Keluaran program hanya `transaksi selesai`
+  error_line: '3'
+  correction_options:
+  - id: a
+    text: Baris itu tetap dijalankan karena setiap `print` selalu dijalankan
+  - id: b
+    text: Baris itu menyebabkan IndentationError karena blok if hanya boleh berisi satu baris
+  - id: c
+    text: Baris itu dijalankan karena 15000 lebih dari 0
+  - id: d
+    text: Baris itu menjorok sama dengan `print("saldo rendah")`, jadi termasuk blok if dan ikut dilewati
+  correction_key: d
+  distractor_rationale:
+    a: '`print` di dalam blok if hanya dijalankan bila kondisinya True'
+    b: Blok boleh berisi banyak baris selama indentasinya sama
+    c: Yang menentukan adalah kondisi `saldo < 10000`, bukan apakah saldo positif
+  credit_rule: 'P = 4: baris salah dan perbaikan benar = 4; hanya baris salah benar = 2; selain itu 0 (CE-S5)'
+  feedback: Semua baris yang menjorok sama di bawah `if` membentuk satu blok. Blok itu dijalankan seluruhnya bila
+    kondisinya True dan dilewati seluruhnya bila False.

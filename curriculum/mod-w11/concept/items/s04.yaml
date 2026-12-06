@@ -1,0 +1,90 @@
+# W11 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.concept.s04
+competency: comp-w11-elif-01
+required_concepts:
+- kondisi if–elif diperiksa berurutan dari atas
+- hanya cabang pertama yang kondisinya True yang dijalankan
+- else dijalankan hanya bila semua kondisi sebelumnya False
+format: CE-S1
+max_points: 3
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w11-c-s04-a
+  variant_id: mod-w11.concept.s04.vA
+  item_version: '1.0'
+  stem: Program berikut mencetak `B` untuk masukan `80`. Pilih penjelasan yang paling tepat.
+  code: |
+    n = int(input())
+    if n >= 85:
+        print("A")
+    elif n >= 75:
+        print("B")
+    elif n >= 60:
+        print("C")
+    else:
+        print("D")
+  input_lines:
+  - '80'
+  options:
+  - id: a
+    text: Python memilih kondisi yang paling dekat dengan nilai masukan, di mana pun letaknya
+  - id: b
+    text: Semua cabang yang kondisinya True dijalankan (`B` dan `C`), tetapi hanya keluaran terakhir yang tampil
+  - id: c
+    text: 'Kondisi diperiksa dari atas: `80 >= 85` False, lalu `80 >= 75` True, sehingga `B` dicetak dan kondisi
+      sesudahnya tidak diperiksa lagi; `else` hanya dijalankan bila semua kondisi False'
+  - id: d
+    text: '`else` selalu dijalankan setelah cabang yang cocok, tetapi tidak mencetak karena nilainya bukan di bawah
+      60'
+  key: c
+  distractor_rationale:
+    a: Python tidak mencari yang paling cocok; kondisi diperiksa berurutan dari atas
+    b: Hanya cabang pertama yang True yang dijalankan; `C` tidak pernah dicetak
+    d: '`else` hanya dijalankan bila semua kondisi False'
+  credit_rule: 3 bila pilihan = kunci; selain itu 0
+  feedback: 'if–elif–else: kondisi diperiksa dari atas; cabang pertama yang True dijalankan dan sisanya dilewati;
+    `else` hanya bila semua kondisi False.'
+- item_id: item-w11-c-s04-b
+  variant_id: mod-w11.concept.s04.vB
+  item_version: '1.0'
+  stem: Program berikut mencetak `sejuk` untuk masukan `25`. Pilih penjelasan yang paling tepat.
+  code: |
+    s = int(input())
+    if s < 20:
+        print("dingin")
+    elif s < 30:
+        print("sejuk")
+    elif s < 40:
+        print("hangat")
+    else:
+        print("panas")
+  input_lines:
+  - '25'
+  options:
+  - id: a
+    text: 'Kondisi diperiksa dari atas: `25 < 20` False, lalu `25 < 30` True, sehingga `sejuk` dicetak dan kondisi
+      sesudahnya tidak diperiksa lagi; `else` hanya dijalankan bila semua kondisi False'
+  - id: b
+    text: Python memilih kondisi yang paling dekat dengan nilai masukan, di mana pun letaknya
+  - id: c
+    text: Semua cabang yang kondisinya True dijalankan (`sejuk` dan `hangat`), tetapi hanya keluaran terakhir yang
+      tampil
+  - id: d
+    text: '`else` selalu dijalankan setelah cabang yang cocok, tetapi tidak mencetak karena nilainya bukan 40 atau
+      lebih'
+  key: a
+  distractor_rationale:
+    b: Python tidak mencari yang paling cocok; kondisi diperiksa berurutan dari atas
+    c: Hanya cabang pertama yang True yang dijalankan; `hangat` tidak pernah dicetak
+    d: '`else` hanya dijalankan bila semua kondisi False'
+  credit_rule: 3 bila pilihan = kunci; selain itu 0
+  feedback: 'if–elif–else: kondisi diperiksa dari atas; cabang pertama yang True dijalankan dan sisanya dilewati;
+    `else` hanya bila semua kondisi False.'

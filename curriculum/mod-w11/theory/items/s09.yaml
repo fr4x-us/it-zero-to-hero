@@ -1,0 +1,64 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s09
+competency: comp-w11-logic-01
+format: TF-2
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s09-a
+  variant_id: mod-w11.theory.s09.vA
+  item_version: '1.0'
+  stem: Untuk **setiap** teks `kode`, pilih semua kondisi yang selalu bernilai sama dengan `not ("A" in kode or
+    "B" in kode)`.
+  options:
+  - id: a
+    text: '`"A" not in kode and "B" not in kode`'
+  - id: b
+    text: '`"A" not in kode or "B" not in kode`'
+  - id: c
+    text: '`not "A" in kode and not "B" in kode`'
+  - id: d
+    text: '`("A" in kode or "B" in kode) == False`'
+  - id: e
+    text: '`not "A" in kode or "B" in kode`'
+  key:
+  - a
+  - c
+  - d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Negasi `or` menjadi `and`; dengan `or`, kode `"A"` saja sudah memberi True
+    e: '`not` hanya mengenai bagian pertama; kode `"B"` memberi True, padahal kondisi asal False'
+  explanation: 'Negasi `or` menjadi `and` dari negasi masing-masing (hukum De Morgan): `not (p or q)` sama dengan
+    `not p and not q`. `"A" not in kode` sama dengan `not ("A" in kode)`, dan `not "A" in kode` dibaca `not ("A"
+    in kode)` karena `in` dihitung sebelum `not`.'
+- item_id: item-w11-t-s09-b
+  variant_id: mod-w11.theory.s09.vB
+  item_version: '1.0'
+  stem: Untuk **setiap** bilangan bulat `x`, pilih semua kondisi yang selalu bernilai sama dengan `not (x > 3 and
+    x < 8)`.
+  options:
+  - id: a
+    text: '`x <= 3 and x >= 8`'
+  - id: b
+    text: '`x <= 3 or x >= 8`'
+  - id: c
+    text: '`not x > 3 or not x < 8`'
+  - id: d
+    text: '`not x > 3 and x < 8`'
+  - id: e
+    text: '`(x > 3 and x < 8) == False`'
+  key:
+  - b
+  - c
+  - e
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Negasi `and` menjadi `or`; tidak ada bilangan yang sekaligus ≤ 3 dan ≥ 8, jadi kondisi ini selalu False
+    d: '`not` hanya mengenai `x > 3`, dan `and` tidak dinegasikan; x = 9 memberi False, padahal kondisi asal True'
+  explanation: 'Negasi `and` menjadi `or` dari negasi masing-masing (hukum De Morgan): `not (p and q)` sama dengan
+    `not p or not q`. Negasi `x > 3` adalah `x <= 3`, dan negasi `x < 8` adalah `x >= 8`. `not x > 3` dibaca `not
+    (x > 3)` karena perbandingan dihitung sebelum `not`.'

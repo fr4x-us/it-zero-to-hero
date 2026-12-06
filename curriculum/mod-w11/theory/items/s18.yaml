@@ -1,0 +1,62 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s18
+competency: comp-w11-nested-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s18-a
+  variant_id: mod-w11.theory.s18.vA
+  item_version: '1.0'
+  stem: 'Kondisi tunggal mana yang, bila dipakai sebagai `if kondisi: print("diskon")`, mencetak pada keadaan yang
+    **sama persis** dengan kode bersarang berikut?'
+  code: |
+    if member == "ya":
+        if total >= 100000:
+            print("diskon")
+  options:
+  - id: a
+    text: '`member == "ya" or total >= 100000`'
+  - id: b
+    text: '`member == "ya" and total > 100000`'
+  - id: c
+    text: '`not member == "ya" and total >= 100000`'
+  - id: d
+    text: '`member == "ya" and total >= 100000`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Dengan `or`, total besar tanpa member juga mencetak; kode bersarang tidak
+    b: Kode bersarang memakai `>=`; total tepat 100000 juga mencetak
+    c: '`not` membalik syarat member'
+  explanation: '`if` dalam hanya diperiksa bila kondisi luar True, jadi `diskon` dicetak hanya bila **kedua** kondisi
+    True: sama dengan `and`.'
+- item_id: item-w11-t-s18-b
+  variant_id: mod-w11.theory.s18.vB
+  item_version: '1.0'
+  stem: 'Kondisi tunggal mana yang, bila dipakai sebagai `if kondisi: print("boleh ujian")`, mencetak pada keadaan
+    yang **sama persis** dengan kode bersarang berikut?'
+  code: |
+    if hadir >= 80:
+        if tugas == "lengkap":
+            print("boleh ujian")
+  options:
+  - id: a
+    text: '`hadir >= 80 or tugas == "lengkap"`'
+  - id: b
+    text: '`hadir >= 80 and tugas == "lengkap"`'
+  - id: c
+    text: '`hadir > 80 and tugas == "lengkap"`'
+  - id: d
+    text: '`hadir >= 80 and not tugas == "lengkap"`'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Dengan `or`, tugas lengkap tanpa kehadiran cukup juga mencetak; kode bersarang tidak
+    c: Kode bersarang memakai `>=`; kehadiran tepat 80 juga mencetak
+    d: '`not` membalik syarat tugas'
+  explanation: '`if` dalam hanya diperiksa bila kondisi luar True, jadi `boleh ujian` dicetak hanya bila **kedua**
+    kondisi True: sama dengan `and`.'

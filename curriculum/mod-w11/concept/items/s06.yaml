@@ -1,0 +1,104 @@
+# W11 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.concept.s06
+competency: comp-w11-validate-01
+required_concepts:
+- isdigit() diperiksa dengan if sebelum int() sehingga int() tidak dijalankan untuk teks yang bukan angka (masukan
+  ASCII)
+- and tidak menghitung operand kanan bila operand kiri False
+- if k in d diperiksa sebelum menambah nilai d[k]; kunci baru diberi nilai awal
+format: CE-S2
+max_points: 3
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w11-c-s06-a
+  variant_id: mod-w11.concept.s06.vA
+  item_version: '1.0'
+  stem: Program berikut membaca satu baris berformat `modul;menit` (karakter ASCII). Pilih **semua** pernyataan
+    yang benar.
+  code: |
+    rekap = {"W09": 30}
+    bagian = input().split(";")
+    if len(bagian) == 2 and bagian[1].strip().isdigit():
+        modul = bagian[0].strip()
+        menit = int(bagian[1])
+        if modul in rekap:
+            rekap[modul] = rekap[modul] + menit
+        else:
+            rekap[modul] = menit
+    else:
+        print("baris tidak valid")
+    print(rekap)
+  options:
+  - id: a
+    text: Untuk masukan `W10;20`, program berhenti dengan KeyError karena `W10` belum ada di `rekap`
+  - id: b
+    text: Untuk masukan `W10;3a`, `int()` tidak dijalankan karena `isdigit()` bernilai False
+  - id: c
+    text: Untuk masukan `W10` (tanpa `;`), `bagian[1]` tidak dibaca karena `len(bagian) == 2` sudah False
+  - id: d
+    text: Menukar urutan menjadi `bagian[1].strip().isdigit() and len(bagian) == 2` memberi hasil yang sama untuk
+      semua masukan
+  - id: e
+    text: 'Untuk masukan `W09;15`, `modul in rekap` bernilai True sehingga nilai lama ditambah menjadi `{''W09'':
+      45}`'
+  key:
+  - b
+  - c
+  - e
+  distractor_rationale:
+    a: 'Kunci yang belum ada masuk cabang `else` dan diberi nilai awal: `{''W09'': 30, ''W10'': 20}`'
+    d: Untuk `W10`, `bagian[1]` dibaca lebih dulu → IndexError
+  credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
+    hanya di soal ini, tidak pernah negatif
+  feedback: 'Validasi otomatis: `if` memeriksa format sebelum `int()`; `and` berhenti bila operand kiri False; `if
+    k in d` memilih antara menambah nilai lama dan memberi nilai awal.'
+- item_id: item-w11-c-s06-b
+  variant_id: mod-w11.concept.s06.vB
+  item_version: '1.0'
+  stem: Program berikut membaca satu baris berformat `kategori;harga` (karakter ASCII). Pilih **semua** pernyataan
+    yang benar.
+  code: |
+    rekap = {"buah": 25000}
+    bagian = input().split(";")
+    if len(bagian) == 2 and bagian[1].strip().isdigit():
+        kategori = bagian[0].strip()
+        harga = int(bagian[1])
+        if kategori in rekap:
+            rekap[kategori] = rekap[kategori] + harga
+        else:
+            rekap[kategori] = harga
+    else:
+        print("baris tidak valid")
+    print(rekap)
+  options:
+  - id: a
+    text: 'Untuk masukan `buah;8000`, `kategori in rekap` bernilai True sehingga nilai lama ditambah menjadi `{''buah'':
+      33000}`'
+  - id: b
+    text: Untuk masukan `sayur;5000`, program berhenti dengan KeyError karena `sayur` belum ada di `rekap`
+  - id: c
+    text: Menukar urutan menjadi `bagian[1].strip().isdigit() and len(bagian) == 2` memberi hasil yang sama untuk
+      semua masukan
+  - id: d
+    text: Untuk masukan `sayur;8rb`, `int()` tidak dijalankan karena `isdigit()` bernilai False
+  - id: e
+    text: Untuk masukan `susu` (tanpa `;`), `bagian[1]` tidak dibaca karena `len(bagian) == 2` sudah False
+  key:
+  - a
+  - d
+  - e
+  distractor_rationale:
+    b: 'Kunci yang belum ada masuk cabang `else` dan diberi nilai awal: `{''buah'': 25000, ''sayur'': 5000}`'
+    c: Untuk `susu`, `bagian[1]` dibaca lebih dulu → IndexError
+  credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
+    hanya di soal ini, tidak pernah negatif
+  feedback: 'Validasi otomatis: `if` memeriksa format sebelum `int()`; `and` berhenti bila operand kiri False; `if
+    k in d` memilih antara menambah nilai lama dan memberi nilai awal.'

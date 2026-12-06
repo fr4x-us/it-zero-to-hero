@@ -1,0 +1,77 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s14
+competency: comp-w11-elif-01
+format: TF-4
+difficulty: D3
+max_points: 4
+estimated_seconds: 150
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s14-a
+  variant_id: mod-w11.theory.s14.vA
+  item_version: '1.0'
+  stem: Telusuri program berikut dengan masukan `90`. Apa outputnya (baris dipisah ` / `)?
+  code: |
+    n = int(input())
+    if n >= 60:
+        print("C")
+    elif n >= 75:
+        print("B")
+    elif n >= 85:
+        print("A")
+    else:
+        print("D")
+    print("selesai")
+  input_lines:
+  - '90'
+  options:
+  - id: a
+    text: '`A / selesai`'
+  - id: b
+    text: '`C / selesai`'
+  - id: c
+    text: '`C / B / A / selesai`'
+  - id: d
+    text: '`A`'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Python tidak memilih kondisi yang paling cocok; cabang pertama yang True (`90 >= 60`) yang dijalankan
+    c: Setelah satu cabang dijalankan, `elif` berikutnya dilewati
+    d: Yang dijalankan cabang pertama yang True, dan `print("selesai")` selalu dijalankan
+  explanation: Python tidak mencari kondisi yang "paling cocok". Kondisi diperiksa dari atas, dan `90 >= 60` sudah
+    True, jadi `C` dicetak dan kedua `elif` dilewati. Urutan kondisi yang salah membuat cabang `B` dan `A` tidak
+    pernah tercapai.
+- item_id: item-w11-t-s14-b
+  variant_id: mod-w11.theory.s14.vB
+  item_version: '1.0'
+  stem: Telusuri program berikut dengan masukan `20`. Apa outputnya (baris dipisah ` / `)?
+  code: |
+    s = int(input())
+    if s < 40:
+        print("dingin")
+    elif s < 25:
+        print("sangat dingin")
+    else:
+        print("hangat")
+    print("cek")
+  input_lines:
+  - '20'
+  options:
+  - id: a
+    text: '`sangat dingin / cek`'
+  - id: b
+    text: '`dingin / sangat dingin / cek`'
+  - id: c
+    text: '`dingin / cek`'
+  - id: d
+    text: '`hangat / cek`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Python tidak memilih kondisi yang paling cocok; cabang pertama yang True (`20 < 40`) yang dijalankan
+    b: Setelah satu cabang dijalankan, `elif` berikutnya dilewati
+    d: '`else` hanya dijalankan bila semua kondisi False'
+  explanation: Kondisi diperiksa dari atas, dan `20 < 40` sudah True, jadi `dingin` dicetak dan `elif` dilewati.
+    Urutan kondisi yang salah membuat cabang `sangat dingin` tidak pernah tercapai.

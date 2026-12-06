@@ -1,0 +1,58 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s20
+competency: comp-w11-validate-01
+format: TF-3
+difficulty: D2
+max_points: 3
+estimated_seconds: 90
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s20-a
+  variant_id: mod-w11.theory.s20.vA
+  item_version: '1.0'
+  stem: Program berikut dijalankan dengan masukan `W09` lalu `15`. Tulis outputnya persis seperti yang tampil.
+  code: |
+    rekap = {"W09": 30, "W10": 20}
+    modul = input().strip()
+    menit = int(input())
+    if modul in rekap:
+        rekap[modul] = rekap[modul] + menit
+    else:
+        rekap[modul] = menit
+    print(rekap)
+  input_lines:
+  - W09
+  - '15'
+  accepted_answers:
+  - '{''W09'': 45, ''W10'': 20}'
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, tanda kutip di dalam keluaran, dan tanda baca dibedakan; tanda kutip pembuka/penutup
+    isian tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: '`"W09" in rekap` bernilai True, jadi nilai lama ditambah: 30 + 15 = 45. Kunci yang sudah ada tetap
+    di posisinya (urutan sisipan).'
+- item_id: item-w11-t-s20-b
+  variant_id: mod-w11.theory.s20.vB
+  item_version: '1.0'
+  stem: Program berikut dijalankan dengan masukan `pena` lalu `3`. Tulis outputnya persis seperti yang tampil.
+  code: |
+    stok = {"buku": 2, "pena": 5}
+    barang = input().strip()
+    jumlah = int(input())
+    if barang in stok:
+        stok[barang] = stok[barang] + jumlah
+    else:
+        stok[barang] = jumlah
+    print(stok)
+  input_lines:
+  - pena
+  - '3'
+  accepted_answers:
+  - '{''buku'': 2, ''pena'': 8}'
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, tanda kutip di dalam keluaran, dan tanda baca dibedakan; tanda kutip pembuka/penutup
+    isian tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: '`"pena" in stok` bernilai True, jadi nilai lama ditambah: 5 + 3 = 8. Kunci yang sudah ada tetap
+    di posisinya (urutan sisipan).'

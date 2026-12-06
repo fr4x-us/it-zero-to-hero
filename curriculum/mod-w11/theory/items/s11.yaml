@@ -1,0 +1,86 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s11
+competency: comp-w11-elif-01
+format: TF-5
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s11-a
+  variant_id: mod-w11.theory.s11.vA
+  item_version: '1.0'
+  stem: Program berikut dijalankan dengan masukan `72`. Urutkan langkah yang dikerjakan Python dari pertama sampai
+    terakhir.
+  code: |
+    n = int(input())
+    if n >= 85:
+        print("A")
+    elif n >= 70:
+        print("B")
+    elif n >= 50:
+        print("C")
+    print("selesai")
+  input_lines:
+  - '72'
+  items:
+  - id: A
+    text: Menghitung `n >= 85` → `False`
+  - id: B
+    text: Menghitung `n >= 70` → `True`
+  - id: C
+    text: Mencetak `B`
+  - id: D
+    text: Mencetak `selesai` (kondisi `n >= 50` tidak dihitung)
+  display_order:
+  - C
+  - A
+  - D
+  - B
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: Python memeriksa kondisi dari atas. `72 >= 85` False, lalu `72 >= 70` True, sehingga `B` dicetak.
+    Kondisi `elif` sesudahnya tidak dihitung lagi, lalu program lanjut ke baris setelah seluruh struktur.
+- item_id: item-w11-t-s11-b
+  variant_id: mod-w11.theory.s11.vB
+  item_version: '1.0'
+  stem: Program berikut dijalankan dengan masukan `25`. Urutkan langkah yang dikerjakan Python dari pertama sampai
+    terakhir.
+  code: |
+    s = int(input())
+    if s < 20:
+        print("dingin")
+    elif s < 30:
+        print("sejuk")
+    elif s < 40:
+        print("hangat")
+    print("cek")
+  input_lines:
+  - '25'
+  items:
+  - id: A
+    text: Menghitung `s < 20` → `False`
+  - id: B
+    text: Menghitung `s < 30` → `True`
+  - id: C
+    text: Mencetak `sejuk`
+  - id: D
+    text: Mencetak `cek` (kondisi `s < 40` tidak dihitung)
+  display_order:
+  - B
+  - D
+  - A
+  - C
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: Python memeriksa kondisi dari atas. `25 < 20` False, lalu `25 < 30` True, sehingga `sejuk` dicetak.
+    Kondisi `elif` sesudahnya tidak dihitung lagi, lalu program lanjut ke baris setelah seluruh struktur.
