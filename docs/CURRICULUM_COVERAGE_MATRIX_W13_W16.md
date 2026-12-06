@@ -1,8 +1,8 @@
 # IT ZERO → HERO — Matriks Cakupan Kompetensi W13–W16 (D-39, QC-13)
 
-Status: **W13 dan W14 diproduksi** (CB-4.1, Issue #57 dan CB-4.2,
-Issue #62). Data dua modul memuat bukti jalur dan anotasi semantik
-penulis. W15–W16 belum diproduksi.
+Status: **W13, W14 dan W15 diproduksi** (CB-4.1 Issue #57, CB-4.2
+Issue #62, dan CB-4.3 Issue #64). Data modul memuat bukti jalur dan
+anotasi semantik penulis. W16 belum diproduksi.
 
 Pemilik eksklusif: **Codex** (CB-4a dan CB-4b; keputusan owner I54:K-5). Dokumen ini
 dipegang berurutan oleh subtugas CB-4.1–CB-4.4 (W13 → W16) dan tidak pernah diubah agen lain
@@ -808,7 +808,355 @@ W14:
     comparison: Keduanya menelusuri satu elemen luar nav, memilih satu baris yang salah, dan memakai skema 0/2/4.
     status: PASS
     independent_review: NOT_RUN
-W15: {concepts: [], equivalence: []}
+W15:
+  concepts:
+  - slot: s01
+    concept: Edit mengubah working tree tanpa mengganti staging
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - a
+      B:
+      - b
+    alternatives: []
+    note: Kedua opsi membedakan draf terbaru dari isi staging yang belum diperbarui.
+  - slot: s01
+    concept: Add berkas menyiapkan isi yang dipilih saat itu
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - c
+      B:
+      - e
+    alternatives: []
+    note: Kedua opsi menguji isi staging sesudah perubahan lanjutan di working tree.
+  - slot: s01
+    concept: Add titik menyiapkan semua berkas pada working tree GS-A
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - e
+      B:
+      - c
+    alternatives: []
+    note: Terpilih semua berkas di model; tidak ada commit otomatis.
+  - slot: s01
+    concept: Add satu berkas tidak menyiapkan berkas lain
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: theory
+      location: s03
+      variants: AB
+      semantic: kuat
+    note: Kedua varian menghitung isi staging sebelum commit pertama.
+  - slot: s02
+    concept: Snapshot commit berasal dari staging
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - b
+      B:
+      - c
+    alternatives: []
+    note: Opsi membandingkan snapshot commit dengan working tree. Lab 1 C05–C06 pada kedua varian membedakan isi staging yang tercatat pertama dari hasil yang baru benar di ujung main.
+  - slot: s02
+    concept: Commit biasa menelusur ke satu induk sebelumnya
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - d
+      B:
+      - a
+    alternatives: []
+    note: Kedua opsi menilai hubungan induk pada graf tanpa merge.
+  - slot: s02
+    concept: Status mengamati keadaan dan log menelusuri riwayat
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - e
+      B:
+      - e
+    alternatives: []
+    note: Setiap opsi membedakan peran pengamatan keadaan dan riwayat.
+  - slot: s02
+    concept: Commit lama tetap dapat dicapai dari ujung sesuai induknya
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: theory
+      location: s06
+      variants: AB
+      semantic: kuat
+    note: Kedua varian menghitung leluhur dari main tanpa menyertakan keturunannya.
+  - slot: s03
+    concept: Branch baru mulai dari ujung aktif tanpa memindahkan HEAD
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - a
+      B:
+      - b
+    alternatives: []
+    note: Opsi membedakan saat nama dibuat dari saat HEAD berpindah. Lab 2 C02 dan proyek K1.c02 memeriksa asal fitur yang tercatat, termasuk basis pertama main pada kedua varian lab.
+  - slot: s03
+    concept: Switch bersih mengaktifkan branch dan memuat snapshot ujungnya
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - c
+      B:
+      - d
+    alternatives: []
+    note: Keduanya membedakan pembuatan nama dari aksi perpindahan dan pemuatan versi.
+  - slot: s03
+    concept: Commit menggerakkan ujung aktif saja
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - b
+      B:
+      - e
+    alternatives: []
+    note: Ujung branch lain tetap pada basis setelah commit cabang baru.
+  - slot: s03
+    concept: GS-A menolak switch saat pohon kerja atau staging kotor
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: theory
+      location: s09
+      variants: AB
+      semantic: kuat
+    note: Kedua pilihan benar mensyaratkan commit yang sesuai sebelum pindah.
+  - slot: s04
+    concept: Sumber merge disebut sebagai argumen dan penerima adalah branch aktif
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l1
+      B:
+      - l2
+    alternatives: []
+    note: Setiap pasangan menetapkan arah merge dari HEAD menuju sumber yang dinamai.
+  - slot: s04
+    concept: Fast-forward memindahkan ujung tanpa membuat commit baru
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l2
+      B:
+      - l4
+    alternatives: []
+    note: Graf lurus menguji hasil fast-forward dan ketiadaan commit tambahan.
+  - slot: s04
+    concept: Merge tiga arah bersih mencatat dua induk
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l3
+      B:
+      - l1
+    alternatives: []
+    note: Dua jalur dan berkas berbeda mengharuskan gabung dua induk.
+  - slot: s04
+    concept: Perubahan berbeda pada berkas yang sama dari basis dapat berkonflik
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l4
+      B:
+      - l3
+    alternatives: []
+    note: Isi basis, sisi main, dan sisi sumber tidak ada yang sama.
+  - slot: s05
+    concept: Baca penanda untuk membedakan versi penerima dan sumber
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - b
+      B:
+      - c
+    alternatives: []
+    note: Urutan memulai diagnosis dari blok penerima dan sumber yang diberi penanda.
+  - slot: s05
+    concept: Sunting isi resolusi dan buang penanda sebelum staging
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - d
+      B:
+      - a
+    alternatives: []
+    note: Resolusi tanpa marker harus mendahului tahap add.
+  - slot: s05
+    concept: Rekam resolusi melalui edit, add, lalu commit
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - d
+      - a
+      - c
+      B:
+      - a
+      - d
+      - b
+    alternatives: []
+    note: Pasangan bertetangga dari tahap edit ke add dan add ke commit bernilai pada kedua varian.
+  - slot: s05
+    concept: Commit resolusi menghubungkan ujung lama penerima dan sumber
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-03.c07
+      variants: AB
+      semantic: kuat
+    - component: project
+      location: K1.c05
+      variants: '*'
+      semantic: kuat
+    - component: project
+      location: K4.q3
+      variants: '*'
+      semantic: kuat
+    note: Lab 3 C07 dan proyek K1.c05 menguji dua induk, sumber, dan konflik README terhadap basis. Jalur linear dengan isi akhir benar gagal. K4.q3 meminta alasan tentang kedua induk.
+  - slot: s06
+    concept: Remote merujuk repositori lain dalam konsep Git
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l1
+      B:
+      - l3
+    alternatives: []
+    note: Nama rujukan repositori lain dipasangkan dengan remote.
+  - slot: s06
+    concept: Push berarti mengirim perubahan ke remote
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l2
+      B:
+      - l1
+    alternatives: []
+    note: Pasangan menguji arah keluar dari lokal.
+  - slot: s06
+    concept: Pull berarti mengambil dan mengintegrasikan perubahan dari remote
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l3
+      B:
+      - l4
+    alternatives: []
+    note: Kedua pasangan menangkap ambil dan integrasikan.
+  - slot: s06
+    concept: Keadaan akhir yang dinilai mencakup graf dan snapshot tercatat
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l4
+      B:
+      - l2
+    alternatives: []
+    note: Pemeriksaan memilih keterjangkauan dan isi snapshot, bukan laporan diri.
+  - slot: s06
+    concept: Pull request merupakan usulan tanpa perpindahan branch otomatis
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: theory
+      location: s18
+      variants: AB
+      semantic: kuat
+    note: Kedua varian harus menjawab nol merge tanpa tindakan penggabungan.
+  equivalence:
+  - slot: s01
+    competency_core: Working tree dan staging
+    vA: Draf kartu dan catatan
+    vB: Draf label dan catatan
+    comparison: Dua berkas dan satu draf berubah setelah add. Keduanya menguji isi staging serta add satu berkas
+      atau semua berkas.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s02
+    competency_core: Snapshot, induk, dan pengamatan
+    vA: Commit B setelah A
+    vB: Commit L setelah K
+    comparison: Keduanya membedakan isi staging dari draf, satu induk, serta peran status dan log. Lab 1 A/B memakai pemeriksaan historis serta akhir dengan bobot yang sama.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s03
+    competency_core: Penunjuk dan snapshot saat berpindah
+    vA: Jalur poster
+    vB: Jalur papan
+    comparison: Ketiga keputusan branch, switch, dan commit dinilai di masing-masing varian. Lab 2 A/B memeriksa sumber dan basis yang sama serta tepat dua commit fitur.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s04
+    competency_core: Arah dan jenis merge
+    vA: Catatan taman
+    vB: Laporan galeri
+    comparison: Empat pasangan menilai arah, fast-forward, gabungan bersih bercabang, dan konflik berkas.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s05
+    competency_core: Urutan resolusi dan pencatatan
+    vA: Konflik jadwal
+    vB: Konflik lokasi
+    comparison: Empat tindakan dengan tiga pasangan bernilai untuk membaca versi, menyiapkan, dan merekam resolusi. Lab 3 A/B memakai syarat dua induk dan konflik README yang sama.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s06
+    competency_core: Konsep kolaborasi dan bukti keadaan
+    vA: Audit arsip
+    vB: Audit poster
+    comparison: Empat pasangan menguji remote, arah push/pull, serta bukti graf dan isi tercatat. Operasi remote
+      hanya konsep.
+    status: PASS
+    independent_review: NOT_RUN
 W16: {concepts: [], equivalence: []}
 ```
 <!-- DATA-CAKUPAN:SELESAI -->
@@ -820,6 +1168,6 @@ W16: {concepts: [], equivalence: []}
 |---|---|---|---|---|---|---|---|---|
 | W13 | CB-4.1 | PASS | 35 | 35 | 0 | 0 | 6/0 | Lolos pemeriksaan dokumentasi penulis; belum review independen/penerimaan owner |
 | W14 | CB-4.2 | PASS | 22 | 22 | 0 | 0 | 6/0 | Lolos pemeriksaan dokumentasi penulis; belum review independen/penerimaan owner |
-| W15 | CB-4.3 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
+| W15 | CB-4.3 | PASS | 25 | 25 | 0 | 0 | 6/0 | Lolos pemeriksaan dokumentasi penulis; belum review independen/penerimaan owner |
 | W16 | CB-4.4 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
 <!-- RINGKASAN-OTOMATIS:SELESAI -->

@@ -316,7 +316,22 @@ def scored_check_errors(c):
     elif k == 'html_rules':
         if not isinstance(c.get('rules'), list) or not c['rules']: e.append(f'{cid}: tanpa rules (HT-2)')
     elif k == 'git_state':
-        if not isinstance(c.get('rule'), dict) or not c['rule'].get('type'): e.append(f'{cid}: tanpa rule (GT-3)')
+        rule = c.get('rule')
+        if not isinstance(rule, dict) or not rule.get('type'):
+            e.append(f'{cid}: tanpa rule (GT-3)')
+        else:
+            rule_type = rule['type']
+            fields = {'historical_file_equals': ('branch', 'file'), 'branch_origin': ('branch', 'source'),
+                      'conflict_resolved': ('branch', 'source', 'file')}.get(rule_type, ())
+            for name in fields:
+                if not isinstance(rule.get(name), str) or not rule[name].strip():
+                    e.append(f'{cid}: {name} wajib teks tidak kosong ({rule_type})')
+            if rule_type == 'historical_file_equals' and not isinstance(rule.get('content'), str):
+                e.append(f'{cid}: content wajib teks ({rule_type})')
+            if rule_type == 'historical_file_equals' or (rule_type == 'branch_origin' and 'first_parent_index' in rule):
+                index = rule.get('first_parent_index')
+                if type(index) is not int or index < 1:
+                    e.append(f'{cid}: first_parent_index wajib bilangan bulat positif ({rule_type})')
     return e
 
 def check_scored_unit(r, unit, m, checks, kind, label):

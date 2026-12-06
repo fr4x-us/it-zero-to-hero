@@ -1,0 +1,30 @@
+slot_id: mod-w15.theory.s20
+competency: comp-w15-check-01
+format: TF-3
+difficulty: D3
+max_points: 4
+estimated_seconds: 120
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s20-a
+  variant_id: mod-w15.theory.s20.vA
+  item_version: '1.0'
+  stem: 'Empat syarat independen: main ≥4 commit, fitur ada, fitur terjangkau dari main, dan isi snapshot main
+    cocok. Main memiliki 4 commit, fitur ada tetapi terpisah, dan isi benar hanya di working tree. Berapa syarat
+    lulus? Tulis angka.'
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Jumlah commit dan nama branch lulus; riwayat sumber dan isi commit gagal.
+- item_id: item-w15-t-s20-b
+  variant_id: mod-w15.theory.s20.vB
+  item_version: '1.0'
+  stem: 'Empat syarat independen: main ≥4 commit, fitur ada, fitur terjangkau, dan isi snapshot main cocok. Main
+    memiliki 3 commit, fitur ada dan terjangkau, isi snapshot berbeda walau staging benar. Berapa syarat lulus?
+    Tulis angka.'
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Keberadaan dan keterjangkauan lulus; hitungan dan isi snapshot gagal.

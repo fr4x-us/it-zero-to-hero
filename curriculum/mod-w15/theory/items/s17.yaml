@@ -1,0 +1,50 @@
+slot_id: mod-w15.theory.s17
+competency: comp-w15-check-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s17-a
+  variant_id: mod-w15.theory.s17.vA
+  item_version: '1.0'
+  stem: Untuk membuktikan isi README telah direkam di main GS-A, bukti yang diperiksa adalah …
+  options:
+  - id: a
+    text: teks yang tampak di working tree saja
+  - id: b
+    text: isi berkas pada commit ujung main
+  - id: c
+    text: pesan commit saja
+  - id: d
+    text: layar pratinjau
+  key: b
+  distractor_rationale:
+    a: Draf bisa belum dicatat.
+    c: Pesan tidak membuktikan isi.
+    d: Tidak membuktikan graf.
+  explanation: Keadaan snapshot akhir adalah bukti.
+  option_order: urutan tetap
+- item_id: item-w15-t-s17-b
+  variant_id: mod-w15.theory.s17.vB
+  item_version: '1.0'
+  stem: Untuk membuktikan hasil gabungan dapat dicapai dari main, bukti yang diperiksa adalah …
+  options:
+  - id: a
+    text: nama sumber ada
+  - id: b
+    text: pesan berbunyi merge
+  - id: c
+    text: file working tree cocok saja
+  - id: d
+    text: ujung sumber dapat dicapai melalui induk dari ujung main
+  key: d
+  distractor_rationale:
+    a: Branch dapat ada tanpa digabung.
+    b: Teks tidak membuktikan induk.
+    c: Isi tidak membuktikan keterjangkauan.
+  explanation: Keterjangkauan menilai graf.
+  option_order: urutan tetap

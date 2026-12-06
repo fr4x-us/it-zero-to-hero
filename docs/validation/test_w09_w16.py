@@ -388,6 +388,36 @@ def main():
     rep.check(ok2, 'GS-A: commit dengan penanda konflik ditolak')
     gr = W.git_play(conf + [{'edit': {'file': 'README.txt', 'content': 'bc\n'}}, 'git add .', 'git commit -m "selesai"'])
     rep.check(len(gr.commits[gr.tip('main')]['parents']) == 2 and W.git_rule_ok(gr, {'type': 'no_conflict_markers', 'branch': 'main'}), 'GS-A: penyelesaian konflik → commit merge berinduk dua', 'HITUNG')
+    historical = {'type': 'historical_file_equals', 'branch': 'main', 'first_parent_index': 1,
+                  'file': 'README.txt', 'content': 'a\r\n'}
+    rep.check(W.git_rule_ok(gr, historical), 'GS-A sejarah: commit pertama pada graf bercabang dan normalisasi CRLF')
+    for bad in [dict(historical, content='bc\n'), dict(historical, file='KATALOG.txt'),
+                dict(historical, first_parent_index=4), dict(historical, first_parent_index=True)]:
+        rep.check(not W.git_rule_ok(gr, bad), f'GS-A sejarah menolak bukti salah: {bad}')
+    origin = {'type': 'branch_origin', 'branch': 'fitur', 'source': 'main', 'first_parent_index': 1}
+    other_origin = W.git_play(conf[:4] + ['git branch sela', 'git switch sela', 'git branch fitur'])
+    late_origin = W.git_play(conf[:4] + [{'edit': {'file': 'README.txt', 'content': 'baru'}},
+                                        'git add .', 'git commit -m "kedua"', 'git branch fitur'])
+    rep.check(W.git_rule_ok(gr, origin), 'GS-A asal: fitur dari main pada commit pertama')
+    rep.check(not W.git_rule_ok(other_origin, origin), 'GS-A asal: basis sama dari nama branch lain ditolak')
+    rep.check(not W.git_rule_ok(late_origin, origin), 'GS-A asal: main pada commit kedua ditolak ketika indeks pertama diminta')
+    rep.check(W.git_rule_ok(late_origin, {k: v for k, v in origin.items() if k != 'first_parent_index'}),
+              'GS-A asal: pemeriksaan tanpa indeks menerima pembuatan fitur dari commit kedua main')
+    resolution = {'type': 'conflict_resolved', 'branch': 'main', 'source': 'fitur', 'file': 'README.txt'}
+    rep.check(W.git_rule_ok(gr, resolution), 'GS-A resolusi: graf dua induk, basis konflik, dan isi bebas penanda')
+    rep.check(not W.git_rule_ok(gc, resolution) and not W.git_rule_ok(g, resolution),
+              'GS-A resolusi: konflik tertunda dan fast-forward ditolak')
+    clean_merge = list(conf)
+    main_edit = conf.index({'edit': {'file': 'README.txt', 'content': 'c\n'}})
+    clean_merge[main_edit] = {'edit': {'file': 'MAIN.txt', 'content': 'c\n'}}
+    clean_merge = W.git_play(clean_merge)
+    rep.check(len(clean_merge.commits[clean_merge.tip('main')]['parents']) == 2
+              and not W.git_rule_ok(clean_merge, resolution), 'GS-A resolusi: merge bersih dua induk tidak membuktikan konflik berkas')
+    rep.check(not W.git_rule_ok(gr, dict(resolution, file='CATATAN.txt')),
+              'GS-A resolusi: konflik pada berkas lain tidak memenuhi aturan')
+    for rule in (dict(historical, first_parent_index=0), dict(origin, source=''), dict(resolution, file=None)):
+        rep.check(bool(C.scored_check_errors({'kind': 'git_state', 'points': 1, 'rule': rule})),
+                  f'GS-A skema menolak aturan tidak lengkap: {rule}')
     try: W.git_play(['git init', 'git push origin main']); ok3 = False
     except W.GitError: ok3 = True
     rep.check(ok3, 'GT-2: perintah di luar subset ditolak')

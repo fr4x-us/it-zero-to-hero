@@ -1,0 +1,28 @@
+slot_id: mod-w15.theory.s16
+competency: comp-w15-conflict-01
+format: TF-3
+difficulty: D2
+max_points: 3
+estimated_seconds: 90
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s16-a
+  variant_id: mod-w15.theory.s16.vA
+  item_version: '1.0'
+  stem: Merge konflik berhenti. Pelajar mengedit isi resolusi dan melakukan add, tetapi belum commit. Berapa commit
+    merge yang sudah tercatat sejak konflik muncul? Tulis angka.
+  accepted_answers:
+  - '0'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Add mempersiapkan resolusi tetapi belum membuat commit.
+- item_id: item-w15-t-s16-b
+  variant_id: mod-w15.theory.s16.vB
+  item_version: '1.0'
+  stem: Dalam konflik tiga arah, pelajar telah membuang marker dan menyiapkan hasil dengan add. Berapa commit
+    baru akibat resolusi sebelum commit dijalankan? Tulis angka.
+  accepted_answers:
+  - '0'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Tidak ada snapshot baru sampai commit.

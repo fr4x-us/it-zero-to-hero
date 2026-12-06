@@ -1,0 +1,80 @@
+slot_id: mod-w15.concept.s04
+competency: comp-w15-merge-01
+required_concepts:
+- Sumber merge disebut sebagai argumen dan penerima adalah branch aktif
+- Fast-forward memindahkan ujung tanpa membuat commit baru
+- Merge tiga arah bersih mencatat dua induk
+- Perubahan berbeda pada berkas yang sama dari basis dapat berkonflik
+format: CE-S4
+max_points: 4
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID mentah, skor, maksimum, penanda validasi, dan versi pada attempt.'
+- 'CE-V7: kunci hilang atau konten rusak → EVALUATION_ERROR.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w15-c-s04-a
+  variant_id: mod-w15.concept.s04.vA
+  item_version: '1.0'
+  stem: Cocokkan setiap keadaan catatan taman dengan penjelasannya.
+  left:
+  - id: l1
+    text: HEAD main dan perintah merge fitur.
+  - id: l2
+    text: Ujung main A adalah induk ujung fitur B.
+  - id: l3
+    text: Jalur bercabang dan tiap sisi mengubah berkas yang berbeda.
+  - id: l4
+    text: Basis teks A, main teks B, fitur teks C pada berkas sama.
+  right:
+  - id: a
+    text: Fast-forward tanpa commit baru
+  - id: b
+    text: Konflik pada GS-A
+  - id: c
+    text: Main penerima, fitur sumber
+  - id: d
+    text: Commit gabung berinduk dua
+  - id: e
+    text: Semua branch berpindah
+  key_mapping:
+    l1: c
+    l2: a
+    l3: d
+    l4: b
+  feedback: Arah, graf, dan isi basis menetapkan hasil merge.
+  credit_rule: Satu poin per pasangan benar; pemetaan satu-ke-satu. Item tanpa pasangan bernilai 0 (D-23).
+- item_id: item-w15-c-s04-b
+  variant_id: mod-w15.concept.s04.vB
+  item_version: '1.0'
+  stem: Cocokkan setiap keadaan laporan galeri dengan penjelasannya.
+  left:
+  - id: l1
+    text: Main dan jadwal bercabang; tiap sisi mengubah berkas berbeda.
+  - id: l2
+    text: HEAD main dan perintah merge jadwal.
+  - id: l3
+    text: Basis teks P, main teks Q, jadwal teks R pada berkas sama.
+  - id: l4
+    text: Ujung main P adalah induk ujung jadwal Q.
+  right:
+  - id: a
+    text: Konflik pada GS-A
+  - id: b
+    text: Main penerima, jadwal sumber
+  - id: c
+    text: Commit gabung berinduk dua
+  - id: d
+    text: Semua branch berpindah
+  - id: e
+    text: Fast-forward tanpa commit baru
+  key_mapping:
+    l1: c
+    l2: b
+    l3: a
+    l4: e
+  feedback: Arah, keterjangkauan, dan perbandingan isi diuji terpisah.
+  credit_rule: Satu poin per pasangan benar; pemetaan satu-ke-satu. Item tanpa pasangan bernilai 0 (D-23).

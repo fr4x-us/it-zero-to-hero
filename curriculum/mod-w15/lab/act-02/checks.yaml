@@ -1,0 +1,488 @@
+activity_id: mod-w15.lab.act-02
+content_version: '2.0'
+lab_kind: git
+max_points: 40
+evaluation: 'GS-A menilai graf, penunjuk dan snapshot akhir. Teks perintah yang setara tidak dinilai sebagai
+  kunci. LW-B: kredit per pemeriksaan.'
+answer_validation: Kekurangan keadaan gagal pada pemeriksaan terkait. Bila alat evaluasi gagal, EVALUATION_ERROR
+  (IE-2).
+hidden_test_feedback: Setelah dinilai, status dan kelas kasus ditampilkan tanpa menyalin acuan atau isi fixture
+  tersembunyi.
+runtime: Model dokumentasi GS-A desktop; runtime Android dan integrasi pada perangkat NOT VERIFIED.
+variants:
+- variant_id: mod-w15.lab.act-02.vA
+  fixture:
+    scenario: Agenda galeri
+    folder: Kosong sebelum init
+    target_files:
+    - README.txt
+  visible_example:
+    points: 0
+    note: Contoh tidak dinilai dan menggunakan berkas konteks berbeda di spec.md.
+  reference_steps:
+  - git init
+  - &id001
+    edit:
+      file: README.txt
+      content: 'Agenda: draf
+
+        '
+  - git add README.txt
+  - git commit -m "Rekam pengumuman awal"
+  - git branch fitur
+  - git switch fitur
+  - &id002
+    edit:
+      file: README.txt
+      content: 'Agenda: pameran pagi
+
+        '
+  - git add README.txt
+  - git commit -m "Perluas jadwal fitur"
+  - &id003
+    edit:
+      file: README.txt
+      content: 'Agenda: pameran pagi dan sore
+
+        '
+  - git add README.txt
+  - git commit -m "Perbarui jadwal fitur"
+  - git status
+  - git switch main
+  - git merge fitur
+  - git log
+  alternative_steps:
+  - git init
+  - *id001
+  - git add README.txt
+  - git commit -m "Rekam pengumuman awal"
+  - git branch fitur
+  - git switch fitur
+  - *id002
+  - git add README.txt
+  - git commit -m "Perluas jadwal fitur"
+  - *id003
+  - git add README.txt
+  - git commit -m "Perbarui jadwal fitur"
+  - git log
+  - git switch main
+  - git merge fitur
+  - git status
+  negative_steps:
+  - - git init
+    - *id001
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - edit:
+        file: README.txt
+        content: 'Agenda: pameran pagi
+
+          '
+    - git add README.txt
+    - git commit -m "Commit kedua di main"
+    - git branch fitur
+    - git switch fitur
+    - edit:
+        file: README.txt
+        content: 'Agenda: pameran pagi dan sore
+
+          '
+    - git add README.txt
+    - git commit -m "Satu commit fitur"
+    - git switch main
+    - git merge fitur
+  - - git init
+    - *id001
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - git branch fitur
+    - git switch fitur
+    - *id002
+    - git add README.txt
+    - git commit -m "Perluas jadwal fitur"
+    - git switch main
+    - git merge fitur
+  - - git init
+    - *id001
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - edit:
+        file: README.txt
+        content: 'Agenda: pameran pagi
+
+          '
+    - git add README.txt
+    - git commit -m "Catat draf di main"
+    - edit:
+        file: README.txt
+        content: 'Agenda: pameran pagi dan sore
+
+          '
+    - git add README.txt
+    - git commit -m "Catat hasil di main"
+  - - git init
+    - *id001
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - git branch fitur
+    - edit:
+        file: README.txt
+        content: 'Agenda: pameran pagi
+
+          '
+    - git add README.txt
+    - git commit -m "Ubah main"
+    - edit:
+        file: README.txt
+        content: 'Agenda: pameran pagi dan sore
+
+          '
+    - git add README.txt
+    - git commit -m "Selesaikan main"
+  - - git init
+    - *id001
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - git branch fitur
+    - git switch fitur
+    - *id002
+    - git add README.txt
+    - git commit -m "Perluas jadwal fitur"
+    - *id003
+    - git add README.txt
+    - git commit -m "Perbarui jadwal fitur"
+    - git switch main
+  - - git init
+    - *id001
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - git branch fitur
+    - git switch fitur
+    - *id002
+    - git add README.txt
+    - git commit -m "Perluas jadwal fitur"
+    - edit:
+        file: README.txt
+        content: 'Target keliru
+
+          '
+    - git add README.txt
+    - git commit -m "Catat teks keliru"
+    - git switch main
+    - git merge fitur
+  - - git init
+    - *id001
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - git branch fitur
+    - git switch fitur
+    - *id002
+    - git add README.txt
+    - git commit -m "Perluas jadwal fitur"
+    - *id003
+    - git add README.txt
+    - git commit -m "Perbarui jadwal fitur"
+    - edit:
+        file: README.txt
+        content: 'Draf tidak siap
+
+          '
+    - git switch main
+  negative_case_labels:
+  - 'F02: Fitur dibuat dari commit kedua dan hanya punya satu commit'
+  - Satu commit fitur kurang
+  - Arah salah dan fitur tidak dibuat
+  - Nama fitur tanpa riwayat sendiri
+  - Sudah punya perubahan tetapi belum di-merge
+  - Isi akhir keliru walau fast-forward
+  - Switch saat draf kerja berubah
+  checks:
+  - check_id: mod-w15.lab.act-02.vA.c01
+    kind: git_state
+    points: 8
+    visibility: hidden
+    case_description: Tepat tiga commit terjangkau dari main
+    rule:
+      type: commit_count
+      branch: main
+      op: ==
+      value: 3
+  - check_id: mod-w15.lab.act-02.vA.c02
+    kind: git_state
+    points: 8
+    visibility: hidden
+    case_description: Fitur dibuat dari main pada commit dasar
+    rule:
+      type: branch_origin
+      branch: fitur
+      source: main
+      first_parent_index: 1
+  - check_id: mod-w15.lab.act-02.vA.c03
+    kind: git_state
+    points: 8
+    visibility: hidden
+    case_description: Fitur memiliki tepat dua commit sendiri
+    rule:
+      type: branch_own_commits
+      branch: fitur
+      op: ==
+      value: 2
+  - check_id: mod-w15.lab.act-02.vA.c04
+    kind: git_state
+    points: 8
+    visibility: hidden
+    case_description: Ujung fitur sudah terjangkau dari main
+    rule:
+      type: merged
+      source: fitur
+      into: main
+  - check_id: mod-w15.lab.act-02.vA.c05
+    kind: git_state
+    points: 8
+    visibility: hidden
+    case_description: Jadwal fitur akhir tercatat di main
+    rule:
+      type: file_equals
+      branch: main
+      file: README.txt
+      content: 'Agenda: pameran pagi dan sore
+
+        '
+- variant_id: mod-w15.lab.act-02.vB
+  fixture:
+    scenario: Jadwal bengkel
+    folder: Kosong sebelum init
+    target_files:
+    - README.txt
+  visible_example:
+    points: 0
+    note: Contoh tidak dinilai dan menggunakan berkas konteks berbeda di spec.md.
+  reference_steps:
+  - git init
+  - &id004
+    edit:
+      file: README.txt
+      content: 'Jadwal: draf
+
+        '
+  - git add README.txt
+  - git commit -m "Rekam pengumuman awal"
+  - git branch fitur
+  - git switch fitur
+  - &id005
+    edit:
+      file: README.txt
+      content: 'Jadwal: sesi awal
+
+        '
+  - git add README.txt
+  - git commit -m "Perluas jadwal fitur"
+  - &id006
+    edit:
+      file: README.txt
+      content: 'Jadwal: sesi awal dan akhir
+
+        '
+  - git add README.txt
+  - git commit -m "Perbarui jadwal fitur"
+  - git status
+  - git switch main
+  - git merge fitur
+  - git log
+  alternative_steps:
+  - git init
+  - *id004
+  - git add README.txt
+  - git commit -m "Rekam pengumuman awal"
+  - git branch fitur
+  - git switch fitur
+  - *id005
+  - git add README.txt
+  - git commit -m "Perluas jadwal fitur"
+  - *id006
+  - git add README.txt
+  - git commit -m "Perbarui jadwal fitur"
+  - git log
+  - git switch main
+  - git merge fitur
+  - git status
+  negative_steps:
+  - - git init
+    - *id004
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - edit:
+        file: README.txt
+        content: 'Jadwal: sesi awal
+
+          '
+    - git add README.txt
+    - git commit -m "Commit kedua di main"
+    - git branch fitur
+    - git switch fitur
+    - edit:
+        file: README.txt
+        content: 'Jadwal: sesi awal dan akhir
+
+          '
+    - git add README.txt
+    - git commit -m "Satu commit fitur"
+    - git switch main
+    - git merge fitur
+  - - git init
+    - *id004
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - git branch fitur
+    - git switch fitur
+    - *id005
+    - git add README.txt
+    - git commit -m "Perluas jadwal fitur"
+    - git switch main
+    - git merge fitur
+  - - git init
+    - *id004
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - edit:
+        file: README.txt
+        content: 'Jadwal: sesi awal
+
+          '
+    - git add README.txt
+    - git commit -m "Catat draf di main"
+    - edit:
+        file: README.txt
+        content: 'Jadwal: sesi awal dan akhir
+
+          '
+    - git add README.txt
+    - git commit -m "Catat hasil di main"
+  - - git init
+    - *id004
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - git branch fitur
+    - edit:
+        file: README.txt
+        content: 'Jadwal: sesi awal
+
+          '
+    - git add README.txt
+    - git commit -m "Ubah main"
+    - edit:
+        file: README.txt
+        content: 'Jadwal: sesi awal dan akhir
+
+          '
+    - git add README.txt
+    - git commit -m "Selesaikan main"
+  - - git init
+    - *id004
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - git branch fitur
+    - git switch fitur
+    - *id005
+    - git add README.txt
+    - git commit -m "Perluas jadwal fitur"
+    - *id006
+    - git add README.txt
+    - git commit -m "Perbarui jadwal fitur"
+    - git switch main
+  - - git init
+    - *id004
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - git branch fitur
+    - git switch fitur
+    - *id005
+    - git add README.txt
+    - git commit -m "Perluas jadwal fitur"
+    - edit:
+        file: README.txt
+        content: 'Target keliru
+
+          '
+    - git add README.txt
+    - git commit -m "Catat teks keliru"
+    - git switch main
+    - git merge fitur
+  - - git init
+    - *id004
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - git branch fitur
+    - git switch fitur
+    - *id005
+    - git add README.txt
+    - git commit -m "Perluas jadwal fitur"
+    - *id006
+    - git add README.txt
+    - git commit -m "Perbarui jadwal fitur"
+    - edit:
+        file: README.txt
+        content: 'Draf tidak siap
+
+          '
+    - git switch main
+  negative_case_labels:
+  - 'F02: Fitur dibuat dari commit kedua dan hanya punya satu commit'
+  - Satu commit fitur kurang
+  - Arah salah dan fitur tidak dibuat
+  - Nama fitur tanpa riwayat sendiri
+  - Sudah punya perubahan tetapi belum di-merge
+  - Isi akhir keliru walau fast-forward
+  - Switch saat draf kerja berubah
+  checks:
+  - check_id: mod-w15.lab.act-02.vB.c01
+    kind: git_state
+    points: 8
+    visibility: hidden
+    case_description: Tepat tiga commit terjangkau dari main
+    rule:
+      type: commit_count
+      branch: main
+      op: ==
+      value: 3
+  - check_id: mod-w15.lab.act-02.vB.c02
+    kind: git_state
+    points: 8
+    visibility: hidden
+    case_description: Fitur dibuat dari main pada commit dasar
+    rule:
+      type: branch_origin
+      branch: fitur
+      source: main
+      first_parent_index: 1
+  - check_id: mod-w15.lab.act-02.vB.c03
+    kind: git_state
+    points: 8
+    visibility: hidden
+    case_description: Fitur memiliki tepat dua commit sendiri
+    rule:
+      type: branch_own_commits
+      branch: fitur
+      op: ==
+      value: 2
+  - check_id: mod-w15.lab.act-02.vB.c04
+    kind: git_state
+    points: 8
+    visibility: hidden
+    case_description: Ujung fitur sudah terjangkau dari main
+    rule:
+      type: merged
+      source: fitur
+      into: main
+  - check_id: mod-w15.lab.act-02.vB.c05
+    kind: git_state
+    points: 8
+    visibility: hidden
+    case_description: Jadwal fitur akhir tercatat di main
+    rule:
+      type: file_equals
+      branch: main
+      file: README.txt
+      content: 'Jadwal: sesi awal dan akhir
+
+        '

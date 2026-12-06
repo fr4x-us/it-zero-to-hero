@@ -1,0 +1,28 @@
+slot_id: mod-w15.theory.s06
+competency: comp-w15-commit-01
+format: TF-3
+difficulty: D2
+max_points: 3
+estimated_seconds: 90
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s06-a
+  variant_id: mod-w15.theory.s06.vA
+  item_version: '1.0'
+  stem: Graf linear memiliki A, B berinduk A, dan C berinduk B. Main menunjuk B dan fitur menunjuk C. Hitung commit
+    yang dapat dicapai dari main termasuk ujungnya. Tulis angka.
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Main mencapai B dan A, bukan turun ke C.
+- item_id: item-w15-t-s06-b
+  variant_id: mod-w15.theory.s06.vB
+  item_version: '1.0'
+  stem: Graf linear memiliki P, Q berinduk P, dan R berinduk Q. Main menunjuk Q dan fitur menunjuk R. Hitung commit
+    yang terjangkau dari main termasuk ujungnya. Tulis angka.
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Hitung Q ditambah induknya P.

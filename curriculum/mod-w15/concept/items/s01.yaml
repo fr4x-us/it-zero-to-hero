@@ -1,0 +1,70 @@
+slot_id: mod-w15.concept.s01
+competency: comp-w15-state-01
+required_concepts:
+- Edit mengubah working tree tanpa mengganti staging
+- Add berkas menyiapkan isi yang dipilih saat itu
+- Add titik menyiapkan semua berkas pada working tree GS-A
+- Add satu berkas tidak menyiapkan berkas lain
+format: CE-S2
+max_points: 3
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID mentah, skor, maksimum, penanda validasi, dan versi pada attempt.'
+- 'CE-V7: kunci hilang atau konten rusak → EVALUATION_ERROR.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w15-c-s01-a
+  variant_id: mod-w15.concept.s01.vA
+  item_version: '1.0'
+  stem: Di GS-A, KARTU.txt disunting dari A ke B, di-add, lalu diubah ke C. DRAF.txt dibuat tetapi belum di-add.
+    Pilih yang benar.
+  options:
+  - id: a
+    text: Working tree berisi C, staging masih B.
+  - id: b
+    text: Edit C mengganti isi staging menjadi C.
+  - id: c
+    text: Add KARTU.txt lagi menyiapkan C.
+  - id: d
+    text: Add titik langsung mencatat commit.
+  - id: e
+    text: Add titik menyiapkan C dan DRAF.txt.
+  key:
+  - a
+  - c
+  - e
+  distractor_rationale:
+    b: Edit tidak menyalin draf ke staging.
+    d: Commit adalah aksi terpisah.
+  option_order: urutan tetap
+  feedback: Bedakan isi draf, isi staging, dan pencatatan commit.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
+- item_id: item-w15-c-s01-b
+  variant_id: mod-w15.concept.s01.vB
+  item_version: '1.0'
+  stem: Di GS-A, LABEL.txt diubah dari P ke Q, di-add, lalu diubah ke R. CATAT.txt dibuat tanpa add. Pilih yang
+    benar.
+  options:
+  - id: a
+    text: Isi staging LABEL.txt ikut berubah menjadi R saat edit.
+  - id: b
+    text: Working tree berisi R, staging masih Q.
+  - id: c
+    text: Add titik menyiapkan R dan CATAT.txt.
+  - id: d
+    text: Add titik sekaligus menambah satu commit.
+  - id: e
+    text: Add LABEL.txt lagi menyiapkan R.
+  key:
+  - b
+  - c
+  - e
+  distractor_rationale:
+    a: Staging masih menyimpan Q.
+    d: Add tidak mencatat commit.
+  option_order: urutan tetap
+  feedback: Aksi penyiapan dan perekaman memiliki perubahan keadaan yang berbeda.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).

@@ -1,0 +1,52 @@
+slot_id: mod-w15.theory.s14
+competency: comp-w15-conflict-01
+format: TF-4
+difficulty: D3
+max_points: 4
+estimated_seconds: 150
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s14-a
+  variant_id: mod-w15.theory.s14.vA
+  item_version: '1.0'
+  stem: Basis Jadwal “Selasa”. Main mengubah “Rabu” dan fitur “Jumat”. Merge pada main menampilkan penanda. Tujuan
+    “Kamis”. Cara menyelesaikan di GS-A adalah …
+  options:
+  - id: a
+    text: Edit Kamis lalu berhenti
+  - id: b
+    text: Add penanda dan commit
+  - id: c
+    text: Switch fitur tanpa menyelesaikan working tree
+  - id: d
+    text: Edit Kamis, add berkas itu, commit resolusi
+  key: d
+  distractor_rationale:
+    a: Hasil belum tercatat.
+    b: Model menolak penanda pada resolusi.
+    c: Pohon kerja masih bermasalah.
+  explanation: Penanda harus dibuang dan resolusi harus direkam.
+  option_order: urutan tetap
+- item_id: item-w15-t-s14-b
+  variant_id: mod-w15.theory.s14.vB
+  item_version: '1.0'
+  stem: Basis Lokasi “Dalam”. Main menjadi “Utara”, fitur “Selatan”. Merge pada main konflik. Kesepakatan “Tengah”.
+    Pilih cara menyelesaikan.
+  options:
+  - id: a
+    text: Edit Tengah, commit tanpa add
+  - id: b
+    text: Sunting Tengah tanpa penanda, add, lalu commit
+  - id: c
+    text: Pilih Utara lalu cukup add
+  - id: d
+    text: Add isi bergaris penanda lalu commit
+  key: b
+  distractor_rationale:
+    a: Berkas konflik belum disiapkan.
+    c: Isi berbeda dan merge belum dicatat.
+    d: Marker masih ada.
+  explanation: Staging harus memuat resolusi yang disepakati.
+  option_order: urutan tetap

@@ -1,0 +1,83 @@
+slot_id: mod-w15.concept.s06
+competency: comp-w15-check-01
+required_concepts:
+- Remote merujuk repositori lain dalam konsep Git
+- Push berarti mengirim perubahan ke remote
+- Pull berarti mengambil dan mengintegrasikan perubahan dari remote
+- Keadaan akhir yang dinilai mencakup graf dan snapshot tercatat
+- Pull request merupakan usulan tanpa perpindahan branch otomatis
+format: CE-S4
+max_points: 4
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID mentah, skor, maksimum, penanda validasi, dan versi pada attempt.'
+- 'CE-V7: kunci hilang atau konten rusak → EVALUATION_ERROR.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w15-c-s06-a
+  variant_id: mod-w15.concept.s06.vA
+  item_version: '1.0'
+  stem: Cocokkan kebutuhan audit arsip offline dengan istilah atau bukti yang tepat. Operasi jaringan dalam pertanyaan
+    hanya konsep.
+  left:
+  - id: l1
+    text: Rujukan ke repositori milik tim lain.
+  - id: l2
+    text: Mengirim perubahan lokal ke rujukan tersebut.
+  - id: l3
+    text: Mengambil dan mengintegrasikan perubahan dari rujukan tersebut.
+  - id: l4
+    text: Membuktikan gabungan sudah tercatat dengan isi benar.
+  right:
+  - id: a
+    text: Push
+  - id: b
+    text: 'Graf: sumber terjangkau dari main dan isi commit ujung main sesuai'
+  - id: c
+    text: Remote
+  - id: d
+    text: Pull
+  - id: e
+    text: Status pratinjau atau catatan pelajar
+  key_mapping:
+    l1: c
+    l2: a
+    l3: d
+    l4: b
+  feedback: Arah sinkronisasi berbeda dari bukti keadaan akhir.
+  credit_rule: Satu poin per pasangan benar; pemetaan satu-ke-satu. Item tanpa pasangan bernilai 0 (D-23).
+- item_id: item-w15-c-s06-b
+  variant_id: mod-w15.concept.s06.vB
+  item_version: '1.0'
+  stem: Cocokkan kebutuhan audit proyek poster offline dengan istilah atau bukti yang tepat. Operasi jaringan
+    dalam pertanyaan hanya konsep.
+  left:
+  - id: l1
+    text: Mengirim perubahan proyek ke repositori yang dirujuk.
+  - id: l2
+    text: Membuktikan hasil merge serta isi berkas sudah tercatat.
+  - id: l3
+    text: Rujukan ke repositori kolaborator.
+  - id: l4
+    text: Mengambil dan mengintegrasikan perubahan kolaborator.
+  right:
+  - id: a
+    text: Pull
+  - id: b
+    text: Remote
+  - id: c
+    text: 'Graf: sumber terjangkau dari main dan isi commit ujung main sesuai'
+  - id: d
+    text: Push
+  - id: e
+    text: Teks pesan commit saja
+  key_mapping:
+    l1: d
+    l2: c
+    l3: b
+    l4: a
+  feedback: Arah data dan bukti commit merupakan konsep yang terpisah.
+  credit_rule: Satu poin per pasangan benar; pemetaan satu-ke-satu. Item tanpa pasangan bernilai 0 (D-23).

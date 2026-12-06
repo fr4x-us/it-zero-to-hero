@@ -312,9 +312,20 @@ class GitModel:
     """Model keadaan GS-A (D-31 GT-1–GT-4; KA-05). Deterministik; bukan Git asli."""
     def __init__(self):
         self.inited = False; self.tree = {}; self.stage = {}; self.commits = {}; self.branches = {}; self.head = None
-        self.created_at = {}; self.merging = None; self.unmerged = set(); self.n = 0
+        self.created_at = {}; self.created_from = {}; self.merging = None; self.unmerged = set(); self.n = 0
     def tip(self, b=None): return self.branches.get(b or self.head)
     def snap(self, c): return dict(self.commits[c]['files']) if c else {}
+    def first_parent_commit(self, branch, index):
+        """Select a commit from the root end of a branch's first-parent chain."""
+        if type(index) is not int or index < 1:
+            return None
+        chain = []
+        commit = self.branches.get(branch)
+        while commit is not None:
+            chain.append(commit)
+            parents = self.commits[commit]['parents']
+            commit = parents[0] if parents else None
+        return chain[-index] if index <= len(chain) else None
     def ancestors(self, c):
         seen, st = set(), [c] if c else []
         while st:
@@ -353,7 +364,7 @@ class GitModel:
             parent = self.tip()
             if self.merging is None and self.stage == self.snap(parent): raise GitError('tidak ada perubahan untuk di-commit')
             if self.unmerged: raise GitError(f'berkas konflik belum di-add: {sorted(self.unmerged)}')
-            if self.merging and any(any(l.startswith(MARK[0]) or l == MARK[1] or l.startswith(MARK[2]) for l in v.split('\n')) for v in self.stage.values()):
+            if self.merging and any(_has_conflict_markers(v) for v in self.stage.values()):
                 raise GitError('penanda konflik masih ada')
             self.n += 1; cid = f'c{self.n}'
             parents = [parent] if parent else []
@@ -362,7 +373,11 @@ class GitModel:
             self.branches[self.head] = cid; self.merging = None; return
         if cmd == 'branch':
             if len(args) != 1 or args[0] in self.branches or not self.tip(): raise GitError('branch tidak sah')
-            self.branches[args[0]] = self.tip(); self.created_at[args[0]] = self.tip(); return
+            branch = args[0]
+            self.branches[branch] = self.tip()
+            self.created_at[branch] = self.tip()
+            self.created_from[branch] = self.head
+            return
         if cmd == 'switch':
             if len(args) != 1 or args[0] not in self.branches: raise GitError('branch tidak ada')
             if self.tree != self.snap(self.tip()) or self.stage != self.snap(self.tip()): raise GitError('perubahan belum di-commit; switch ditolak')
@@ -395,6 +410,11 @@ class GitModel:
             self.commits[cid] = {'parents': [ours, theirs], 'files': dict(res), 'msg': f'Merge {args[0]}', 'n': self.n}
             self.branches[self.head] = cid; self.merging = None; return
 
+def _has_conflict_markers(content):
+    return any(line.startswith(MARK[0]) or line == MARK[1] or line.startswith(MARK[2])
+               for line in content.split('\n'))
+
+
 def git_rule_ok(g, rule):
     t = rule.get('type')
     if t == 'commit_count':
@@ -410,11 +430,39 @@ def git_rule_ok(g, rule):
         return s in g.branches and i in g.branches and g.tip(s) in g.ancestors(g.tip(i)) and g.tip(s) != g.created_at.get(s)
     if t == 'no_conflict_markers':
         fs = g.snap(g.tip(rule['branch'])) if rule['branch'] in g.branches else {}
-        return bool(fs) and not any(l.startswith(MARK[0]) or l == MARK[1] or l.startswith(MARK[2]) for v in fs.values() for l in v.split('\n'))
-    if t == 'file_equals':
-        fs = g.snap(g.tip(rule['branch'])) if rule['branch'] in g.branches else {}
+        return bool(fs) and not any(_has_conflict_markers(v) for v in fs.values())
+    if t in ('file_equals', 'historical_file_equals'):
+        branch = rule['branch']
+        if t == 'historical_file_equals':
+            commit = g.first_parent_commit(branch, rule.get('first_parent_index'))
+        else:
+            commit = g.branches.get(branch)
+        fs = g.snap(commit)
         norm = lambda s: str(s).replace('\r\n', '\n')
         return rule['file'] in fs and norm(fs[rule['file']]) == norm(rule['content'])
+    if t == 'branch_origin':
+        branch, source = rule['branch'], rule['source']
+        if source not in g.branches or branch not in g.branches or g.created_from.get(branch) != source:
+            return False
+        base = g.created_at.get(branch)
+        if base is None:
+            return False
+        if 'first_parent_index' in rule:
+            return base == g.first_parent_commit(source, rule['first_parent_index'])
+        return True
+    if t == 'conflict_resolved':
+        target, source, file = rule['branch'], rule['source'], rule['file']
+        tip, source_tip = g.branches.get(target), g.branches.get(source)
+        if tip is None or source_tip is None:
+            return False
+        parents = g.commits[tip]['parents']
+        if len(parents) != 2 or parents[1] != source_tip:
+            return False
+        ours, theirs = parents
+        base = g._base(ours, theirs)
+        original, left, right = (g.snap(commit).get(file) for commit in (base, ours, theirs))
+        resolved = g.snap(tip).get(file)
+        return left != right and left != original and right != original and resolved is not None and not _has_conflict_markers(resolved)
     raise ValueError(f'jenis aturan Git tidak dikenal: {t}')
 
 def git_play(steps):

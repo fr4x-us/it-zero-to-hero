@@ -1,0 +1,28 @@
+slot_id: mod-w15.theory.s18
+competency: comp-w15-check-01
+format: TF-3
+difficulty: D1
+max_points: 2
+estimated_seconds: 60
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s18-a
+  variant_id: mod-w15.theory.s18.vA
+  item_version: '1.0'
+  stem: Tim membuka satu PR fiktif. Belum ada tindakan merge. Berapa penggabungan terjadi akibat membuka PR saja?
+    Tulis angka.
+  accepted_answers:
+  - '0'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: PR adalah usulan dan ruang tinjau.
+- item_id: item-w15-t-s18-b
+  variant_id: mod-w15.theory.s18.vB
+  item_version: '1.0'
+  stem: Tim menyelesaikan satu review PR fiktif, tetapi belum menggabungkan branch. Berapa penggabungan yang tercatat
+    akibat review saja? Tulis angka.
+  accepted_answers:
+  - '0'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Review bukan tindakan merge.
