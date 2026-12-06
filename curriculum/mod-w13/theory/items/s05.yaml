@@ -1,0 +1,30 @@
+slot_id: mod-w13.theory.s05
+competency: comp-w13-filter-01
+format: TF-3
+difficulty: D2
+max_points: 3
+estimated_seconds: 90
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s05-a
+  variant_id: mod-w13.theory.s05.vA
+  item_version: '1.0'
+  stem: 'Baris `(id,tebal,aktif)`: (1,9,1), (2,10,1), (3,12,0), (4,11,1). Berapa baris lolos `tebal >=
+    10 AND aktif = 1`? Tulis angka.'
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
+    digit desimal tanpa pemisah.
+  explanation: Hanya ID 2 dan 4; batas inklusif, kedua syarat wajib.
+- item_id: item-w13-t-s05-b
+  variant_id: mod-w13.theory.s05.vB
+  item_version: '1.0'
+  stem: 'Baris `(id,berat,siap)`: (8,4,1), (2,5,1), (5,1,0), (3,2,1). Berapa baris lolos `berat <= 4 AND
+    siap = 1`? Tulis angka.'
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
+    digit desimal tanpa pemisah.
+  explanation: Hanya ID 8 dan 3; titik batas 4 termasuk.

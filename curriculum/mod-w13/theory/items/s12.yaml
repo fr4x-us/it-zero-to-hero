@@ -1,0 +1,30 @@
+slot_id: mod-w13.theory.s12
+competency: comp-w13-join-01
+format: TF-3
+difficulty: D2
+max_points: 3
+estimated_seconds: 90
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s12-a
+  variant_id: mod-w13.theory.s12.vA
+  item_version: '1.0'
+  stem: Ruang ID 2, 3, 4. Pemesanan menunjuk ID 2 sebanyak dua dan ID 3 sekali. Berapa baris `INNER JOIN`
+    pada kunci ruang? Tulis angka.
+  accepted_answers:
+  - '3'
+  normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
+    digit desimal tanpa pemisah.
+  explanation: Dua pasangan untuk 2 dan satu untuk 3; 4 tidak berpasangan.
+- item_id: item-w13-t-s12-b
+  variant_id: mod-w13.theory.s12.vB
+  item_version: '1.0'
+  stem: Mesin ID 5, 7, 9. Catatan menunjuk ID 7 sebanyak dua dan ID 9 sekali. Berapa baris `INNER JOIN`
+    pada kunci mesin? Tulis angka.
+  accepted_answers:
+  - '3'
+  normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
+    digit desimal tanpa pemisah.
+  explanation: Tiga catatan yang berpasangan, tanpa baris untuk mesin 5.

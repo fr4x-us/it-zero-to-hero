@@ -1,7 +1,8 @@
 # IT ZERO → HERO — Matriks Cakupan Kompetensi W13–W16 (D-39, QC-13)
 
-Status: **KERANGKA** (INT-02, Issue #54, 2026-12-06). Belum ada modul W13–W16
-yang diproduksi; dokumen ini **tidak** mengklaim cakupan apa pun.
+Status: **W13 diproduksi** (CB-4.1, Issue #57). Data W13 memuat bukti jalur
+dan anotasi semantik penulis. W14–W16 belum diproduksi; tidak ada klaim
+cakupan untuk ketiga modul tersebut.
 
 Pemilik eksklusif: **Codex** (CB-4a dan CB-4b; keputusan owner I54:K-5). Dokumen ini
 dipegang berurutan oleh subtugas CB-4.1–CB-4.4 (W13 → W16) dan tidak pernah diubah agen lain
@@ -82,7 +83,435 @@ Skema register kesetaraan per slot:
 
 <!-- DATA-CAKUPAN:MULAI -->
 ```yaml
-W13: {concepts: [], equivalence: []}
+W13:
+  concepts:
+  - slot: s01
+    concept: Kunci primer dan identitas baris
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - a
+      B:
+      - c
+    alternatives: []
+    note: Setiap opsi memilih pengenal unik baris, bukan atribut yang bisa berulang.
+  - slot: s01
+    concept: Kunci asing dan relasi satu-ke-banyak
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - c
+      B:
+      - e
+    alternatives: []
+    note: Opsi menautkan anak ke induk dan mengizinkan pengulangan kunci acuan.
+  - slot: s01
+    concept: Arti satu baris dan duplikasi yang sah
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - e
+      B:
+      - b
+    alternatives: []
+    note: Opsi membedakan entitas sejenis dengan identitas berbeda.
+  - slot: s01
+    concept: SELECT, FROM, dan urutan proyeksi
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-01.c01
+      variants: AB
+      semantic: kuat
+    note: Dua kolom dari sumber produk dalam urutan yang diminta.
+  - slot: s01
+    concept: Struktur tabel sederhana dan keberadaan tabel baru
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-03.c01
+      variants: AB
+      semantic: kuat
+    note: Tabel khusus tidak ada di fixture awal; perlu membuatnya dan mengisi keluaran.
+  - slot: s02
+    concept: Proyeksi kolom dan alias hanya mengubah keluaran
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - b
+      B:
+      - e
+    alternatives: []
+    note: Opsi A:b menilai proyeksi dua kolom dan alias ukuran tanpa mengubah tabel. Opsi B:e menilai keluaran kode dan panjang, dengan alias panjang hanya untuk jarak.
+  - slot: s02
+    concept: Batas filter dengan AND, OR, NOT
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - a
+      - d
+      B:
+      - a
+      - b
+    alternatives: []
+    note: A:d dan B:b menilai batas inklusif serta masuk lewat cabang OR atau tersaring di luar batas. A:a dan B:a menilai penolakan mode atau status terlarang oleh AND NOT meski nilai memenuhi batas. Ketiga operator memengaruhi pilihan bernilai di masing-masing varian.
+  - slot: s02
+    concept: IS NULL / IS NOT NULL dan nilai unknown
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - c
+      - e
+      B:
+      - c
+    alternatives: []
+    note: A:e dan B:c membedakan UNKNOWN saat membandingkan NULL dari hasil tes IS NULL. A:c dan B:c menilai bahwa IS NOT NULL salah untuk nilai NULL.
+  - slot: s02
+    concept: Perbandingan = dan <> serta OR dan batas <
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-01.c02
+      variants: AB
+      semantic: kuat
+    note: Dua cabang punya syarat stok dan harga yang berbeda. Contoh salah menghapus masing-masing syarat stok, mengganti OR dengan AND, atau memasukkan harga tepat pada batas ketat.
+  - slot: s02
+    concept: Batas >=, <= dan > digabung dengan AND
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-01.c01
+      variants: AB
+      semantic: kuat
+    note: Baris batas bawah/atas dan stok nol membedakan hasil.
+  - slot: s02
+    concept: IS NOT NULL dengan negasi NOT
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-01.c04
+      variants: AB
+      semantic: kuat
+    note: NULL dibuang dan status baru dikeluarkan.
+  - slot: s02
+    concept: DISTINCT termasuk satu representasi NULL
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: theory
+      location: s06
+      variants: AB
+      semantic: kuat
+    note: Tiap varian teori memuat dua nilai NULL dan dua nilai non-NULL yang masing-masing berulang. Hasil tiga baris memerlukan tepat satu NULL, yang juga dipraktikkan di lab act-01.c05.
+  - slot: s03
+    concept: SUM dan GROUP BY menghasilkan satu baris per kelompok
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - g
+      B:
+      - h
+    alternatives: []
+    note: Tahap kelompok dan SUM wajib ada sebelum filter total.
+  - slot: s03
+    concept: HAVING menyaring hasil kelompok
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - h
+      B:
+      - v
+    alternatives: []
+    note: Tahap filter total mengikuti agregasi.
+  - slot: s03
+    concept: ORDER BY dengan arah berbeda dan LIMIT setelah urutan penuh
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - o
+      - l
+      B:
+      - p
+      - r
+    alternatives: []
+    note: Tahap peringkat ditambatkan oleh urutan total dan kunci sekunder sebelum pemotongan.
+  - slot: s03
+    concept: COUNT(*) versus COUNT(kolom)
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-02.c02
+      variants: AB
+      semantic: kuat
+    note: Status memiliki catatan NULL dan catatan tercatat.
+  - slot: s03
+    concept: MIN, MAX, AVG dan ROUND dua desimal
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-02.c03
+      variants: AB
+      semantic: kuat
+    note: Per kategori perlu kedua ekstrem dan rata-rata pembulatan.
+  - slot: s03
+    concept: Top tiga dengan seri tepat pada batas
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-03.c05
+      variants: AB
+      semantic: kuat
+    note: Tiga hari dipilih dari lima; seri melintasi batas.
+  - slot: s04
+    concept: INNER JOIN membatasi hasil ke pasangan nyata
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - d
+      B:
+      - b
+    alternatives: []
+    note: Opsi menghitung jumlah pasangan nyata dan mengeluarkan induk tanpa pasangan.
+  - slot: s04
+    concept: LEFT JOIN menjaga sisi kiri dan melipatgandakan induk berpasangan
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - a
+      B:
+      - e
+    alternatives: []
+    note: Opsi memprediksi pelengkap NULL dan kontribusi satu-ke-banyak.
+  - slot: s04
+    concept: Anti-join menguji IS NULL pada kunci kanan
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - e
+      B:
+      - c
+    alternatives: []
+    note: Opsi menyatakan syarat yang membedakan ketiadaan pasangan dari atribut nullable.
+  - slot: s04
+    concept: Pasangan INNER JOIN dan duplikat proyeksi
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-02.c04
+      variants: AB
+      semantic: kuat
+    note: Pasangan nama/status berulang, induk tanpa pesanan ada.
+  - slot: s04
+    concept: Baris pelengkap LEFT JOIN memberi hitungan anak nol
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-03.c06
+      variants: AB
+      semantic: kuat
+    note: COUNT kolom kunci membedakan nol dari satu baris pelengkap.
+  - slot: s05
+    concept: CREATE TABLE mendefinisikan skema
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l1
+      B:
+      - a
+    alternatives: []
+    note: Cocokkan pembuatan struktur kosong, tanpa mengisi data.
+  - slot: s05
+    concept: INSERT menambah baris
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l2
+      B:
+      - c
+    alternatives: []
+    note: Cocokkan satu entitas baru, bukan mengubah baris lama.
+  - slot: s05
+    concept: UPDATE terbatas mengganti nilai tanpa menghapus
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l3
+      B:
+      - d
+    alternatives: []
+    note: Cocokkan koreksi satu atribut dengan kondisi pemilih baris.
+  - slot: s05
+    concept: DELETE terbatas menghapus baris sasaran
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l4
+      B:
+      - b
+    alternatives: []
+    note: Cocokkan penghapusan hanya baris sasaran dengan kondisi.
+  - slot: s05
+    concept: Keadaan akhir lengkap setelah INSERT
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-03.c02
+      variants: AB
+      semantic: kuat
+    note: Sisipan perlu menempatkan nilai bertipe dan mempertahankan katalog awal.
+  - slot: s05
+    concept: Keadaan akhir lengkap setelah UPDATE selektif
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-03.c03
+      variants: AB
+      semantic: kuat
+    note: Baris stok 0 berubah; baris non-sasaran harus identik.
+  - slot: s05
+    concept: Keadaan akhir lengkap setelah DELETE dengan batas
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-03.c04
+      variants: AB
+      semantic: kuat
+    note: Ada baris tepat di batas pada minimal satu fixture dan saksi di atasnya.
+  - slot: s06
+    concept: Multiset mempertahankan jumlah salinan
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    alternatives: []
+    note: Keduanya mengharuskan menemukan dan membetulkan penyamaan hasil setelah satu duplikat hilang.
+  - slot: s06
+    concept: Integer berbeda dari teks yang tampak sama
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: theory
+      location: s20
+      variants: AB
+      semantic: kuat
+    note: Kedua stem memerlukan menghitung kontribusi bertipe yang belum terpenuhi.
+  - slot: s06
+    concept: Bukti perubahan pada keadaan akhir termasuk non-sasaran
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: theory
+      location: s19
+      variants: AB
+      semantic: kuat
+    note: Kedua soal mewajibkan menguji seluruh keadaan akhir.
+  - slot: s06
+    concept: Hasil kueri bebas urutan tetap menghitung duplikat
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: project
+      location: K1.c05
+      variants: '*'
+      semantic: kuat
+    note: Dua item punya produk dan tanggal sama; DISTINCT negatif.
+  - slot: s06
+    concept: Urutan keluaran dan nama kolom bila diminta
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: project
+      location: K1.c01
+      variants: '*'
+      semantic: kuat
+    note: Urutan pelanggan dan alias total_unit merupakan hasil bernilai.
+  equivalence:
+  - slot: s01
+    competency_core: Identitas unik, FK, dan tingkat perincian
+    vA: Identitas dan referensi pada poster/pemasangan
+    vB: Identitas dan referensi pada kapal/inspeksi
+    comparison: Pilih tiga dari lima prinsip dalam relasi satu-ke-banyak; dua kekeliruan desain sepadan.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s02
+    competency_core: Pemisahan proyeksi, filter batas, dan NULL
+    vA: Telusuri ambang bawah 12, pengecualian mode uji, dan alias ukuran
+    vB: Telusuri ambang atas 8, pengecualian status tutup, dan alias panjang
+    comparison: Kedua varian memakai tiga predikat dengan susunan OR lalu AND NOT, dua kolom, tiga opsi benar dari lima, dan kredit parsial yang sama. Kasus batas, prioritas, pengecualian, proyeksi, dan NULL sepadan.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s03
+    competency_core: Urutan logis agregasi hingga top-N
+    vA: Susun tahap laporan rak
+    vB: Susun tahap laporan zona
+    comparison: Empat langkah dengan dependensi yang sama; penamaan dan urutan awal berbeda.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s04
+    competency_core: Kardinalitas inner/left dan anti-join
+    vA: Hitung pasangan kompartemen dan tolak tes catatan NULL
+    vB: Hitung pasangan wadah dan tolak tes suhu NULL
+    comparison: Kedua tabel memuat satu induk dengan dua anak dan satu tanpa anak.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s05
+    competency_core: Jenis DDL/DML dan sasaran tindakan
+    vA: Pasangkan empat tindakan inventaris
+    vB: Pasangkan empat tindakan koleksi suara
+    comparison: Empat tindakan satu-ke-satu, satu pengecoh baca, sasaran spesifik pada perubahan.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s06
+    competency_core: Frekuensi multiset
+    vA: Temukan salah penghapusan salinan burung
+    vB: Temukan salah penghapusan salinan pasir
+    comparison: Lokasikan satu galat dan pilih satu dari empat koreksi; posisi galat berbeda.
+    status: PASS
+    independent_review: NOT_RUN
 W14: {concepts: [], equivalence: []}
 W15: {concepts: [], equivalence: []}
 W16: {concepts: [], equivalence: []}
@@ -94,7 +523,7 @@ W16: {concepts: [], equivalence: []}
 <!-- RINGKASAN-OTOMATIS:MULAI -->
 | Modul | Tugas | Status validator | Konsep wajib (data) | PASS | OPEN | GAP | Kesetaraan PASS/OPEN | Klaim cakupan |
 |---|---|---|---|---|---|---|---|---|
-| W13 | CB-4.1 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
+| W13 | CB-4.1 | PASS | 35 | 35 | 0 | 0 | 6/0 | Lolos pemeriksaan dokumentasi penulis; belum review independen/penerimaan owner |
 | W14 | CB-4.2 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
 | W15 | CB-4.3 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
 | W16 | CB-4.4 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |

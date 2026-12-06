@@ -1,0 +1,52 @@
+slot_id: mod-w13.theory.s14
+competency: comp-w13-join-01
+format: TF-4
+difficulty: D3
+max_points: 4
+estimated_seconds: 150
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s14-a
+  variant_id: mod-w13.theory.s14.vA
+  item_version: '1.0'
+  stem: 'Daftar ruang 1, 2, 3. Pemesanan (ruang,jam): (1,7), (1,9), (2,7). Tujuan: semua ruang, pasangan
+    hanya jam 9. Pilih kondisi dan jumlah baris akhir.'
+  options:
+  - id: a
+    text: LEFT JOIN lalu WHERE jam = 9; 1 baris
+  - id: b
+    text: INNER JOIN pada jam 9; 1 baris
+  - id: c
+    text: LEFT JOIN pada kunci saja; 4 baris
+  - id: d
+    text: '`LEFT JOIN ... ON cocok_kunci AND jam = 9`; 3 baris'
+  key: d
+  distractor_rationale:
+    a: Kehilangan ruang tanpa pasangan jam 9.
+    b: Memotong ruang 2 dan 3.
+    c: Memasukkan pasangan jam 7.
+  explanation: Filter ON menjaga populasi kiri, satu pasangan dan dua pelengkap.
+  option_order: urutan tetap
+- item_id: item-w13-t-s14-b
+  variant_id: mod-w13.theory.s14.vB
+  item_version: '1.0'
+  stem: 'Kotak 2, 4, 6. Pembacaan (kotak,sesi): (2,2), (4,1), (4,2). Tujuan: semua kotak dan pasangan
+    hanya sesi 1. Pilih kondisi dan jumlah baris.'
+  options:
+  - id: a
+    text: LEFT JOIN pada kunci saja; 4 baris
+  - id: b
+    text: '`LEFT JOIN ... ON cocok_kunci AND sesi = 1`; 3 baris'
+  - id: c
+    text: LEFT JOIN lalu WHERE sesi = 1; 1 baris
+  - id: d
+    text: INNER JOIN pada sesi 1; 1 baris
+  key: b
+  distractor_rationale:
+    a: Sesi 2 tetap masuk.
+    c: Menghapus kotak tanpa pasangan.
+    d: Tidak menjaga kotak 2 dan 6.
+  explanation: Satu pasangan nyata dan dua pelengkap.
+  option_order: urutan tetap

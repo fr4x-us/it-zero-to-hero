@@ -1,0 +1,50 @@
+slot_id: mod-w13.theory.s07
+competency: comp-w13-group-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s07-a
+  variant_id: mod-w13.theory.s07.vA
+  item_version: '1.0'
+  stem: Satu kelompok berisi 4, NULL, 9. Apa hasil `COUNT(*)` dan `COUNT(nilai)`?
+  options:
+  - id: a
+    text: 2 dan 2
+  - id: b
+    text: 3 dan 3
+  - id: c
+    text: 3 dan 2
+  - id: d
+    text: 2 dan 3
+  key: c
+  distractor_rationale:
+    a: COUNT(*) menghitung baris NULL juga.
+    b: COUNT kolom mengabaikan NULL.
+    d: COUNT kolom tidak lebih besar dari COUNT(*).
+  explanation: COUNT(*) menghitung semua baris, COUNT(nilai) hanya isi non-NULL.
+  option_order: urutan tetap
+- item_id: item-w13-t-s07-b
+  variant_id: mod-w13.theory.s07.vB
+  item_version: '1.0'
+  stem: Satu kelompok berisi NULL, 1, NULL, 5. Apa hasil `COUNT(*)` dan `COUNT(nilai)`?
+  options:
+  - id: a
+    text: 4 dan 2
+  - id: b
+    text: 4 dan 4
+  - id: c
+    text: 2 dan 4
+  - id: d
+    text: 2 dan 2
+  key: a
+  distractor_rationale:
+    b: COUNT kolom tidak menghitung NULL.
+    c: COUNT(*) tidak mengecualikan NULL.
+    d: Dua baris tambahan tetap dihitung oleh COUNT(*).
+  explanation: Empat baris, dua nilai tidak NULL.
+  option_order: urutan tetap

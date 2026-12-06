@@ -1,0 +1,51 @@
+slot_id: mod-w13.theory.s15
+competency: comp-w13-state-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s15-a
+  variant_id: mod-w13.theory.s15.vA
+  item_version: '1.0'
+  stem: Untuk menambahkan satu reservasi pada tabel yang sudah ada, perintah utama adalah …
+  options:
+  - id: a
+    text: INSERT
+  - id: b
+    text: UPDATE
+  - id: c
+    text: DELETE
+  - id: d
+    text: CREATE TABLE
+  key: a
+  distractor_rationale:
+    b: Mengubah baris yang sudah ada.
+    c: Menghapus.
+    d: Mendefinisikan tabel baru.
+  explanation: INSERT menambahkan baris.
+  option_order: urutan tetap
+- item_id: item-w13-t-s15-b
+  variant_id: mod-w13.theory.s15.vB
+  item_version: '1.0'
+  stem: Untuk mengubah suhu pada baris yang sudah ada, tanpa menambah baris, perintah yang tepat adalah
+    …
+  options:
+  - id: a
+    text: INSERT
+  - id: b
+    text: CREATE TABLE
+  - id: c
+    text: UPDATE
+  - id: d
+    text: SELECT
+  key: c
+  distractor_rationale:
+    a: Menambah baris.
+    b: Bekerja pada definisi skema.
+    d: Hanya membaca.
+  explanation: UPDATE mengubah nilai baris yang dipilih.
+  option_order: urutan tetap

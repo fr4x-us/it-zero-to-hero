@@ -1,0 +1,322 @@
+module_id: mod-w13
+phase: phase-4
+week: 13
+title: Database dan SQL
+language: id
+content_version: '1.0'
+locked_scope: W13 SQLite dasar, dataset toko dan penilaian offline D-31 SQ-1–SQ-9; Laporan toko lima kueri
+  D-33; KA-04 menuju W16.
+status:
+  documentation: PRODUCED
+  reviewed: CODEX_SELF_REVIEW
+  owner_accepted: 'NO'
+  runtime_verified: NOT_VERIFIED
+  learner_tested: 'NO'
+audience: Pemula; cukup membaca tabel dan logika kondisi dasar. W12 adalah unlock linear, bukan prasyarat
+  konsep SQL/Python.
+prerequisites:
+- mod-w12
+nominal_minutes: 480
+objective_source: BL:15–45, D-31, D-33, KA-04, KA-10.
+offline: Materi, fixture, dan penilaian dirancang lokal/offline. Tidak ada layanan jaringan, video wajib,
+  AI tutor, atau AI grading.
+learning_objectives:
+- id: LO1
+  competency: comp-w13-schema-01
+  text: Menentukan tingkat perincian baris, kunci primer, dan relasi kunci asing satu-ke-banyak.
+- id: LO2
+  competency: comp-w13-filter-01
+  text: Memproyeksikan kolom, menyaring kondisi Boolean dan NULL, serta memilih himpunan hasil unik.
+- id: LO3
+  competency: comp-w13-group-01
+  text: Membentuk agregat bertipe, membedakan WHERE/HAVING, dan memberi urutan penuh pada laporan top-N.
+- id: LO4
+  competency: comp-w13-join-01
+  text: Memilih INNER/LEFT JOIN, menelusuri multiplikasi pasangan, dan menemukan entitas tanpa pasangan.
+- id: LO5
+  competency: comp-w13-state-01
+  text: Membuat tabel latihan dan menerapkan INSERT, UPDATE, atau DELETE terbatas dengan efek yang dapat
+    diperiksa.
+- id: LO6
+  competency: comp-w13-verify-01
+  text: Menguji hasil bertipe serta keadaan akhir pada fixture berbeda dan mendeteksi perintah atau kueri
+    yang salah.
+objective_mapping:
+  LO1:
+    lessons:
+    - les-01
+    - les-03
+    - les-04
+    practice:
+    - prac-01
+    - prac-03
+    - prac-04
+    theory_slots:
+    - s01
+    - s02
+    - s03
+    lab:
+    - act-01.c01
+    - act-03.c01
+    project:
+    - K1.c01
+    concept_slots:
+    - s01
+  LO2:
+    lessons:
+    - les-01
+    - les-02
+    practice:
+    - prac-01
+    - prac-02
+    theory_slots:
+    - s04
+    - s05
+    - s06
+    lab:
+    - act-01.c01–c06
+    project:
+    - K1.c04
+    - K1.c05
+    concept_slots:
+    - s02
+  LO3:
+    lessons:
+    - les-02
+    practice:
+    - prac-02
+    theory_slots:
+    - s07
+    - s08
+    - s09
+    - s10
+    lab:
+    - act-02.c01–c03
+    - act-03.c05
+    project:
+    - K1.c01
+    - K1.c03
+    - K1.c04
+    concept_slots:
+    - s03
+  LO4:
+    lessons:
+    - les-03
+    practice:
+    - prac-03
+    theory_slots:
+    - s11
+    - s12
+    - s13
+    - s14
+    lab:
+    - act-02.c04–c05
+    - act-03.c06
+    project:
+    - K1.c02
+    - K1.c05
+    concept_slots:
+    - s04
+  LO5:
+    lessons:
+    - les-04
+    practice:
+    - prac-04
+    theory_slots:
+    - s15
+    - s16
+    - s17
+    lab:
+    - act-03.c01–c04
+    project: []
+    project_note: Mini-project laporan baca (D-33); DDL/DML dinilai di lab.
+    concept_slots:
+    - s05
+  LO6:
+    lessons:
+    - les-03
+    - les-04
+    practice:
+    - prac-03
+    - prac-04
+    theory_slots:
+    - s18
+    - s19
+    - s20
+    lab:
+    - act-01.c05–c06
+    - act-02.c04
+    - act-03.c02–c04
+    project:
+    - K1.c03
+    - K1.c05
+    - K3.c01–c05
+    concept_slots:
+    - s06
+lessons:
+- id: mod-w13.les-01
+  file: lessons/les-01.md
+  minutes: 35
+- id: mod-w13.les-02
+  file: lessons/les-02.md
+  minutes: 40
+- id: mod-w13.les-03
+  file: lessons/les-03.md
+  minutes: 40
+- id: mod-w13.les-04
+  file: lessons/les-04.md
+  minutes: 35
+practice_sets:
+- id: mod-w13.prac-01
+  lesson: mod-w13.les-01
+- id: mod-w13.prac-02
+  lesson: mod-w13.les-02
+- id: mod-w13.prac-03
+  lesson: mod-w13.les-03
+- id: mod-w13.prac-04
+  lesson: mod-w13.les-04
+components:
+- id: mod-w13.theory
+  weight_percent: 30
+  max_points: 56
+  blueprint: theory/blueprint.yaml
+  items_dir: theory/items
+  slots: 20
+  variants_per_slot: 2
+  items: 40
+- id: mod-w13.lab
+  weight_percent: 40
+  max_points: 100
+  activities:
+  - lab/act-01
+  - lab/act-02
+  - lab/act-03
+  activity_max_points:
+  - 30
+  - 40
+  - 30
+  variants_per_activity: 2
+  specifications: 6
+  attempt_scope: RA-1, seluruh komponen
+- id: mod-w13.project
+  weight_percent: 20
+  max_points: 100
+  spec: project/spec.md
+  rubric: project/rubric.yaml
+  remedial: MPV-A
+- id: mod-w13.concept
+  weight_percent: 10
+  max_points: 20
+  items_dir: concept/items
+  slots: 6
+  variants_per_slot: 2
+  items: 12
+  slot_max_points:
+    s01: 3
+    s02: 3
+    s03: 3
+    s04: 3
+    s05: 4
+    s06: 4
+pass_rule: PASSED bila 4·e ≥ 3·m di setiap komponen (skor terbaik) dan Σ bobot·e/m ≥ 80 secara eksak (NP-4,
+  D-04, D-12).
+unscored_reflection:
+  id: mod-w13.reflection
+  prompt: Tuliskan satu risiko laporan saat data berulang atau tidak diketahui dan satu kasus uji yang
+    akan mengungkapnya.
+  scored: false
+  xp: none
+xp:
+  identities:
+  - xp_id: mod-w13.les-01
+    amount: 5
+    eligibility: Pelajaran dibuka sampai akhir pertama kali (XE-4).
+  - xp_id: mod-w13.les-02
+    amount: 5
+    eligibility: Pelajaran dibuka sampai akhir pertama kali (XE-4).
+  - xp_id: mod-w13.les-03
+    amount: 5
+    eligibility: Pelajaran dibuka sampai akhir pertama kali (XE-4).
+  - xp_id: mod-w13.les-04
+    amount: 5
+    eligibility: Pelajaran dibuka sampai akhir pertama kali (XE-4).
+  - xp_id: mod-w13.prac-01
+    amount: 10
+    eligibility: Set latihan selesai pertama kali, tanpa syarat nilai (XE-4).
+  - xp_id: mod-w13.prac-02
+    amount: 10
+    eligibility: Set latihan selesai pertama kali, tanpa syarat nilai (XE-4).
+  - xp_id: mod-w13.prac-03
+    amount: 10
+    eligibility: Set latihan selesai pertama kali, tanpa syarat nilai (XE-4).
+  - xp_id: mod-w13.prac-04
+    amount: 10
+    eligibility: Set latihan selesai pertama kali, tanpa syarat nilai (XE-4).
+  - xp_id: mod-w13.theory
+    amount: 50
+    eligibility: Attempt selesai pertama dengan 4e ≥ 3×56 (e ≥ 42).
+  - xp_id: mod-w13.lab
+    amount: 70
+    eligibility: Attempt komponen selesai pertama (LA-2) dengan 4e ≥ 3×100 (e ≥ 75).
+  - xp_id: mod-w13.project
+    amount: 50
+    eligibility: Attempt selesai pertama dengan 4e ≥ 3×100 (e ≥ 75).
+  - xp_id: mod-w13.concept
+    amount: 25
+    eligibility: Attempt selesai pertama dengan 4e ≥ 3×20 (e ≥ 15).
+  - xp_id: mod-w13.passed
+    amount: 50
+    eligibility: Modul W13 pertama kali berstatus PASSED (XE-5).
+  total_obtainable: 305
+  not_identities:
+  - aktivitas lab individual
+  - varian
+  - test case
+  - jalankan contoh
+  - refleksi
+  - award berulang pada remedial
+schedule:
+  allocation_minutes:
+    material_and_practice: 150
+    theory_exam_and_review: 45
+    laboratory: 150
+    mini_project: 90
+    concept_explanation: 30
+    scheduled_review_and_remedial_preparation: 15
+  total_minutes: 480
+  lab_activity_minutes:
+    act-01: 45
+    act-02: 55
+    act-03: 50
+  theory_exam:
+    standard_minutes: 33
+    scheduled_feedback_review_minutes: 12
+    accessibility_TA_B_minutes: 50
+  suggested_sessions:
+  - session: 1
+    minutes: 120
+    content: Pelajaran 1–2 (75), lab 1 (45)
+  - session: 2
+    minutes: 130
+    content: Pelajaran 3–4 (75), lab 2 (55)
+  - session: 3
+    minutes: 140
+    content: Lab 3 (50), mini-project (90)
+  - session: 4
+    minutes: 90
+    content: Ujian/review (45), concept (30), remedial terjadwal (15)
+  outside_nominal:
+  - perpanjangan aksesibilitas
+  - attempt remedial
+  - review opsional
+versioning:
+  module: '1.0'
+  rule: 'Typo/klarifikasi: minor. Perubahan kunci, poin, atau isi soal: mayor. Pertahankan ID stabil untuk
+    tujuan yang sama.'
+counts:
+  lessons: 4
+  practice_sets: 4
+  theory_items: 40
+  lab_specifications: 6
+  mini_projects: 1
+  concept_items: 12

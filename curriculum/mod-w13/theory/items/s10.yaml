@@ -1,0 +1,28 @@
+slot_id: mod-w13.theory.s10
+competency: comp-w13-group-01
+format: TF-3
+difficulty: D3
+max_points: 4
+estimated_seconds: 120
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s10-a
+  variant_id: mod-w13.theory.s10.vA
+  item_version: '1.0'
+  stem: 'Nilai ruang A: 5, NULL, 8. Untuk ROUND(AVG(nilai),2), tulis hasil dua desimal dengan titik.'
+  accepted_answers:
+  - '6.50'
+  normalization: Buang spasi tepi. Tepat dua digit desimal dengan titik; bentuk lain tidak diterima karena
+    soal meminta skala keluaran.
+  explanation: 'AVG mengabaikan NULL: 13/2 = 6.5, dinormalisasi ke 6.50.'
+- item_id: item-w13-t-s10-b
+  variant_id: mod-w13.theory.s10.vB
+  item_version: '1.0'
+  stem: 'Nilai ruang B: 7, 10, NULL. Untuk ROUND(AVG(nilai),2), tulis hasil dua desimal dengan titik.'
+  accepted_answers:
+  - '8.50'
+  normalization: Buang spasi tepi. Tepat dua digit desimal dengan titik; bentuk lain tidak diterima karena
+    soal meminta skala keluaran.
+  explanation: Penyebut 2, bukan 3; 17/2 = 8.5, dinormalisasi ke 8.50.

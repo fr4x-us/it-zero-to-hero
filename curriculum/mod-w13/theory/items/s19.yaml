@@ -1,0 +1,58 @@
+slot_id: mod-w13.theory.s19
+competency: comp-w13-verify-01
+format: TF-5
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s19-a
+  variant_id: mod-w13.theory.s19.vA
+  item_version: '1.0'
+  stem: Urutkan diagnosis untuk satu pemeriksaan UPDATE dengan fixture awal baru hingga verifikasi keadaan.
+  items:
+  - id: a
+    text: Bandingkan semua baris akhir dengan harapan
+  - id: b
+    text: Muat fixture awal
+  - id: c
+    text: Jalankan UPDATE yang akan diuji
+  - id: d
+    text: Baca calon baris yang akan berubah
+  display_order:
+  - a
+  - b
+  - c
+  - d
+  accepted_sequences:
+  - - b
+    - d
+    - c
+    - a
+  explanation: Bentuk keadaan awal → lihat sasaran → ubah → cocokkan akhir.
+- item_id: item-w13-t-s19-b
+  variant_id: mod-w13.theory.s19.vB
+  item_version: '1.0'
+  stem: Urutkan diagnosis untuk satu pemeriksaan DELETE agar baris non-sasaran ikut diperiksa.
+  items:
+  - id: a
+    text: Jalankan DELETE yang akan diuji
+  - id: b
+    text: Verifikasi seluruh baris yang tersisa
+  - id: c
+    text: Muat fixture awal
+  - id: d
+    text: Periksa dari fixture baris mana yang seharusnya terhapus
+  display_order:
+  - a
+  - b
+  - c
+  - d
+  accepted_sequences:
+  - - c
+    - d
+    - a
+    - b
+  explanation: Fixture → identifikasi sasaran → jalankan → verifikasi seluruh keadaan.

@@ -1,0 +1,83 @@
+slot_id: mod-w13.concept.s05
+competency: comp-w13-state-01
+required_concepts:
+- CREATE TABLE mendefinisikan skema
+- INSERT menambah baris
+- UPDATE terbatas mengganti nilai tanpa menghapus
+- DELETE terbatas menghapus baris sasaran
+- Keadaan akhir lengkap setelah INSERT
+- Keadaan akhir lengkap setelah UPDATE selektif
+- Keadaan akhir lengkap setelah DELETE dengan batas
+format: CE-S4
+max_points: 4
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID jawaban mentah, earned, max_soal, penanda validasi, dan versi soal pada attempt.'
+- 'CE-V7: kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w13-c-s05-a
+  variant_id: mod-w13.concept.s05.vA
+  item_version: '1.0'
+  stem: Cocokkan setiap tujuan pencatatan inventaris dengan satu perintah utama.
+  left:
+  - id: l1
+    text: Buat struktur kosong untuk daftar alat.
+  - id: l2
+    text: Daftarkan satu alat baru.
+  - id: l3
+    text: Perbaiki lokasi hanya alat ID 6.
+  - id: l4
+    text: Hapus catatan alat ID 9 saja.
+  right:
+  - id: a
+    text: UPDATE dengan WHERE
+  - id: b
+    text: SELECT
+  - id: c
+    text: INSERT
+  - id: d
+    text: DELETE dengan WHERE
+  - id: e
+    text: CREATE TABLE
+  key_mapping:
+    l1: e
+    l2: c
+    l3: a
+    l4: d
+  feedback: DDL mendefinisikan tabel; ketiga DML mengubah data dengan ruang lingkup berbeda.
+  credit_rule: Satu poin per pasangan benar, pemetaan satu-ke-satu; item tanpa pasangan bernilai 0 (D-23).
+- item_id: item-w13-c-s05-b
+  variant_id: mod-w13.concept.s05.vB
+  item_version: '1.0'
+  stem: Cocokkan setiap tujuan pengelolaan koleksi suara dengan satu perintah utama.
+  left:
+  - id: a
+    text: Dirikan struktur daftar rekaman yang kosong.
+  - id: b
+    text: Hilangkan hanya satu rekaman dengan ID tertentu.
+  - id: c
+    text: Daftarkan sebuah rekaman baru.
+  - id: d
+    text: Revisi durasi hanya untuk ID 7.
+  right:
+  - id: a
+    text: INSERT
+  - id: b
+    text: CREATE TABLE
+  - id: c
+    text: DELETE dengan WHERE
+  - id: d
+    text: SELECT
+  - id: e
+    text: UPDATE dengan WHERE
+  key_mapping:
+    a: b
+    b: c
+    c: a
+    d: e
+  feedback: Kondisi membatasi UPDATE dan DELETE, sedangkan CREATE dan INSERT mempunyai sasaran berbeda.
+  credit_rule: Satu poin per pasangan benar, pemetaan satu-ke-satu; item tanpa pasangan bernilai 0 (D-23).
