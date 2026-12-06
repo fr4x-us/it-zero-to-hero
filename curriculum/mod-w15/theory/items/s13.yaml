@@ -1,0 +1,50 @@
+slot_id: mod-w15.theory.s13
+competency: comp-w15-conflict-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s13-a
+  variant_id: mod-w15.theory.s13.vA
+  item_version: '1.0'
+  stem: Basis “Biru”, main “Hijau”, fitur “Biru” pada berkas sama. Hasil aturan GS-A adalah …
+  options:
+  - id: a
+    text: Biru karena fitur sumber
+  - id: b
+    text: Konflik otomatis karena nama berkas sama
+  - id: c
+    text: Hijau tanpa konflik pada berkas itu
+  - id: d
+    text: Isi kosong
+  key: c
+  distractor_rationale:
+    a: Sisi yang tidak berubah tidak menang otomatis.
+    b: Syarat kedua sisi berubah belum dipenuhi.
+    d: Tidak ada penghapusan.
+  explanation: Hanya main berubah relatif terhadap basis.
+  option_order: urutan tetap
+- item_id: item-w15-t-s13-b
+  variant_id: mod-w15.theory.s13.vB
+  item_version: '1.0'
+  stem: Basis “Kecil”, main “Kecil”, fitur “Besar”. Hasil aturan GS-A adalah …
+  options:
+  - id: a
+    text: Besar tanpa konflik pada berkas itu
+  - id: b
+    text: Kecil karena main penerima
+  - id: c
+    text: konflik wajib
+  - id: d
+    text: kedua teks dipisahkan penanda
+  key: a
+  distractor_rationale:
+    b: Penerima yang sama dengan basis tidak menimpa perubahan.
+    c: Perubahan berbeda hanya satu sisi.
+    d: Penanda hanya muncul saat konflik.
+  explanation: Hanya sisi fitur berubah.
+  option_order: urutan tetap

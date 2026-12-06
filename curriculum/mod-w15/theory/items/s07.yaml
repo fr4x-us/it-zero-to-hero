@@ -1,0 +1,51 @@
+slot_id: mod-w15.theory.s07
+competency: comp-w15-branch-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s07-a
+  variant_id: mod-w15.theory.s07.vA
+  item_version: '1.0'
+  stem: HEAD di main pada C1. Buat branch fitur tanpa menjalankan switch. Branch aktif setelahnya adalah …
+  options:
+  - id: a
+    text: fitur
+  - id: b
+    text: C1 menjadi nama branch aktif
+  - id: c
+    text: main
+  - id: d
+    text: tidak ada branch aktif
+  key: c
+  distractor_rationale:
+    a: Nama baru belum aktif.
+    b: C1 adalah commit.
+    d: HEAD tetap di main.
+  explanation: Branch membuat nama. Switch diperlukan untuk berpindah.
+  option_order: urutan tetap
+- item_id: item-w15-t-s07-b
+  variant_id: mod-w15.theory.s07.vB
+  item_version: '1.0'
+  stem: HEAD di main pada A. Perintah branch membuat cabang poster dan tidak diikuti switch. Branch aktif adalah
+    …
+  options:
+  - id: a
+    text: main
+  - id: b
+    text: poster
+  - id: c
+    text: A sebagai branch baru
+  - id: d
+    text: dua branch sekaligus
+  key: a
+  distractor_rationale:
+    b: Poster belum diaktifkan.
+    c: A nama commit.
+    d: Hanya satu branch aktif.
+  explanation: Pembuatan nama tidak mengubah HEAD.
+  option_order: urutan tetap

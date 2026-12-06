@@ -1,0 +1,50 @@
+slot_id: mod-w15.theory.s08
+competency: comp-w15-branch-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s08-a
+  variant_id: mod-w15.theory.s08.vA
+  item_version: '1.0'
+  stem: Main dan fitur berawal dari C1. HEAD sudah di fitur. Commit C2 tercatat. Keadaan dua ujung adalah …
+  options:
+  - id: a
+    text: keduanya C2
+  - id: b
+    text: fitur C1; main C2
+  - id: c
+    text: keduanya C1
+  - id: d
+    text: fitur C2; main C1
+  key: d
+  distractor_rationale:
+    a: Main tidak bergerak.
+    b: Arah pertukaran keliru.
+    c: Commit fitur baru tercatat.
+  explanation: Commit hanya menggerakkan ujung aktif.
+  option_order: urutan tetap
+- item_id: item-w15-t-s08-b
+  variant_id: mod-w15.theory.s08.vB
+  item_version: '1.0'
+  stem: Main dan poster berawal dari P1. HEAD di poster saat P2 dibuat. Keadaan lalu adalah …
+  options:
+  - id: a
+    text: keduanya P2
+  - id: b
+    text: poster P2; main P1
+  - id: c
+    text: poster P1; main P2
+  - id: d
+    text: poster hilang
+  key: b
+  distractor_rationale:
+    a: Main tidak aktif.
+    c: Arah keliru.
+    d: Commit tidak menghapus nama branch.
+  explanation: Branch aktif bergerak ke commit baru.
+  option_order: urutan tetap

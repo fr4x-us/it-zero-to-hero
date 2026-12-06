@@ -1,0 +1,28 @@
+slot_id: mod-w15.theory.s10
+competency: comp-w15-merge-01
+format: TF-3
+difficulty: D3
+max_points: 4
+estimated_seconds: 120
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s10-a
+  variant_id: mod-w15.theory.s10.vA
+  item_version: '1.0'
+  stem: Main di C1 dan fitur di C3, dengan rantai C1 ke C2 ke C3. Main bersih dan aktif, lalu merge fitur. Berapa
+    commit baru terbentuk? Tulis angka.
+  accepted_answers:
+  - '0'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Main maju langsung ke C3, tanpa commit baru.
+- item_id: item-w15-t-s10-b
+  variant_id: mod-w15.theory.s10.vB
+  item_version: '1.0'
+  stem: Main di A dan fitur di C dengan A induk B dan B induk C. Main bersih dan aktif. Berapa commit baru setelah
+    merge fitur? Tulis angka.
+  accepted_answers:
+  - '0'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Fast-forward memindahkan penunjuk main.

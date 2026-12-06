@@ -1,0 +1,52 @@
+slot_id: mod-w15.theory.s04
+competency: comp-w15-commit-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s04-a
+  variant_id: mod-w15.theory.s04.vA
+  item_version: '1.0'
+  stem: Staging menyimpan A. Working tree sudah B. Commit dibuat tanpa add lagi. Isi snapshot commit baru adalah
+    …
+  options:
+  - id: a
+    text: B
+  - id: b
+    text: A
+  - id: c
+    text: A dan B dalam snapshot yang sama
+  - id: d
+    text: kosong
+  key: b
+  distractor_rationale:
+    a: B hanya draf.
+    c: Satu berkas memiliki satu isi per snapshot.
+    d: Staging sudah memuat A.
+  explanation: Commit mencatat staging.
+  option_order: urutan tetap
+- item_id: item-w15-t-s04-b
+  variant_id: mod-w15.theory.s04.vB
+  item_version: '1.0'
+  stem: Di GS-A, isi U telah di-add. Berkas kemudian disunting menjadi V dan langsung di-commit. Isi pada commit
+    baru adalah …
+  options:
+  - id: a
+    text: V
+  - id: b
+    text: keduanya
+  - id: c
+    text: tidak ada berkas
+  - id: d
+    text: U
+  key: d
+  distractor_rationale:
+    a: Ini isi working tree terbaru.
+    b: Model merekam satu isi per berkas.
+    c: Staging tidak kosong.
+  explanation: V belum masuk staging.
+  option_order: urutan tetap

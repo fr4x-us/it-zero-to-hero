@@ -1,0 +1,28 @@
+slot_id: mod-w15.theory.s03
+competency: comp-w15-state-01
+format: TF-3
+difficulty: D1
+max_points: 2
+estimated_seconds: 60
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s03-a
+  variant_id: mod-w15.theory.s03.vA
+  item_version: '1.0'
+  stem: Sebelum commit pertama di GS-A, dua berkas ada di working tree. Hanya A di-add. Berapa berkas sudah disiapkan
+    di staging? Tulis angka.
+  accepted_answers:
+  - '1'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Hanya A yang disalin ke staging.
+- item_id: item-w15-t-s03-b
+  variant_id: mod-w15.theory.s03.vB
+  item_version: '1.0'
+  stem: Sebelum commit pertama di GS-A, J dan K ada di working tree. Hanya K di-add. Berapa berkas yang ada di
+    staging? Tulis angka.
+  accepted_answers:
+  - '1'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: J belum disiapkan.

@@ -1,0 +1,70 @@
+slot_id: mod-w15.concept.s02
+competency: comp-w15-commit-01
+required_concepts:
+- Snapshot commit berasal dari staging
+- Commit biasa menelusur ke satu induk sebelumnya
+- Status mengamati keadaan dan log menelusuri riwayat
+- Commit lama tetap dapat dicapai dari ujung sesuai induknya
+format: CE-S2
+max_points: 3
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID mentah, skor, maksimum, penanda validasi, dan versi pada attempt.'
+- 'CE-V7: kunci hilang atau konten rusak → EVALUATION_ERROR.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w15-c-s02-a
+  variant_id: mod-w15.concept.s02.vA
+  item_version: '1.0'
+  stem: Riwayat biasa punya A pada main. Staging isi U, working tree V. Pelajar mencatat B di main tanpa add lagi.
+    Pilih yang benar.
+  options:
+  - id: a
+    text: B berisi V.
+  - id: b
+    text: B berisi U.
+  - id: c
+    text: B mengganti snapshot A.
+  - id: d
+    text: Induk B adalah A.
+  - id: e
+    text: Status membantu memeriksa draf/staging, log menelusuri A dan B.
+  key:
+  - b
+  - d
+  - e
+  distractor_rationale:
+    a: V belum disiapkan.
+    c: A tetap menjadi snapshot lama.
+  option_order: urutan tetap
+  feedback: Commit baru merekam staging dan menunjuk ke pendahulunya.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
+- item_id: item-w15-c-s02-b
+  variant_id: mod-w15.concept.s02.vB
+  item_version: '1.0'
+  stem: Riwayat biasa punya K pada main. Staging isi Biru, working tree Jingga. Pelajar mencatat L di main tanpa
+    add lagi. Pilih yang benar.
+  options:
+  - id: a
+    text: K menjadi induk L.
+  - id: b
+    text: L berisi Jingga.
+  - id: c
+    text: L berisi Biru.
+  - id: d
+    text: Snapshot K ikut berubah.
+  - id: e
+    text: Gunakan status untuk melihat keadaan kerja, log untuk riwayat K dan L.
+  key:
+  - a
+  - c
+  - e
+  distractor_rationale:
+    b: Jingga baru ada di working tree.
+    d: Commit lama tetap tersimpan.
+  option_order: urutan tetap
+  feedback: Staging dan riwayat dapat diperiksa dengan peran pengamatan berbeda.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).

@@ -1,0 +1,70 @@
+slot_id: mod-w15.concept.s05
+competency: comp-w15-conflict-01
+required_concepts:
+- Baca penanda untuk membedakan versi penerima dan sumber
+- Sunting isi resolusi dan buang penanda sebelum staging
+- Rekam resolusi melalui edit, add, lalu commit
+- Commit resolusi menghubungkan ujung lama penerima dan sumber
+format: CE-S3
+max_points: 3
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID mentah, skor, maksimum, penanda validasi, dan versi pada attempt.'
+- 'CE-V7: kunci hilang atau konten rusak → EVALUATION_ERROR.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w15-c-s05-a
+  variant_id: mod-w15.concept.s05.vA
+  item_version: '1.0'
+  stem: Konflik jadwal sudah muncul. Susun tindakan dari membaca dua versi sampai mencatat resolusi.
+  items:
+  - id: a
+    text: Stage berkas jadwal yang sudah berisi resolusi.
+  - id: b
+    text: Baca blok HEAD dan blok sumber pada jadwal.
+  - id: c
+    text: Commit hasil resolusi yang telah disiapkan.
+  - id: d
+    text: Edit jadwal sesuai kesepakatan dan buang penanda.
+  display_order:
+  - a
+  - b
+  - c
+  - d
+  accepted_sequences:
+  - - b
+    - d
+    - a
+    - c
+  feedback: Tandai asal isi lalu siapkan resolusi sebelum mencatat.
+  credit_rule: Satu poin per pasangan bertetangga benar terhadap satu urutan acuan yang sama. Ambil skor terbesar
+    dari urutan acuan yang sah (D-23).
+- item_id: item-w15-c-s05-b
+  variant_id: mod-w15.concept.s05.vB
+  item_version: '1.0'
+  stem: Konflik lokasi sudah muncul. Susun tindakan dari membaca dua versi sampai mencatat resolusi.
+  items:
+  - id: a
+    text: Edit lokasi sesuai kesepakatan dan buang penanda.
+  - id: b
+    text: Commit hasil resolusi yang telah disiapkan.
+  - id: c
+    text: Baca blok HEAD dan blok sumber pada lokasi.
+  - id: d
+    text: Stage berkas lokasi yang sudah berisi resolusi.
+  display_order:
+  - a
+  - b
+  - c
+  - d
+  accepted_sequences:
+  - - c
+    - a
+    - d
+    - b
+  feedback: Penandaan, edit, staging, dan commit mengikuti dependensi yang sama.
+  credit_rule: Satu poin per pasangan bertetangga benar terhadap satu urutan acuan yang sama. Ambil skor terbesar
+    dari urutan acuan yang sah (D-23).

@@ -1,0 +1,28 @@
+slot_id: mod-w15.theory.s05
+competency: comp-w15-commit-01
+format: TF-3
+difficulty: D2
+max_points: 3
+estimated_seconds: 90
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s05-a
+  variant_id: mod-w15.theory.s05.vA
+  item_version: '1.0'
+  stem: Setelah commit awal A, edit ke B lalu add dan commit. Edit ke C dan add, namun belum commit. Berapa commit
+    kini dapat dicapai dari main? Tulis angka.
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: A dan B tercatat. Staging C tidak menambah commit.
+- item_id: item-w15-t-s05-b
+  variant_id: mod-w15.theory.s05.vB
+  item_version: '1.0'
+  stem: Setelah commit awal K, edit ke L lalu add dan commit. Edit M dan add tetapi belum commit. Berapa snapshot
+    commit dapat dicapai dari main? Tulis angka.
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: K dan L tercatat; M baru berada di staging.

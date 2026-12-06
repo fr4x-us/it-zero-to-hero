@@ -1,0 +1,70 @@
+slot_id: mod-w15.concept.s03
+competency: comp-w15-branch-01
+required_concepts:
+- Branch baru mulai dari ujung aktif tanpa memindahkan HEAD
+- Switch bersih mengaktifkan branch dan memuat snapshot ujungnya
+- Commit menggerakkan ujung aktif saja
+- GS-A menolak switch saat pohon kerja atau staging kotor
+format: CE-S2
+max_points: 3
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID mentah, skor, maksimum, penanda validasi, dan versi pada attempt.'
+- 'CE-V7: kunci hilang atau konten rusak → EVALUATION_ERROR.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w15-c-s03-a
+  variant_id: mod-w15.concept.s03.vA
+  item_version: '1.0'
+  stem: A ada di main dengan isi Lama. Buat branch poster, lalu switch dalam keadaan bersih. Setelahnya ubah isi,
+    add, dan commit B di poster. Pilih yang benar.
+  options:
+  - id: a
+    text: Saat branch dibuat, poster menunjuk A dan HEAD masih main.
+  - id: b
+    text: Setelah B dibuat, poster di B tetapi main tetap A.
+  - id: c
+    text: Saat switch, HEAD menunjuk poster dan snapshot A dimuat.
+  - id: d
+    text: Saat branch dibuat, HEAD langsung poster.
+  - id: e
+    text: Commit B juga memajukan main.
+  key:
+  - a
+  - b
+  - c
+  distractor_rationale:
+    d: Switch diperlukan untuk memindahkan HEAD.
+    e: Main tidak aktif saat B dibuat.
+  option_order: urutan tetap
+  feedback: Pisahkan pembuatan, perpindahan, dan perekaman commit pada ujung aktif.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
+- item_id: item-w15-c-s03-b
+  variant_id: mod-w15.concept.s03.vB
+  item_version: '1.0'
+  stem: P ada di main dengan isi Putih. Buat branch papan, lalu switch dalam keadaan bersih. Setelahnya ubah isi,
+    add, dan commit Q di papan. Pilih yang benar.
+  options:
+  - id: a
+    text: Main ikut maju saat Q dibuat di papan.
+  - id: b
+    text: Saat dibuat, papan menunjuk P dan HEAD tetap main.
+  - id: c
+    text: Branch baru langsung aktif tanpa switch.
+  - id: d
+    text: Saat switch, HEAD menunjuk papan dan snapshot P dimuat.
+  - id: e
+    text: Setelah Q dibuat, papan di Q dan main tetap P.
+  key:
+  - b
+  - d
+  - e
+  distractor_rationale:
+    a: Commit hanya menggerakkan ujung aktif.
+    c: Pembuatan nama dan perpindahan terpisah.
+  option_order: urutan tetap
+  feedback: Perubahan HEAD dan perubahan ujung branch merupakan tindakan terpisah.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).

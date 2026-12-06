@@ -1,0 +1,58 @@
+slot_id: mod-w15.theory.s19
+competency: comp-w15-check-01
+format: TF-5
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s19-a
+  variant_id: mod-w15.theory.s19.vA
+  item_version: '1.0'
+  stem: Urutkan diagnosis dari merge yang memunculkan penanda hingga verifikasi snapshot.
+  items:
+  - id: a
+    text: Periksa graf dan isi snapshot setelah commit.
+  - id: b
+    text: Baca dua blok yang ditandai.
+  - id: c
+    text: Stage lalu commit resolusi.
+  - id: d
+    text: Sunting isi yang disepakati tanpa penanda.
+  display_order:
+  - a
+  - b
+  - c
+  - d
+  accepted_sequences:
+  - - b
+    - d
+    - c
+    - a
+  explanation: Baca konflik, sunting, rekam, lalu verifikasi.
+- item_id: item-w15-t-s19-b
+  variant_id: mod-w15.theory.s19.vB
+  item_version: '1.0'
+  stem: Urutkan penyelesaian konflik teks dan pemeriksaan akhirnya.
+  items:
+  - id: a
+    text: Stage lalu commit isi resolusi.
+  - id: b
+    text: Pastikan isi berada pada commit ujung dan sumber terjangkau.
+  - id: c
+    text: Identifikasi versi penerima dan sumber dari penanda.
+  - id: d
+    text: Sunting data yang disepakati dan hilangkan penanda.
+  display_order:
+  - a
+  - b
+  - c
+  - d
+  accepted_sequences:
+  - - c
+    - d
+    - a
+    - b
+  explanation: Siapkan resolusi sebelum merekam dan menilai snapshot.

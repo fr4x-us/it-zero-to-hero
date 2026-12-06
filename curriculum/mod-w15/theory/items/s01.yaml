@@ -1,0 +1,50 @@
+slot_id: mod-w15.theory.s01
+competency: comp-w15-state-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s01-a
+  variant_id: mod-w15.theory.s01.vA
+  item_version: '1.0'
+  stem: Aksi edit mengubah teks dalam simulator. Keadaan pertama yang berubah adalah …
+  options:
+  - id: a
+    text: working tree
+  - id: b
+    text: snapshot commit
+  - id: c
+    text: nama branch
+  - id: d
+    text: staging
+  key: a
+  distractor_rationale:
+    b: Commit lama tetap.
+    c: Nama branch tidak disentuh.
+    d: Add yang memperbarui staging.
+  explanation: Edit hanya menulis draf kerja sebelum add.
+  option_order: urutan tetap
+- item_id: item-w15-t-s01-b
+  variant_id: mod-w15.theory.s01.vB
+  item_version: '1.0'
+  stem: Setelah menyunting CATAT.txt tanpa add, di mana teks baru langsung tersedia?
+  options:
+  - id: a
+    text: commit terakhir
+  - id: b
+    text: staging
+  - id: c
+    text: working tree
+  - id: d
+    text: log commit
+  key: c
+  distractor_rationale:
+    a: Tidak ada commit baru.
+    b: Belum ada add.
+    d: Log mengamati catatan lama.
+  explanation: Perubahan ada di draf sebelum disiapkan.
+  option_order: urutan tetap

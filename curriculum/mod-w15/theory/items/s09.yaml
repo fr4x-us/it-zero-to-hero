@@ -1,0 +1,52 @@
+slot_id: mod-w15.theory.s09
+competency: comp-w15-branch-01
+format: TF-4
+difficulty: D3
+max_points: 4
+estimated_seconds: 150
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s09-a
+  variant_id: mod-w15.theory.s09.vA
+  item_version: '1.0'
+  stem: Main A berisi “Pagi”. Fitur B berinduk A dan berisi “Sore”. HEAD fitur. Draf disunting menjadi “Malam”,
+    belum di-add. Prediksi hasil switch main pada GS-A dan tindakan jika draf ingin disimpan di fitur.
+  options:
+  - id: a
+    text: Switch ditolak. Add lalu commit di fitur sebelum switch.
+  - id: b
+    text: Switch berhasil dan main memuat Malam
+  - id: c
+    text: Commit dulu tanpa add lalu switch
+  - id: d
+    text: Branch main baru akan otomatis dibuat
+  key: a
+  distractor_rationale:
+    b: Model menolak draf kotor.
+    c: Draf belum disiapkan.
+    d: Main sudah ada.
+  explanation: Perpindahan bersih menghindari membawa draf antara cabang.
+  option_order: urutan tetap
+- item_id: item-w15-t-s09-b
+  variant_id: mod-w15.theory.s09.vB
+  item_version: '1.0'
+  stem: Main L berisi “Juni”. Fitur M berinduk L dan berisi “Juli”. HEAD fitur, draf “Agustus” belum di-add. Prediksi
+    switch main pada GS-A dan perbaikannya.
+  options:
+  - id: a
+    text: Switch berhasil walau masih ada draf
+  - id: b
+    text: Switch sukses dan Agustus otomatis menjadi commit di main
+  - id: c
+    text: Switch ditolak. Add dan commit di fitur lalu switch.
+  - id: d
+    text: Switch ditolak dan perlu add ulang saja
+  key: c
+  distractor_rationale:
+    a: Pohon kerja berbeda dari snapshot.
+    b: Switch tidak mencatat commit.
+    d: Add saja belum mencatat commit.
+  explanation: Draf berbeda dari snapshot aktif sampai disiapkan dan dicatat.
+  option_order: urutan tetap

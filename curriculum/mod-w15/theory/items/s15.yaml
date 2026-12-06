@@ -1,0 +1,50 @@
+slot_id: mod-w15.theory.s15
+competency: comp-w15-conflict-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s15-a
+  variant_id: mod-w15.theory.s15.vA
+  item_version: '1.0'
+  stem: Saat main aktif dan merge fitur konflik, blok setelah penanda HEAD memuat versi …
+  options:
+  - id: a
+    text: main sebagai penerima
+  - id: b
+    text: fitur sebagai sumber
+  - id: c
+    text: basis gabung
+  - id: d
+    text: remote
+  key: a
+  distractor_rationale:
+    b: Sumber ada di blok kedua.
+    c: Basis tidak ditampilkan sebagai blok HEAD.
+    d: Tidak ada remote dalam simulasi.
+  explanation: HEAD merujuk cabang aktif.
+  option_order: urutan tetap
+- item_id: item-w15-t-s15-b
+  variant_id: mod-w15.theory.s15.vB
+  item_version: '1.0'
+  stem: Saat agenda digabung ke main dan konflik, blok kedua sebelum penanda penutup agenda berasal dari …
+  options:
+  - id: a
+    text: main sebagai penerima
+  - id: b
+    text: commit resolusi
+  - id: c
+    text: agenda sebagai sumber
+  - id: d
+    text: staging baru hasil commit akhir
+  key: c
+  distractor_rationale:
+    a: Main muncul di blok HEAD.
+    b: Resolusi belum dibuat.
+    d: Commit belum tercatat.
+  explanation: Nama setelah penanda penutup menyatakan sumber.
+  option_order: urutan tetap

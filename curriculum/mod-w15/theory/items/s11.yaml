@@ -1,0 +1,50 @@
+slot_id: mod-w15.theory.s11
+competency: comp-w15-merge-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s11-a
+  variant_id: mod-w15.theory.s11.vA
+  item_version: '1.0'
+  stem: Pada GS-A, git merge fitur membawa perubahan ke …
+  options:
+  - id: a
+    text: fitur tanpa melihat HEAD
+  - id: b
+    text: branch yang sedang aktif
+  - id: c
+    text: semua branch
+  - id: d
+    text: remote
+  key: b
+  distractor_rationale:
+    a: Fitur adalah sumber.
+    c: Hanya penerima aktif.
+    d: Tidak ada akses remote.
+  explanation: Nama argumen adalah sumber.
+  option_order: urutan tetap
+- item_id: item-w15-t-s11-b
+  variant_id: mod-w15.theory.s11.vB
+  item_version: '1.0'
+  stem: HEAD sudah main. Git merge catatan memakai catatan sebagai …
+  options:
+  - id: a
+    text: penerima
+  - id: b
+    text: remote
+  - id: c
+    text: nama pesan commit wajib
+  - id: d
+    text: sumber, dengan main sebagai penerima
+  key: d
+  distractor_rationale:
+    a: Nama argumen adalah sumber.
+    b: Ini branch lokal.
+    c: Argumen merge adalah nama branch.
+  explanation: HEAD menentukan branch penerima.
+  option_order: urutan tetap

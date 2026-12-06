@@ -1,0 +1,60 @@
+slot_id: mod-w15.theory.s02
+competency: comp-w15-state-01
+format: TF-2
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w15-t-s02-a
+  variant_id: mod-w15.theory.s02.vA
+  item_version: '1.0'
+  stem: Ruang.txt diubah dari P ke Q, lalu di-add, kemudian disunting menjadi R. Belum ada commit baru. Pilih
+    semua pernyataan yang benar.
+  options:
+  - id: a
+    text: Working tree berisi R.
+  - id: b
+    text: Staging berisi Q.
+  - id: c
+    text: Staging otomatis mengejar R.
+  - id: d
+    text: Agar R siap direkam, lakukan add lagi.
+  - id: e
+    text: Edit R mengganti snapshot commit lama.
+  key:
+  - a
+  - b
+  - d
+  distractor_rationale:
+    c: Edit tidak memperbarui staging.
+    e: Commit lama tetap menyimpan snapshot awal.
+  explanation: Add membekukan salinan yang dipilih sampai staging diperbarui.
+  option_order: urutan tetap
+- item_id: item-w15-t-s02-b
+  variant_id: mod-w15.theory.s02.vB
+  item_version: '1.0'
+  stem: Teks A disunting menjadi B dan di-add, lalu menjadi C. Commit belum dijalankan. Pilih semua pernyataan
+    yang benar.
+  options:
+  - id: a
+    text: Staging sudah C.
+  - id: b
+    text: Working tree berisi C.
+  - id: c
+    text: Agar C siap direkam, lakukan add lagi.
+  - id: d
+    text: Edit C mengubah commit lama.
+  - id: e
+    text: Staging masih B.
+  key:
+  - b
+  - c
+  - e
+  distractor_rationale:
+    a: Staging berubah hanya jika ada aksi yang menyiapkannya.
+    d: Edit tidak mengganti snapshot lama.
+  explanation: Draf terbaru berbeda dari versi yang disiapkan.
+  option_order: urutan tetap
