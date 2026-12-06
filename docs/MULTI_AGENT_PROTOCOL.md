@@ -4,7 +4,10 @@ Status: **BERLAKU** sejak merge PR #29 (`d77303d`, 2026-12-03). Revisi MA-04
 (2026-12-03): Gemini reviewer eksternal opsional; MA-G09 hanya untuk agen wajib.
 Revisi INT-01 (2026-12-06): keputusan owner MA-02 tentang kredensial bersama
 (MA-R7) dan finalisasi checkpoint setelah merge integrasi (§8.4). Status gate
-aktual tercatat di HANDOFF_STATE §Status gate MA.
+aktual tercatat di HANDOFF_STATE §Status gate MA. Revisi INT-02 (2026-12-06,
+Issue #54): keputusan owner K-1 (CB-3 ∥ CB-4a; CB-4b W16 menunggu dependensi)
+dan K-5 (matriks cakupan terpisah) di §3 dan §4.3; prosedur produksi kurikulum
+paralel di §12.
 Dokumentasi alur kerja saja: tidak mengaktifkan tugas produksi, tidak
 mengizinkan implementasi, dan tidak menambah otomasi (tanpa GitHub Actions,
 bot, atau webhook).
@@ -186,9 +189,16 @@ setelah agen bekerja. Karena itu lingkup direservasi lebih dulu.
   terpenuhi oleh `TEST_COMPLETED`/`PASS` yang terverifikasi (MA-T4); yang
   terpenuhi adalah bukti kemampuan, bukan isi branch uji.
 - CB-4 (W13–W16) di roadmap berada **setelah** CB-3 (W9–W12)
-  ([PLANNING_ROADMAP.md](PLANNING_ROADMAP.md) §5). Menjalankan keduanya
-  paralel membutuhkan keputusan owner tentang prasyarat lintas modul (mis.
-  W13 bergantung W12); tanpa keputusan itu CB-4 bergantung pada CB-3.
+  ([PLANNING_ROADMAP.md](PLANNING_ROADMAP.md) §5). **Keputusan owner K-1
+  (2026-12-06, Issue #54)** menggantikan urutan itu untuk produksi:
+  - **CB-3** (W9–W12, Claude) dan **CB-4a** (W13–W15, Codex) boleh
+    diproduksi **paralel**. W12 → W13 hanya unlock linear untuk pelajar
+    (D-04), bukan dependensi konsep; W13–W15 tidak boleh mengasumsikan
+    pengetahuan Python
+    ([CURRICULUM_INTERMODULE_CONTRACT.md](CURRICULUM_INTERMODULE_CONTRACT.md) §12).
+  - **CB-4b** (W16 capstone, Codex) baru boleh diotorisasi setelah W9–W12,
+    W13, dan W15 berstatus `DONE` (merged) **dan** diterima owner (KA-10.8).
+    Keluaran yang belum di-merge tetap tidak boleh dijadikan dasar.
 
 ## 4. Kepemilikan berkas
 
@@ -219,13 +229,21 @@ yang membutuhkan perubahan berkas bersama menuliskannya di PR bagian
 
 ### 4.3 Usulan lingkup (belum aktif)
 
-| Tugas | Agen | Lingkup eksklusif usulan | Status |
-|---|---|---|---|
-| CB-3 | Claude (Contributor A) | `curriculum/mod-w09/` … `curriculum/mod-w12/` | NOT STARTED / NOT AUTHORIZED |
-| CB-4 | Codex (Contributor B) | `curriculum/mod-w13/` … `curriculum/mod-w16/` | NOT STARTED / NOT AUTHORIZED |
+Satu subtugas = satu modul = satu reservasi = satu PR (§12). Lingkup
+dicatat mesin di `docs/validation/modules_w09_w16.yaml` (`scopes`) dan
+diperiksa tanpa irisan prefiks oleh `docs/validation/test_w09_w16.py`.
+
+| Tugas | Agen | Lingkup eksklusif usulan | Berkas dipegang berurutan dalam batch (K-5) | Status |
+|---|---|---|---|---|
+| CB-3.1–CB-3.4 (W9, W10, W11, W12) | Claude (Contributor A) | `curriculum/mod-w09/` … `curriculum/mod-w12/` (satu folder per subtugas) | `docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md` | NOT STARTED / NOT AUTHORIZED |
+| CB-4.1–CB-4.3 (W13, W14, W15) = CB-4a | Codex (Contributor B) | `curriculum/mod-w13/` … `curriculum/mod-w15/` | `docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md` | NOT STARTED / NOT AUTHORIZED |
+| CB-4.4 (W16) = CB-4b | Codex (Contributor B) | `curriculum/mod-w16/` | `docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md` | NOT STARTED / NOT AUTHORIZED; menunggu §3 (K-1) |
 
 Usulan ini tidak beririsan, tetapi tunduk pada dependensi §3 dan gerbang
-aktivasi §9.2.
+aktivasi §9.2. Berkas matriks cakupan dimiliki satu agen (K-5) dan dipegang
+berurutan oleh subtugas batch-nya; subtugas berikutnya baru memegangnya
+setelah PR subtugas sebelumnya merged atau ditutup. Kontrak antarmodul,
+templat, keputusan, dan `docs/validation/` tetap berkas bersama (§4.2).
 
 ## 5. Isolasi branch dan kepemilikan branch
 
@@ -473,3 +491,25 @@ satu sesi dari uji lintas platform yang dibutuhkan gate.
 | VS-10 | Draft PR bukan STOP | Agen membuka draft PR setelah commit pertama lalu melanjutkan; STOP saat PR siap review | Agen berhenti dan melapor "selesai" hanya karena draft PR dibuka → melanggar MA-C5 | Lintas platform | MA-G07 |
 | VS-08 | Akses berbasis peran (agen wajib) | ChatGPT membuktikan baca; Claude dan Codex membuktikan branch, push, PR; MA-G09 tidak menunggu Gemini | Bukti baca dipakai untuk Claude/Codex → tidak sah; hasil Gemini dipakai sebagai syarat MA-G09 → tidak sah | Lintas platform | MA-G09 |
 | VS-11 | Status pengujian scratch | MA-03.1 `TEST_COMPLETED`/`PASS` (PR ditutup tanpa merge) memenuhi dependensi MA-03.2; reservasi dilepas | Tugas uji ditandai `DONE`; `TEST_COMPLETED`/`FAIL` dipakai sebagai dependensi; hasil historis diubah → ditolak (MA-T2–MA-T5) | Statis | MA-G05 |
+
+## 12. Produksi kurikulum paralel CB-3/CB-4 (INT-02)
+
+Dasar: keputusan owner K-1–K-5 dan revisi K-2 R-A (Issue #54,
+[DECISIONS_LOG.md](DECISIONS_LOG.md)); kontrak
+[CURRICULUM_INTERMODULE_CONTRACT.md](CURRICULUM_INTERMODULE_CONTRACT.md).
+Bagian ini **tidak** mengotorisasi CB-3 atau CB-4; setiap subtugas tetap
+butuh otorisasi owner (MA-A1) dan reservasi (MA-R1–MA-R7).
+
+| ID | Aturan |
+|---|---|
+| MA-P1 Satu PR per modul | Setiap modul W9–W16 adalah satu subtugas (`CB-3.1` = W9 … `CB-3.4` = W12; `CB-4.1` = W13 … `CB-4.4` = W16), satu branch, satu PR. Satu agen paling banyak satu subtugas `ACTIVE` (MA-Q2) |
+| MA-P2 Reservasi per subtugas | Owner membuat Issue "Reservasi CB-x.y" per modul sebelum otorisasi, berisi lingkup `curriculum/mod-wNN/` dan, bila subtugas memegangnya, berkas matriks batch (K-5). Reservasi dua aliran tidak beririsan sehingga dapat terbuka bersamaan (MA-R2) |
+| MA-P3 Urutan dalam aliran | Claude: W9 → W10 → W11 → W12. Codex: W13 → W14 → W15 → (setelah syarat §3) W16. Subtugas berikutnya dalam aliran yang sama mulai dari `main` setelah PR sebelumnya merged; tidak memakai isi branch yang belum di-merge (§3) |
+| MA-P4 Checkpoint | Commit pertama → push → draft PR (MA-C1); checkpoint per fase di deskripsi draft PR (MA-C3); STOP hanya saat PR siap review, blocker, atau handoff (MA-C5) |
+| MA-P5 Bukti sebelum siap review | Di branch modul pada commit bersih: `python3 docs/validation/run_all.py --official` exit 0, `python3 docs/validation/check_w09_w16.py --require NN` berstatus **PASS**, `python3 docs/validation/build_matrix_w09_w16.py` lolos, `git diff --check` bersih, dan daftar berkas berubah hanya di lingkup subtugas (MA-B4). Status `PARTIAL`/`NOT_PRODUCED` tidak boleh dilaporkan sebagai lolos |
+| MA-P6 Review independen | Setiap PR modul direview ChatGPT (QC-01–QC-13, CA-01–CA-11, kontrak KA-01–KA-10). Gemini opsional (§9.3). Penerimaan modul hanya oleh owner; merge hanya dengan kalimat persis (GITHUB_BRIDGE §5) |
+| MA-P7 Berkas bersama | Subtugas CB tidak mengubah kontrak, templat, keputusan, `docs/validation/`, HANDOFF_STATE, atau dokumen status. Kebutuhan perubahan ditulis di PR bagian "Usulan perubahan berkas bersama" dan diterapkan tugas `INT` berikutnya (§4.2, §8.3) |
+| MA-P8 Jangkar penerimaan | Setelah owner menerima modul dan PR-nya merged, jangkar `docs/validation/trust/acceptance_anchors.yaml` dan baris `WNN-ACC` di DECISIONS_LOG ditambahkan oleh tugas `INT` berikutnya; sebelum itu validator menolak `owner_accepted: YES` (TPL-01a, R6-01) dan menolak produksi W16 (K-1) |
+| MA-P9 Integrasi akhir | Setelah W9–W16 diterima: satu tugas `INT` (CB-R) memperbarui penghitung 64/64, UW-26/UW-37, rencana produksi, dan HANDOFF_STATE; tidak ada subtugas CB yang mengubah penghitung bersama |
+| MA-P10 Konflik | Konflik di berkas bersama tidak diselesaikan di PR modul; PR modul STOP dan melapor (§8.2) |
+

@@ -55,7 +55,7 @@ konsistensi dokumen ↔ berkas mesin diperiksa otomatis (`test_w09_w16.py`).
 | KA-01 | Subset Python per minggu (sintaks, builtin, metode) dan larangan global | W9→W10→W11→W12→W16 | D-32 PB-A; K-3 | `w916_lib.python_topic_errors` (AST) pada solusi acuan dan blok `code` |
 | KA-02 | Kontrak I/O lab Python: stdin, normalisasi stdout, `input()` tanpa prompt, float (R-A) | W9–W12, W16 | K-2 (revisi R-A); D-24 §5; D-36 | `normalize_stdout`, `float_token_errors`, eksekusi solusi acuan CPython |
 | KA-03 | Kontrak test fungsi (pemanggilan, nilai kembali, tipe) | W12→W16 | K-2; D-33 CR-2 | `run_python_call` + perbandingan nilai dan tipe |
-| KA-04 | Fitur SQL wajib diajarkan W13 dan format pemeriksaan SQL | W13→W16 | D-31 SQ-1–SQ-9; D-33 CD-2/B.1a | `sql_errors` (SQLite desktop), deteksi tie-break |
+| KA-04 | Fitur SQL wajib diajarkan W13 dan format pemeriksaan SQL | W13→W16 | D-31 SQ-1–SQ-9; D-33 CD-2/B.1a | `sql_check_errors` (SQLite desktop), deteksi tie-break |
 | KA-05 | GS-A: subset perintah, nama branch/berkas, aturan keadaan | W15→W16 | D-31 GT-1–GT-4; D-33 CD-4/CR-5 | Simulator `GitModel` + aturan keadaan |
 | KA-06 | Jembatan notasi W8 (`A[i]` mulai 1, `←`) → Python (indeks 0, `=`) | W8→W9/W10 | D-01 M-02; W8 `module.yaml` `notation` | Pemeriksaan keberadaan jembatan di pelajaran (STRUKTUR) |
 | KA-07 | Pemetaan Boolean W6 → `True`/`False`, `and`/`or`/`not` | W6→W10/W11 | D-32 (W10 `bool`, W11 kondisi) | Pemeriksaan keberadaan jembatan di pelajaran (STRUKTUR) |
@@ -99,7 +99,12 @@ hanya boleh satu ekspresi pendek. Kode yang sengaja salah (soal menemukan
 kesalahan) ditandai `code_intentionally_invalid: true` dan dikecualikan dari
 pemeriksaan sintaks, tetapi tetap tidak boleh memakai topik di luar minggu.
 
-Berkas mesin: `topic_contract.yaml` → `python.weeks` dan `python.forbidden`.
+**Blok kode di pelajaran.** Blok ```` ```python ```` di pelajaran diperiksa
+terhadap subset minggu itu. Pratinjau topik berikutnya ditandai komentar
+`# KA-PRATINJAU` dan contoh yang sengaja salah ditandai `# SENGAJA-SALAH`;
+keduanya dikecualikan dari pemeriksaan subset.
+
+Berkas mesin: `topic_contract.yaml` → `python.weeks` dan `python.forbidden_nodes`.
 
 ## 3. KA-02 — Kontrak I/O lab Python (K-2, revisi R-A)
 
@@ -146,7 +151,7 @@ kunci dengan arah berbeda + `LIMIT` dengan tie-break (Q3).
 | KA-04.2 | Fixture W13 bertema toko (SQ-2): `pelanggan`, `produk`, `pesanan`, `item_pesanan`, ≤ 50 baris per tabel, memuat `NULL`, duplikat, dan baris tanpa pasangan; fixture terlihat dan tersembunyi berbeda data, skema sama (SQ-3) |
 | KA-04.3 | Fixture capstone memakai skema B.1a (`modul`, `sesi`) persis; nilai bilangan bulat (D-33) |
 | KA-04.4 | Perbandingan hasil: jumlah dan urutan kolom; nama kolom hanya bila soal meminta alias (SQ-4); berurutan bila `order_required: true`, multiset bila tidak (SQ-5); `NULL` = `NULL`, kelas nilai dibedakan, real hanya lewat `ROUND` dan dibandingkan sebagai teks dengan tepat `n` desimal (SQ-6) |
-| KA-04.5 | `order_required: true` wajib memakai `ORDER BY` dengan urutan penuh. Validator menjalankan query acuan pada data yang **disisipkan terbalik**; hasil yang berubah urutan = tie-break kurang (SQ-5, ditolak) |
+| KA-04.5 | `order_required: true` wajib memakai `ORDER BY` dengan urutan penuh. Validator menjalankan ulang query acuan dengan **urutan penyimpanan baris dibalik** (nilai kolom sama, `PRIMARY KEY` dilepas, `reverse_unordered_selects` aktif); hasil yang berubah = tie-break kurang (SQ-5, ditolak). Deteksi ini empiris: tie yang tidak muncul pada fixture tetap wajib diperiksa reviewer |
 | KA-04.6 | DML dinilai dari keadaan tabel setelah eksekusi pada database latihan yang di-reset (SQ-8) |
 | KA-04.7 | Setiap pemeriksaan memiliki query acuan dan minimal satu `negative_examples` (query salah yang masuk akal) yang menghasilkan hasil berbeda pada minimal satu fixture |
 
@@ -248,7 +253,8 @@ istilah di bawah tidak boleh diterjemahkan berbeda.
 | konflik | conflict |
 
 Glosarium pelajaran (TPL-04, tabel `| Istilah | Bahasa Inggris | Arti |`) memakai
-pasangan di atas bila istilahnya muncul. Istilah yang sudah dipakai W1–W8
+pasangan di atas bila istilahnya muncul; pembanding mengabaikan huruf besar/kecil
+dan keterangan dalam kurung (mis. "Teks" = "teks (string)"). Istilah yang sudah dipakai W1–W8
 dipertahankan: "pemberian nilai" (W8), "nilai Boolean" (W6), "perulangan"
 (W7/W8), "kasus uji" (W7), "variabel" (W5). "Cabang" pada flowchart W8 berarti
 cabang keputusan; cabang Git selalu ditulis "cabang Git (branch)". Validator
@@ -281,7 +287,7 @@ dibutuhkan dan W16 tidak memakai topik baru.
 | CB-4.4 (W16, CB-4b) | Codex | `curriculum/mod-w16/`, `docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md` | Hanya setelah W9–W12, W13, dan W15 **DONE** (merged) dan diterima owner (K-1) | KA-01–KA-05, KA-08, KA-10 |
 
 Prosedur reservasi, satu PR per modul, checkpoint, review, dan integrasi:
-[MULTI_AGENT_PROTOCOL.md](MULTI_AGENT_PROTOCOL.md) §11.
+[MULTI_AGENT_PROTOCOL.md](MULTI_AGENT_PROTOCOL.md) §12.
 
 ## 13. Kontrak validasi dokumentasi (K-4)
 

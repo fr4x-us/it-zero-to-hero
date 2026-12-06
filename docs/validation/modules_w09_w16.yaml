@@ -22,7 +22,7 @@ modules:
 matrices:              # K-5: kepemilikan eksklusif; data cakupan di blok YAML dokumen milik agen
   W09_W12: {file: docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md, owner: Claude, batch: CB-3, modules: ['09', '10', '11', '12']}
   W13_W16: {file: docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md, owner: Codex, batch: [CB-4a, CB-4b], modules: ['13', '14', '15', '16']}
-scopes:                # lingkup eksklusif usulan per tugas (MULTI_AGENT_PROTOCOL §4.3, §11); diperiksa tanpa irisan prefiks
+scopes:                # lingkup eksklusif usulan per tugas (MULTI_AGENT_PROTOCOL §4.3, §12); diperiksa tanpa irisan prefiks
   CB-3.1: [curriculum/mod-w09/]
   CB-3.2: [curriculum/mod-w10/]
   CB-3.3: [curriculum/mod-w11/]

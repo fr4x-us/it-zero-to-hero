@@ -154,8 +154,9 @@ def check_variants(r, doc, slot, item_prefix, m, fmt):
         if fmt in ('TF-1', 'TF-2', 'TF-4') and v.get('options') and not v.get('distractor_rationale'):
             r.err(f'{v["variant_id"]}: distractor_rationale tidak ada (TPL-08)')
         if 'code' in v:
-            if not v.get('code_intentionally_invalid'):
-                for e in W.python_topic_errors(str(v['code']), m): r.err(f'{v["variant_id"]} code: {e}')
+            for e in W.python_topic_errors(str(v['code']), m):
+                if v.get('code_intentionally_invalid') and e.startswith('sintaks tidak sah'): continue
+                r.err(f'{v["variant_id"]} code: {e}')
             codes.append(v['variant_id'])
         blob = ' '.join(str(v.get(k, '')) for k in ('accepted_answers', 'options', 'key'))
         for e in W.version_phrase_errors(blob): r.err(f'{v["variant_id"]}: {e}')
@@ -383,7 +384,10 @@ def check_project(r, root, m, comp):
 
 # ---------------- pelajaran, review, glosarium, jembatan ----------------
 FM = re.compile(r'\A---\n(.*?)\n---\n', re.S)
-GLOSS = {k.lower(): str(v).lower() for k, v in TOPIC['glossary'].items()}
+def _gn(s):
+    return ' '.join(re.sub(r'\s*\([^)]*\)', '', str(s)).lower().split())
+
+GLOSS = {_gn(k): _gn(v) for k, v in TOPIC['glossary'].items()}
 GLOSS_EN = {v: k for k, v in GLOSS.items()}
 
 def check_lessons(r, root, m):
@@ -405,7 +409,7 @@ def check_lessons(r, root, m):
             for l in t.split('## Glosarium', 1)[1].splitlines():
                 g = re.match(r'\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|', l)
                 if not g or g.group(1) in ('Istilah', '---') or set(g.group(1)) <= set('-: '): continue
-                idn, en = g.group(1).lower(), g.group(2).lower()
+                idn, en = _gn(g.group(1)), _gn(g.group(2))
                 if en in GLOSS_EN and GLOSS_EN[en] != idn: r.err(f'les-{i:02d} glosarium: "{g.group(1)}" untuk "{g.group(2)}" ≠ kanonik "{GLOSS_EN[en]}" (KA-09)')
                 if idn in GLOSS and GLOSS[idn] != en: r.err(f'les-{i:02d} glosarium: "{g.group(1)}" → "{g.group(2)}" ≠ kanonik "{GLOSS[idn]}" (KA-09)')
         for blk in re.findall(r'```python\n(.*?)```', t, re.S):
