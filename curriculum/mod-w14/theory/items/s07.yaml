@@ -1,0 +1,50 @@
+slot_id: mod-w14.theory.s07
+competency: comp-w14-data-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s07-a
+  variant_id: mod-w14.theory.s07.vA
+  item_version: '1.0'
+  stem: Gambar informatif menunjukkan halte di sebelah timur taman. Alternatif teks yang berguna adalah …
+  options:
+  - id: a
+    text: peta.png
+  - id: b
+    text: Alt kosong
+  - id: c
+    text: Halte di sebelah timur taman
+  - id: d
+    text: Gambar
+  key: c
+  distractor_rationale:
+    a: Hanya nama berkas.
+    b: Informasi arah akan hilang.
+    d: Tidak menjelaskan isi.
+  explanation: Alternatif menyampaikan isi yang relevan.
+  option_order: urutan tetap
+- item_id: item-w14-t-s07-b
+  variant_id: mod-w14.theory.s07.vB
+  item_version: '1.0'
+  stem: Diagram informatif menunjukkan pintu keluar di sisi utara. Alternatif teks yang berguna adalah …
+  options:
+  - id: a
+    text: Pintu keluar di sisi utara gedung
+  - id: b
+    text: ©
+  - id: c
+    text: utara.png
+  - id: d
+    text: Pemandangan
+  key: a
+  distractor_rationale:
+    b: Tidak menjelaskan arah.
+    c: Ini nama berkas.
+    d: Terlalu umum.
+  explanation: Arah tetap tersedia walau gambar tidak terlihat.
+  option_order: urutan tetap

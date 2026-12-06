@@ -1,0 +1,81 @@
+slot_id: mod-w14.concept.s04
+competency: comp-w14-style-01
+required_concepts:
+- Selektor kelas mencocokkan atribut class
+- Padding mengatur jarak di dalam batas
+- Border membentuk garis batas kotak
+- Margin menambah ruang di luar batas
+- Lebar content-box tidak termasuk padding dan border
+format: CE-S4
+max_points: 4
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID jawaban mentah, earned, maksimum, penanda validasi, dan versi soal pada attempt.'
+- 'CE-V7: kunci hilang atau konten rusak → EVALUATION_ERROR.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w14-c-s04-a
+  variant_id: mod-w14.concept.s04.vA
+  item_version: '1.0'
+  stem: Cocokkan setiap kebutuhan kartu buletin dengan satu deklarasi atau selektor.
+  left:
+  - id: l1
+    text: Target elemen dengan class="buletin".
+  - id: l2
+    text: Beri ruang antara isi dan tepi.
+  - id: l3
+    text: Tambahkan garis batas.
+  - id: l4
+    text: Tambah ruang di luar tepi.
+  right:
+  - id: a
+    text: 'border: 1px solid'
+  - id: b
+    text: 'margin: 8px'
+  - id: c
+    text: .buletin
+  - id: d
+    text: 'padding: 8px'
+  - id: e
+    text: '#buletin'
+  key_mapping:
+    l1: c
+    l2: d
+    l3: a
+    l4: b
+  feedback: Selektor mencocokkan kelas, sedangkan tiga properti mengatur bagian kotak berbeda.
+  credit_rule: Satu poin per pasangan benar; pemetaan satu-ke-satu. Item tanpa pasangan bernilai 0 (D-23).
+- item_id: item-w14-c-s04-b
+  variant_id: mod-w14.concept.s04.vB
+  item_version: '1.0'
+  stem: Cocokkan setiap kebutuhan kartu jadwal dengan satu deklarasi atau selektor.
+  left:
+  - id: l1
+    text: Tambah ruang antara tepi dan isi.
+  - id: l2
+    text: Pisahkan batas kartu dari elemen lain.
+  - id: l3
+    text: Target elemen dengan class="jadwal".
+  - id: l4
+    text: Tambahkan garis tepi.
+  right:
+  - id: a
+    text: .jadwal
+  - id: b
+    text: 'border: 2px solid'
+  - id: c
+    text: '#jadwal'
+  - id: d
+    text: 'padding: 10px'
+  - id: e
+    text: 'margin: 10px'
+  key_mapping:
+    l1: d
+    l2: e
+    l3: a
+    l4: b
+  feedback: Jarak dalam, batas, dan jarak luar memakai properti berbeda.
+  credit_rule: Satu poin per pasangan benar; pemetaan satu-ke-satu. Item tanpa pasangan bernilai 0 (D-23).

@@ -1,0 +1,620 @@
+activity_id: mod-w14.lab.act-01
+content_version: '1.0'
+lab_kind: html
+max_points: 30
+scoring: 'LW-B: pemeriksaan lulus ketika seluruh aturan kelompok terpenuhi. Jumlahkan poin pemeriksaan yang lulus.'
+answer_validation: Submission kosong atau tidak terbaca tidak memberi poin pemeriksaan terkait. Galat evaluator
+  adalah EVALUATION_ERROR (IE-2).
+hidden_test_feedback: Setelah evaluasi tampilkan status dan deskripsi kelas kasus. Jangan tampilkan solusi acuan,
+  fixture tersembunyi, atau isi submission.
+runtime: Model parser dokumentasi HV-A. Pratinjau tidak dinilai; WebView Android dan isolasi tidak diverifikasi.
+variants:
+- variant_id: mod-w14.lab.act-01.vA
+  fixture:
+    scenario: Agenda Ruang Baca
+    delivery: Satu dokumen HTML statis dengan aset lokal atau tersemat.
+  visible_example:
+    points: 0
+    note: Contoh pembanding dengan konteks berbeda tersedia pada spec.md.
+  reference_solution: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Agenda Ruang Baca</title>
+    </head>
+    <body>
+      <header><h1>Agenda Ruang Baca</h1></header>
+      <nav>
+        <a href="#jam">Jam buka</a>
+        <a href="#pinjam">Cara pinjam</a>
+        <a href="#bantuan">Bantuan</a>
+      </nav>
+      <main>
+        <section id="jam"><h2>Jam buka</h2><p>Rincian tersedia di meja informasi.</p></section>
+        <section id="pinjam"><h2>Cara pinjam</h2><ol><li>Tunjukkan kartu</li><li>Pilih buku</li><li>Catat tanggal kembali</li></ol></section>
+      </main>
+      <footer id="bantuan">Hubungi meja bantuan.</footer>
+    </body>
+    </html>
+  alternative_solution: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Agenda Ruang Baca</title>
+    </head>
+    <body>
+      <header><h1 class="judul-utama"><span>Agenda Ruang Baca</span></h1></header>
+      <nav>
+        <p><a href="#jam">Jam buka</a></p>
+        <p><a href="#pinjam">Cara pinjam</a></p>
+        <p><a href="#bantuan">Bantuan</a></p>
+      </nav>
+      <main>
+        <section id="jam"><h2>Jam buka</h2><p>Rincian tersedia di meja informasi.</p></section>
+        <section id="pinjam"><h2>Cara pinjam</h2><ol><li>Tunjukkan kartu</li><li>Pilih buku</li><li>Catat tanggal kembali</li></ol></section>
+      </main>
+      <footer id="bantuan">Hubungi meja bantuan.</footer>
+    </body>
+    </html>
+  negative_examples:
+  - name: deklarasi hilang
+    code: |
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Agenda Ruang Baca</title>
+      </head>
+      <body>
+        <header><h1>Agenda Ruang Baca</h1></header>
+        <nav>
+          <a href="#jam">Jam buka</a>
+          <a href="#pinjam">Cara pinjam</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="jam"><h2>Jam buka</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="pinjam"><h2>Cara pinjam</h2><ol><li>Tunjukkan kartu</li><li>Pilih buku</li><li>Catat tanggal kembali</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: bahasa kosong
+    code: |
+      <!DOCTYPE html>
+      <html lang="">
+      <head>
+        <meta charset="utf-8">
+        <title>Agenda Ruang Baca</title>
+      </head>
+      <body>
+        <header><h1>Agenda Ruang Baca</h1></header>
+        <nav>
+          <a href="#jam">Jam buka</a>
+          <a href="#pinjam">Cara pinjam</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="jam"><h2>Jam buka</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="pinjam"><h2>Cara pinjam</h2><ol><li>Tunjukkan kartu</li><li>Pilih buku</li><li>Catat tanggal kembali</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: judul tab di luar head
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+      </head>
+      <body>
+        <header><h1>Agenda Ruang Baca</h1></header>
+        <nav>
+          <a href="#jam">Jam buka</a>
+          <a href="#pinjam">Cara pinjam</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="jam"><h2>Jam buka</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="pinjam"><h2>Cara pinjam</h2><ol><li>Tunjukkan kartu</li><li>Pilih buku</li><li>Catat tanggal kembali</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: judul utama ganda
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Agenda Ruang Baca</title>
+      </head>
+      <body>
+        <header><h1>Agenda Ruang Baca</h1><h1>Salinan judul</h1></header>
+        <nav>
+          <a href="#jam">Jam buka</a>
+          <a href="#pinjam">Cara pinjam</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="jam"><h2>Jam buka</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="pinjam"><h2>Cara pinjam</h2><ol><li>Tunjukkan kartu</li><li>Pilih buku</li><li>Catat tanggal kembali</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: tautan dipindah ke luar nav
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Agenda Ruang Baca</title>
+      </head>
+      <body>
+        <header><h1>Agenda Ruang Baca</h1></header>
+        <nav>
+          <a href="#jam">Jam buka</a>
+          <a href="#pinjam">Cara pinjam</a>
+        </nav>
+          <a href="#bantuan">Bantuan</a>
+        <main>
+          <section id="jam"><h2>Jam buka</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="pinjam"><h2>Cara pinjam</h2><ol><li>Tunjukkan kartu</li><li>Pilih buku</li><li>Catat tanggal kembali</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: tujuan tautan kosong
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Agenda Ruang Baca</title>
+      </head>
+      <body>
+        <header><h1>Agenda Ruang Baca</h1></header>
+        <nav>
+          <a href="">Jam buka</a>
+          <a href="#pinjam">Cara pinjam</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="jam"><h2>Jam buka</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="pinjam"><h2>Cara pinjam</h2><ol><li>Tunjukkan kartu</li><li>Pilih buku</li><li>Catat tanggal kembali</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: bagian kehilangan judul
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Agenda Ruang Baca</title>
+      </head>
+      <body>
+        <header><h1>Agenda Ruang Baca</h1></header>
+        <nav>
+          <a href="#jam">Jam buka</a>
+          <a href="#pinjam">Cara pinjam</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="jam"><p>Jam buka</p><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="pinjam"><h2>Cara pinjam</h2><ol><li>Tunjukkan kartu</li><li>Pilih buku</li><li>Catat tanggal kembali</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: daftar pilihan menggantikan prosedur
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Agenda Ruang Baca</title>
+      </head>
+      <body>
+        <header><h1>Agenda Ruang Baca</h1></header>
+        <nav>
+          <a href="#jam">Jam buka</a>
+          <a href="#pinjam">Cara pinjam</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="jam"><h2>Jam buka</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="pinjam"><h2>Cara pinjam</h2><ul><li>Tunjukkan kartu</li><li>Pilih buku</li><li>Catat tanggal kembali</li></ul></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  checks:
+  - check_id: mod-w14.lab.act-01.vA.c01
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Deklarasi dan bahasa dokumen
+    rules: &id001
+    - type: doctype
+    - type: html_lang
+  - check_id: mod-w14.lab.act-01.vA.c02
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Kepala dokumen, satu judul tab, dan badan dokumen
+    rules: &id002
+    - type: element_count
+      tag: head
+      op: ==
+      value: 1
+    - type: element_count
+      tag: body
+      op: ==
+      value: 1
+    - type: element_count
+      tag: title
+      op: ==
+      value: 1
+    - type: descendant_count
+      parent: head
+      tag: title
+      op: ==
+      value: 1
+  - check_id: mod-w14.lab.act-01.vA.c03
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Tepat satu judul utama pada badan dokumen
+    rules: &id003
+    - type: element_count
+      tag: h1
+      op: ==
+      value: 1
+    - type: descendant_count
+      parent: body
+      tag: h1
+      op: ==
+      value: 1
+  - check_id: mod-w14.lab.act-01.vA.c04
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Tiga tautan dengan tujuan terisi berada di dalam navigasi
+    rules: &id004
+    - type: element_count
+      tag: nav
+      op: ==
+      value: 1
+    - type: element_count
+      tag: a
+      op: ==
+      value: 3
+    - type: descendant_count
+      parent: nav
+      tag: a
+      op: ==
+      value: 3
+    - type: attribute_nonempty
+      tag: a
+      attribute: href
+  - check_id: mod-w14.lab.act-01.vA.c05
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Dua bagian berjudul di dalam isi utama
+    rules: &id005
+    - type: element_count
+      tag: main
+      op: ==
+      value: 1
+    - type: element_count
+      tag: section
+      op: ==
+      value: 2
+    - type: descendant_count
+      parent: main
+      tag: section
+      op: ==
+      value: 2
+    - type: element_count
+      tag: h2
+      op: ==
+      value: 2
+    - type: descendant_count
+      parent: main
+      tag: h2
+      op: ==
+      value: 2
+    - type: attribute_nonempty
+      tag: section
+      attribute: id
+  - check_id: mod-w14.lab.act-01.vA.c06
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Daftar prosedur tiga langkah di dalam isi utama
+    rules: &id006
+    - type: element_count
+      tag: ol
+      op: ==
+      value: 1
+    - type: descendant_count
+      parent: main
+      tag: ol
+      op: ==
+      value: 1
+    - type: element_count
+      tag: li
+      op: ==
+      value: 3
+    - type: descendant_count
+      parent: ol
+      tag: li
+      op: ==
+      value: 3
+- variant_id: mod-w14.lab.act-01.vB
+  fixture:
+    scenario: Peta Kunjungan Galeri
+    delivery: Satu dokumen HTML statis dengan aset lokal atau tersemat.
+  visible_example:
+    points: 0
+    note: Contoh pembanding dengan konteks berbeda tersedia pada spec.md.
+  reference_solution: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Peta Kunjungan Galeri</title>
+    </head>
+    <body>
+      <header><h1>Kunjungan Galeri</h1></header>
+      <nav>
+        <a href="#loket">Loket masuk</a>
+        <a href="#rute">Rute tur</a>
+        <a href="#bantuan">Bantuan</a>
+      </nav>
+      <main>
+        <section id="loket"><h2>Loket masuk</h2><p>Rincian tersedia di meja informasi.</p></section>
+        <section id="rute"><h2>Rute tur</h2><ol><li>Ambil tiket</li><li>Kenali penanda ruang</li><li>Ikuti rute</li></ol></section>
+      </main>
+      <footer id="bantuan">Hubungi meja bantuan.</footer>
+    </body>
+    </html>
+  alternative_solution: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Peta Kunjungan Galeri</title>
+    </head>
+    <body>
+      <header><h1 class="judul-utama"><span>Kunjungan Galeri</span></h1></header>
+      <nav>
+        <p><a href="#loket">Loket masuk</a></p>
+        <p><a href="#rute">Rute tur</a></p>
+        <p><a href="#bantuan">Bantuan</a></p>
+      </nav>
+      <main>
+        <section id="loket"><h2>Loket masuk</h2><p>Rincian tersedia di meja informasi.</p></section>
+        <section id="rute"><h2>Rute tur</h2><ol><li>Ambil tiket</li><li>Kenali penanda ruang</li><li>Ikuti rute</li></ol></section>
+      </main>
+      <footer id="bantuan">Hubungi meja bantuan.</footer>
+    </body>
+    </html>
+  negative_examples:
+  - name: deklarasi hilang
+    code: |
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Peta Kunjungan Galeri</title>
+      </head>
+      <body>
+        <header><h1>Kunjungan Galeri</h1></header>
+        <nav>
+          <a href="#loket">Loket masuk</a>
+          <a href="#rute">Rute tur</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="loket"><h2>Loket masuk</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="rute"><h2>Rute tur</h2><ol><li>Ambil tiket</li><li>Kenali penanda ruang</li><li>Ikuti rute</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: bahasa kosong
+    code: |
+      <!DOCTYPE html>
+      <html lang="">
+      <head>
+        <meta charset="utf-8">
+        <title>Peta Kunjungan Galeri</title>
+      </head>
+      <body>
+        <header><h1>Kunjungan Galeri</h1></header>
+        <nav>
+          <a href="#loket">Loket masuk</a>
+          <a href="#rute">Rute tur</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="loket"><h2>Loket masuk</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="rute"><h2>Rute tur</h2><ol><li>Ambil tiket</li><li>Kenali penanda ruang</li><li>Ikuti rute</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: judul tab di luar head
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+      </head>
+      <body>
+        <header><h1>Kunjungan Galeri</h1></header>
+        <nav>
+          <a href="#loket">Loket masuk</a>
+          <a href="#rute">Rute tur</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="loket"><h2>Loket masuk</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="rute"><h2>Rute tur</h2><ol><li>Ambil tiket</li><li>Kenali penanda ruang</li><li>Ikuti rute</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: judul utama ganda
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Peta Kunjungan Galeri</title>
+      </head>
+      <body>
+        <header><h1>Kunjungan Galeri</h1><h1>Salinan judul</h1></header>
+        <nav>
+          <a href="#loket">Loket masuk</a>
+          <a href="#rute">Rute tur</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="loket"><h2>Loket masuk</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="rute"><h2>Rute tur</h2><ol><li>Ambil tiket</li><li>Kenali penanda ruang</li><li>Ikuti rute</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: tautan dipindah ke luar nav
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Peta Kunjungan Galeri</title>
+      </head>
+      <body>
+        <header><h1>Kunjungan Galeri</h1></header>
+        <nav>
+          <a href="#loket">Loket masuk</a>
+          <a href="#rute">Rute tur</a>
+        </nav>
+          <a href="#bantuan">Bantuan</a>
+        <main>
+          <section id="loket"><h2>Loket masuk</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="rute"><h2>Rute tur</h2><ol><li>Ambil tiket</li><li>Kenali penanda ruang</li><li>Ikuti rute</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: tujuan tautan kosong
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Peta Kunjungan Galeri</title>
+      </head>
+      <body>
+        <header><h1>Kunjungan Galeri</h1></header>
+        <nav>
+          <a href="">Loket masuk</a>
+          <a href="#rute">Rute tur</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="loket"><h2>Loket masuk</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="rute"><h2>Rute tur</h2><ol><li>Ambil tiket</li><li>Kenali penanda ruang</li><li>Ikuti rute</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: bagian kehilangan judul
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Peta Kunjungan Galeri</title>
+      </head>
+      <body>
+        <header><h1>Kunjungan Galeri</h1></header>
+        <nav>
+          <a href="#loket">Loket masuk</a>
+          <a href="#rute">Rute tur</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="loket"><p>Loket masuk</p><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="rute"><h2>Rute tur</h2><ol><li>Ambil tiket</li><li>Kenali penanda ruang</li><li>Ikuti rute</li></ol></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  - name: daftar pilihan menggantikan prosedur
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Peta Kunjungan Galeri</title>
+      </head>
+      <body>
+        <header><h1>Kunjungan Galeri</h1></header>
+        <nav>
+          <a href="#loket">Loket masuk</a>
+          <a href="#rute">Rute tur</a>
+          <a href="#bantuan">Bantuan</a>
+        </nav>
+        <main>
+          <section id="loket"><h2>Loket masuk</h2><p>Rincian tersedia di meja informasi.</p></section>
+          <section id="rute"><h2>Rute tur</h2><ul><li>Ambil tiket</li><li>Kenali penanda ruang</li><li>Ikuti rute</li></ul></section>
+        </main>
+        <footer id="bantuan">Hubungi meja bantuan.</footer>
+      </body>
+      </html>
+  checks:
+  - check_id: mod-w14.lab.act-01.vB.c01
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Deklarasi dan bahasa dokumen
+    rules: *id001
+  - check_id: mod-w14.lab.act-01.vB.c02
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Kepala dokumen, satu judul tab, dan badan dokumen
+    rules: *id002
+  - check_id: mod-w14.lab.act-01.vB.c03
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Tepat satu judul utama pada badan dokumen
+    rules: *id003
+  - check_id: mod-w14.lab.act-01.vB.c04
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Tiga tautan dengan tujuan terisi berada di dalam navigasi
+    rules: *id004
+  - check_id: mod-w14.lab.act-01.vB.c05
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Dua bagian berjudul di dalam isi utama
+    rules: *id005
+  - check_id: mod-w14.lab.act-01.vB.c06
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Daftar prosedur tiga langkah di dalam isi utama
+    rules: *id006

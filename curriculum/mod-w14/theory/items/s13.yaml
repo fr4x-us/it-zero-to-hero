@@ -1,0 +1,50 @@
+slot_id: mod-w14.theory.s13
+competency: comp-w14-layout-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s13-a
+  variant_id: mod-w14.theory.s13.vA
+  item_version: '1.0'
+  stem: 'Dua article anak langsung dari div.berita harus menjadi item flex. Letakkan display: flex pada …'
+  options:
+  - id: a
+    text: article
+  - id: b
+    text: h2
+  - id: c
+    text: .berita
+  - id: d
+    text: alt
+  key: c
+  distractor_rationale:
+    a: Mengatur isi internal tiap artikel.
+    b: Judul tidak membungkus artikel.
+    d: Ini atribut gambar.
+  explanation: Wadah mengatur anak langsung.
+  option_order: urutan tetap
+- item_id: item-w14-t-s13-b
+  variant_id: mod-w14.theory.s13.vB
+  item_version: '1.0'
+  stem: 'Tiga li anak langsung dari ul.menu harus menjadi item flex. Letakkan display: flex pada …'
+  options:
+  - id: a
+    text: .menu
+  - id: b
+    text: li
+  - id: c
+    text: a
+  - id: d
+    text: title
+  key: a
+  distractor_rationale:
+    b: Ini menata isi masing-masing item.
+    c: Tautan bukan wadah daftar.
+    d: Metadata bukan wadah.
+  explanation: Aturan menarget wadah daftar.
+  option_order: urutan tetap

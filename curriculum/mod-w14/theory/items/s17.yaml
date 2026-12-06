@@ -1,0 +1,50 @@
+slot_id: mod-w14.theory.s17
+competency: comp-w14-verify-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s17-a
+  variant_id: mod-w14.theory.s17.vA
+  item_version: '1.0'
+  stem: Bukti struktur HV-A yang menunjukkan wadah memakai flex adalah …
+  options:
+  - id: a
+    text: Tangkapan layar dua kartu sejajar
+  - id: b
+    text: 'Deklarasi display: flex pada selektor yang diminta'
+  - id: c
+    text: Catatan “sudah selesai”
+  - id: d
+    text: Waktu membuka pratinjau
+  key: b
+  distractor_rationale:
+    a: Banyak teknik dapat memberi tampilan itu.
+    c: Pernyataan pelajar tidak dinilai.
+    d: Waktu bukan bukti struktur.
+  explanation: Properti dan nilai dapat diperiksa dari sumber.
+  option_order: urutan tetap
+- item_id: item-w14-t-s17-b
+  variant_id: mod-w14.theory.s17.vB
+  item_version: '1.0'
+  stem: Bukti HV-A untuk “tepat satu h1” adalah …
+  options:
+  - id: a
+    text: Huruf judul tampak paling besar
+  - id: b
+    text: Berkas bisa dipratinjau
+  - id: c
+    text: Teks “h1” muncul
+  - id: d
+    text: Jumlah elemen h1 terurai sama dengan satu
+  key: d
+  distractor_rationale:
+    a: CSS bisa membesarkan elemen lain.
+    b: Pratinjau tidak membuktikan jumlah h1.
+    c: Teks bukan elemen.
+  explanation: Pemeriksa menghitung elemen yang diurai.
+  option_order: urutan tetap

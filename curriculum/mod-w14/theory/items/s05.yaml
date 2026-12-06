@@ -1,0 +1,28 @@
+slot_id: mod-w14.theory.s05
+competency: comp-w14-content-01
+format: TF-3
+difficulty: D2
+max_points: 3
+estimated_seconds: 90
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s05-a
+  variant_id: mod-w14.theory.s05.vA
+  item_version: '1.0'
+  stem: Di nav ada dua tautan langsung dan satu tautan di dalam daftar yang bersarang di nav. Di footer ada satu
+    lagi. Berapa tautan keturunan nav? Tulis angka.
+  accepted_answers:
+  - '3'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Tautan langsung dan yang di daftar termasuk; footer di luar nav.
+- item_id: item-w14-t-s05-b
+  variant_id: mod-w14.theory.s05.vB
+  item_version: '1.0'
+  stem: Di nav ada satu tautan langsung dan dua di paragraf yang bersarang di nav. Di main ada satu lagi. Berapa
+    tautan keturunan nav? Tulis angka.
+  accepted_answers:
+  - '3'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Keturunan mencakup tautan pada kedalaman lebih dari satu.

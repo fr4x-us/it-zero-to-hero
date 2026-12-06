@@ -1,0 +1,50 @@
+slot_id: mod-w14.theory.s08
+competency: comp-w14-data-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s08-a
+  variant_id: mod-w14.theory.s08.vA
+  item_version: '1.0'
+  stem: Tabel tarif memiliki kepala Jenis dan Harga, diikuti tarif anggota dan umum. Cara yang tepat adalah …
+  options:
+  - id: a
+    text: Jadikan semua sel th
+  - id: b
+    text: Gunakan caption untuk seluruh tarif
+  - id: c
+    text: Warnai td sebagai pengganti th
+  - id: d
+    text: Pakai th untuk kepala kolom, td untuk tarif
+  key: d
+  distractor_rationale:
+    a: Tarif adalah data.
+    b: Caption menamai tabel.
+    c: Warna tidak menambah semantik.
+  explanation: Kepala memberi konteks pada data.
+  option_order: urutan tetap
+- item_id: item-w14-t-s08-b
+  variant_id: mod-w14.theory.s08.vB
+  item_version: '1.0'
+  stem: Tabel berisi kepala Hari dan Kegiatan, serta data Senin dan Latihan. Cara yang tepat adalah …
+  options:
+  - id: a
+    text: Gunakan th untuk semua nilai
+  - id: b
+    text: Dua th pada baris kepala, dua td pada baris data
+  - id: c
+    text: Gunakan caption untuk isi Latihan
+  - id: d
+    text: Gunakan p untuk setiap nilai
+  key: b
+  distractor_rationale:
+    a: Nilai bukan nama kolom.
+    c: Caption menamai tabel.
+    d: Hubungan tabular hilang.
+  explanation: Posisi dan jenis sel menjelaskan hubungan.
+  option_order: urutan tetap

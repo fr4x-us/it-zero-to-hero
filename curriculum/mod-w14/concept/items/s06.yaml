@@ -1,0 +1,73 @@
+slot_id: mod-w14.concept.s06
+competency: comp-w14-verify-01
+required_concepts:
+- Bukti nesting berbeda dari jumlah elemen global
+- Deklarasi CSS diuji tanpa menyimpulkan tampilan akhir
+- Uji ulang setelah memperbaiki penyebab pada sumber
+format: CE-S5
+max_points: 4
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID jawaban mentah, earned, maksimum, penanda validasi, dan versi soal pada attempt.'
+- 'CE-V7: kunci hilang atau konten rusak → EVALUATION_ERROR.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w14-c-s06-a
+  variant_id: mod-w14.concept.s06.vA
+  item_version: '1.0'
+  stem: 'Syarat: tiga tautan harus ada di nav. Halaman punya dua di nav dan satu di footer. Temukan satu baris
+    audit yang salah dan koreksi.'
+  lines:
+  - id: '1'
+    text: Jumlah tautan di halaman adalah tiga.
+  - id: '2'
+    text: Dua tautan berada dalam nav.
+  - id: '3'
+    text: Syarat nav sudah terpenuhi.
+  - id: '4'
+    text: Satu tautan footer tidak termasuk keturunan nav.
+  correction_options:
+  - id: a
+    text: Syarat nav gagal karena ada dua tautan dalam nav.
+  - id: b
+    text: Footer otomatis bagian dari nav.
+  - id: c
+    text: Kurangi jumlah tautan seluruh halaman menjadi satu.
+  - id: d
+    text: Warna tautan membuktikan letaknya.
+  error_line: '3'
+  correction_key: a
+  feedback: Pemeriksaan keturunan memakai induk yang diminta, bukan jumlah global.
+  credit_rule: 4 jika lokasi dan koreksi benar; 2 jika lokasi benar dan koreksi salah/kosong; 0 jika lokasi salah/kosong
+    (D-23).
+- item_id: item-w14-c-s06-b
+  variant_id: mod-w14.concept.s06.vB
+  item_version: '1.0'
+  stem: 'Syarat: tiga tautan harus ada di nav. Halaman punya dua di nav dan satu di main yang bersaudara dengan
+    nav. Temukan satu baris audit yang salah dan koreksi.'
+  lines:
+  - id: '1'
+    text: Syarat nav sudah terpenuhi.
+  - id: '2'
+    text: Total tiga tautan ada di halaman.
+  - id: '3'
+    text: Tautan dalam main bukan bagian nav.
+  - id: '4'
+    text: Bukti struktur harus menelusuri tiga tautan dari nav.
+  correction_options:
+  - id: a
+    text: Berikan warna yang sama pada tautan.
+  - id: b
+    text: Pindahkan semua tautan ke main.
+  - id: c
+    text: Syarat gagal karena tautan di nav hanya dua.
+  - id: d
+    text: Kedua induk dihitung sama karena berada dalam body.
+  error_line: '1'
+  correction_key: c
+  feedback: Posisi terhadap nav menentukan perolehan poin.
+  credit_rule: 4 jika lokasi dan koreksi benar; 2 jika lokasi benar dan koreksi salah/kosong; 0 jika lokasi salah/kosong
+    (D-23).
