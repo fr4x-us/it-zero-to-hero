@@ -1,0 +1,62 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s13
+competency: comp-w10-fstring-01
+format: TF-5
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s13-a
+  variant_id: mod-w10.theory.s13.vA
+  item_version: '1.0'
+  stem: Program harus membaca **nama** (baris input pertama) lalu **nilai** (baris input kedua, boleh desimal),
+    lalu mencetak `<nama> mendapat <nilai dengan 1 desimal>`. Urutkan baris program.
+  items:
+  - id: A
+    text: '`nama = input().strip()`'
+  - id: B
+    text: '`nilai = float(input())`'
+  - id: C
+    text: '`teks = f"{nama} mendapat {nilai:.1f}"`'
+  - id: D
+    text: '`print(teks)`'
+  display_order:
+  - C
+  - A
+  - D
+  - B
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: Variabel harus diberi nilai sebelum dipakai di f-string; input dibaca sesuai urutan baris input.
+- item_id: item-w10-t-s13-b
+  variant_id: mod-w10.theory.s13.vB
+  item_version: '1.0'
+  stem: Program harus membaca **barang** (baris input pertama) lalu **jumlah** (baris input kedua, bilangan bulat),
+    lalu mencetak `<jumlah> x <BARANG>`. Urutkan baris program.
+  items:
+  - id: A
+    text: '`barang = input().upper()`'
+  - id: B
+    text: '`jumlah = int(input())`'
+  - id: C
+    text: '`teks = f"{jumlah} x {barang}"`'
+  - id: D
+    text: '`print(teks)`'
+  display_order:
+  - B
+  - D
+  - C
+  - A
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: Variabel harus diberi nilai sebelum dipakai di f-string; input dibaca sesuai urutan baris input.

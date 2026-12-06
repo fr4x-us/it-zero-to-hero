@@ -1,0 +1,264 @@
+# W10 — pemeriksaan lab kode (kunci; tidak ditampilkan sebelum dievaluasi). Kontrak KA-01, KA-02, KA-08
+activity_id: mod-w10.lab.act-03
+name: Rekap dengan dict dan list (ubah/tambah kunci, urutan sisipan, in, append)
+lab_kind: python
+competencies:
+- comp-w10-dict-01
+- comp-w10-list-01
+- comp-w10-string-01
+max_points: 30
+estimated_minutes: 50
+content_version: '1.1'
+xp: Tidak ada identitas XP per aktivitas; XP pada identitas komponen mod-w10.lab (D-28 XI-2)
+io_contract: 'KA-02: stdin satu nilai per baris; input() tanpa prompt; stdout dinormalisasi (CRLF → LF, spasi/tab
+  akhir baris dan baris kosong di akhir dibuang) lalu dibandingkan persis; float sederhana diverifikasi CPython
+  desktop (R-A); domain karakter: semua masukan hanya memuat karakter ASCII yang dapat diketik di keyboard biasa
+  (huruf Latin, digit 0–9, spasi, tanda baca), sehingga teks yang lolos strip() lalu isdigit() selalu dapat diubah
+  int() (KA-08.4; review W10-F01)'
+result_codes: PASS / FAIL_OUTPUT / FAIL_ERROR / FAIL_TIMEOUT / FAIL_OUTPUT_LIMIT / NOT_RUN_LEARNER / EVALUATION_ERROR
+  (CU-6 §5, D-24)
+answer_validation: Program kosong → setiap test FAIL_ERROR (0 poin); test lain tetap dinilai (kredit per test, LW-B)
+infrastructure: Kegagalan infrastruktur → EVALUATION_ERROR, evaluasi diulang dari submission yang sama tanpa attempt
+  baru (D-24 IE-2); bukan skor 0
+hidden_test_feedback: Test tersembunyi hanya menampilkan kode hasil dan case_description; tanpa input mentah, output
+  diharapkan, atau output pelajar (D-36 HF-A). Test terlihat menampilkan semuanya
+runtime: 'Lab kode Python: runtime aplikasi O-04 NOT VERIFIED (dapat diterima sebagai perencanaan, RM:RV-1); kunci
+  dan fixture diverifikasi CPython desktop (I54:K-4), bukan runtime Android'
+feedback_stage: 'Setelah aktivitas dievaluasi: kode hasil per test; test terlihat beserta input dan output'
+variants:
+- variant_id: mod-w10.lab.act-03.vA
+  reference_solution: |
+    # rekap nilai per mata pelajaran
+    b1 = input().split(";")
+    b2 = input().split(";")
+    b3 = input().split(";")
+    cari = input().strip()
+    nilai = {b1[0].strip(): int(b1[1]), b2[0].strip(): int(b2[1])}
+    riwayat = [int(b1[1]), int(b2[1])]
+    nilai[b3[0].strip()] = int(b3[1])
+    riwayat.append(int(b3[1]))
+    print(f"nilai: {nilai}")
+    print(f"riwayat: {riwayat}")
+    print(f"jumlah mapel: {len(nilai)}")
+    print(f"jumlah catatan: {len(riwayat)}")
+    print(f"ada {cari}: {cari in nilai}")
+  negative_examples:
+  - name: kunci tidak di-strip sehingga kunci berspasi dianggap kunci baru
+    code: |
+      # rekap nilai per mata pelajaran
+      b1 = input().split(";")
+      b2 = input().split(";")
+      b3 = input().split(";")
+      cari = input().strip()
+      nilai = {b1[0].strip(): int(b1[1]), b2[0].strip(): int(b2[1])}
+      riwayat = [int(b1[1]), int(b2[1])]
+      nilai[b3[0]] = int(b3[1])
+      riwayat.append(int(b3[1]))
+      print(f"nilai: {nilai}")
+      print(f"riwayat: {riwayat}")
+      print(f"jumlah mapel: {len(nilai)}")
+      print(f"jumlah catatan: {len(riwayat)}")
+      print(f"ada {cari}: {cari in nilai}")
+  - name: lupa append ke riwayat
+    code: |
+      # rekap nilai per mata pelajaran
+      b1 = input().split(";")
+      b2 = input().split(";")
+      b3 = input().split(";")
+      cari = input().strip()
+      nilai = {b1[0].strip(): int(b1[1]), b2[0].strip(): int(b2[1])}
+      riwayat = [int(b1[1]), int(b2[1])]
+      nilai[b3[0].strip()] = int(b3[1])
+      print(f"nilai: {nilai}")
+      print(f"riwayat: {riwayat}")
+      print(f"jumlah mapel: {len(nilai)}")
+      print(f"jumlah catatan: {len(riwayat)}")
+      print(f"ada {cari}: {cari in nilai}")
+  - name: in diperiksa pada riwayat (nilai), bukan pada dict
+    code: |
+      # rekap nilai per mata pelajaran
+      b1 = input().split(";")
+      b2 = input().split(";")
+      b3 = input().split(";")
+      cari = input().strip()
+      nilai = {b1[0].strip(): int(b1[1]), b2[0].strip(): int(b2[1])}
+      riwayat = [int(b1[1]), int(b2[1])]
+      nilai[b3[0].strip()] = int(b3[1])
+      riwayat.append(int(b3[1]))
+      print(f"nilai: {nilai}")
+      print(f"riwayat: {riwayat}")
+      print(f"jumlah mapel: {len(nilai)}")
+      print(f"jumlah catatan: {len(riwayat)}")
+      print(f"ada {cari}: {cari in riwayat}")
+  checks:
+  - check_id: mod-w10.lab.act-03.vA.c01
+    kind: python_io
+    test_index: 1
+    visibility: visible
+    t_ms: 600
+    points: 10
+    stdin:
+    - matematika;80
+    - fisika;75
+    - fisika;90
+    - kimia
+    expected_stdout: |
+      nilai: {'matematika': 80, 'fisika': 90}
+      riwayat: [80, 75, 90]
+      jumlah mapel: 2
+      jumlah catatan: 3
+      ada kimia: False
+  - check_id: mod-w10.lab.act-03.vA.c02
+    kind: python_io
+    test_index: 2
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - biologi;88
+    - kimia;70
+    - ' biologi ;95'
+    - biologi
+    expected_stdout: |
+      nilai: {'biologi': 95, 'kimia': 70}
+      riwayat: [88, 70, 95]
+      jumlah mapel: 2
+      jumlah catatan: 3
+      ada biologi: True
+    case_description: baris ketiga mengubah kunci pertama; ada spasi di sekitar kunci
+  - check_id: mod-w10.lab.act-03.vA.c03
+    kind: python_io
+    test_index: 3
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - sejarah;60
+    - geografi;85
+    - ekonomi;77
+    - geografi
+    expected_stdout: |
+      nilai: {'sejarah': 60, 'geografi': 85, 'ekonomi': 77}
+      riwayat: [60, 85, 77]
+      jumlah mapel: 3
+      jumlah catatan: 3
+      ada geografi: True
+    case_description: baris ketiga menambah kunci baru
+- variant_id: mod-w10.lab.act-03.vB
+  reference_solution: |
+    # rekap stok per barang
+    b1 = input().split(";")
+    b2 = input().split(";")
+    b3 = input().split(";")
+    cari = input().strip()
+    stok = {b1[0].strip(): int(b1[1]), b2[0].strip(): int(b2[1])}
+    riwayat = [int(b1[1]), int(b2[1])]
+    stok[b3[0].strip()] = int(b3[1])
+    riwayat.append(int(b3[1]))
+    print(f"stok: {stok}")
+    print(f"riwayat: {riwayat}")
+    print(f"jumlah barang: {len(stok)}")
+    print(f"jumlah catatan: {len(riwayat)}")
+    print(f"ada {cari}: {cari in stok}")
+  negative_examples:
+  - name: kunci tidak di-strip sehingga kunci berspasi dianggap kunci baru
+    code: |
+      # rekap stok per barang
+      b1 = input().split(";")
+      b2 = input().split(";")
+      b3 = input().split(";")
+      cari = input().strip()
+      stok = {b1[0].strip(): int(b1[1]), b2[0].strip(): int(b2[1])}
+      riwayat = [int(b1[1]), int(b2[1])]
+      stok[b3[0]] = int(b3[1])
+      riwayat.append(int(b3[1]))
+      print(f"stok: {stok}")
+      print(f"riwayat: {riwayat}")
+      print(f"jumlah barang: {len(stok)}")
+      print(f"jumlah catatan: {len(riwayat)}")
+      print(f"ada {cari}: {cari in stok}")
+  - name: lupa append ke riwayat
+    code: |
+      # rekap stok per barang
+      b1 = input().split(";")
+      b2 = input().split(";")
+      b3 = input().split(";")
+      cari = input().strip()
+      stok = {b1[0].strip(): int(b1[1]), b2[0].strip(): int(b2[1])}
+      riwayat = [int(b1[1]), int(b2[1])]
+      stok[b3[0].strip()] = int(b3[1])
+      print(f"stok: {stok}")
+      print(f"riwayat: {riwayat}")
+      print(f"jumlah barang: {len(stok)}")
+      print(f"jumlah catatan: {len(riwayat)}")
+      print(f"ada {cari}: {cari in stok}")
+  - name: in diperiksa pada riwayat (nilai), bukan pada dict
+    code: |
+      # rekap stok per barang
+      b1 = input().split(";")
+      b2 = input().split(";")
+      b3 = input().split(";")
+      cari = input().strip()
+      stok = {b1[0].strip(): int(b1[1]), b2[0].strip(): int(b2[1])}
+      riwayat = [int(b1[1]), int(b2[1])]
+      stok[b3[0].strip()] = int(b3[1])
+      riwayat.append(int(b3[1]))
+      print(f"stok: {stok}")
+      print(f"riwayat: {riwayat}")
+      print(f"jumlah barang: {len(stok)}")
+      print(f"jumlah catatan: {len(riwayat)}")
+      print(f"ada {cari}: {cari in riwayat}")
+  checks:
+  - check_id: mod-w10.lab.act-03.vB.c01
+    kind: python_io
+    test_index: 1
+    visibility: visible
+    t_ms: 600
+    points: 10
+    stdin:
+    - pena;12
+    - buku;5
+    - buku;8
+    - tas
+    expected_stdout: |
+      stok: {'pena': 12, 'buku': 8}
+      riwayat: [12, 5, 8]
+      jumlah barang: 2
+      jumlah catatan: 3
+      ada tas: False
+  - check_id: mod-w10.lab.act-03.vB.c02
+    kind: python_io
+    test_index: 2
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - gelas;20
+    - piring;14
+    - ' gelas ;6'
+    - gelas
+    expected_stdout: |
+      stok: {'gelas': 6, 'piring': 14}
+      riwayat: [20, 14, 6]
+      jumlah barang: 2
+      jumlah catatan: 3
+      ada gelas: True
+    case_description: baris ketiga mengubah kunci pertama; ada spasi di sekitar kunci
+  - check_id: mod-w10.lab.act-03.vB.c03
+    kind: python_io
+    test_index: 3
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - sapu;3
+    - ember;9
+    - kain;11
+    - ember
+    expected_stdout: |
+      stok: {'sapu': 3, 'ember': 9, 'kain': 11}
+      riwayat: [3, 9, 11]
+      jumlah barang: 3
+      jumlah catatan: 3
+      ada ember: True
+    case_description: baris ketiga menambah kunci baru

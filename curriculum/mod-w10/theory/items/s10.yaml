@@ -1,0 +1,60 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s10
+competency: comp-w10-string-01
+format: TF-2
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.1'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s10-a
+  variant_id: mod-w10.theory.s10.vA
+  item_version: '1.1'
+  stem: Diketahui `s = " Halo "` lalu `t = s.strip()`. Pilih **semua** pernyataan yang benar.
+  options:
+  - id: a
+    text: '`t` berisi `"Halo"`'
+  - id: b
+    text: '`s` tetap berisi `" Halo "`'
+  - id: c
+    text: '`s` kini berisi `"Halo"` karena sudah di-strip'
+  - id: d
+    text: '`len(t)` bernilai 4'
+  - id: e
+    text: '`t.upper()` mengubah isi `t` menjadi `"HALO"`'
+  key:
+  - a
+  - b
+  - d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    c: Metode tidak mengubah teks asli
+    e: '`upper()` menghasilkan teks baru; `t` tetap "Halo" kecuali diberi nilai ulang'
+  explanation: Metode teks tidak mengubah teks asli (teks tidak dapat diubah). `upper()` dan `strip()` menghasilkan
+    teks **baru**; `isdigit()` menghasilkan `bool`; `split()` menghasilkan list.
+- item_id: item-w10-t-s10-b
+  variant_id: mod-w10.theory.s10.vB
+  item_version: '1.1'
+  stem: Diketahui `s = "kopi"` lalu `t = s.upper()`. Pilih **semua** pernyataan yang benar.
+  options:
+  - id: a
+    text: '`t` berisi `"KOPI"`'
+  - id: b
+    text: '`s` kini berisi `"KOPI"` karena sudah di-upper'
+  - id: c
+    text: '`s` tetap berisi `"kopi"`'
+  - id: d
+    text: '`s.isdigit()` bernilai `False`'
+  - id: e
+    text: '`len(t)` bernilai 5'
+  key:
+  - a
+  - c
+  - d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Metode tidak mengubah teks asli
+    e: '`"KOPI"` berisi 4 karakter'
+  explanation: Metode teks tidak mengubah teks asli (teks tidak dapat diubah). `upper()` dan `strip()` menghasilkan
+    teks **baru**; `isdigit()` menghasilkan `bool`; `split()` menghasilkan list.

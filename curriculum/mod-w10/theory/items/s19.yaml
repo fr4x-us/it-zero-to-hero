@@ -1,0 +1,62 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s19
+competency: comp-w10-dict-01
+format: TF-1
+difficulty: D3
+max_points: 4
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s19-a
+  variant_id: mod-w10.theory.s19.vA
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    nilai = {"Ani": 80, "Budi": 75}
+    nilai["Citra"] = 85
+    nilai["Ani"] = 95
+    print(nilai)
+  options:
+  - id: a
+    text: '`{''Budi'': 75, ''Citra'': 85, ''Ani'': 95}`'
+  - id: b
+    text: '`{''Ani'': 95, ''Budi'': 75, ''Citra'': 85}`'
+  - id: c
+    text: '`{''Ani'': 80, ''Budi'': 75, ''Citra'': 85}`'
+  - id: d
+    text: KeyError, karena `"Citra"` belum ada
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Mengubah nilai kunci yang sudah ada tidak memindahkan posisinya
+    c: Pemberian nilai ke kunci yang ada mengganti nilainya
+    d: Pemberian nilai ke kunci baru menambah pasangan; KeyError hanya saat membaca kunci yang tidak ada
+  explanation: Kunci baru `"Citra"` ditambahkan di akhir; mengubah nilai `"Ani"` tidak memindahkan posisinya (urutan
+    sisipan).
+- item_id: item-w10-t-s19-b
+  variant_id: mod-w10.theory.s19.vB
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    stok = {"apel": 10, "jeruk": 4}
+    stok["mangga"] = 7
+    stok["apel"] = 3
+    print(stok)
+  options:
+  - id: a
+    text: '`{''jeruk'': 4, ''mangga'': 7, ''apel'': 3}`'
+  - id: b
+    text: '`{''apel'': 10, ''jeruk'': 4, ''mangga'': 7}`'
+  - id: c
+    text: KeyError, karena `"mangga"` belum ada
+  - id: d
+    text: '`{''apel'': 3, ''jeruk'': 4, ''mangga'': 7}`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Mengubah nilai kunci yang sudah ada tidak memindahkan posisinya
+    b: Pemberian nilai ke kunci yang ada mengganti nilainya
+    c: Pemberian nilai ke kunci baru menambah pasangan; KeyError hanya saat membaca kunci yang tidak ada
+  explanation: Kunci baru `"mangga"` ditambahkan di akhir; mengubah nilai `"apel"` tidak memindahkan posisinya (urutan
+    sisipan).

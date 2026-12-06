@@ -1,0 +1,50 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s08
+competency: comp-w10-string-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s08-a
+  variant_id: mod-w10.theory.s08.vA
+  item_version: '1.0'
+  stem: Apa hasil `"BANDUNG"[1:4]`?
+  options:
+  - id: a
+    text: '`"BAN"`, karena huruf pertama berindeks 1'
+  - id: b
+    text: '`"AND"`'
+  - id: c
+    text: '`"ANDU"`, karena huruf pada indeks 4 ikut diambil'
+  - id: d
+    text: '`"BAND"`'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Indeks dimulai dari 0
+    c: Batas akhir slicing tidak ikut
+    d: Slicing dimulai dari indeks 1, bukan dari awal
+  explanation: 'Slicing `[1:4]` mengambil indeks 1, 2, 3 (dimulai dari 0, indeks 4 tidak ikut): `"AND"`.'
+- item_id: item-w10-t-s08-b
+  variant_id: mod-w10.theory.s08.vB
+  item_version: '1.0'
+  stem: Apa hasil `"SURABAYA"[2:5]`?
+  options:
+  - id: a
+    text: '`"URA"`, karena huruf pertama berindeks 1'
+  - id: b
+    text: '`"RABA"`, karena huruf pada indeks 5 ikut diambil'
+  - id: c
+    text: '`"SURAB"`'
+  - id: d
+    text: '`"RAB"`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Indeks dimulai dari 0
+    b: Batas akhir slicing tidak ikut
+    c: Slicing dimulai dari indeks 2, bukan dari awal
+  explanation: 'Slicing `[2:5]` mengambil indeks 2, 3, 4 (dimulai dari 0, indeks 5 tidak ikut): `"RAB"`.'

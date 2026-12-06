@@ -1,0 +1,36 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s11
+competency: comp-w10-fstring-01
+format: TF-3
+difficulty: D1
+max_points: 2
+estimated_seconds: 60
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s11-a
+  variant_id: mod-w10.theory.s11.vA
+  item_version: '1.0'
+  stem: Tulis output program berikut persis seperti yang tampil.
+  code: |
+    harga = 12.5
+    print(f"Harga: {harga:.2f}")
+  accepted_answers:
+  - 'Harga: 12.50'
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, dan tanda baca dibedakan; tanda kutip pembuka/penutup teks tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: '`{harga:.2f}` menampilkan nilai dengan tepat 2 angka di belakang titik: `12.50`.'
+- item_id: item-w10-t-s11-b
+  variant_id: mod-w10.theory.s11.vB
+  item_version: '1.0'
+  stem: Tulis output program berikut persis seperti yang tampil.
+  code: |
+    jarak = 3
+    print(f"Jarak {jarak:.1f} km")
+  accepted_answers:
+  - Jarak 3.0 km
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, dan tanda baca dibedakan; tanda kutip pembuka/penutup teks tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: '`{jarak:.1f}` menampilkan nilai dengan tepat 1 angka di belakang titik: `3.0`.'

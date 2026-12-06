@@ -1,0 +1,56 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s02
+competency: comp-w10-type-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s02-a
+  variant_id: mod-w10.theory.s02.vA
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    x = 10 / 2
+    print(type(x))
+  options:
+  - id: a
+    text: '`<class ''int''>`, karena 10 habis dibagi 2'
+  - id: b
+    text: '`<class ''float''>`'
+  - id: c
+    text: '`<class ''str''>`'
+  - id: d
+    text: '`5.0`'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`/` selalu menghasilkan float'
+    c: Tidak ada teks
+    d: '`type()` menampilkan tipe, bukan nilai'
+  explanation: Operator `/` selalu menghasilkan `float`, walaupun hasil baginya bulat (10 / 2 = 5.0).
+- item_id: item-w10-t-s02-b
+  variant_id: mod-w10.theory.s02.vB
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    y = 3 * 2.0
+    print(type(y))
+  options:
+  - id: a
+    text: '`<class ''int''>`, karena 3 bilangan bulat'
+  - id: b
+    text: '`<class ''str''>`'
+  - id: c
+    text: '`6.0`'
+  - id: d
+    text: '`<class ''float''>`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Bila salah satu operand float, hasilnya float
+    b: Tidak ada teks
+    c: '`type()` menampilkan tipe, bukan nilai'
+  explanation: Operasi antara `int` dan `float` menghasilkan `float` (3 * 2.0 = 6.0).

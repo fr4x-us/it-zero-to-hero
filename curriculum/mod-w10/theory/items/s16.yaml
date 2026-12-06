@@ -1,0 +1,44 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s16
+competency: comp-w10-list-01
+format: TF-3
+difficulty: D3
+max_points: 4
+estimated_seconds: 120
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s16-a
+  variant_id: mod-w10.theory.s16.vA
+  item_version: '1.0'
+  stem: Pelajar mengetik `Andi;70;85`. Tulis output program berikut persis seperti yang tampil.
+  code: |
+    baris = input()
+    bagian = baris.split(";")
+    print(int(bagian[1]) + int(bagian[2]))
+  input_lines:
+  - Andi;70;85
+  accepted_answers:
+  - '155'
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, dan tanda baca dibedakan; tanda kutip pembuka/penutup teks tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: '`split(";")` menghasilkan `["Andi", "70", "85"]`; elemen berindeks 1 dan 2 dikonversi lalu dijumlah:
+    70 + 85 = 155.'
+- item_id: item-w10-t-s16-b
+  variant_id: mod-w10.theory.s16.vB
+  item_version: '1.0'
+  stem: Pelajar mengetik `pena,3,2500`. Tulis output program berikut persis seperti yang tampil.
+  code: |
+    baris = input()
+    bagian = baris.split(",")
+    print(int(bagian[1]) * int(bagian[2]))
+  input_lines:
+  - pena,3,2500
+  accepted_answers:
+  - '7500'
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, dan tanda baca dibedakan; tanda kutip pembuka/penutup teks tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: '`split(",")` menghasilkan `["pena", "3", "2500"]`; elemen berindeks 1 dan 2 dikonversi lalu dikali:
+    3 × 2500 = 7500.'

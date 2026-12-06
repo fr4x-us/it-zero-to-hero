@@ -1,0 +1,58 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s03
+competency: comp-w10-type-01
+format: TF-2
+difficulty: D1
+max_points: 2
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s03-a
+  variant_id: mod-w10.theory.s03.vA
+  item_version: '1.0'
+  stem: Pilih **semua** nilai yang bertipe `bool`.
+  options:
+  - id: a
+    text: '`True`'
+  - id: b
+    text: '`"True"`'
+  - id: c
+    text: '`False`'
+  - id: d
+    text: '`1`'
+  - id: e
+    text: '`"ab" in "abc"`'
+  key:
+  - a
+  - c
+  - e
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Bertanda kutip, jadi teks (str)
+    d: Bilangan bulat (int); di W6 1 berarti BENAR, tetapi tipenya int
+  explanation: '`True`, `False`, dan hasil operator `in` bertipe bool; teks `"True"` dan bilangan `1` tidak.'
+- item_id: item-w10-t-s03-b
+  variant_id: mod-w10.theory.s03.vB
+  item_version: '1.0'
+  stem: Pilih **semua** nilai yang bertipe `str`.
+  options:
+  - id: a
+    text: '`0`'
+  - id: b
+    text: '`"0"`'
+  - id: c
+    text: '`''False''`'
+  - id: d
+    text: '`str(12)`'
+  - id: e
+    text: '`False`'
+  key:
+  - b
+  - c
+  - d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Bilangan bulat (int)
+    e: Nilai Boolean (bool), tanpa tanda kutip
+  explanation: Nilai bertanda kutip dan hasil `str()` bertipe str; `0` dan `False` tidak.
