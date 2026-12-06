@@ -43,7 +43,9 @@ Standar bukti: [`docs/QUALITY_GATES.md`](docs/QUALITY_GATES.md) §1 (EV-1–EV-6
   atau berkas bersama lain kecuali tugas Anda `INT`/`MA` yang diotorisasi.
 - Jangan membuat, mengubah, atau menutup Issue reservasi, dan jangan
   mengubah ruleset atau pengaturan keamanan repository; itu hanya dilakukan
-  owner (keputusan MA-02, MULTI_AGENT_PROTOCOL MA-R7). Sesi Claude dan Codex
-  memakai kredensial tulis/admin akun owner, jadi larangan ini prosedural:
-  GitHub tidak mencegahnya secara teknis. ChatGPT hanya memiliki akses baca.
+  owner (keputusan MA-02, MULTI_AGENT_PROTOCOL MA-R7). Sesi Claude (akses
+  admin teramati) dan Codex (akses tulis terverifikasi; akses admin belum
+  terverifikasi) memakai kredensial akun owner, jadi larangan ini prosedural:
+  GitHub tidak mencegahnya secara teknis. ChatGPT hanya memiliki akses baca
+  terverifikasi.
 - Komunikasi dan laporan memakai Bahasa Indonesia.

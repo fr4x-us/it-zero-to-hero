@@ -58,8 +58,8 @@ project owner explicitly approves a revision.
 - Owner decision MA-02 (MULTI_AGENT_PROTOCOL MA-R7): only the owner creates,
   edits, or closes reservation Issues (GitHub UI) and changes rulesets or
   security settings; agents never do. This control is procedural, not a
-  technical restriction: Claude and Codex sessions hold the owner account's
-  write/admin credentials; ChatGPT has verified read-only access. Account
+  technical restriction: Claude has observed admin access; Codex has verified
+  write access (admin not verified); ChatGPT has verified read access. Account
   identity is not the same as each connector's permission level.
 - After an integration PR is merged, its status, MA-G04, and MA-G10 come from
   GitHub evidence until the next authorized INT/MA task records them; no

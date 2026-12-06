@@ -154,21 +154,25 @@ setelah agen bekerja. Karena itu lingkup direservasi lebih dulu.
      (GITHUB_BRIDGE §5).
   5. ChatGPT tetap koordinator dan auditor.
   6. **Kontrol ini prosedural, bukan pembatasan teknis.** Risikonya berlaku
-     pada sesi agen yang memegang kredensial **tulis/admin** akun owner, yaitu
-     **Claude dan Codex**. Keduanya bertindak sebagai `fr4x-us`, sehingga GitHub
-     tidak dapat membedakan keduanya, tidak mencegah keduanya mengubah Issue,
-     ruleset, atau pengaturan, dan mencatat semua tindakan sebagai `fr4x-us`.
+     pada sesi agen yang memegang akses tulis ke akun owner, yaitu **Claude**
+     (akses admin teramati) dan **Codex** (akses tulis terverifikasi; akses
+     admin belum terverifikasi). Keduanya bertindak sebagai `fr4x-us`, sehingga
+     GitHub tidak dapat membedakan keduanya dan mencatat semua tindakan sebagai
+     `fr4x-us`. Dengan akses admin, Claude tidak dicegah secara teknis mengubah
+     Issue, ruleset, atau pengaturan; untuk Codex, kemampuan mengubah ruleset
+     dan pengaturan keamanan belum terverifikasi.
      Kepatuhan bergantung pada instruksi, pemeriksaan agen, dan audit setelah
      kejadian (riwayat Issue, PR, commit, rule-suites). Identitas agen
      dibuktikan dari laporan agen dan owner, bukan dari metadata GitHub.
   7. **Identitas akun ≠ tingkat izin konektor.** Semua konektor dapat
      terhubung ke akun yang sama (`fr4x-us`), tetapi izin ditentukan oleh token
      atau konektor masing-masing:
-     - Claude: tulis dan admin teramati (`GET /repos/…` → `permissions.admin:
+     - Claude: akses admin teramati (`GET /repos/…` → `permissions.admin:
        true`; push, PR, merge atas kalimat persis owner);
-     - Codex: tulis teramati (push, PR #31/#44/#49/#51); tingkat admin tidak
-       diverifikasi terpisah, sehingga diperlakukan berisiko setara;
-     - ChatGPT: hanya akses **baca** terverifikasi; create branch ditolak HTTP
+     - Codex: akses tulis terverifikasi (push, PR #31/#44/#49/#51); akses
+       admin belum terverifikasi. Larangan MA-R7 tetap berlaku penuh bagi
+       Codex tanpa mengklaim bahwa Codex memiliki akses admin;
+     - ChatGPT: akses **baca** terverifikasi; create branch ditolak HTTP
        403, jadi risiko perubahan tidak berlaku pada sesi ChatGPT selama
        izinnya tidak berubah.
 
@@ -427,7 +431,8 @@ Gemini adalah reviewer eksternal **opsional** dan **bukan** prasyarat MA-G09.
   reviewer, tulis untuk kontributor) sebelum tugasnya `ACTIVE`; verifikasi
   itu tidak membuka ulang MA-G09 kecuali owner menetapkan agen itu wajib.
 - Akses baca tidak pernah dihitung sebagai akses tulis.
-- Batas: sesi Claude dan Codex memakai kredensial tulis akun owner, sehingga
+- Batas: sesi Claude (akses admin teramati) dan Codex (akses tulis
+  terverifikasi; akses admin belum terverifikasi) memakai akun owner, sehingga
   GitHub mencatat penulis PR/commit sebagai `fr4x-us`. Identitas platform agen
   dibuktikan dari laporan agen dan owner, bukan dari metadata GitHub. ChatGPT
   hanya memiliki akses baca terverifikasi (MA-R7 butir 7).
