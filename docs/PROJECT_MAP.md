@@ -36,7 +36,7 @@ sumber ada di §2. Path diperiksa terhadap `git ls-files` (CB-0.5, 2026-11-24).
 | [`HANDOFF_STATE.md`](HANDOFF_STATE.md) | Riwayat PR, blocker, checkpoint aktif, antrean multi-agent, status gate MA-G01–MA-G10, langkah berikutnya (diperbarui lewat integrasi) |
 | [`AGENTS.md`](../AGENTS.md) | Titik masuk lintas AI (urutan baca; tanpa aturan sendiri) |
 | [`GITHUB_BRIDGE.md`](GITHUB_BRIDGE.md) | V2: peran owner/ChatGPT/Claude/Codex (wajib) dan Gemini (reviewer opsional), alur tugas, NO AUTO-MERGE dan kalimat otorisasi untuk semua agen |
-| [`MULTI_AGENT_PROTOCOL.md`](MULTI_AGENT_PROTOCOL.md) | Otorisasi, reservasi lingkup (termasuk MA-R7 kredensial bersama, MA-02), dan status tugas, antrean, dependensi, kepemilikan berkas dan branch, checkpoint persisten, handoff dan pemulihan, konflik, integrasi, gate MA-G01–MA-G10 dan gerbang aktivasi CB-3/CB-4, skenario validasi |
+| [`MULTI_AGENT_PROTOCOL.md`](MULTI_AGENT_PROTOCOL.md) | Otorisasi, reservasi lingkup (termasuk MA-R7 kredensial bersama, MA-02), dan status tugas, antrean, dependensi, kepemilikan berkas dan branch, checkpoint persisten, handoff dan pemulihan, konflik, integrasi dan finalisasi setelah merge (§8.4), gate MA-G01–MA-G10 dan gerbang aktivasi CB-3/CB-4, skenario validasi |
 | [`QUALITY_GATES.md`](QUALITY_GATES.md) | Gerbang mutu dan bukti (EV) |
 | [`CROSS_SPEC_CONSISTENCY_REVIEW.md`](CROSS_SPEC_CONSISTENCY_REVIEW.md) | Ketegangan lintas spesifikasi (XS-C*) |
 | [`AGENT_SKILL_REGISTRY.md`](AGENT_SKILL_REGISTRY.md) | Skill agen: asal, versi, status aktivasi, rollback |

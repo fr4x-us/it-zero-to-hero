@@ -105,10 +105,11 @@ tetap boleh dipakai.
   mengubah ruleset dan pengaturan keamanan; Claude dan Codex boleh membuat
   branch, commit, push, dan PR sesuai lingkup otorisasi; merge tetap butuh
   persetujuan eksplisit owner (§5); ChatGPT tetap koordinator dan auditor.
-  Kontrol ini **prosedural, bukan pembatasan teknis**: semua agen
-  terautentikasi sebagai akun owner, sehingga GitHub tidak membedakan atau
-  mencegah tindakan agen ([MULTI_AGENT_PROTOCOL.md](MULTI_AGENT_PROTOCOL.md)
-  MA-R7).
+  Kontrol ini **prosedural, bukan pembatasan teknis**: sesi Claude dan Codex
+  memegang kredensial tulis/admin akun owner, sehingga GitHub tidak membedakan
+  atau mencegah tindakan keduanya. ChatGPT hanya memiliki akses baca
+  terverifikasi. Identitas akun GitHub tidak sama dengan tingkat izin tiap
+  konektor ([MULTI_AGENT_PROTOCOL.md](MULTI_AGENT_PROTOCOL.md) MA-R7).
 
 ## 5. NO AUTO-MERGE dan otorisasi merge (aturan permanen)
 

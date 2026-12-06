@@ -3,7 +3,8 @@
 Status: **BERLAKU** sejak merge PR #29 (`d77303d`, 2026-12-03). Revisi MA-04
 (2026-12-03): Gemini reviewer eksternal opsional; MA-G09 hanya untuk agen wajib.
 Revisi INT-01 (2026-12-06): keputusan owner MA-02 tentang kredensial bersama
-(MA-R7). Status gate aktual tercatat di HANDOFF_STATE §Status gate MA.
+(MA-R7) dan finalisasi checkpoint setelah merge integrasi (§8.4). Status gate
+aktual tercatat di HANDOFF_STATE §Status gate MA.
 Dokumentasi alur kerja saja: tidak mengaktifkan tugas produksi, tidak
 mengizinkan implementasi, dan tidak menambah otomasi (tanpa GitHub Actions,
 bot, atau webhook).
@@ -152,13 +153,24 @@ setelah agen bekerja. Karena itu lingkup direservasi lebih dulu.
   4. Merge tetap membutuhkan kalimat otorisasi persis dari owner
      (GITHUB_BRIDGE §5).
   5. ChatGPT tetap koordinator dan auditor.
-  6. **Kontrol ini prosedural, bukan pembatasan teknis.** Semua agen
-     terautentikasi sebagai akun owner (`fr4x-us`, admin), sehingga GitHub
-     tidak dapat membedakan agen, tidak mencegah agen mengubah Issue, ruleset,
-     atau pengaturan, dan mencatat semua tindakan sebagai `fr4x-us`. Kepatuhan
-     bergantung pada instruksi, pemeriksaan agen, dan audit setelah kejadian
-     (riwayat Issue, PR, commit, rule-suites). Identitas agen dibuktikan dari
-     laporan agen dan owner, bukan dari metadata GitHub.
+  6. **Kontrol ini prosedural, bukan pembatasan teknis.** Risikonya berlaku
+     pada sesi agen yang memegang kredensial **tulis/admin** akun owner, yaitu
+     **Claude dan Codex**. Keduanya bertindak sebagai `fr4x-us`, sehingga GitHub
+     tidak dapat membedakan keduanya, tidak mencegah keduanya mengubah Issue,
+     ruleset, atau pengaturan, dan mencatat semua tindakan sebagai `fr4x-us`.
+     Kepatuhan bergantung pada instruksi, pemeriksaan agen, dan audit setelah
+     kejadian (riwayat Issue, PR, commit, rule-suites). Identitas agen
+     dibuktikan dari laporan agen dan owner, bukan dari metadata GitHub.
+  7. **Identitas akun ≠ tingkat izin konektor.** Semua konektor dapat
+     terhubung ke akun yang sama (`fr4x-us`), tetapi izin ditentukan oleh token
+     atau konektor masing-masing:
+     - Claude: tulis dan admin teramati (`GET /repos/…` → `permissions.admin:
+       true`; push, PR, merge atas kalimat persis owner);
+     - Codex: tulis teramati (push, PR #31/#44/#49/#51); tingkat admin tidak
+       diverifikasi terpisah, sehingga diperlakukan berisiko setara;
+     - ChatGPT: hanya akses **baca** terverifikasi; create branch ditolak HTTP
+       403, jadi risiko perubahan tidak berlaku pada sesi ChatGPT selama
+       izinnya tidak berubah.
 
 ## 3. Dependensi
 
@@ -328,6 +340,38 @@ Bila sesi berhenti sebelum draft PR dibuat:
 3. Integrasi berjalan dari `main` terbaru, satu PR, lalu STOP seperti tugas
    lain.
 
+### 8.4 Finalisasi checkpoint setelah merge tugas integrasi (tanpa siklus)
+
+PR integrasi tidak dapat mencatat merge dan penerimaannya sendiri: keduanya
+terjadi **setelah** isi PR dibekukan. Mewajibkan PR integrasi baru untuk
+mencatatnya akan menimbulkan siklus tanpa akhir. Karena itu:
+
+- **MA-I1 Tidak mengklaim lebih dulu.** HANDOFF_STATE di PR integrasi mencatat
+  tugas itu sebagai `IN_REVIEW` dan gate yang bergantung padanya dengan status
+  efektif saat PR ditulis (mis. `FAIL` atau `NOT RUN`). Target setelah merge
+  ditulis terpisah sebagai target, bukan status.
+- **MA-I2 Sumber bukti aktual setelah merge.** Sampai integrasi berikutnya,
+  status tugas integrasi dan gate terkait ditentukan dari bukti GitHub, bukan
+  dari HANDOFF_STATE:
+  1. **Status tugas:** PR integrasi `merged: true` dan `merge_commit_sha` (API
+     GitHub), ditambah pernyataan penerimaan owner pada Issue reservasinya
+     sebelum Issue itu ditutup.
+  2. **Sinkronisasi checkpoint (MA-G04):** pemeriksaan baca-saja pada `main`
+     setelah merge yang membandingkan HANDOFF_STATE dengan API GitHub. Selisih
+     yang diizinkan hanya perubahan yang lahir dari merge itu sendiri (status
+     PR integrasi, merge commit, dan Issue reservasinya). Hasilnya dicatat
+     owner atau auditor sebagai komentar pada Issue reservasi.
+  3. **Review dan penerimaan (MA-G10):** verdict review independen dan
+     pernyataan penerimaan owner yang tercatat di GitHub (komentar Issue
+     reservasi atau PR).
+- **MA-I3 Pencatatan tanpa siklus.** Hasil MA-I2 dibawa ke HANDOFF_STATE oleh
+  tugas `INT`/`MA` berikutnya yang memang diotorisasi untuk keperluan lain,
+  sebagai catatan historis. Tidak ada tugas integrasi yang dibuat hanya untuk
+  mencatat finalisasi integrasi sebelumnya. Selama belum dibawa, catatan
+  HANDOFF_STATE dianggap tertinggal (MA-A2) dan bukti GitHub yang berlaku.
+- **MA-I4 Tanpa klaim penerimaan.** Tidak ada dokumen yang menyatakan suatu
+  penerimaan atau gate PASS sebelum bukti MA-I2-nya ada di GitHub.
+
 ## 9. Quality gate MA dan gerbang aktivasi
 
 ### 9.1 Gate
@@ -383,9 +427,10 @@ Gemini adalah reviewer eksternal **opsional** dan **bukan** prasyarat MA-G09.
   reviewer, tulis untuk kontributor) sebelum tugasnya `ACTIVE`; verifikasi
   itu tidak membuka ulang MA-G09 kecuali owner menetapkan agen itu wajib.
 - Akses baca tidak pernah dihitung sebagai akses tulis.
-- Batas: sesi agen memakai kredensial akun owner, sehingga GitHub mencatat
-  penulis PR/commit sebagai `fr4x-us`. Identitas platform agen dibuktikan
-  dari laporan agen dan owner, bukan dari metadata GitHub.
+- Batas: sesi Claude dan Codex memakai kredensial tulis akun owner, sehingga
+  GitHub mencatat penulis PR/commit sebagai `fr4x-us`. Identitas platform agen
+  dibuktikan dari laporan agen dan owner, bukan dari metadata GitHub. ChatGPT
+  hanya memiliki akses baca terverifikasi (MA-R7 butir 7).
 
 ## 10. Audit aturan lama (MA-G03, 2026-12-02)
 
