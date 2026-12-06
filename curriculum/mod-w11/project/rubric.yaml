@@ -1,7 +1,7 @@
 # W11 — rubrik mini-project (MR-A, D-33). Kunci, solusi acuan, contoh evaluasi hanya untuk reviewer/penilai;
 # tidak ditampilkan kepada pelajar sebelum dinilai.
 component: mod-w11.project
-content_version: '1.0'
+content_version: '2.0'
 max_points: 100
 project_kind: python
 reference_solution: |
@@ -10,7 +10,7 @@ reference_solution: |
   nilai_teks = input().strip()
   hadir = int(input())
   print(f"nama: {nama}")
-  if nilai_teks.isdigit() and int(nilai_teks) <= 100:
+  if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
       nilai = int(nilai_teks)
       if nilai >= 85:
           kategori = "A"
@@ -42,7 +42,7 @@ equivalent_solution_example: |
   teks = input().strip()
   hadir = int(input())
   print("nama:", nama)
-  if teks.isdigit():
+  if teks.isdigit() and len(teks) <= 3:
       n = int(teks)
       if n <= 100:
           if 85 <= n:
@@ -80,7 +80,7 @@ negative_examples:
     nilai_teks = input().strip()
     hadir = int(input())
     print(f"nama: {nama}")
-    if int(nilai_teks) <= 100:
+    if len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
         nilai = int(nilai_teks)
         if nilai >= 85:
             kategori = "A"
@@ -114,7 +114,7 @@ negative_examples:
     nilai_teks = input().strip()
     hadir = int(input())
     print(f"nama: {nama}")
-    if int(nilai_teks) <= 100 and nilai_teks.isdigit():
+    if int(nilai_teks) <= 100 and nilai_teks.isdigit() and len(nilai_teks) <= 3:
         nilai = int(nilai_teks)
         if nilai >= 85:
             kategori = "A"
@@ -148,7 +148,7 @@ negative_examples:
     nilai_teks = input().strip()
     hadir = int(input())
     print(f"nama: {nama}")
-    if nilai_teks.isdigit():
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3:
         nilai = int(nilai_teks)
         if nilai >= 85:
             kategori = "A"
@@ -182,7 +182,7 @@ negative_examples:
     nilai_teks = input().strip()
     hadir = int(input())
     print(f"nama: {nama}")
-    if nilai_teks.isdigit() and int(nilai_teks) <= 100:
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
         nilai = int(nilai_teks)
         if nilai >= 60:
             kategori = "C"
@@ -216,7 +216,7 @@ negative_examples:
     nilai_teks = input().strip()
     hadir = int(input())
     print(f"nama: {nama}")
-    if nilai_teks.isdigit() and int(nilai_teks) <= 100:
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
         nilai = int(nilai_teks)
         if nilai >= 85:
             kategori = "A"
@@ -250,7 +250,7 @@ negative_examples:
     nilai_teks = input().strip()
     hadir = int(input())
     print(f"nama: {nama}")
-    if nilai_teks.isdigit() and int(nilai_teks) <= 100:
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
         nilai = int(nilai_teks)
         if nilai >= 85:
             kategori = "A"
@@ -284,7 +284,7 @@ negative_examples:
     nilai_teks = input().strip()
     hadir = int(input())
     print(f"nama: {nama}")
-    if nilai_teks.isdigit() and int(nilai_teks) <= 100:
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
         nilai = int(nilai_teks)
         if nilai >= 85:
             kategori = "A"
@@ -318,7 +318,7 @@ negative_examples:
     nilai_teks = input()
     hadir = int(input())
     print(f"nama: {nama}")
-    if nilai_teks.isdigit() and int(nilai_teks) <= 100:
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
         nilai = int(nilai_teks)
         if nilai >= 85:
             kategori = "A"
@@ -352,7 +352,7 @@ negative_examples:
     nilai_teks = input().strip()
     hadir = int(input())
     print(f"nama: {nama}")
-    if nilai_teks.isdigit() and int(nilai_teks) <= 100:
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
         nilai = int(nilai_teks)
         if nilai >= 85:
             kategori = "A"
@@ -625,18 +625,18 @@ criteria:
     items:
     - id: mod-w11.project.K4.q1
       lo: comp-w11-validate-01
-      stem: Mengapa kondisi validasi ditulis `nilai_teks.isdigit() and int(nilai_teks) <= 100`, bukan `int(nilai_teks)
-        <= 100 and nilai_teks.isdigit()`?
+      stem: Mengapa kondisi validasi ditulis `nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks)
+        <= 100`, dengan `int()` di operand paling kanan?
       options:
-        a: Karena `and` selalu menghitung kedua operand, jadi urutannya hanya soal gaya
+        a: Karena `and` selalu menghitung semua operand, jadi urutannya hanya soal gaya
         b: Karena `isdigit()` harus ditulis sebelum perbandingan apa pun
-        c: Karena `and` menghitung operand kiri lebih dulu dan berhenti bila hasilnya False, sehingga `int()` tidak
-          dijalankan untuk teks seperti `8O` (tidak ada ValueError)
+        c: Karena `and` menghitung operand dari kiri dan berhenti pada operand pertama yang False, sehingga `int()`
+          tidak dijalankan untuk teks seperti `8O` atau teks digit yang terlalu panjang (tidak ada ValueError)
         d: Karena `isdigit()` mengubah teks menjadi bilangan sebelum dibandingkan
       key: c
       points: 2
-      feedback: 'Evaluasi hubung-singkat: operand kanan `and` tidak dihitung bila operand kiri False (pelajaran
-        2 dan 4).'
+      feedback: 'Evaluasi hubung-singkat: operand berikutnya pada `and` tidak dihitung setelah ada operand yang
+        False (pelajaran 2 dan 4).'
     - id: mod-w11.project.K4.q2
       lo: comp-w11-elif-01
       stem: Mengapa kategori diperiksa mulai dari `nilai >= 85`, lalu `>= 75`, lalu `>= 60`?
@@ -688,14 +688,15 @@ solution_analysis:
   program: Solusi acuan menghasilkan sepuluh keluaran test (CPython desktop 3.10–3.13). Test memvariasikan batas
     setiap kategori (85/84, 75/74, 60/59), batas kehadiran (80/79), keempat catatan, spasi tepi, dan dua jenis nilai
     tidak valid (huruf, di atas 100)
-  validation: 'Validasi otomatis sebelum konversi (KA-08.4): `isdigit()` di operand kiri `and` sehingga `int()`
-    tidak dijalankan untuk teks bukan angka (hubung-singkat). Kehadiran dijamin domain bilangan bulat, sehingga
-    dikonversi tanpa pemeriksaan'
-  equivalent_forms: 'Bentuk setara yang lulus semua test: validasi bersarang (`if teks.isdigit():` lalu `if n <=
-    100:`), rentang berantai (`75 <= n <= 84`), status bersarang, dan negasi `not n >= 75`'
-  t_ms: 10 test × 300 ms = 3.000 ms (batas D-24/D-35). Waktu jalan solusi acuan di CPython desktop di bawah 100
-    ms per test, termasuk memulai interpreter (diukur generator; catatan perencanaan, bukan pengukuran runtime Android
-    O-04)
+  validation: 'Validasi otomatis sebelum konversi (KA-08.4): `isdigit()` lalu `len(nilai_teks) <= 3` di kiri `and`,
+    sehingga `int()` tidak dijalankan untuk teks bukan angka atau teks digit yang lebih panjang dari domain nilai
+    (hubung-singkat). Pemeriksaan panjang diperlukan karena CPython yang diuji menolak teks digit lebih dari 4300
+    digit dengan ValueError (W11-F05). Kehadiran dijamin domain bilangan bulat 1–3 digit, sehingga dikonversi tanpa
+    pemeriksaan'
+  equivalent_forms: 'Bentuk setara yang lulus semua test: validasi bersarang (`if teks.isdigit() and len(teks) <=
+    3:` lalu `if n <= 100:`), rentang berantai (`75 <= n <= 84`), status bersarang, dan negasi `not n >= 75`'
+  t_ms: 10 test × 300 ms = 3.000 ms (batas D-24/D-35). Waktu jalan solusi acuan di CPython desktop dicetak generator
+    sebagai informasi, bukan asersi dan bukan pengukuran runtime Android (O-04 NOT VERIFIED)
   reference_strict:
     F2: 'True'
     F3: C
@@ -805,3 +806,179 @@ reviewer_examples:
   K3: 10
   K4: 6
   total: 96
+nongraded_length_tests:
+  status: 'NON-GRADED (W11-F05): 0 poin, bukan bagian kriteria K1–K4, tidak dijalankan pemeriksa aplikasi, dan tidak
+    memakai anggaran t_ms. Keluaran ditulis tangan lalu dicocokkan dengan solusi acuan oleh generator dan verification/xver/f05_length.py
+    (CPython desktop, bukan runtime Android). Jumlah test bernilai, bobot, dan anggaran waktu tidak berubah'
+  stdin_notation: Unsur stdin berbentuk {prefix, repeat, count, suffix} berarti prefix + repeat diulang count kali
+    + suffix (agar berkas tidak memuat ribuan digit)
+  tests:
+  - id: L01
+    case: nilai tepat 3 digit dan tepat batas atas, sah
+    stdin:
+    - Uji
+    - '100'
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      kategori: A
+      status: LULUS
+      catatan: -
+  - id: L02
+    case: nol di depan, total 3 karakter, sah (85)
+    stdin:
+    - Uji
+    - 085
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      kategori: A
+      status: LULUS
+      catatan: -
+  - id: L03
+    case: nol di depan, total 4 karakter, melewati batas panjang
+    stdin:
+    - Uji
+    - 0085
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L04
+    case: nilai 4 digit
+    stdin:
+    - Uji
+    - '1000'
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L05
+    case: nilai 3 digit tetapi di atas 100
+    stdin:
+    - Uji
+    - '999'
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L06
+    case: '5000 digit 9 (tanpa pemeriksaan panjang: ValueError di int())'
+    stdin:
+    - Uji
+    - prefix: ''
+      repeat: '9'
+      count: 5000
+      suffix: ''
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L07
+    case: 5000 nol di depan lalu 75 (nol di depan ikut dihitung batas int())
+    stdin:
+    - Uji
+    - prefix: ''
+      repeat: '0'
+      count: 5000
+      suffix: '75'
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L08
+    case: nilai kosong
+    stdin:
+    - Uji
+    - ''
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L09
+    case: nilai hanya spasi (kosong setelah strip)
+    stdin:
+    - Uji
+    - '   '
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L10
+    case: nilai satu digit berspasi di tepi, sah
+    stdin:
+    - Uji
+    - ' 7 '
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      kategori: D
+      status: TIDAK LULUS
+      catatan: nilai kurang
+  - id: L11
+    case: tanda minus (bukan digit)
+    stdin:
+    - Uji
+    - '-5'
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L12
+    case: nilai minimum, sah
+    stdin:
+    - Uji
+    - '0'
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      kategori: D
+      status: TIDAK LULUS
+      catatan: nilai kurang
+  - id: L13
+    case: spasi di tengah (bukan digit)
+    stdin:
+    - Uji
+    - 7 5
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  without_length_check:
+    name: tanpa pemeriksaan panjang (len) sebelum int() — solusi acuan versi 1.0
+    code: |
+      # Penentu kategori nilai
+      nama = input().strip()
+      nilai_teks = input().strip()
+      hadir = int(input())
+      print(f"nama: {nama}")
+      if nilai_teks.isdigit() and int(nilai_teks) <= 100:
+          nilai = int(nilai_teks)
+          if nilai >= 85:
+              kategori = "A"
+          elif nilai >= 75:
+              kategori = "B"
+          elif nilai >= 60:
+              kategori = "C"
+          else:
+              kategori = "D"
+          if nilai >= 75 and hadir >= 80:
+              status = "LULUS"
+          else:
+              status = "TIDAK LULUS"
+          if nilai < 75 and hadir < 80:
+              catatan = "nilai dan kehadiran kurang"
+          elif nilai < 75:
+              catatan = "nilai kurang"
+          elif hadir < 80:
+              catatan = "kehadiran kurang"
+          else:
+              catatan = "-"
+          print(f"kategori: {kategori}")
+          print(f"status: {status}")
+          print(f"catatan: {catatan}")
+      else:
+          print("nilai tidak valid")
+    graded_result: 'PASS pada sepuluh test bernilai: test bernilai tidak membedakan pemeriksaan panjang (jumlah
+      test dipertahankan sesuai kontrak)'
+    nongraded_result: FAIL_ERROR (ValueError) pada L06, L07; FAIL_OUTPUT pada L03 (`0085` diterima sebagai 85)

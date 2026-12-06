@@ -1,7 +1,7 @@
 ---
 activity_id: mod-w11.lab.act-03
 component: mod-w11.lab
-content_version: "1.0"
+content_version: "2.0"   # TPL-17 mayor: aturan baris sah memuat batas panjang bagian angka sebelum int() (W11-F05)
 variants: [mod-w11.lab.act-03.vA, mod-w11.lab.act-03.vB]
 competencies: [comp-w11-validate-01, comp-w11-nested-01, comp-w11-logic-01]
 max_points: 30
@@ -18,7 +18,7 @@ Menulis program yang membaca dua baris data berformat `nama;angka`, menolak bari
 
 ## Prasyarat
 
-Pelajaran 2 (hubung-singkat), Pelajaran 4 (validasi otomatis, pengaman `len`/`isdigit`, `if k in d`); W10 (`split`, `strip`, dict).
+Pelajaran 2 (hubung-singkat), Pelajaran 4 (validasi otomatis, pengaman `len`/`isdigit`, batas panjang sebelum `int()`, `if k in d`); W10 (`split`, `strip`, dict).
 
 ## Asumsi (model modul)
 
@@ -34,9 +34,9 @@ Kontrak masukan dan keluaran (KA-02) yang dipakai pemeriksa otomatis:
 | Setiap test menjalankan programmu dari awal | Test tidak saling bergantung |
 | Batas waktu per test 600 ms; keluaran ≤ 64 KB | Program W11 yang benar selesai jauh di bawah batas ini |
 
-Domain masukan ditulis di setiap varian. Semua test, termasuk yang tersembunyi, memakai masukan **di dalam domain**. Programmu harus benar untuk **seluruh** domain, bukan hanya untuk contoh terlihat. Nilai yang domainnya dijamin bilangan bulat boleh langsung diubah dengan `int()`; nilai yang domainnya **tidak** dijamin harus diperiksa dulu dengan `if` (validasi otomatis, pelajaran 4).
+Domain masukan ditulis di setiap varian. Semua test, termasuk yang tersembunyi, memakai masukan **di dalam domain**. Programmu harus benar untuk **seluruh** domain, bukan hanya untuk contoh terlihat. Nilai yang domainnya dijamin bilangan bulat boleh langsung diubah dengan `int()`; nilai yang domainnya **tidak** dijamin harus diperiksa dulu dengan `if`: isinya dengan `isdigit()` **dan** panjangnya dengan `len()` (validasi otomatis, pelajaran 4).
 
-Semua masukan hanya memuat karakter yang dapat diketik di keyboard biasa (ASCII): huruf Latin, digit `0`–`9`, spasi, dan tanda baca. Dalam domain ini, teks yang sudah di-`strip()` dan bernilai `True` untuk `isdigit()` selalu dapat diubah dengan `int()`. Di luar domain ini jaminan itu tidak berlaku: `"²".isdigit()` bernilai `True`, tetapi `int("²")` menghasilkan `ValueError` (W10, pelajaran 4).
+Semua masukan hanya memuat karakter yang dapat diketik di keyboard biasa (ASCII): huruf Latin, digit `0`–`9`, spasi, dan tanda baca. Dalam domain ini, `isdigit()` bernilai `True` hanya untuk teks yang seluruhnya digit `0`–`9`; di luar ASCII tidak demikian (`"²".isdigit()` bernilai `True`, tetapi `int("²")` menghasilkan `ValueError`; W10, pelajaran 4). Teks digit ASCII pun belum tentu dapat diubah: CPython yang dipakai untuk verifikasi (3.10–3.13) menolak teks digit yang lebih dari 4300 digit (nol di depan ikut dihitung) dengan `ValueError`. Karena itu setiap domain di bawah menyebut **jumlah digit paling banyak**, dan nilai yang tidak dijamin juga diperiksa panjangnya dengan `len()` sebelum `int()` (pelajaran 4).
 
 **Runtime.** Runtime Python aplikasi (O-04, LB-2) belum terverifikasi. Kunci dan seluruh test diverifikasi dengan menjalankan solusi acuan di CPython desktop 3.10–3.13 (I54:K-4), bukan di runtime Android.
 
@@ -64,17 +64,17 @@ jenis: ganjil
 
 Perhatikan: tidak ada teks petunjuk di `input()`, dan label `jenis:` diikuti tepat satu spasi.
 
-**Ingat:** tanpa perulangan, pemeriksaan ditulis dua kali (sekali per baris); W12 akan menyederhanakannya. Urutan pengaman di `and` penting: `len(...) == 2` sebelum membaca bagian kedua, dan `isdigit()` sebelum `int()` (pelajaran 2 dan 4). `d[k] = d[k] + x` untuk kunci yang belum ada menimbulkan `KeyError`; periksa `k in d` dulu. Programmu tidak boleh berhenti dengan error untuk masukan apa pun di dalam domain.
+**Ingat:** tanpa perulangan, pemeriksaan ditulis dua kali (sekali per baris); W12 akan menyederhanakannya. Urutan pengaman di `and` penting: `len(...) == 2` sebelum membaca bagian kedua, lalu `isdigit()` dan batas panjang dengan `len()` sebelum `int()` (pelajaran 2 dan 4). Tanpa batas panjang, bagian angka berisi ribuan digit membuat `int()` berhenti dengan `ValueError`. `d[k] = d[k] + x` untuk kunci yang belum ada menimbulkan `KeyError`; periksa `k in d` dulu. Programmu tidak boleh berhenti dengan error untuk masukan apa pun di dalam domain.
 
 ## Soal per varian
 
 ### Varian A — Rekap menit belajar per modul
 
-Program dimulai dengan `rekap = {"W09": 60}` (tulis baris ini di programmu). Setiap baris masukan berformat `modul;menit`. Baris **sah** bila tepat dua bagian (dipisah `;`), dan bagian menit (setelah spasi tepi dibuang) seluruhnya digit dengan nilai lebih dari 0. Baris sah menambahkan menitnya ke modul itu: modul yang sudah ada ditambah nilainya, modul baru diberi nilai awal. Baris yang tidak sah dihitung.
+Program dimulai dengan `rekap = {"W09": 60}` (tulis baris ini di programmu). Setiap baris masukan berformat `modul;menit`. Baris **sah** bila tepat dua bagian (dipisah `;`), dan bagian menit (setelah spasi tepi dibuang) terdiri atas **1–3 digit** dengan nilai lebih dari 0. Batas 3 karakter itu termasuk nol di depan: bagian menit seperti `1000` atau `0045` membuat baris tidak sah, sedangkan `045` sah (bernilai 45). Baris sah menambahkan menitnya ke modul itu: modul yang sudah ada ditambah nilainya, modul baru diberi nilai awal. Baris yang tidak sah dihitung.
 
 | Baris masukan | Isi | Domain |
 |---|---|---|
-| 1 | catatan pertama | teks ASCII; mungkin tanpa `;`, mungkin menit memuat huruf atau bernilai 0; boleh ada spasi di sekitar bagian |
+| 1 | catatan pertama | teks ASCII; mungkin tanpa `;`, mungkin menit memuat huruf, bernilai 0, atau berupa digit yang sangat panjang (ribuan digit); boleh ada spasi di sekitar bagian |
 | 2 | catatan kedua | idem |
 
 Keluaran: tepat dua baris, berurutan:
@@ -110,11 +110,11 @@ baris tidak valid: 0
 
 ### Varian B — Rekap belanja per kategori
 
-Program dimulai dengan `rekap = {"buah": 25000}` (tulis baris ini di programmu). Setiap baris masukan berformat `kategori;harga`. Baris **sah** bila tepat dua bagian (dipisah `;`), dan bagian harga (setelah spasi tepi dibuang) seluruhnya digit dengan nilai lebih dari 0. Baris sah menambahkan harganya ke kategori itu: kategori yang sudah ada ditambah nilainya, kategori baru diberi nilai awal. Baris yang tidak sah dihitung.
+Program dimulai dengan `rekap = {"buah": 25000}` (tulis baris ini di programmu). Setiap baris masukan berformat `kategori;harga`. Baris **sah** bila tepat dua bagian (dipisah `;`), dan bagian harga (setelah spasi tepi dibuang) terdiri atas **1–7 digit** dengan nilai lebih dari 0. Batas 7 karakter itu termasuk nol di depan: bagian harga seperti `10000000` atau `00005000` membuat baris tidak sah, sedangkan `0005000` sah (bernilai 5000). Baris sah menambahkan harganya ke kategori itu: kategori yang sudah ada ditambah nilainya, kategori baru diberi nilai awal. Baris yang tidak sah dihitung.
 
 | Baris masukan | Isi | Domain |
 |---|---|---|
-| 1 | catatan pertama | teks ASCII; mungkin tanpa `;`, mungkin harga memuat huruf atau bernilai 0; boleh ada spasi di sekitar bagian |
+| 1 | catatan pertama | teks ASCII; mungkin tanpa `;`, mungkin harga memuat huruf, bernilai 0, atau berupa digit yang sangat panjang (ribuan digit); boleh ada spasi di sekitar bagian |
 | 2 | catatan kedua | idem |
 
 Keluaran: tepat dua baris, berurutan:

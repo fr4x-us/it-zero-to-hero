@@ -487,10 +487,10 @@ W11:
         - {component: theory, location: s10, variants: AB, semantic: kuat}
         - {component: theory, location: s13, variants: AB, semantic: kuat}
         - {component: theory, location: s16, variants: AB, semantic: kuat, elements: {A: [a, c], B: [c, d]}}
-        - {component: lab, location: act-01.c02, variants: AB, semantic: kuat}
-        - {component: lab, location: act-02.c02, variants: AB, semantic: kuat}
-        - {component: project, location: K1.c03, variants: '*', semantic: kuat}
-      note: "Concept: R5 kedua varian adalah model miskonsepsi batas (8 > 8 → False; 6 <= 6 → True). Teori s10/s13: nilai tepat di ambang (> eksklusif, >= inklusif). Lab act-01.c02 (usia 12 / berat 5 pada < 12 / < 5) dan act-02.c02 (80 / 90 pada >=), proyek K1.c03 (nilai 75 dan kehadiran 80): bentuk program apa pun harus memakai batas yang benar agar keluaran test itu benar, maka kuat (contoh negatif <=/> gagal tepat di test ini)"
+        - {component: lab, location: act-01.c02, variants: AB, semantic: lemah}
+        - {component: lab, location: act-02.c02, variants: AB, semantic: lemah}
+        - {component: project, location: K1.c03, variants: '*', semantic: lemah}
+      note: "Concept: R5 kedua varian adalah model miskonsepsi batas (8 > 8 → False; 6 <= 6 → True). Teori s10/s13 AB: nilai tepat di ambang; model operator batas ditukar dijalankan dan memberi hasil berbeda dari kunci. Lab act-01.c02, act-02.c02, dan proyek K1.c03 diturunkan ke lemah (W11-F02): keluaran benar pada nilai batas hanya membuktikan perilaku keluaran, bukan operator tertentu; usia <= 11, berat <= 4, persen > 79, persen > 89, dan nilai > 74 / hadir > 79 lulus test yang sama untuk bilangan bulat. Contoh negatif <=/> yang gagal di test itu membuktikan kekuatan test, bukan pemahaman konsep. Pembuktian ulang: verification/xver/f02_semantic.py"
     - slot: s01
       concept: "== membandingkan nilai, sehingga int dan float yang nilainya sama bernilai True"
       class: pendukung
@@ -526,8 +526,8 @@ W11:
       concept_elements: {A: [A], B: [D]}
       alternatives:
         - {component: theory, location: s07, variants: AB, semantic: kuat}
-        - {component: project, location: K1.c11, variants: '*', semantic: kuat}
-      note: "Item CE-S3 ditulis per kelas operator tanpa kurung bersarang (urutan tidak dapat ditebak dari struktur teks). Teori s07: pengecoh False = model (not y) == 3 yang dijalankan. Proyek F2: model (not 74) >= 75 memberi False, kunci True"
+        - {component: project, location: K1.c11, variants: '*', semantic: lemah}
+      note: "Item CE-S3 ditulis per kelas operator tanpa kurung bersarang (urutan tidak dapat ditebak dari struktur teks). Teori s07 AB: model (not y) == 3 / (not b) == 4 dijalankan dan memberi False, kunci True. Proyek K1.c11 (F2) diturunkan ke lemah (W11-F02): jawabannya satu nilai Boolean, dan model lain, not (74 >= 75 and 90 >= 80), juga memberi True, sehingga jawaban benar membuktikan keluaran, bukan pengelompokan tertentu; model (not 74) >= 75 tetap memberi False. Pembuktian ulang: verification/xver/f02_semantic.py"
     - slot: s02
       concept: "not dikelompokkan sebelum and"
       class: inti
@@ -535,8 +535,8 @@ W11:
       concept_semantic: kuat
       concept_elements: {A: [B, C], B: [B, C]}
       alternatives:
-        - {component: theory, location: s06, variants: A, semantic: kuat}
-      note: "Teori s06 vA: model not (True and False or True) memberi pengecoh False; vB menguji not terhadap or (False and not (True or True)), bukan terhadap and, maka hanya vA dicatat"
+        - {component: theory, location: s06, variants: A, semantic: lemah}
+      note: "Teori s06 vA diturunkan ke lemah (W11-F02): model 'not mengenai seluruh sisa ekspresi', not (True and False or True), memberi False dan dibedakan, tetapi model khusus konsep ini, 'and dikelompokkan sebelum not' (not (True and False) or True), memberi True yang sama dengan kunci. vB menguji not terhadap or, bukan terhadap and. Bukti kuat konsep ini hanya concept AB (CE-S3, elemen B dan C). Pembuktian ulang: verification/xver/f02_semantic.py"
     - slot: s02
       concept: "and dikelompokkan sebelum or"
       class: inti
@@ -553,10 +553,10 @@ W11:
       concept_variants: AB
       concept_semantic: kuat
       alternatives:
-        - {component: theory, location: s10, variants: AB, semantic: kuat}
+        - {component: theory, location: s10, variants: A, semantic: kuat}
         - {component: theory, location: s12, variants: AB, semantic: kuat}
         - {component: lab, location: act-01.c01–c03, variants: AB, semantic: lemah}
-      note: "Lab act-01 lemah: keluaran benar dapat dicapai tanpa if (mis. indeks list dengan nilai bool, tidak diajarkan), dan lulus test tidak menunjukkan pemahaman blok; bukti kuat dari concept dan teori"
+      note: "Teori s12 AB dan s10 vA: kondisi False; model 'blok if selalu dijalankan' memberi hasil berbeda dari kunci. Teori s10 vB tidak dihitung lagi (W11-F02): kondisinya True, sehingga model yang sama memberi jawaban kunci. Lab act-01 lemah: keluaran benar dapat dicapai tanpa if (mis. indeks list dengan nilai bool, tidak diajarkan), dan lulus test tidak menunjukkan pemahaman blok. Pembuktian ulang: verification/xver/f02_semantic.py"
     - slot: s03
       concept: "baris yang menjorok sama di bawah if membentuk satu blok"
       class: inti
@@ -584,18 +584,18 @@ W11:
       concept_semantic: kuat
       alternatives:
         - {component: theory, location: s11, variants: AB, semantic: kuat}
-        - {component: theory, location: s13, variants: AB, semantic: kuat}
+        - {component: theory, location: s13, variants: A, semantic: kuat}
         - {component: theory, location: s14, variants: AB, semantic: kuat}
-      note: "Teori s11 (TF-5): langkah terakhir menyatakan kondisi sesudahnya tidak dihitung, dibuktikan dengan mengganti kondisi itu dengan 1 // 0 tanpa error"
+      note: "Teori s11 (TF-5): langkah terakhir menyatakan kondisi sesudahnya tidak dihitung, dibuktikan dengan mengganti kondisi itu dengan 1 // 0 tanpa error. Model 'semua cabang yang True dijalankan' (elif → if) memberi hasil berbeda dari kunci di s11 AB, s13 vA, dan s14 AB. Teori s13 vB tidak dihitung lagi (W11-F02): untuk masukan 70 tidak ada kondisi yang True, sehingga model itu memberi jawaban kunci. Pembuktian ulang: verification/xver/f02_semantic.py"
     - slot: s04
       concept: "else dijalankan hanya bila semua kondisi sebelumnya False"
       class: pendukung
       concept_variants: AB
       concept_semantic: kuat
       alternatives:
-        - {component: theory, location: s10, variants: A, semantic: kuat}
-        - {component: theory, location: s13, variants: B, semantic: kuat}
-      note: "Teori s10 vA dan s13 vB berakhir di cabang else (bukti VA-2 gabungan); pengecoh 'else selalu dijalankan' di concept kedua varian"
+        - {component: theory, location: s10, variants: B, semantic: kuat}
+        - {component: theory, location: s13, variants: A, semantic: kuat}
+      note: "Koreksi W11-F02: bukti 'else HANYA bila semua False' harus menunjukkan else dilewati saat ada kondisi True. Teori s10 vB (17 >= 17 True) dan s13 vA (75 >= 75 True): model 'else selalu dijalankan' memberi hasil berbeda dari kunci (bukti VA-2 gabungan). Klaim lama s10 vA dan s13 vB dicabut: keduanya berakhir di else, sehingga model itu memberi jawaban kunci. Pengecoh 'else selalu dijalankan' juga ada di concept kedua varian. Pembuktian ulang: verification/xver/f02_semantic.py"
     # s05 CE-S2 (LO5) — bersarang
     - slot: s05
       concept: "if di dalam if hanya diperiksa bila kondisi luarnya True"
@@ -604,8 +604,8 @@ W11:
       concept_semantic: kuat
       concept_elements: {A: [a, c], B: [c, a]}
       alternatives:
-        - {component: theory, location: s17, variants: AB, semantic: kuat}
-      note: "Elemen: pernyataan benar 'kondisi dalam tidak diperiksa' dan pernyataan salah 'kondisi dalam diperiksa lebih dulu' (CE-S2 menilai setiap opsi)"
+        - {component: theory, location: s17, variants: AB, semantic: lemah}
+      note: "Elemen: pernyataan benar 'kondisi dalam tidak diperiksa' dan pernyataan salah 'kondisi dalam diperiksa lebih dulu' (CE-S2 menilai setiap opsi). Teori s17 diturunkan ke lemah (W11-F02): kondisi luar bernilai True di kedua varian, sehingga model 'if dalam selalu diperiksa' memberi jawaban kunci; s17 tetap bukti kuat untuk pasangan else. Pembuktian ulang: verification/xver/f02_semantic.py"
     - slot: s05
       concept: "if bersarang tanpa else setara dengan satu kondisi and"
       class: inti
@@ -634,9 +634,9 @@ W11:
       concept_elements: {A: [b], B: [d]}
       alternatives:
         - {component: theory, location: s19, variants: AB, semantic: kuat}
-        - {component: lab, location: act-03.c02, variants: AB, semantic: kuat}
-        - {component: project, location: K1.c09, variants: '*', semantic: kuat}
-      note: "Lab act-03.c02 dan proyek K1.c09: menit/nilai memuat huruf; tanpa pemeriksaan sebelum int() program berhenti dengan ValueError (FAIL_ERROR; contoh negatif membuktikannya). Pemeriksaan digit yang diajarkan hanya isdigit(); berbeda dari W10 (W10-F01) karena if kini membuat program sendiri yang memilih, maka kuat. Domain ASCII dinyatakan di semua spec"
+        - {component: lab, location: act-03.c02, variants: AB, semantic: lemah}
+        - {component: project, location: K1.c09, variants: '*', semantic: lemah}
+      note: "Teori s19 AB: model 'isdigit menerima tanda minus/titik' dijalankan dan memberi hasil berbeda dari kunci. Lab act-03.c02 dan proyek K1.c09 diturunkan ke lemah (W11-F02): penolakan masukan berhuruf hanya membuktikan perilaku keluaran, bukan isdigit() secara khusus; program dengan isdecimal() lulus test yang sama. Contoh negatif tanpa pemeriksaan tetap gagal (ValueError), tetapi itu bukti kekuatan test. Domain ASCII dan batas panjang sebelum int() (W11-F05: menit ≤ 3, harga ≤ 7, nilai ≤ 3 digit) dinyatakan di spec; program concept s06 dan teori s19 memeriksa panjang sebelum int() (TPL-17 2.0). Pembuktian ulang: verification/xver/f02_semantic.py"
     - slot: s06
       concept: "and tidak menghitung operand kanan bila operand kiri False"
       class: inti
@@ -655,16 +655,16 @@ W11:
       concept_semantic: kuat
       concept_elements: {A: [e, a], B: [a, b]}
       alternatives:
-        - {component: theory, location: s20, variants: AB, semantic: kuat}
+        - {component: theory, location: s20, variants: AB, semantic: lemah}
         - {component: lab, location: act-03.c01, variants: AB, semantic: lemah}
-      note: "Elemen: pernyataan benar 'nilai lama ditambah' dan pernyataan salah 'kunci baru → KeyError'. Teori s20 hanya menelusuri cabang kunci lama, maka cabang kunci baru dibuktikan di concept. Lab act-03 lemah: dict awal hanya punya satu kunci, sehingga perbandingan dengan kunci literal memberi keluaran sama"
+      note: "Elemen: pernyataan benar 'nilai lama ditambah' dan pernyataan salah 'kunci baru → KeyError'. Teori s20 diturunkan ke lemah (W11-F02): hanya cabang kunci lama yang ditelusuri, dan program tanpa if k in d (selalu menambah) memberi jawaban yang sama; bukti kuat hanya concept AB. Lab act-03 lemah: dict awal hanya punya satu kunci, sehingga perbandingan dengan kunci literal memberi keluaran sama. Pembuktian ulang: verification/xver/f02_semantic.py"
   equivalence:
     - {slot: s01, competency_core: "Memetakan perbandingan ke hasil dan alasannya: batas <=/>=, int vs float menurut nilai, teks per kode karakter, urutan bilangan vs teks TypeError", vA: "8 >= 8, 5 == 5.0, \"Zaki\" < \"ani\", 5 < \"6\"; R5 = >= hanya bila lebih besar", vB: "7 <= \"7\", \"10\" < \"9\", 6 < 6, 2.0 == 2; R5 = < juga bila sama", comparison: "Empat ekspresi satu per konsep wajib di kedua varian; tiga pasangan kanan identik, R4/R5 berpasangan (aturan batas dan model miskonsepsinya) sesuai operator; urutan kiri dan pemetaan berbeda; 4 kiri, 5 kanan, 4 poin", status: PASS}
     - {slot: s02, competency_core: "Mengurutkan kelas operator menurut prioritas pengelompokan: perbandingan → not → and → or", vA: "not x > 5 or y == 2 and z; urutkan dari paling kuat", vB: "a == 1 or not b < 3 and c; urutkan dari paling lemah", comparison: "Empat kelas operator yang sama tanpa kurung bersarang; arah urutan dibalik pada vB sehingga jawaban tidak dapat dihafal sebagai pola huruf; ekspresi berbeda dengan ketiga relasi prioritas; acak tampilan berbeda; CE-S3 3 poin", status: PASS}
     - {slot: s03, competency_core: "Menemukan penjelasan salah tentang blok if (baris menjorok kedua dianggap selalu dijalankan) dan memilih koreksi blok", vA: "nilai >= 75 dengan masukan 70; baris salah 3; koreksi b", vB: "saldo < 10000 dengan masukan 15000; baris salah 3; koreksi d", comparison: "Struktur identik (5 baris, program 2 baris blok + 1 baris di luar, kondisi False, tiga pengecoh koreksi identik jenisnya); P = 4", status: PASS}
     - {slot: s04, competency_core: "Menjelaskan if–elif–else: urut dari atas, cabang pertama yang True, else bila semua False", vA: "rantai >= 85/75/60, masukan 80 → B; kunci c", vB: "rantai < 20/30/40, masukan 25 → sejuk; kunci a", comparison: "Kunci kedua varian memuat ketiga konsep; tiga pengecoh identik (paling cocok; semua cabang True; else selalu); cabang kedua terpilih di kedua varian; CE-S1 3 poin", status: PASS}
     - {slot: s05, competency_core: "Menjelaskan kondisi bersarang: kondisi dalam hanya bila luar True, setara and tanpa else, pasangan else menurut indentasi", vA: "umur/kartu", vB: "sandi/aktif", comparison: "Tiga pernyataan benar (satu per konsep) dan dua salah identik jenisnya (dalam diperiksa dulu; else ke if terdekat); posisi opsi diacak ([a,b,d] / [c,d,e]); CE-S2 3 poin", status: PASS}
-    - {slot: s06, competency_core: "Menjelaskan validasi otomatis: isdigit sebelum int (ASCII), hubung-singkat and sebagai pengaman, if k in d menambah atau memberi nilai awal", vA: "modul;menit, rekap {W09: 30}", vB: "kategori;harga, rekap {buah: 25000}", comparison: "Program identik strukturnya; tiga pernyataan benar (satu per konsep) dan dua salah identik jenisnya (kunci baru KeyError; urutan and ditukar sama saja); posisi opsi diacak ([b,c,e] / [a,d,e]); CE-S2 3 poin", status: PASS}
+    - {slot: s06, competency_core: "Menjelaskan validasi otomatis: isdigit sebelum int (ASCII), hubung-singkat and sebagai pengaman, if k in d menambah atau memberi nilai awal", vA: "modul;menit, rekap {W09: 30}; menit ≤ 3 digit", vB: "kategori;harga, rekap {buah: 25000}; harga ≤ 7 digit", comparison: "Program identik strukturnya, termasuk batas panjang sebelum int() dengan konstanta sesuai domain (W11-F05, TPL-17 2.0; pernyataan dan kunci tidak berubah); tiga pernyataan benar (satu per konsep) dan dua salah identik jenisnya (kunci baru KeyError; urutan and ditukar sama saja); posisi opsi diacak ([b,c,e] / [a,d,e]); CE-S2 3 poin", status: PASS}
 W12: {concepts: [], equivalence: []}
 ```
 <!-- DATA-CAKUPAN:SELESAI -->

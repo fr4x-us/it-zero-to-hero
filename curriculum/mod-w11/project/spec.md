@@ -1,6 +1,6 @@
 ---
 component: mod-w11.project
-content_version: "1.0"
+content_version: "2.0"   # TPL-17 mayor: aturan nilai sah memuat batas 1–3 digit, solusi acuan dan K4 q1 memeriksa panjang sebelum int() (W11-F05)
 competencies: [comp-w11-compare-01, comp-w11-logic-01, comp-w11-if-01, comp-w11-elif-01, comp-w11-nested-01, comp-w11-validate-01]
 max_points: 100
 estimated_minutes: 90
@@ -37,13 +37,16 @@ Program membaca **tiga baris** dari stdin, berurutan:
 | Baris | Isi | Domain |
 |---|---|---|
 | 1 | nama siswa | Teks minimal satu huruf; boleh ada spasi di awal/akhir |
-| 2 | nilai ujian | Teks; **tidak dijamin** sah. Nilai sah bila, setelah spasi tepi dibuang, seluruhnya digit dan nilainya 0–100. Contoh yang tidak sah: memuat huruf, tanda minus, titik desimal, atau lebih dari 100 |
-| 3 | persentase kehadiran | Bilangan bulat 0–100 (digit ASCII, boleh spasi di tepi); **dijamin** sah |
+| 2 | nilai ujian | Teks; **tidak dijamin** sah. Nilai sah bila, setelah spasi tepi dibuang, terdiri atas **1–3 digit** dan nilainya 0–100. Batas 3 karakter itu termasuk nol di depan: `085` sah (bernilai 85), `0085` tidak sah. Contoh lain yang tidak sah: memuat huruf, tanda minus, titik desimal, spasi di tengah, kosong, lebih dari 100, atau berupa digit yang sangat panjang (ribuan digit) |
+| 3 | persentase kehadiran | Bilangan bulat 0–100, ditulis dengan 1–3 digit ASCII (boleh spasi di tepi); **dijamin** sah |
 
 Semua masukan hanya memuat karakter yang dapat diketik di keyboard biasa
 (**ASCII**). Dalam domain ini, `isdigit()` bernilai `True` hanya untuk
-digit `0`–`9`, sehingga teks yang lolos `strip()` lalu `isdigit()` selalu
-dapat diubah `int()` (W10-F01).
+digit `0`–`9` (W10-F01). Itu belum menjamin `int()` berhasil: CPython yang
+dipakai untuk verifikasi (3.10–3.13) menolak teks digit yang lebih dari
+4300 digit (nol di depan ikut dihitung) dengan `ValueError`. Karena itu
+panjang teks nilai juga diperiksa dengan `len()` sebelum `int()`
+(W11-F05).
 
 Panggil `input()` **tanpa** teks petunjuk (KA-02).
 
@@ -146,10 +149,11 @@ else:
 1. Baca ketiga baris. Strip nama dan teks nilai. Kehadiran dijamin sah,
    jadi boleh langsung diubah dengan `int()`.
 2. **Validasi nilai sebelum `int()`** (pelajaran 4): nilai sah bila
-   `isdigit()` bernilai True **dan** nilainya ≤ 100. Bila kamu menggabung
-   keduanya dengan `and`, tulis `isdigit()` di **kiri** agar `int()` tidak
-   dijalankan untuk teks seperti `8O` (pelajaran 2). Bentuk bersarang
-   juga boleh.
+   `isdigit()` bernilai True, panjangnya paling banyak 3 karakter
+   (`len(...) <= 3`), **dan** nilainya ≤ 100. Bila kamu menggabung
+   ketiganya dengan `and`, tulis `isdigit()` dan `len()` di **kiri**
+   `int()` agar `int()` tidak dijalankan untuk teks seperti `8O` atau teks
+   berisi ribuan digit (pelajaran 2). Bentuk bersarang juga boleh.
 3. Tentukan kategori dengan rantai `if`–`elif`–`else` yang dimulai dari
    ambang terbesar (pelajaran 3). Perhatikan `>=` di setiap batas.
 4. Tentukan status dengan satu kondisi `and` (pelajaran 2).
@@ -158,7 +162,8 @@ else:
 6. Cetak baris sesuai format. Bila nilai tidak sah, cetak hanya dua baris.
 7. Uji programmu dengan contoh terlihat **dan** kasus buatanmu sendiri:
    nilai 85, 84, 75, 74, 60, 59, 100; kehadiran 80 dan 79; nilai `8O`,
-   `-5`, `101`, dan nilai dengan spasi di tepi.
+   `-5`, `101`, `085`, `0085`, nilai kosong, dan nilai dengan spasi di
+   tepi.
 8. Isi F2 dan F3, jawab lima soal penjelasan, lalu tekan **Serahkan**
    (dengan konfirmasi).
 
@@ -175,6 +180,10 @@ else:
 | Catatan memeriksa `nilai < 75` sebelum kondisi gabungan | Kasus "keduanya kurang" hanya dicatat `nilai kurang` → `FAIL_OUTPUT` |
 | Teks nilai tidak di-strip sebelum `isdigit()` | Nilai berspasi dianggap tidak valid → `FAIL_OUTPUT` |
 | Teks petunjuk di `input()` | Teks itu ikut tercetak → semua test `FAIL_OUTPUT` |
+
+**Juga salah karena melanggar aturan masukan:** tanpa batas panjang
+sebelum `int()`, teks nilai berisi ribuan digit membuat program berhenti
+dengan `ValueError`, dan `0085` diterima padahal tidak sah.
 
 ## Penilaian (MR-A, rincian di `rubric.yaml`)
 

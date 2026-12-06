@@ -2,7 +2,7 @@
 lesson_id: mod-w11.les-04
 practice_id: mod-w11.prac-04
 module_id: mod-w11
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: batas panjang dengan len() sebelum int() pada contoh, latihan, dan ringkasan (W11-F05)
 title: "Kondisi Bersarang dan Validasi Masukan"
 language: id
 duration_minutes: 35        # materi 25 + latihan terbimbing 10
@@ -20,10 +20,12 @@ accessibility:
         penuh". Tulisan: kondisi kedua hanya diperiksa bila kondisi pertama
         True.
     - id: dg-w11-08
-      alt: "Alur validasi otomatis: strip, isdigit, int, pemeriksaan rentang."
+      alt: "Alur validasi otomatis: strip, isdigit, batas panjang, int, pemeriksaan rentang."
       long_description: >
         Kotak "teks dari input" menuju kotak "strip()". Lalu belah ketupat
         "isdigit()?". Jalur False menuju kotak "tolak: bukan bilangan bulat";
+        int() tidak dijalankan. Jalur True menuju belah ketupat "panjang
+        paling banyak 3?". Jalur False menuju kotak "tolak: terlalu panjang";
         int() tidak dijalankan. Jalur True menuju kotak "int()", lalu belah
         ketupat "di dalam rentang?". Jalur True menuju "pakai nilai", jalur
         False menuju "tolak: di luar rentang". Catatan: berlaku untuk masukan
@@ -42,7 +44,8 @@ Setelah pelajaran ini kamu dapat:
    menentukan pasangan setiap `else` dari indentasinya.
 2. Menjelaskan kapan kondisi bersarang setara dengan `and` dan kapan tidak.
 3. Memvalidasi masukan **secara otomatis** sebelum `int()`: `strip()`,
-   `isdigit()`, lalu pemeriksaan rentang, untuk masukan ASCII.
+   `isdigit()`, batas panjang dengan `len()`, lalu pemeriksaan rentang,
+   untuk masukan ASCII.
 4. Memakai `len()` dan evaluasi hubung-singkat sebagai pengaman saat
    membaca bagian hasil `split()`.
 5. Memakai `if k in d` untuk menambah nilai lama atau memberi nilai awal
@@ -123,51 +126,67 @@ Pakai bersarang bila setiap kegagalan perlu pesan yang berbeda, seperti
 ## 3. Validasi otomatis sebelum konversi
 
 *Deskripsi diagram dg-w11-08:* teks → `strip()` → `isdigit()`? False →
-tolak (int tidak dijalankan); True → `int()` → di dalam rentang? → pakai /
+tolak (int tidak dijalankan); True → panjang paling banyak 3? False → tolak
+(int tidak dijalankan); True → `int()` → di dalam rentang? → pakai /
 tolak.
 
 | | W10: pemeriksaan manual | W11: validasi otomatis |
 |---|---|---|
-| Kode | `print(teks.isdigit())` lalu `int(teks)` | `if teks.isdigit():` lalu `int(teks)` di dalam blok |
+| Kode | `print(teks.isdigit())` lalu `int(teks)` | `if teks.isdigit():` lalu, setelah batas panjang, `int(teks)` di dalam blok |
 | Siapa yang memutuskan | Orang yang membaca keluaran | Program sendiri |
 | Masukan `8O` (huruf O) | Mencetak `False`, lalu `ValueError` | Menjalankan cabang penolakan; `int()` tidak dijalankan |
+
+Dalam contoh ini nilai sah ditulis dengan paling banyak 3 digit (0–100).
 
 ```python
 teks = input().strip()
 if teks.isdigit():
-    nilai = int(teks)
-    if nilai <= 100:
-        print("nilai diterima:", nilai)
+    if len(teks) <= 3:
+        nilai = int(teks)
+        if nilai <= 100:
+            print("nilai diterima:", nilai)
+        else:
+            print("di luar rentang 0-100")
     else:
-        print("di luar rentang 0-100")
+        print("terlalu panjang")
 else:
     print("bukan bilangan bulat")
 ```
 
 | Masukan | Output | Alasan |
 |---|---|---|
-| ` 88 ` | `nilai diterima: 88` | `strip()` membuang spasi; semua digit; ≤ 100 |
+| ` 88 ` | `nilai diterima: 88` | `strip()` membuang spasi; semua digit; 2 karakter; ≤ 100 |
 | `8O` | `bukan bilangan bulat` | Huruf O bukan digit; `int()` tidak dijalankan |
-| `250` | `di luar rentang 0-100` | Lolos `isdigit()`, gagal pemeriksaan rentang |
+| `250` | `di luar rentang 0-100` | Lolos `isdigit()` dan batas panjang, gagal pemeriksaan rentang |
+| `0085` | `terlalu panjang` | 4 karakter (nol di depan ikut dihitung); `int()` tidak dijalankan |
+| ribuan digit `9` | `terlalu panjang` | Tanpa batas panjang, `int()` berhenti dengan `ValueError` |
 | `-3` | `bukan bilangan bulat` | Tanda `-` bukan digit |
 | (kosong) | `bukan bilangan bulat` | Teks kosong: `isdigit()` bernilai False |
 
-**Batas domain (W10-F01).** Jaminan "`isdigit()` True → `int()` berhasil"
-hanya berlaku untuk masukan **ASCII** (digit 0–9). Python juga menganggap
-karakter seperti `²` sebagai digit, padahal `int("²")` gagal. Semua masukan
-kursus ini dibatasi ASCII, dan batas itu ditulis di setiap spesifikasi.
+**Batas domain (W10-F01, W11-F05).** `isdigit()` bernilai True belum
+menjamin `int()` berhasil. Pertama, jaminan itu hanya untuk masukan
+**ASCII** (digit 0–9): Python juga menganggap karakter seperti `²` sebagai
+digit, padahal `int("²")` gagal. Semua masukan kursus ini dibatasi ASCII,
+dan batas itu ditulis di setiap spesifikasi. Kedua, teks digit ASCII yang
+sangat panjang pun ditolak: CPython yang dipakai untuk verifikasi
+(3.10–3.13) menolak teks digit lebih dari 4300 digit (nol di depan ikut
+dihitung) dengan `ValueError`. Karena itu validasi memeriksa panjang
+dengan `len()` **sebelum** `int()`, dengan batas yang sesuai data: nilai
+0–100 cukup 3 digit. Batas dari data jauh lebih kecil daripada batas
+Python, sehingga program tidak bergantung pada batas interpreter.
 
 `isdigit()` juga menolak tanda minus dan titik desimal. Itu cocok untuk
 data yang memang bilangan bulat tidak negatif (nilai, menit, jumlah
 barang). Untuk data yang boleh negatif atau desimal, pemeriksaan ini tidak
 cukup, dan kursus ini tidak memakai data seperti itu untuk validasi.
 
-**Bentuk singkat dengan hubung-singkat.** Dua pemeriksaan dapat digabung
-dengan `and`, asalkan `isdigit()` ditulis di **kiri**:
+**Bentuk singkat dengan hubung-singkat.** Ketiga pemeriksaan dapat
+digabung dengan `and`, asalkan `isdigit()` dan `len()` ditulis di **kiri**
+`int()`:
 
 ```python
 teks = "8O"
-if teks.isdigit() and int(teks) <= 100:
+if teks.isdigit() and len(teks) <= 3 and int(teks) <= 100:
     print("diterima")
 else:
     print("ditolak")
@@ -177,21 +196,22 @@ else:
 ditolak
 ```
 
-`int(teks)` tidak dijalankan karena operand kiri sudah `False`
+`int(teks)` tidak dijalankan karena operand pertama sudah `False`
 (pelajaran 2). Bentuk ini hanya punya satu pesan penolakan; bentuk
-bersarang di atas membedakan "bukan bilangan bulat" dari "di luar
-rentang".
+bersarang di atas membedakan "bukan bilangan bulat", "terlalu panjang",
+dan "di luar rentang".
 
 ## 4. Memeriksa bagian hasil `split()`
 
-Baris data berformat `nama;jumlah` dapat rusak: pemisahnya hilang, atau
-jumlahnya bukan angka. Membaca `bagian[1]` dari baris tanpa `;` menimbulkan
+Baris data berformat `nama;jumlah` (jumlah paling banyak 4 digit) dapat
+rusak: pemisahnya hilang, jumlahnya bukan angka, atau jumlahnya terlalu
+panjang. Membaca `bagian[1]` dari baris tanpa `;` menimbulkan
 `IndexError`, karena list hasil `split` hanya punya satu elemen.
 
 ```python
 baris = input()
 bagian = baris.split(";")
-if len(bagian) == 2 and bagian[1].strip().isdigit() and int(bagian[1]) > 0:
+if len(bagian) == 2 and bagian[1].strip().isdigit() and len(bagian[1].strip()) <= 4 and int(bagian[1]) > 0:
     print("data sah:", bagian[0].strip(), int(bagian[1]))
 else:
     print("data rusak")
@@ -202,11 +222,12 @@ else:
 | `kapur;12` | `data sah: kapur 12` | — |
 | `kapur` | `data rusak` | `len(bagian) == 2` False; `bagian[1]` tidak dibaca |
 | `kapur;1a` | `data rusak` | `isdigit()` False; `int()` tidak dijalankan |
+| `kapur;12345` | `data rusak` | Lebih dari 4 karakter; `int()` tidak dijalankan |
 | `kapur;0` | `data rusak` | `int(bagian[1]) > 0` False |
 
-Urutan ketiga pemeriksaan **wajib** seperti itu. Setiap pemeriksaan menjaga
-pemeriksaan di kanannya: `len` menjaga `bagian[1]`, dan `isdigit()` menjaga
-`int()`. `int(bagian[1])` boleh memakai teks yang belum di-strip karena
+Urutan keempat pemeriksaan **wajib** seperti itu. Setiap pemeriksaan
+menjaga pemeriksaan di kanannya: `len(bagian) == 2` menjaga `bagian[1]`,
+lalu `isdigit()` dan batas panjang menjaga `int()`. `int(bagian[1])` boleh memakai teks yang belum di-strip karena
 `int()` menerima spasi di tepi (W10).
 
 ## 5. `if k in d`: menambah nilai lama atau memberi nilai awal
@@ -258,15 +279,16 @@ diulang untuk banyak baris tanpa menyalin kode.
 
 **Soal:** Pendaftaran lomba menerima satu baris `nama;umur` (karakter ASCII).
 Program dimulai dengan `peserta = {"Ani": 14}`. Baris sah bila tepat dua
-bagian, dan umur berupa bilangan bulat 13 sampai 17. Peserta baru dicatat
+bagian, dan umur berupa bilangan bulat 13 sampai 17 yang ditulis dengan
+paling banyak 2 digit. Peserta baru dicatat
 dengan umurnya. Nama yang sudah terdaftar **tidak** ditimpa; program
 mencetak `sudah terdaftar`. Baris yang tidak sah dijawab `ditolak`.
 Terakhir, cetak `peserta`.
 
 **Penyelesaian:**
 
-1. `split(";")`, lalu periksa `len`, `isdigit()`, dan rentang umur dengan
-   `and`, dalam urutan pengaman (bagian 4). Rentang memakai perbandingan
+1. `split(";")`, lalu periksa `len`, `isdigit()`, panjang umur, dan
+   rentang umur dengan `and`, dalam urutan pengaman (bagian 4). Rentang memakai perbandingan
    berantai (pelajaran 2).
 2. Strip nama agar ` Budi ` dan `Budi` dianggap sama.
 3. Untuk mencegah data ganda, pakai `not in` (pelajaran 1): catat hanya
@@ -275,7 +297,7 @@ Terakhir, cetak `peserta`.
 ```python
 peserta = {"Ani": 14}
 bagian = input().split(";")
-if len(bagian) == 2 and bagian[1].strip().isdigit() and 13 <= int(bagian[1]) <= 17:
+if len(bagian) == 2 and bagian[1].strip().isdigit() and len(bagian[1].strip()) <= 2 and 13 <= int(bagian[1]) <= 17:
     nama = bagian[0].strip()
     if nama not in peserta:
         peserta[nama] = int(bagian[1])
@@ -293,8 +315,9 @@ Dengan masukan ` Budi ; 15`:
 ```
 
 Uji juga `Ani;16` (sudah terdaftar), `Citra;12` (di luar rentang), `Dodi`
-(tanpa umur), dan `Eka;1x` (bukan angka). Keempatnya harus berjalan
-**tanpa error**.
+(tanpa umur), `Eka;1x` (bukan angka), dan `Fajar;015` (lebih dari 2
+digit). Kelimanya harus berjalan **tanpa error**, begitu juga umur berisi
+ribuan digit.
 
 ## 8. Miskonsepsi umum
 
@@ -303,7 +326,7 @@ Uji juga `Ani;16` (sudah terdaftar), `Citra;12` (di luar rentang), `Dodi`
 | "Kondisi dalam selalu diperiksa" | Hanya bila kondisi luar True |
 | "`else` berpasangan dengan `if` terdekat di atasnya" | Berpasangan dengan `if` yang indentasinya sama |
 | "Mencetak hasil `isdigit()` sudah mencegah ValueError" | Hanya `if` yang mencegah `int()` dijalankan |
-| "`isdigit()` True selalu berarti `int()` berhasil" | Hanya untuk masukan ASCII (W10-F01) |
+| "`isdigit()` True selalu berarti `int()` berhasil" | Tidak: di luar ASCII (`²`) dan untuk teks digit yang sangat panjang (lebih dari 4300 digit di CPython) `int()` gagal; periksa juga panjangnya (W10-F01, W11-F05) |
 | "Urutan pemeriksaan di `and` bebas" | Pengaman ditulis di kiri; bila ditukar, error kembali muncul |
 | "`d[k] = d[k] + x` aman untuk kunci baru" | `KeyError`; periksa `k in d` dulu |
 | "Kunci yang nilainya diubah pindah ke akhir dict" | Posisinya tetap; hanya kunci baru yang ditambah di akhir |
@@ -315,10 +338,11 @@ Uji juga `Ani;16` (sudah terdaftar), `Citra;12` (di luar rentang), `Dodi`
 2. Tulis satu `if` dengan `and` yang mencetak `boleh pinjam` pada keadaan
    yang sama persis dengan cabang `boleh pinjam` di bagian 1.
 3. Untuk program validasi nilai (bagian 3), tulis output untuk masukan:
-   (a) `100` (b) `101` (c) `1.5` (d) `  7`.
+   (a) `100` (b) `101` (c) `1.5` (d) `  7` (e) `0085`.
 4. Tentukan mana yang aman (tanpa error) untuk semua masukan ASCII:
    (a) `if int(t) > 0 and t.isdigit():` (b) `if t.isdigit() and int(t) > 0:`
    (c) `if t.isdigit() or int(t) > 0:`
+   (d) `if t.isdigit() and len(t) <= 3 and int(t) > 0:`
 5. Untuk contoh terbimbing, tulis output untuk `Ani;16` dan `Citra;12`.
 
 ## 10. Cek pemahaman (tidak dinilai)
@@ -333,9 +357,11 @@ Uji juga `Ani;16` (sudah terdaftar), `Citra;12` (di luar rentang), `Dodi`
 2. `if anggota == "ya" and pinjaman < 3: print("boleh pinjam")` (ditulis dua
    baris, dengan `print` menjorok).
 3. (a) `nilai diterima: 100` (b) `di luar rentang 0-100`
-   (c) `bukan bilangan bulat` (d) `nilai diterima: 7`.
-4. Hanya (b). (a) menjalankan `int()` lebih dulu; (c) tetap menjalankan
-   `int()` bila `isdigit()` False, karena `or` menghitung operand kanan.
+   (c) `bukan bilangan bulat` (d) `nilai diterima: 7` (e) `terlalu panjang`.
+4. Hanya (d). (a) menjalankan `int()` lebih dulu; (b) aman untuk teks yang
+   bukan angka, tetapi teks berisi ribuan digit lolos `isdigit()` lalu
+   `int()` berhenti dengan `ValueError`; (c) tetap menjalankan `int()` bila
+   `isdigit()` False, karena `or` menghitung operand kanan.
 5. `Ani;16` → `sudah terdaftar` lalu `{'Ani': 14}` (umur lama tidak
    ditimpa); `Citra;12` → `ditolak` lalu `{'Ani': 14}`.
 
@@ -349,11 +375,12 @@ dan kegagalan kondisi dalam secara berbeda. (2) Untuk baris tanpa `;`,
 - Bersarang: kondisi dalam hanya diperiksa bila kondisi luar True; `else`
   berpasangan dengan `if` yang indentasinya sama. Tanpa `else`, bersarang
   setara dengan `and`.
-- Validasi otomatis (masukan ASCII): `strip()` → `if isdigit()` → `int()` →
-  periksa rentang. Program sendiri yang menolak; `int()` tidak dijalankan
-  untuk teks yang bukan angka.
+- Validasi otomatis (masukan ASCII): `strip()` → `if isdigit()` → batas
+  panjang dengan `len()` → `int()` → periksa rentang. Program sendiri yang
+  menolak; `int()` tidak dijalankan untuk teks yang bukan angka atau
+  terlalu panjang.
 - Gabungan dengan `and`: pengaman di kiri (`len` sebelum indeks, `isdigit`
-  sebelum `int`).
+  dan batas panjang sebelum `int`).
 - `if k in d`: tambah nilai lama atau beri nilai awal; tanpa `KeyError`.
 
 ## Glosarium

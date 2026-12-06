@@ -5,23 +5,21 @@ format: TF-1
 difficulty: D3
 max_points: 4
 estimated_seconds: 105
-content_version: '1.0'
+content_version: '2.0'
 feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
 variants:
 - item_id: item-w11-t-s19-a
   variant_id: mod-w11.theory.s19.vA
-  item_version: '1.0'
+  item_version: '2.0'
   stem: Untuk masukan mana (karakter ASCII) program berikut mencetak `isi dengan angka`?
   code: |
     teks = input().strip()
-    if teks.isdigit():
-        umur = int(teks)
-        if umur <= 120:
-            print("umur dicatat", umur)
-        else:
-            print("umur tidak wajar")
-    else:
+    if not teks.isdigit():
         print("isi dengan angka")
+    elif len(teks) > 3 or int(teks) > 120:
+        print("umur tidak wajar")
+    else:
+        print("umur dicatat", int(teks))
   options:
   - id: a
     text: '`"-5"`'
@@ -34,26 +32,27 @@ variants:
   key: a
   scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
   distractor_rationale:
-    b: Semua karakternya digit, jadi lolos `isdigit()`; program mencetak `umur tidak wajar`
-    c: '`strip()` membuang spasi tepi; `"7"` valid dan dicetak `umur dicatat 7`'
+    b: Semua karakternya digit, jadi lolos `isdigit()`; `int("150") > 120`, sehingga program mencetak `umur tidak
+      wajar`
+    c: '`strip()` membuang spasi tepi; `"7"` lolos semua pemeriksaan dan dicetak `umur dicatat 7`'
     d: '`"0"` adalah digit; program mencetak `umur dicatat 0`'
   explanation: '`isdigit()` bernilai True hanya bila teks (setelah `strip()`) tidak kosong dan semua karakternya
     digit 0–9 (untuk ASCII). Tanda `-` bukan digit, jadi `"-5"` ditolak **sebelum** `int()` dijalankan. `"150"`
-    lolos `isdigit()` lalu ditolak pemeriksaan `umur <= 120`.'
+    lolos `isdigit()` dan panjangnya 3 karakter, lalu ditolak karena `int(teks) > 120`. Teks digit yang lebih dari
+    3 karakter ditolak oleh `len(teks) > 3` tanpa menjalankan `int()`, karena `or` berhenti bila operand kirinya
+    True.'
 - item_id: item-w11-t-s19-b
   variant_id: mod-w11.theory.s19.vB
-  item_version: '1.0'
+  item_version: '2.0'
   stem: Untuk masukan mana (karakter ASCII) program berikut mencetak `isi dengan angka`?
   code: |
     teks = input().strip()
-    if teks.isdigit():
-        jumlah = int(teks)
-        if jumlah > 0:
-            print("dipesan", jumlah)
-        else:
-            print("jumlah nol")
-    else:
+    if not teks.isdigit():
         print("isi dengan angka")
+    elif len(teks) > 3 or int(teks) == 0:
+        print("jumlah tidak wajar")
+    else:
+        print("dipesan", int(teks))
   options:
   - id: a
     text: '`"0"`'
@@ -66,9 +65,10 @@ variants:
   key: c
   scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
   distractor_rationale:
-    a: Semua karakternya digit, jadi lolos `isdigit()`; program mencetak `jumlah nol`
-    b: '`strip()` membuang spasi tepi; `"12"` valid dan dicetak `dipesan 12`'
-    d: Semua karakternya digit; `int("012")` bernilai 12 dan dicetak `dipesan 12`
+    a: Semua karakternya digit, jadi lolos `isdigit()`; program mencetak `jumlah tidak wajar`
+    b: '`strip()` membuang spasi tepi; `"12"` lolos semua pemeriksaan dan dicetak `dipesan 12`'
+    d: Semua karakternya digit dan panjangnya 3; `int("012")` bernilai 12 dan dicetak `dipesan 12`
   explanation: '`isdigit()` bernilai True hanya bila teks (setelah `strip()`) tidak kosong dan semua karakternya
     digit 0–9 (untuk ASCII). Titik bukan digit, jadi `"12.0"` ditolak **sebelum** `int()` dijalankan. `"0"` lolos
-    `isdigit()` lalu ditolak pemeriksaan `jumlah > 0`.'
+    `isdigit()` dan panjangnya 1 karakter, lalu ditolak karena `int(teks) == 0`. Teks digit yang lebih dari 3 karakter
+    ditolak oleh `len(teks) > 3` tanpa menjalankan `int()`, karena `or` berhenti bila operand kirinya True.'

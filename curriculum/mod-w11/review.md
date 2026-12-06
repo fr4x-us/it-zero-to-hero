@@ -1,8 +1,8 @@
 ---
 module_id: mod-w11
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: revisi review batch 1 (W11-F02, W11-F03, W11-F05), §19
 template: TPL-19, TPL-20
-review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-06, CB-3.3 (Issue #68). Belum direview independen; belum diterima owner"
+review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-06, CB-3.3 (Issue #68); revisi batch 1 atas review ChatGPT (W11-F02, F03, F05), §19. Belum diterima owner"
 ---
 
 # W11 — Review Kualitas, Kesetaraan Varian, dan Bukti
@@ -13,7 +13,7 @@ review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-06, CB-3.3 (Iss
 |---|---|
 | Dokumentasi diproduksi | **YA** (CB-3.3) |
 | Review mandiri penyusun | **YA** (dokumen ini) |
-| Review independen (ChatGPT) | **BELUM** |
+| Review independen (ChatGPT) | **Putaran 1: NO-GO** (W11-F01 ditutup; F02, F03, F05 direvisi di §19; F04 ditunda ke tugas INT). Putaran berikutnya **BELUM** |
 | Diterima owner | **BELUM** (penerimaan dicatat tugas INT jangkar, MULTI_AGENT_PROTOCOL MA-P8) |
 | Runtime Python aplikasi (O-04, LB-2) | **NOT VERIFIED**. Kunci, fixture, dan contoh hanya diverifikasi di **CPython desktop** 3.10.20, 3.11.18, 3.12.3, 3.13.18 (I54:K-4), bukan runtime Android |
 | Durasi diuji dengan pelajar | **TIDAK** |
@@ -30,10 +30,11 @@ menyalin isi modul lain.
 | Pelajaran / set latihan | 4 / 4 (40 + 40 + 35 + 35 = 150 menit) |
 | Soal teori | **40** (20 slot × 2) |
 | Soal concept | **12** (6 slot × 2) |
-| Spesifikasi lab | **6** (3 aktivitas × 2 varian), `lab_kind: python`; 11 test per varian (3 + 5 + 3); 3/4/5 contoh negatif per varian |
-| Mini-project | 1 (`spec.md` + `rubric.yaml`, `project_kind: python`, 10 test I/O, 9 contoh negatif, 1 contoh bentuk setara, 15 contoh evaluasi) |
+| Spesifikasi lab | **6** (3 aktivitas × 2 varian), `lab_kind: python`; 11 test bernilai per varian (3 + 5 + 3); 3/4/5 contoh negatif per varian; act-03: 11 test panjang **tidak dinilai** per varian (W11-F05) |
+| Mini-project | 1 (`spec.md` + `rubric.yaml`, `project_kind: python`, 10 test I/O bernilai, 9 contoh negatif, 1 contoh bentuk setara, 15 contoh evaluasi, 13 test panjang **tidak dinilai**) |
 | Remedial / review | 1 (6 bagian) / 1 |
 | Data cakupan QC-13 | 18 konsep wajib, 6 entri register kesetaraan, di `docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md` (pemilik Claude, I54:K-5); data W9 dan W10 tidak diubah |
+| Paket verifikasi penyusun | `verification/` (generator, skrip lintas versi, README); dapat dijalankan dari checkout PR (§19.4) |
 
 ## 3. Tujuan belajar (6 LO ↔ 6 kompetensi ↔ 6 slot concept)
 
@@ -68,9 +69,11 @@ TF-2 3 · TF-3 3 · TF-4 3 · TF-5 1; kesulitan D1 8 · D2 8 · D3 4 (TP-B
 **33 menit**; review 12; TA-B 50 (di luar 480). HA-A fase 3 (D-32):
 M 150 · U 45 · L 150 · P 90 · C 30 · R 15 = 480; lab 3 × 50 menit.
 XP = 305 (13 identitas). Σ `t_ms` per varian lab: 1800 / 3000 / 1800;
-proyek 10 × 300 = 3000 (≤ 3000, KA-02.5). Solusi acuan proyek berjalan di
-bawah 100 ms per test di CPython desktop termasuk memulai interpreter
-(diukur generator); itu catatan perencanaan, bukan pengukuran Android.
+proyek 10 × 300 = 3000 (≤ 3000, KA-02.5). Waktu jalan solusi acuan proyek
+di CPython desktop hanya dicetak generator sebagai informasi (bukan asersi;
+12–15 ms per test pada run penyusun, termasuk memulai interpreter). Itu
+catatan perencanaan, bukan pengukuran Android. Test panjang tidak dinilai
+tidak dijalankan pemeriksa aplikasi, sehingga tidak memakai anggaran ini.
 
 Posisi kunci (TF-1/TF-4 tunggal, CE-S1, koreksi CE-S5)
 `{a: 8, b: 7, c: 8, d: 7}`. Kunci CE-S2 berbeda antarvarian
@@ -79,9 +82,11 @@ Posisi kunci (TF-1/TF-4 tunggal, CE-S1, koreksi CE-S5)
 
 ## 5. Verifikasi (CPython desktop, I54:K-4)
 
-Generator penyusun (`gen_w11.py` dan modulnya, di luar repo) membangkitkan
-YAML penilaian dan menjalankan **1591 asersi**. Generatornya deterministik:
-dua kali dijalankan, berkasnya identik. Setiap kunci **dan setiap pengecoh
+Generator penyusun (`verification/w11gen/gen_w11.py` dan modulnya; sejak
+revisi batch 1 di-commit, §19.4) membangkitkan YAML penilaian dan spec lab,
+lalu menjalankan **1712 asersi**. Mode bawaan `--check` membangkitkan
+ulang ke salinan sementara dan membandingkan 34 berkas per byte dengan
+repository: **34/34 identik** (hasil pengujian aktual). Setiap kunci **dan setiap pengecoh
 bernilai** diturunkan dengan menjalankan kode atau model miskonsepsi yang
 eksplisit, misalnya:
 
@@ -98,10 +103,12 @@ Kemudian dilakukan verifikasi **lintas versi** di CPython 3.10.20, 3.11.18,
 
 | Pemeriksaan | Kasus per versi | Hasil teramati (4 versi) |
 |---|---|---|
-| Solusi acuan lab (6 varian, 22 test) dan proyek (10 test) → `expected_stdout`; ekspresi/opsi teori s01, s04, s06, s08; program teori lain identik antarversi | 72 | 288/288 |
-| Contoh negatif (lab 24, proyek 9) gagal ≥ 1 test | 33 | 132/132 |
-| Semua blok `python` pelajaran (keluaran tertulis; `SENGAJA-SALAH`: jenis + baris), klaim tabel, latihan, pembahasan, kesetaraan logika di pelajaran, `IndentationError` subkelas `SyntaxError` | 137 | 548/548 |
-| Contoh remedial, contoh spec lab/proyek, F2/F3, program bernilai teori/concept | 63 | 252/252 |
+| Solusi acuan lab (6 varian, 22 test) dan proyek (10 test) → `expected_stdout`; ekspresi/opsi teori s01, s04, s06, s08; program teori lain identik antarversi (`xver_graded.py`) | 72 | 288/288 |
+| Contoh negatif (lab 24, proyek 9) gagal ≥ 1 test (`xver_graded.py`) | 33 | 132/132 |
+| Semua blok `python` pelajaran (keluaran tertulis; `SENGAJA-SALAH`: jenis + baris), klaim tabel, latihan, pembahasan, kesetaraan logika, `IndentationError` subkelas `SyntaxError`, batas panjang (`xver_lessons.py`) | 154 | 616/616 |
+| Contoh remedial, contoh spec lab/proyek, F2/F3, program bernilai teori/concept (`xver_remedial_spec.py`) | 65 | 260/260 |
+| Batas `int()`, test panjang tidak dinilai (acuan, bentuk setara, model tanpa `len`), dan program 1.0 dari commit `ab9ef42` (`f05_length.py`, W11-F05) | 102 | 408/408 |
+| Bukti klasifikasi semantik: program alternatif dan model miskonsepsi (`f02_semantic.py`, W11-F02) | 48 | 192/192 |
 | Aturan kutip sama di dalam f-string | 1 | `SyntaxError` di 3.10 dan 3.11; sah di 3.12 dan 3.13 |
 
 Semua kode bernilai dan solusi acuan memakai tanda kutip berbeda di dalam
@@ -178,7 +185,7 @@ dari nilai yang **tidak dijamin** (pelajaran W10-F01).
 | s16 | kondisi rentang | 75–84 ↔ 60–74; tiga setara (termasuk berantai dan negasi), dua tidak (`>`/`<`, `or`) |
 | s17 | bersarang, `else` dalam | umur/kartu ↔ sandi/aktif |
 | s18 | bersarang ≡ `and` | member/total ↔ hadir/tugas; pengecoh `or`, `>`, `not` |
-| s19 | validasi sebelum konversi (D3) | tanda minus ↔ titik desimal; pengecoh: lolos isdigit lalu ditolak rentang, spasi tepi, digit valid |
+| s19 | validasi sebelum konversi (D3) | tanda minus ↔ titik desimal; struktur identik `if not teks.isdigit()` → `elif len(teks) > 3 or int(teks) …` → `else` (TPL-17 2.0, W11-F05); pengecoh: lolos isdigit lalu ditolak nilai, spasi tepi, digit valid |
 | s20 | `if k in d` menambah nilai lama | kunci pertama ↔ kunci kedua dari dua kunci |
 
 Concept s01–s06: register kesetaraan di matriks (6/6 PASS). Lab: setiap
@@ -194,18 +201,22 @@ memakai satu versi (MPV-A).
 | Teks diurutkan menurut kode karakter | Berlaku untuk ASCII; huruf non-ASCII tidak dibahas | les-01 §4 |
 | `True`/`False` hanya dibandingkan dengan bool | `True == 1` bernilai True (bool adalah bentuk khusus int); tidak dipakai | les-01 §5 |
 | Kondisi `if` ditulis sebagai perbandingan eksplisit | Kondisi boleh nilai apa pun (aturan `bool()`, W10) | les-03 §6 |
-| `isdigit()` True → `int()` berhasil | Hanya untuk ASCII (`"²"`); domain semua spec ASCII | les-04 §3; spec |
+| `isdigit()` True → `int()` berhasil | Tidak dijamin: di luar ASCII (`"²"`) dan untuk teks digit lebih dari 4300 digit (CPython 3.10.20–3.13.18: `ValueError`, nol di depan ikut dihitung). Domain spec ASCII dan setiap nilai yang tidak dijamin diperiksa panjangnya dengan `len()` sebelum `int()` (W11-F05) | les-04 §3, §8; spec; remedial R-VALIDATE |
 | Prioritas = urutan pengelompokan | Urutan perhitungan tetap dari kiri; operand kanan `and`/`or` dapat dilewati | les-02 §3, §5 |
 | IndentationError | Subkelas `SyntaxError`; nama jenis ini tidak dinilai (KA-08.2) | les-03 §3 |
 
 ## 8. Tumpang-tindih dan visibilitas (QC-06, QC-11)
 
-Pemindai penyusun membandingkan baris dan span kode pelajaran + remedial
-dengan **semua** YAML bernilai. Hasil akhir: **11 hit**, semuanya pola umum
-yang wajib diajarkan (`isdigit()`, `split(";")`, `len(bagian) == 2`,
-`bagian[1]`, `teks = input().strip()`, `if teks.isdigit():`,
+Pemindai penyusun (`verification/xver/qc06_overlap.py`) membandingkan
+baris dan span kode pelajaran + remedial dengan **semua** YAML bernilai.
+Hasil setelah revisi batch 1: **10 hit**, semuanya pola umum yang wajib
+diajarkan (`isdigit()`, `split(";")`, `len(bagian) == 2`, `len(b) == 2`,
+`bagian[1]`, `bagian = input().split(";")`, `teks = input().strip()`,
 `kode = input().strip().upper()`, rumus De Morgan `not (p or q)` /
-`not (p and q)`). Tinjauan semantik manual menemukan dan memperbaiki:
+`not (p and q)`). `if teks.isdigit():` tidak lagi sama karena teori s19
+kini memakai `if not teks.isdigit():`. Daftar pola yang diterima adalah
+klaim penyusun setelah tinjauan manual; pemindai gagal bila muncul hit di
+luar daftar itu. Tinjauan semantik manual menemukan dan memperbaiki:
 
 | Temuan | Tindakan |
 |---|---|
@@ -232,12 +243,12 @@ terlihat tidak memuat spasi di akhir baris (aman untuk `git diff --check`).
 | Teori penelusuran (s10, s12, s13, s14, s17) | program dijalankan dengan `input_lines` | setiap opsi ≠ keluaran; model operator batas di s10/s13 |
 | Teori TF-2 (s05, s09, s16) | setiap pernyataan / kesetaraan dievaluasi (menyeluruh) | idem |
 | Teori s03 | `compile()` → `SyntaxError` di baris kunci; tanpa keluaran | dengan `==` program sah |
-| Teori s08, s19 | setiap opsi dijalankan; hanya kunci tanpa error / hanya kunci mencetak target | jenis error pengecoh sesuai rasional |
+| Teori s08, s19 | setiap opsi dijalankan; hanya kunci tanpa error / hanya kunci mencetak target; s19: masukan digit panjang ditolak tanpa error, model tanpa `len` → `ValueError` | jenis error pengecoh sesuai rasional |
 | Teori s11 (TF-5) | keluaran + kondisi ketiga tidak dihitung (`1 // 0`) + kontrol | — |
 | Teori s18 | setiap opsi dibandingkan dengan kode bersarang di 12 kombinasi | idem |
 | Concept s01–s06 | setiap ekspresi/program/pernyataan dijalankan; pengelompokan setara (50 kombinasi) dan salah (berbeda di ≥ 1) | R5 s01 = model batas dijalankan |
-| Lab | solusi acuan = `expected_stdout`; contoh negatif gagal ≥ 1 test, dengan kode hasil yang diharapkan (mis. tanpa `len` → c03 `FAIL_ERROR`) | — |
-| Proyek | 10 test; 9 contoh negatif; bentuk setara lulus semua; F2/F3 dan model salahnya dijalankan | — |
+| Lab | solusi acuan = `expected_stdout`; contoh negatif gagal ≥ 1 test, dengan kode hasil yang diharapkan (mis. tanpa `len(b) == 2` → c03 `FAIL_ERROR`); act-03: 11 test panjang tidak dinilai per varian, keluaran ditulis tangan = acuan | — |
+| Proyek | 10 test; 9 contoh negatif; bentuk setara lulus semua; F2/F3 dan model salahnya dijalankan; 13 test panjang tidak dinilai (acuan dan bentuk setara) | — |
 
 ## 10. QC-01–QC-13
 
@@ -248,14 +259,14 @@ terlihat tidak memuat spasi di akhir baris (aman untuk `git diff --check`).
 | QC-03 LO terukur | Ya | §3; 6 LO ↔ 6 kompetensi ↔ butir |
 | QC-04 kesetaraan varian | Ya | §6; register matriks 6/6 |
 | QC-05 model vs kenyataan | Ya | §7 |
-| QC-06 tumpang-tindih | Ya | §8; 11 hit generik, 6 perbaikan |
+| QC-06 tumpang-tindih | Ya | §8; 10 hit generik (daftar diterima), 6 perbaikan |
 | QC-07 kunci dan aturan kredit | Ya | Kunci eksplisit; CE-S2/S3/S4/S5 `credit_rule`; TF-2 TP-B |
 | QC-08 aritmetika | Ya | §4; validator dan generator |
-| QC-09 fixture deterministik | Ya | Tanpa keacakan/waktu/berkas; stdin ASCII; generator deterministik |
+| QC-09 fixture deterministik | Ya | Tanpa keacakan/waktu/berkas; stdin ASCII; generator `--check` 34/34 identik; waktu jalan tidak ditulis ke berkas |
 | QC-10 rubrik objektif | Ya | §5.1; MR-A; K1–K3 aturan mesin; K4 pilihan tunggal |
 | QC-11 visibilitas | Ya | §8; D-36 HF-A |
 | QC-12 durasi | Ya | §4; HA-A 480; ujian 33 menit |
-| QC-13 cakupan kompetensi | Ya (anotasi penulis) | Matriks: 18/18 PASS, 0 OPEN, 0 GAP; kesetaraan 6/0. Anotasi `kuat`/`lemah` adalah penilaian penyusun, bukan review independen |
+| QC-13 cakupan kompetensi | Ya (anotasi penulis) | Matriks: 18/18 PASS, 0 OPEN, 0 GAP; kesetaraan 6/0. Setelah W11-F02, setiap `kuat` teori yang dipertahankan dan setiap penurunan didukung model yang dijalankan (`f02_semantic.py`); anotasi tetap penilaian penyusun, bukan review independen |
 
 ## 11. Kepatuhan kontrak antarmodul KA-01–KA-10
 
@@ -297,7 +308,7 @@ terlihat tidak memuat spasi di akhir baris (aman untuk `git diff --check`).
 | F-24–F-27 | Keamanan skill, bukti aktivasi | Berlaku (proses) | Tidak diubah | — |
 | F-28–F-48 | Asumsi eksplisit, akurasi, kredit independen | Berlaku | Domain per varian, termasuk domain karakter ASCII dan pembedaan nilai dijamin/tidak dijamin | — |
 | F-49–F-59 | Temuan asli yang dipulihkan | Berlaku | Semua bentuk setara diterima (test I/O, bukan struktur kode) | E07 = 100 |
-| F-60–F-70 | Akurasi pelajaran, remedial, konsistensi | Berlaku | Semua contoh dijalankan di 4 versi | 548 + 252 pemeriksaan lulus |
+| F-60–F-70 | Akurasi pelajaran, remedial, konsistensi | Berlaku | Semua contoh dijalankan di 4 versi | 616 + 260 pemeriksaan lulus |
 | F-71–F-72 | Dependensi validitas, koleksi rusak | Berlaku | Isian kosong → hanya pemeriksaan terkait 0; formulir kosong (MR-6) | E13, E14 |
 
 ## 14. Batas penilaian objektif dan bukti reviewer
@@ -311,26 +322,48 @@ pilihan pada butir tertutup. Penilaian itu tidak membuktikan:
 - perilaku di runtime Android (O-04, LB-2 NOT VERIFIED);
 - durasi pada pelajar nyata.
 
-Reviewer dapat mengulang semua bukti dengan `check_w09_w16.py --require 11`,
-`run_all.py --official`, dan membaca `rubric.yaml` (solusi acuan, contoh
-negatif, bentuk setara, contoh evaluasi).
+Reviewer dapat mengulang semua bukti dari checkout PR dengan
+`python3 -B curriculum/mod-w11/verification/run_all_w11.py --gates`
+(§19.4), atau per langkah: `check_w09_w16.py --require 11`,
+`run_all.py --official`, generator `--check`, skrip `xver/`, dan membaca
+`rubric.yaml` (solusi acuan, contoh negatif, bentuk setara, contoh
+evaluasi, test panjang tidak dinilai).
+
+Keterbatasan yang diungkap (W11-F05): test bernilai lab act-03 dan proyek
+tidak membedakan program yang lupa batas panjang. Solusi acuan versi 1.0
+(tanpa `len`) lulus semua test bernilai, tetapi berhenti dengan
+`ValueError` pada masukan digit panjang (test tidak dinilai). Jumlah test
+bernilai, bobot, dan anggaran waktu dipertahankan sesuai kontrak.
 
 ## 15. Data cakupan dan anotasi semantik (QC-13)
 
 Data W11 di matriks: 18 konsep wajib (s01 4, s02 3, s03 2, s04 3, s05 3,
 s06 3), semuanya PASS (a) lewat slot concept AB `kuat`, ditambah lokasi
-lain. Aturan anotasi (pelajaran W09-F04): lokasi lab/proyek hanya `kuat`
-bila keluaran benar pada test itu **menuntut** konsep tersebut, apa pun
-bentuk programnya. Contoh negatif membuktikan kegagalan tepat di test itu.
+lain.
 
-| Lokasi `kuat` lab/proyek | Alasan |
-|---|---|
-| act-01.c02, act-02.c02, proyek K1.c03 (batas `<`/`>=`) | Nilai tepat di ambang; bentuk program apa pun harus memakai operator batas yang benar |
-| act-03.c02, proyek K1.c09 (`isdigit` sebelum `int`) | Teks memuat huruf; tanpa pemeriksaan program berhenti dengan `ValueError`; satu-satunya pemeriksaan digit yang diajarkan adalah `isdigit()` |
-| proyek K1.c11 (F2, perbandingan sebelum `not`) | Model `(not 74) >= 75` memberi jawaban lain |
+**Aturan anotasi (diperketat W11-F02).** Sebuah lokasi hanya `kuat` bila
+model miskonsepsi konsep itu, atau program alternatif yang **tidak**
+memakai konstruksi konsep itu, memberi hasil yang **berbeda** dari kunci
+pada fixture tersebut. Keluaran benar pada nilai batas atau penolakan
+masukan berhuruf hanya membuktikan perilaku keluaran. Contoh negatif yang
+gagal di sebuah test membuktikan kekuatan test, bukan pemahaman konsep.
+Aturan ini tidak menambah pemeriksaan struktur kode pada penilaian (D-33
+CR-2 tetap: hanya keluaran yang dinilai); ia hanya mengatur klasifikasi
+bukti di matriks. Setiap penurunan dan setiap `kuat` teori yang
+dipertahankan dibuktikan dengan menjalankan model atau alternatifnya
+(`verification/xver/f02_semantic.py`, 48 kasus × 4 versi).
+
+Setelah revisi tidak ada lagi lokasi lab/proyek yang `kuat` di W11. Bukti
+kuat berasal dari concept AB dan teori (§19.3).
 
 | Lokasi `lemah` | Alasan |
 |---|---|
+| act-01.c02, act-02.c02, proyek K1.c03 (batas `<`/`>=`) | `usia <= 11`, `berat <= 4`, `persen > 79`, `persen > 89`, `nilai > 74`/`hadir > 79` lulus test yang sama (bilangan bulat) |
+| act-03.c02, proyek K1.c09 (`isdigit` sebelum `int`) | Program dengan `isdecimal()` lulus test yang sama; penolakan huruf tidak membuktikan `isdigit()` secara khusus |
+| proyek K1.c11 (F2, perbandingan sebelum logika) | Jawaban satu nilai Boolean; model `not (74 >= 75 and 90 >= 80)` juga memberi `True` |
+| teori s17 untuk "if dalam hanya diperiksa bila luar True" | Kondisi luar True di kedua varian; model "if dalam selalu diperiksa" memberi kunci. s17 tetap `kuat` untuk pasangan `else` |
+| teori s20 untuk `if k in d` | Hanya cabang kunci lama; program tanpa `if k in d` (selalu menambah) memberi kunci |
+| teori s06 vA untuk "`not` sebelum `and`" | Model "`and` sebelum `not`, `or` terakhir" memberi kunci; hanya model "`not` atas seluruh sisa" yang dibedakan |
 | Lab act-01 untuk "blok if hanya bila True" | Keluaran dapat dicapai tanpa `if` (indeks list dengan bool, tidak diajarkan); lulus test tidak menunjukkan pemahaman blok |
 | Lab act-02, proyek untuk "kondisi diperiksa dari atas" | `if` terpisah dengan rentang lengkap memberi keluaran sama |
 | Lab act-03, proyek untuk "hubung-singkat" | `if` bersarang memberi keluaran sama |
@@ -348,7 +381,7 @@ diperbarui (W10 diterima, W11 diisi). W12 tetap kosong.
 | W09-F04 bukti semantik | §15: lab/proyek `kuat` hanya bila test menuntut konsep; konsep struktural `lemah`; concept s02 ditulis ulang agar urutan tidak dapat ditebak dari kurung bersarang (§18) |
 | W10-F01 batas domain ASCII | Semua spec, lab `io_contract`, module.yaml, pelajaran 4, remedial; stdin semua test diperiksa ASCII; nilai dijamin vs tidak dijamin dibedakan di setiap tabel domain |
 | W10-F01 lanjutan pemeriksaan manual vs otomatis | Pelajaran 4 §3 (tabel W10 manual ↔ W11 otomatis); KA-08.4 kini dipenuhi dengan `if` |
-| TPL-17 | Semua butir `1.0`; perubahan selama produksi (§18) terjadi sebelum PR dibuka untuk review |
+| TPL-17 | Semua butir `1.0`; perubahan selama produksi (§18) terjadi sebelum PR dibuka untuk review. Revisi review batch 1 memakai `1.1`/`2.0` (§19.5) |
 
 ## 17. Bukti pemasok capstone (KA-10.8, KA-08.4, KA-10.5)
 
@@ -356,19 +389,22 @@ Topik W11 yang dibutuhkan W16 dinilai di **kedua** varian (teori/concept AB)
 **dan** dipakai produktif di lab/proyek. Kolom "Kuat" hanya memuat lokasi
 yang menilai konsep secara semantik.
 
-| Topik | Bukti kuat (semua jalur) | Produktif (lab/proyek) |
+| Topik | Bukti kuat (semua jalur) | Produktif (lab/proyek; semuanya `lemah` sejak W11-F02) |
 |---|---|---|
-| Kondisi `if`/`elif`/`else` | concept s03, s04 AB; teori s10, s11, s12, s13, s14, s15 AB | lab act-01, act-02 (lemah untuk struktur); proyek K1 |
-| `and`/`or`/`not` dan prioritas | concept s02 AB; teori s05, s06, s07, s09, s16 AB | lab act-02 (`and not`); proyek K1 status, K1.c11 (kuat) |
-| Hubung-singkat sebagai pengaman | concept s06 AB; teori s08 AB | lab act-03, proyek K1.c09 (lemah: bersarang setara) |
-| Validasi sebelum konversi (KA-08.4) | concept s06 AB; teori s19 AB | lab act-03.c02, proyek K1.c09 (kuat) |
-| `if k in d` (KA-10.5) | concept s06 AB; teori s20 AB | lab act-03 (lemah) |
-| Perbandingan batas | concept s01 AB; teori s10, s13, s16 AB | lab act-01.c02, act-02.c02, proyek K1.c03 (kuat) |
+| Kondisi `if`/`elif`/`else` | concept s03, s04 AB; teori s10 (vA blok if, vB else), s11 AB, s12 AB, s13 (vA cabang pertama dan else; AB batas), s14 AB | lab act-01, act-02; proyek K1 |
+| `and`/`or`/`not` dan prioritas | concept s02 AB; teori s05, s06 (`and` sebelum `or`), s07, s09, s16 AB | lab act-02 (`and not`); proyek K1 status, K1.c11 |
+| Hubung-singkat sebagai pengaman | concept s06 AB; teori s08 AB | lab act-03, proyek K1.c09 (bersarang setara) |
+| Validasi sebelum konversi (KA-08.4) | concept s06 AB; teori s19 AB (keduanya kini memeriksa panjang sebelum `int()`) | lab act-03.c02, proyek K1.c09 (`isdecimal()` setara pada fixture) |
+| `if k in d` (KA-10.5) | concept s06 AB | lab act-03; teori s20 (hanya cabang kunci lama) |
+| Perbandingan batas | concept s01 AB; teori s10, s13, s16 AB | lab act-01.c02, act-02.c02, proyek K1.c03 (operator lain setara pada fixture) |
 
-Pola capstone yang **diajarkan dan dinilai** di W11 (tanpa konstruksi
-W12): `split` → `len(...) == n` → `isdigit()` sebelum `int()` → `> 0` →
-`if k in d` (tambah atau nilai awal). Perulangan dan fungsi yang
-melengkapi `parse_line`, `validasi`, dan `total_per_modul` tetap tugas W12.
+Pola validasi yang **diajarkan dan dinilai** di W11 (tanpa konstruksi
+W12): `split` → `len(...) == n` → `isdigit()` dan batas panjang dengan
+`len()` sebelum `int()` → `> 0` → `if k in d` (tambah atau nilai awal).
+Perulangan dan fungsi yang melengkapi `parse_line`, `validasi`, dan
+`total_per_modul` tetap tugas W12. Kontrak capstone KA-10.2 sendiri tidak
+memuat batas panjang untuk `menit`; itu temuan di luar lingkup W11 yang
+dilaporkan untuk keputusan owner (§19.6), bukan diubah di sini.
 
 ## 18. Temuan audit penyusun selama produksi (sebelum review)
 
@@ -380,3 +416,154 @@ melengkapi `parse_line`, `validasi`, dan `total_per_modul` tetap tugas W12.
 | Remedial R-ELIF soal 3 ambigu ("kondisi pertama ditulis …") | Soal menyatakan urutan dua cabang ditukar; jawaban diverifikasi (cabang 20% tidak tercapai, dibuktikan dengan `1 // 0`) |
 | Test act-02 dengan keluaran kembar dan `case_description` yang memuat kata stdin (`tidak`, `aktif`, `mati`) | Fixture diganti agar setiap test berbeda keluarannya; deskripsi ditulis ulang (validator D-36 lulus) |
 | Enam tumpang-tindih materi–butir (§8) | Diperbaiki |
+
+## 19. Revisi review batch 1 (W11-F02, W11-F03, W11-F05)
+
+Review ChatGPT putaran 1: **NO-GO**. Owner mengizinkan revisi pada branch
+dan PR yang sama (#69), dengan lingkup `curriculum/mod-w11/` dan
+`docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md`. HEAD sebelum revisi
+`ab9ef42`.
+
+### 19.1 Disposisi
+
+| Temuan | Disposisi |
+|---|---|
+| W11-F01 | Ditutup reviewer; tidak diubah |
+| W11-F02 klaim semantik `kuat` berlebih | **Diperbaiki** (§15, §19.3); audit horizontal 18 konsep menemukan 4 klaim varian teori tambahan |
+| W11-F03 bukti tambahan tidak dapat diulang | **Diperbaiki**: generator dan skrip verifikasi di-commit di `verification/` (§19.4) |
+| W11-F04 integrasi jangkar penerimaan | **Ditunda** sesuai instruksi; mengikuti tugas INT, tidak didahului |
+| W11-F05 batas digit `int()` | **Diperbaiki** dengan pemeriksaan panjang sesuai domain sebelum `int()` (§19.2) |
+
+### 19.2 W11-F05: batas panjang sebelum `int()`
+
+**Fakta (hasil pengujian aktual, CPython 3.10.20, 3.11.18, 3.12.3,
+3.13.18):** `sys.int_info.default_max_str_digits` = 4300. `int("9" * 4300)`
+berhasil; `int("9" * 4301)` dan `int("0" * 4301)` → `ValueError` (nol di
+depan ikut dihitung). Spasi tepi tidak dihitung. Untuk `"9" * 5000`,
+`isascii()` dan `isdigit()` sama-sama `True`. Jadi klaim "lolos
+`isdigit()` → `int()` pasti berhasil" salah juga untuk masukan ASCII.
+
+**Penyelesaian.** Setiap nilai yang **tidak dijamin** diperiksa panjangnya
+dengan `len()` sebelum `int()`, dengan batas dari domain data, bukan dari
+batas interpreter. Konstruksinya hanya `len`, perbandingan, `and`/`or`,
+dan `if`/`elif` (subset W11). Tidak ada `import`, `try`/`except`,
+perubahan konfigurasi interpreter, atau konstruksi W12. Nilai yang
+**dijamin** domain kini ditulis dengan jumlah digit terbatas.
+
+| Tempat | Sebelum (1.0) | Sesudah |
+|---|---|---|
+| Proyek: nilai | `isdigit() and int(...) <= 100` | `isdigit() and len(nilai_teks) <= 3 and int(...) <= 100`; spec: nilai sah 1–3 digit |
+| Proyek: kehadiran (dijamin) | "bilangan bulat 0–100" | "0–100, ditulis 1–3 digit" |
+| Lab act-03 menit / harga | `isdigit() and int(...) > 0` | `+ len(b[1].strip()) <= 3` (menit) / `<= 7` (harga) |
+| Lab act-01/02 (dijamin) | "0–99", "1–50", "0–100" | ditambah "ditulis 1–2/1–3 digit" |
+| Teori s19 | `if teks.isdigit(): int(teks)` lalu rentang | `if not teks.isdigit()` → `elif len(teks) > 3 or int(teks) …` → `else` (`or` berhenti sebelum `int()`) |
+| Concept s06 | `len(bagian) == 2 and isdigit()` | `+ len(bagian[1].strip()) <= 3` / `<= 7`; pernyataan dan kunci tetap |
+| les-04 §3, §4, §7, latihan 3–4, miskonsepsi, ringkasan | tanpa batas panjang; pembahasan latihan 4: "hanya (b) aman" | batas panjang di setiap contoh; latihan 4 opsi (d) baru, pembahasan "hanya (d)" |
+| les-02 §5, remedial R-VALIDATE | tanpa batas panjang | kalimat batas panjang; latihan remedial `len(...) <= 2` dan soal (f) `Senin;003` |
+| `io_contract` (module, lab), spec lab/proyek | "lolos `isdigit()` selalu dapat diubah `int()`" | klaim dicabut; batas 4300 digit dan batas panjang domain dinyatakan |
+
+**Representasi yang kini ditolak (diungkap eksplisit, tidak diam-diam).**
+Menurut teks spec 1.0, nilai proyek seperti `0085`, menit seperti `1000`
+atau `0045`, dan harga seperti `10000000` atau `00005000` sah; begitu
+juga teks berisi ribuan digit. Teks digit yang sangat panjang tidak dapat
+diproses `int()` di CPython yang diuji, sehingga batas domain tidak dapat
+dihindari. Spec 2.0 menuliskan batasnya beserta contoh sah dan tidak sah
+(mis. `085` sah, `0085` tidak). Aturan kategori, status, catatan, dan
+kelulusan (D-33) **tidak berubah**. Tidak ada masukan test bernilai yang
+terdampak: semua `checks` lab dan kriteria K1–K3 proyek identik per isi
+dengan `ab9ef42` (dibandingkan otomatis). Batas 3/7 digit adalah keputusan
+penyusun untuk konten W11, bukan perubahan kebijakan global. Bila owner
+menghendaki batas lain, cukup konstanta yang diubah.
+
+**Keterbatasan (diungkap).** Jumlah test bernilai, bobot, anggaran waktu,
+dan kesetaraan varian dipertahankan. Akibatnya tidak ada test bernilai
+yang membedakan program tanpa batas panjang: solusi acuan 1.0 lulus semua
+test bernilai. Pemeriksaan panjang dibuktikan lewat **test tidak dinilai**
+(`nongraded_length_tests`): lab act-03 11 per varian, proyek 13. Test itu
+mencakup batas panjang, digit panjang (5000 digit, 5000 nol di depan),
+kosong, spasi tepi dan spasi di tengah, nol di depan, tanda minus, dan
+nilai batas. Keluaran harapannya ditulis tangan lalu dicocokkan dengan
+acuan. Menjadikannya test bernilai akan mengubah kontrak fixture dan
+memerlukan keputusan owner.
+
+**Bukti sebelum/sesudah (hasil pengujian aktual, 4 versi):**
+
+| Program | Sebelum (1.0, `ab9ef42`) | Sesudah |
+|---|---|---|
+| Solusi acuan proyek, act-03 vA/vB (identik per byte dengan model `without_length_check`) | 5000 digit → `ValueError` (`FAIL_ERROR`); `0085`/`1000`/`0045` diterima | ditolak tanpa error |
+| Teori s19 vA/vB, concept s06 vA/vB (kode 1.0 dari git) | 5000 digit → `ValueError` | ditolak tanpa error |
+| les-04 latihan 4 (b) | dinyatakan aman, padahal 5000 digit → `ValueError` | pembahasan dikoreksi; (d) aman |
+
+### 19.3 W11-F02: klasifikasi semantik
+
+Aturan baru di §15. Hasil audit 18 konsep, dibuktikan dengan menjalankan
+model/alternatif (`f02_semantic.py`):
+
+| Konsep | Lokasi | Sebelum | Sesudah | Bukti dijalankan |
+|---|---|---|---|---|
+| `<=`/`>=` mencakup nilai sama | lab act-01.c02, act-02.c02, proyek K1.c03 | kuat | **lemah** | operator setara (`<= 11`, `> 79`, `> 74` …) lulus test yang sama |
+| perbandingan sebelum logika | proyek K1.c11 | kuat | **lemah** | `not (74 >= 75 and 90 >= 80)` juga `True` |
+| `not` sebelum `and` | teori s06 vA | kuat | **lemah** | model "`and` sebelum `not`" = kunci |
+| blok if hanya bila True | teori s10 | AB | **A** | vB: model "blok selalu jalan" = kunci |
+| hanya cabang True pertama | teori s13 | AB | **A** | vB: tidak ada kondisi True; model elif → if = kunci |
+| else hanya bila semua False | teori s10 A + s13 B | (klaim varian salah) | **s10 B + s13 A** | model "else selalu jalan": = kunci di s10 vA/s13 vB, ≠ di s10 vB/s13 vA |
+| if dalam hanya bila luar True | teori s17 | kuat | **lemah** | kondisi luar True di kedua varian |
+| `isdigit()` sebelum `int()` | lab act-03.c02, proyek K1.c09 | kuat | **lemah** | `isdecimal()` lulus test yang sama |
+| `if k in d` | teori s20 | kuat | **lemah** | tanpa `if k in d` = kunci |
+
+Bukti `kuat` yang **dipertahankan** juga dijalankan, dan semuanya memberi
+hasil berbeda dari kunci: c1 (s10, s13 AB), c3 (s04 AB), c5 (s07 AB), c7
+(s06 AB), c8 (s10 vA, s12 AB), c9 (s12 AB), c10 (s14 AB), c11 (s11 AB,
+s13 vA, s14 AB), c12 (s10 vB, s13 vA), c16 (s19 AB), dan c17 (s08 AB).
+Bukti teori lain (s02 vA, s16, s18, s17 untuk `else`) sudah diverifikasi
+generator. Setelah revisi, **18/18 konsep tetap PASS (a)** lewat concept
+AB `kuat`, dan **6/6 pasangan register kesetaraan tetap PASS** (validator
+`check_w09_w16.py --require 11`). Register s06 menyebut batas panjang
+yang setara antarvarian. Tidak ada pemeriksaan struktur kode yang
+ditambahkan pada penilaian (D-33 CR-2).
+
+### 19.4 W11-F03: prosedur reproduksi
+
+Semua berkas ada di dalam reservasi (`curriculum/mod-w11/verification/`).
+Validator repository tidak diubah. Dari akar checkout PR:
+
+```text
+python3 -B curriculum/mod-w11/verification/run_all_w11.py            # verifikasi penyusun
+python3 -B curriculum/mod-w11/verification/run_all_w11.py --gates    # + gate repository (hanya baca)
+W11_PYTHONS="3.10=/jalur/python3.10" python3 -B …/run_all_w11.py     # bila 3.10 tidak ada di PATH
+```
+
+Rincian perintah, keluaran yang diharapkan, dan kebutuhan
+(`python3` + PyYAML; `git` untuk bukti "sebelum") ada di
+`verification/README.md`. Versi CPython yang tidak ditemukan dilaporkan
+**NOT RUN**, bukan PASS. Skrip tidak menulis berkas repository:
+`--check` membangkitkan ke direktori sementara, bytecode dimatikan
+(`-B`, `sys.dont_write_bytecode`, `.gitignore`), dan `run_all_w11.py`
+membandingkan `git status` sebelum dan sesudah.
+
+| Jenis bukti | Isi |
+|---|---|
+| **Hasil pengujian aktual** (dapat diulang) | validator dan gate repository; generator `--check` (1712 asersi, 34/34 berkas identik); `xver_graded.py`, `xver_lessons.py`, `xver_remedial_spec.py`, `f05_length.py`, `f02_semantic.py` di 4 versi CPython; `qc06_overlap.py`; perbandingan `checks` dengan `ab9ef42` |
+| **Review statis penyusun** | QC-01–QC-12, CA-01–CA-10, KA-01–KA-10 (§10–§12), kualitas bahasa dan pedagogi, durasi (rumus, bukan uji pelajar), pemilihan batas 3/7 digit |
+| **Klaim penyusun, belum diverifikasi** | runtime Android (O-04, LB-2 NOT VERIFIED); durasi pada pelajar; daftar pola tumpang-tindih yang diterima (§8); kesetaraan tingkat kesulitan antarvarian di luar yang diuji; CA-11 |
+
+### 19.5 Versi (TPL-17)
+
+| Berkas | Versi | Alasan |
+|---|---|---|
+| teori s19 (vA, vB, berkas) | `1.0` → `2.0` | kode stem dan rasional pengecoh berubah; kunci tetap |
+| concept s06 (vA, vB, berkas) | `1.0` → `2.0` | kode stem berubah; pernyataan dan kunci tetap |
+| lab act-03 (`checks.yaml`, `spec.md`) | `1.0` → `2.0` | solusi acuan dan aturan baris sah berubah; test bernilai tetap |
+| proyek (`spec.md`, `rubric.yaml`) | `1.0` → `2.0` | aturan nilai sah, solusi acuan, bentuk setara, stem K4.q1 berubah; kunci, poin, test bernilai, E01–E15 tetap |
+| lab act-01, act-02 | `1.0` → `1.1` | klarifikasi `io_contract` dan jumlah digit domain |
+| les-02, les-04, remedial, `module.yaml`, review | `1.0` → `1.1` | klarifikasi dan contoh |
+
+`item_id` tetap (XI-6). Poin, bobot, `t_ms`, posisi kunci
+`{a: 8, b: 7, c: 8, d: 7}`, kunci CE-S2, dan kunci K4 tidak berubah.
+
+### 19.6 Temuan di luar lingkup (dilaporkan, tidak diubah)
+
+| Temuan | Lokasi | Alasan tidak diubah |
+|---|---|---|
+| Klaim "dalam domain ASCII, lolos `isdigit()` → `int()` berhasil" masih ada di W10 yang sudah diterima | `curriculum/mod-w10`: `lab/act-01..03/{checks.yaml, spec.md}`, `module.yaml`, les-01 §6 dan §8; catatan W10 di matriks (konsep s02 W10) | Di luar reservasi; data W9–W10 wajib dipertahankan. Perlu tugas terpisah dari owner |
+| Kontrak capstone KA-10.2: `menit` sah bila `isdigit` dan > 0, tanpa batas panjang. Dengan `int()`, menit berisi lebih dari 4300 digit → `ValueError`, padahal kontrak menyatakannya `True` | `docs/CURRICULUM_INTERMODULE_CONTRACT.md` KA-10.2 (W16) | Mengubahnya berarti mengubah kontrak capstone, yang menurut instruksi adalah keputusan owner. W11 tidak memerlukan perubahan itu, dan les-04 §6 (pratinjau capstone) tetap mengutip kontrak apa adanya |

@@ -1,6 +1,6 @@
 ---
 module_id: mod-w11
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: R-VALIDATE memuat batas panjang dengan len() sebelum int() (W11-F05)
 template: TPL-14
 purpose: "Penjelasan ulang dan latihan tambahan per kompetensi untuk persiapan remedial (tidak dinilai)"
 ---
@@ -203,33 +203,40 @@ tetap di posisinya; kunci baru ditambah di akhir.
 - W10 hanya menampilkan hasil `isdigit()` (pemeriksaan manual). W11
   memakai `if`, sehingga program sendiri yang menolak data dan `int()`
   tidak dijalankan untuk teks yang bukan angka.
-- Pola untuk masukan **ASCII**: `strip()` → `if teks.isdigit():` → `int()`
-  → periksa rentang. Jaminan `isdigit()` → `int()` hanya untuk ASCII
-  (`"²".isdigit()` True, `int("²")` ValueError).
+- Pola untuk masukan **ASCII**: `strip()` → `if teks.isdigit():` → batas
+  panjang dengan `len()` → `int()` → periksa rentang. `isdigit()` True
+  belum menjamin `int()` berhasil: di luar ASCII (`"²".isdigit()` True,
+  `int("²")` ValueError) dan untuk teks digit yang sangat panjang (CPython
+  menolak lebih dari 4300 digit, nol di depan ikut dihitung). Batas
+  panjang diambil dari data, misalnya jam belajar sehari paling banyak 2
+  digit.
 - `isdigit()` menolak tanda `-`, titik desimal, spasi, dan teks kosong.
 - Gabungan dengan `and`: pengaman di **kiri** (`len(b) == 2` sebelum
-  `b[1]`; `isdigit()` sebelum `int()`).
+  `b[1]`; `isdigit()` dan batas panjang sebelum `int()`).
 
 **Kesalahan yang paling sering:** `int()` dipanggil sebelum pemeriksaan;
 urutan operand `and` ditukar; memakai `or` (operand kanan tetap dihitung
-bila kiri `False`); lupa `strip()`.
+bila kiri `False`); lupa `strip()`; lupa batas panjang sehingga teks
+berisi ribuan digit membuat `int()` berhenti dengan `ValueError`.
 
 **Latihan tambahan:**
 
 ```python
 baris = input()
 b = baris.split(";")
-if len(b) == 2 and b[1].strip().isdigit() and int(b[1]) <= 24:
+if len(b) == 2 and b[1].strip().isdigit() and len(b[1].strip()) <= 2 and int(b[1]) <= 24:
     print("jam belajar:", int(b[1]))
 else:
     print("ditolak")
 ```
 
 Tulis outputnya untuk: (a) `Senin;3` (b) `Senin` (c) `Senin;-2`
-(d) `Senin;30` (e) `Senin; 5 `.
+(d) `Senin;30` (e) `Senin; 5 ` (f) `Senin;003`.
 
 *Jawaban:* (a) `jam belajar: 3` (b) `ditolak` (tanpa `IndexError`)
-(c) `ditolak` (d) `ditolak` (e) `jam belajar: 5`.
+(c) `ditolak` (d) `ditolak` (e) `jam belajar: 5` (f) `ditolak` (3
+karakter; `int()` tidak dijalankan). Teks berisi ribuan digit juga
+`ditolak` tanpa error.
 
 **Cara memeriksa diri:** untuk setiap masukan, tulis pemeriksaan mana yang
 pertama `False`; pemeriksaan di kanannya tidak dihitung.

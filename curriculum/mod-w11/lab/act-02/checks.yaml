@@ -8,12 +8,15 @@ competencies:
 - comp-w11-compare-01
 max_points: 40
 estimated_minutes: 50
-content_version: '1.0'
+content_version: '1.1'
 xp: Tidak ada identitas XP per aktivitas; XP pada identitas komponen mod-w11.lab (D-28 XI-2)
 io_contract: 'KA-02: stdin satu nilai per baris; input() tanpa prompt; stdout dinormalisasi (CRLF → LF, spasi/tab
   akhir baris dan baris kosong di akhir dibuang) lalu dibandingkan persis; domain karakter: semua masukan hanya
   memuat karakter ASCII yang dapat diketik di keyboard biasa (huruf Latin, digit 0–9, spasi, tanda baca), sehingga
-  teks yang lolos strip() lalu isdigit() selalu dapat diubah int() (KA-08.4)'
+  isdigit() bernilai True hanya untuk teks digit 0–9 (W10-F01). Itu belum menjamin int() berhasil: CPython yang
+  diuji (3.10.20, 3.11.18, 3.12.3, 3.13.18) menolak teks digit lebih dari 4300 digit (nol di depan ikut dihitung)
+  dengan ValueError. Karena itu setiap nilai yang domainnya tidak dijamin diperiksa isdigit() DAN panjangnya dengan
+  len() sebelum int(), dan setiap nilai yang dijamin sah ditulis dengan jumlah digit terbatas (KA-08.4, W11-F05)'
 result_codes: PASS / FAIL_OUTPUT / FAIL_ERROR / FAIL_TIMEOUT / FAIL_OUTPUT_LIMIT / NOT_RUN_LEARNER / EVALUATION_ERROR
   (CU-6 §5, D-24)
 answer_validation: Program kosong → setiap test FAIL_ERROR (0 poin); test lain tetap dinilai (kredit per test, LW-B)

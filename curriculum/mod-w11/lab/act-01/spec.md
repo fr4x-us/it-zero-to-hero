@@ -1,7 +1,7 @@
 ---
 activity_id: mod-w11.lab.act-01
 component: mod-w11.lab
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: jumlah digit domain dan batas int() pada teks digit panjang (W11-F05)
 variants: [mod-w11.lab.act-01.vA, mod-w11.lab.act-01.vB]
 competencies: [comp-w11-compare-01, comp-w11-if-01]
 max_points: 30
@@ -34,9 +34,9 @@ Kontrak masukan dan keluaran (KA-02) yang dipakai pemeriksa otomatis:
 | Setiap test menjalankan programmu dari awal | Test tidak saling bergantung |
 | Batas waktu per test 600 ms; keluaran ≤ 64 KB | Program W11 yang benar selesai jauh di bawah batas ini |
 
-Domain masukan ditulis di setiap varian. Semua test, termasuk yang tersembunyi, memakai masukan **di dalam domain**. Programmu harus benar untuk **seluruh** domain, bukan hanya untuk contoh terlihat. Nilai yang domainnya dijamin bilangan bulat boleh langsung diubah dengan `int()`; nilai yang domainnya **tidak** dijamin harus diperiksa dulu dengan `if` (validasi otomatis, pelajaran 4).
+Domain masukan ditulis di setiap varian. Semua test, termasuk yang tersembunyi, memakai masukan **di dalam domain**. Programmu harus benar untuk **seluruh** domain, bukan hanya untuk contoh terlihat. Nilai yang domainnya dijamin bilangan bulat boleh langsung diubah dengan `int()`; nilai yang domainnya **tidak** dijamin harus diperiksa dulu dengan `if`: isinya dengan `isdigit()` **dan** panjangnya dengan `len()` (validasi otomatis, pelajaran 4).
 
-Semua masukan hanya memuat karakter yang dapat diketik di keyboard biasa (ASCII): huruf Latin, digit `0`–`9`, spasi, dan tanda baca. Dalam domain ini, teks yang sudah di-`strip()` dan bernilai `True` untuk `isdigit()` selalu dapat diubah dengan `int()`. Di luar domain ini jaminan itu tidak berlaku: `"²".isdigit()` bernilai `True`, tetapi `int("²")` menghasilkan `ValueError` (W10, pelajaran 4).
+Semua masukan hanya memuat karakter yang dapat diketik di keyboard biasa (ASCII): huruf Latin, digit `0`–`9`, spasi, dan tanda baca. Dalam domain ini, `isdigit()` bernilai `True` hanya untuk teks yang seluruhnya digit `0`–`9`; di luar ASCII tidak demikian (`"²".isdigit()` bernilai `True`, tetapi `int("²")` menghasilkan `ValueError`; W10, pelajaran 4). Teks digit ASCII pun belum tentu dapat diubah: CPython yang dipakai untuk verifikasi (3.10–3.13) menolak teks digit yang lebih dari 4300 digit (nol di depan ikut dihitung) dengan `ValueError`. Karena itu setiap domain di bawah menyebut **jumlah digit paling banyak**, dan nilai yang tidak dijamin juga diperiksa panjangnya dengan `len()` sebelum `int()` (pelajaran 4).
 
 **Runtime.** Runtime Python aplikasi (O-04, LB-2) belum terverifikasi. Kunci dan seluruh test diverifikasi dengan menjalankan solusi acuan di CPython desktop 3.10–3.13 (I54:K-4), bukan di runtime Android.
 
@@ -74,7 +74,7 @@ Wahana permainan menjual tiket anak (usia di bawah 12 tahun) seharga 20000 dan t
 
 | Baris masukan | Isi | Domain |
 |---|---|---|
-| 1 | usia | bilangan bulat 0–99 (digit ASCII), dijamin sah |
+| 1 | usia | bilangan bulat 0–99, ditulis dengan 1–2 digit ASCII, dijamin sah |
 | 2 | kode promo | teks ASCII apa pun (boleh kosong, huruf kecil, atau berspasi di tepi); promo berlaku hanya bila kode, setelah spasi tepi dibuang dan diubah ke huruf besar, **sama persis** dengan `HEMAT` |
 
 Keluaran: tepat dua baris, berurutan:
@@ -114,7 +114,7 @@ Jasa kirim membedakan paket ringan (berat di bawah 5 kg) dengan ongkir 9000 dan 
 
 | Baris masukan | Isi | Domain |
 |---|---|---|
-| 1 | berat (kg) | bilangan bulat 1–50 (digit ASCII), dijamin sah |
+| 1 | berat (kg) | bilangan bulat 1–50, ditulis dengan 1–2 digit ASCII, dijamin sah |
 | 2 | kode diskon | teks ASCII apa pun (boleh kosong, huruf kecil, atau berspasi di tepi); diskon berlaku hanya bila kode, setelah spasi tepi dibuang dan diubah ke huruf besar, **sama persis** dengan `KIRIM` |
 
 Keluaran: tepat dua baris, berurutan:

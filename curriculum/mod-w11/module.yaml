@@ -5,7 +5,7 @@ week: 11
 title: "Kondisi"
 locked_scope: "W11 Kondisi (B01 M-02, D-01 M-02; fase 3 Python D-32; subset KA-01 W11: if, if–else, if–elif–else, kondisi bersarang, perbandingan == != < <= > >=, logika and/or/not, not in; tanpa perulangan, fungsi, atau exception; lab Python, runtime O-04)"
 language: id
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: io_contract — batas int() pada teks digit panjang dan jumlah digit domain (W11-F05)
 status:
   documentation: PRODUCED          # konten lengkap ditulis (CB-3.3, Issue #68)
   reviewed: CLAUDE_SELF_REVIEW     # review dokumentasi oleh penyusun; lihat review.md
@@ -17,7 +17,7 @@ prerequisites: [mod-w10]
 nominal_minutes: 480
 objective_source: "Kerangka W11 \"Kondisi\" (D-01 M-02), subset Python W11 kontrak KA-01 (I54:K-3), jembatan KA-07.2 (W6 AND/OR/NOT → and/or/not, prioritas not > and > or), validasi sebelum konversi KA-08.4, pola pengecekan kunci KA-10.5, dan kebutuhan capstone KA-10.8 (kondisi dan and/or/not). Rumusan LO rinci disusun penyusun mengikuti pola W1–W10 (CU-1 tetap PROPOSED) — bukan keputusan owner baru"
 python_scope: "Subset kumulatif W9–W11 (KA-01): W10 + pernyataan if, if–else, if–elif–else, if bersarang; perbandingan == != < <= > >= (termasuk perbandingan berantai); logika and, or, not; operator not in. Tanpa perulangan, fungsi buatan sendiri, ekspresi kondisional a if c else b, is/is not, None, round(), import, atau try/except (D-32, KA-01, KA-08). Builtin dan metode sama dengan W10"
-io_contract: "Lab dan proyek mengikuti KA-02 (stdin per baris, input() tanpa prompt, normalisasi stdout) dan KA-08 (error dinilai dari jenis dan nomor baris; validasi otomatis sebelum konversi dengan if + isdigit/len/perbandingan, KA-08.4). Domain karakter semua masukan: ASCII yang dapat diketik di keyboard biasa (huruf Latin, digit 0–9, spasi, tanda baca); hanya dalam domain ini isdigit() bernilai True menjamin int() berhasil (W10-F01). Nilai yang dijamin domain berupa bilangan bulat dikonversi tanpa pemeriksaan"
+io_contract: "Lab dan proyek mengikuti KA-02 (stdin per baris, input() tanpa prompt, normalisasi stdout) dan KA-08 (error dinilai dari jenis dan nomor baris; validasi otomatis sebelum konversi dengan if + isdigit/len/perbandingan, KA-08.4). Domain karakter semua masukan: ASCII yang dapat diketik di keyboard biasa (huruf Latin, digit 0–9, spasi, tanda baca); dalam domain ini isdigit() bernilai True hanya untuk digit 0–9 (W10-F01). isdigit() True belum menjamin int() berhasil: CPython yang diuji (3.10.20–3.13.18) menolak teks digit lebih dari 4300 digit dengan ValueError, sehingga nilai yang tidak dijamin juga diperiksa panjangnya dengan len() sebelum int() memakai batas dari domain data (W11-F05). Nilai yang dijamin domain berupa bilangan bulat ditulis dengan jumlah digit terbatas dan dikonversi tanpa pemeriksaan"
 notation: "Nilai Boolean Python True/False (W6 menulis 1/0 dan BENAR/SALAH); operator W6 AND/OR/NOT ditulis and/or/not dengan prioritas not → and → or (jembatan KA-07.2 di pelajaran 2). Perbandingan dikelompokkan sebelum not"
 
 learning_objectives:

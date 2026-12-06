@@ -2,7 +2,7 @@
 lesson_id: mod-w11.les-02
 practice_id: mod-w11.prac-02
 module_id: mod-w11
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: pengaman sebelum int() juga membatasi panjang teks (W11-F05)
 title: "Logika and, or, not: dari Tabel Kebenaran W6 ke Python"
 language: id
 duration_minutes: 40        # materi 28 + latihan terbimbing 12
@@ -224,8 +224,10 @@ False
 
 `jumlah.isdigit()` bernilai `False`, jadi `int("tiga")` tidak pernah
 dijalankan. `pesan != ""` bernilai `False`, jadi `pesan[0]` (yang akan
-menimbulkan `IndexError` untuk teks kosong) tidak pernah dibaca. Bila
-urutannya ditukar, pengamannya hilang:
+menimbulkan `IndexError` untuk teks kosong) tidak pernah dibaca. Untuk
+masukan dari pengguna, pengaman sebelum `int()` juga membatasi panjang
+teks dengan `len()`, karena teks berisi ribuan digit tetap membuat
+`int()` gagal (pelajaran 4). Bila urutannya ditukar, pengamannya hilang:
 
 ```python
 # SENGAJA-SALAH
