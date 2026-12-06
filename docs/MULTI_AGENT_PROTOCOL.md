@@ -512,4 +512,3 @@ butuh otorisasi owner (MA-A1) dan reservasi (MA-R1–MA-R7).
 | MA-P8 Jangkar penerimaan | Setelah owner menerima modul dan PR-nya merged, jangkar `docs/validation/trust/acceptance_anchors.yaml` dan baris `WNN-ACC` di DECISIONS_LOG ditambahkan oleh tugas `INT` berikutnya; sebelum itu validator menolak `owner_accepted: YES` (TPL-01a, R6-01) dan menolak produksi W16 (K-1) |
 | MA-P9 Integrasi akhir | Setelah W9–W16 diterima: satu tugas `INT` (CB-R) memperbarui penghitung 64/64, UW-26/UW-37, rencana produksi, dan HANDOFF_STATE; tidak ada subtugas CB yang mengubah penghitung bersama |
 | MA-P10 Konflik | Konflik di berkas bersama tidak diselesaikan di PR modul; PR modul STOP dan melapor (§8.2) |
-

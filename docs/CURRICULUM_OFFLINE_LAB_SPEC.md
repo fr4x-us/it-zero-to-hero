@@ -331,4 +331,3 @@ belajar) tetap PROPOSED; modul memakai pola penyusun yang diterima di W1–W8.
 | Kontrak antarmodul W9–W16 | [CURRICULUM_INTERMODULE_CONTRACT.md](CURRICULUM_INTERMODULE_CONTRACT.md) KA-01–KA-10: subset Python per minggu (W11/W12 dirinci, K-3), kontrak I/O lab Python + test fungsi (K-2, revisi R-A: keluaran float W9 diizinkan dengan fixture sederhana yang diverifikasi CPython desktop), SQL W13 → W16, Git GS-A W15 → W16, antarmuka capstone |
 | Produksi | K-1: W9–W12 (CB-3) ∥ W13–W15 (CB-4a); W16 (CB-4b) setelah W9–W12, W13, W15 merged dan diterima. Semua NOT STARTED / NOT AUTHORIZED |
 | Validasi dokumentasi | K-4: CPython dan SQLite **desktop** untuk kunci, fixture, dan solusi acuan (`docs/validation/check_w09_w16.py`). O-04, LB-2, PY:F-01–F-15 tetap **NOT VERIFIED**; tidak ada klaim runtime Android |
-
