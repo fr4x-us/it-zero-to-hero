@@ -512,9 +512,6 @@ W13:
     comparison: Lokasikan satu galat dan pilih satu dari empat koreksi; posisi galat berbeda.
     status: PASS
     independent_review: NOT_RUN
-W14: {concepts: [], equivalence: []}
-W15: {concepts: [], equivalence: []}
-W16: {concepts: [], equivalence: []}
 W14:
   concepts:
   - slot: s01
@@ -809,6 +806,8 @@ W14:
     comparison: Keduanya menelusuri satu elemen luar nav, memilih satu baris yang salah, dan memakai skema 0/2/4.
     status: PASS
     independent_review: NOT_RUN
+W15: {concepts: [], equivalence: []}
+W16: {concepts: [], equivalence: []}
 ```
 <!-- DATA-CAKUPAN:SELESAI -->
 
