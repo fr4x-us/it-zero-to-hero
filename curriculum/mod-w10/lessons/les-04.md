@@ -210,17 +210,17 @@ ini untuk menyusun laporan per modul sesuai urutan kemunculan pertama
 ### `keys()`, `values()`, dan `in`
 
 ```python
-stok = {"sapu": 4, "ember": 9}
+stok = {"sapu": 4, "ember": 6}
 print(stok.keys())
 print(stok.values())
 print("ember" in stok)
-print(9 in stok)
-print(9 in stok.values())
+print(6 in stok)
+print(6 in stok.values())
 ```
 
 ```text
 dict_keys(['sapu', 'ember'])
-dict_values([4, 9])
+dict_values([4, 6])
 True
 False
 True
@@ -229,15 +229,15 @@ True
 - `keys()` menghasilkan kumpulan kunci; `values()` kumpulan nilai. Python
   mencetaknya dengan bentuk `dict_keys([...])` dan `dict_values([...])`,
   dalam urutan sisipan.
-- `in` pada dict memeriksa **kunci**, bukan nilai. `9 in stok` bernilai
-  `False` karena 9 adalah nilai. Untuk memeriksa nilai, pakai
-  `9 in stok.values()`.
+- `in` pada dict memeriksa **kunci**, bukan nilai. `6 in stok` bernilai
+  `False` karena 6 adalah nilai. Untuk memeriksa nilai, pakai
+  `6 in stok.values()`.
 - Memeriksa dengan `in` dulu adalah cara aman untuk menghindari `KeyError`;
   di W11 hasil pemeriksaan ini dipakai untuk memilih langkah.
 
 ```python
 # SENGAJA-SALAH: membaca kunci yang belum ada
-stok = {"sapu": 4, "ember": 9}
+stok = {"sapu": 4, "ember": 6}
 print(stok["kain"])
 ```
 
@@ -322,7 +322,7 @@ sehingga Python menambah pasangan baru alih-alih memperbarui `"Senin"`.
 | "Elemen hasil `split` adalah bilangan" | Elemennya teks; konversi dengan `int()` |
 | "Mengubah nilai kunci memindahkannya ke akhir" | Posisi tetap; hanya kunci **baru** yang ditambah di akhir |
 | "Dict boleh punya dua kunci sama" | Kunci unik; pemberian nilai ke kunci yang ada mengganti nilainya |
-| "`9 in d` memeriksa nilai dict" | `in` pada dict memeriksa kunci |
+| "`6 in d` memeriksa nilai dict" | `in` pada dict memeriksa kunci |
 | "`d["x"] = 1` gagal bila `"x"` belum ada" | Menambah pasangan baru; yang gagal (KeyError) adalah **membaca** kunci yang tidak ada |
 
 ## 6. Latihan terbimbing (`mod-w10.prac-04`, tidak dinilai)

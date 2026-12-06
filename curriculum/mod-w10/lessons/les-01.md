@@ -253,7 +253,7 @@ karakternya digit 0–9; selain itu `False`.
 | Teks | `.isdigit()` | Aman untuk `int()`? |
 |---|---|---|
 | `"15"` | `True` | Ya |
-| `"007"` | `True` | Ya, hasilnya `7` |
+| `"0050"` | `True` | Ya, hasilnya `50` (nol di depan dibuang) |
 | `" 15 "` | `False` | Spasi bukan digit: **strip dulu** |
 | `"1,5"` | `False` | Tidak |
 | `"-4"` | `False` | `int("-4")` sebenarnya sah, tetapi `isdigit()` menolak tanda minus |

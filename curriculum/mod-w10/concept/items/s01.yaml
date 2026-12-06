@@ -24,13 +24,13 @@ variants:
   stem: Cocokkan setiap nilai dengan tipenya.
   left:
   - id: L1
-    text: '`42`'
-  - id: L2
-    text: '`4.2`'
-  - id: L3
     text: '`"42"`'
-  - id: L4
+  - id: L2
     text: '`False`'
+  - id: L3
+    text: '`42`'
+  - id: L4
+    text: '`4.2`'
   right:
   - id: R1
     text: '`int`'
@@ -43,10 +43,10 @@ variants:
   - id: R5
     text: '`list`'
   key_mapping:
-    L1: R1
-    L2: R2
-    L3: R3
-    L4: R4
+    L1: R3
+    L2: R4
+    L3: R1
+    L4: R2
   credit_rule: 1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali
     → INVALID_ANSWER (CE-V3)
   feedback: 'R5 (`list`) adalah pengecoh: tidak ada nilai yang ditulis dengan kurung siku.'

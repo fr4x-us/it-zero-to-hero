@@ -1,8 +1,9 @@
 # IT ZERO → HERO — Matriks Cakupan Kompetensi W9–W12 (D-39, QC-13)
 
 Status: kerangka dibuat INT-02 (Issue #54, 2026-12-06). **W9 diisi CB-3.1**
-(Issue #56, 2026-12-06; anotasi penulis, belum review independen atau
-penerimaan owner). W10–W12 belum diproduksi; dokumen ini **tidak**
+(Issue #56; diterima owner, PR #59 merge `438a1db`). **W10 diisi CB-3.2**
+(Issue #66, 2026-12-06; anotasi penulis, belum review independen atau
+penerimaan owner). W11–W12 belum diproduksi; dokumen ini **tidak**
 mengklaim cakupan untuk modul itu.
 
 Pemilik eksklusif: **Claude** (CB-3; keputusan owner I54:K-5). Dokumen ini
@@ -282,7 +283,7 @@ W10:
       class: inti
       concept_variants: AB
       concept_semantic: kuat
-      concept_elements: {A: [L1], B: [L4]}
+      concept_elements: {A: [L3], B: [L4]}
       alternatives:
         - {component: theory, location: s02, variants: AB, semantic: lemah}
       note: "vA 42, vB -7 (tanda minus tetap int). Teori s02 menilai tipe hasil operasi (pengecoh int), bukan literal, maka lemah"
@@ -291,7 +292,7 @@ W10:
       class: inti
       concept_variants: AB
       concept_semantic: kuat
-      concept_elements: {A: [L2], B: [L3]}
+      concept_elements: {A: [L4], B: [L3]}
       alternatives:
         - {component: theory, location: s01, variants: B, semantic: kuat}
         - {component: theory, location: s02, variants: AB, semantic: kuat}
@@ -301,17 +302,17 @@ W10:
       class: inti
       concept_variants: AB
       concept_semantic: kuat
-      concept_elements: {A: [L3], B: [L1]}
+      concept_elements: {A: [L1], B: [L1]}
       alternatives:
         - {component: theory, location: s01, variants: A, semantic: kuat}
-        - {component: theory, location: s03, variants: B, semantic: kuat, elements: {B: [a, c, e]}}
+        - {component: theory, location: s03, variants: B, semantic: kuat, elements: {B: [b, c, d]}}
       note: "vA \"42\", vB \"True\": keduanya teks yang menyerupai tipe lain"
     - slot: s01
       concept: "True dan False bertipe bool"
       class: inti
       concept_variants: AB
       concept_semantic: kuat
-      concept_elements: {A: [L4], B: [L2]}
+      concept_elements: {A: [L2], B: [L2]}
       alternatives:
         - {component: theory, location: s03, variants: A, semantic: kuat, elements: {A: [a, c, e]}}
       note: "Teori s03 vA memilih nilai bertipe bool (True, False, hasil in) dan menolak \"True\" dan 1"
@@ -450,7 +451,7 @@ W10:
       class: inti
       concept_variants: AB
       concept_semantic: kuat
-      concept_elements: {A: [c], B: [a]}
+      concept_elements: {A: [c], B: [b]}
       alternatives:
         - {component: theory, location: s19, variants: AB, semantic: kuat}
         - {component: lab, location: act-03.c01–c03, variants: AB, semantic: kuat}
@@ -460,13 +461,13 @@ W10:
       class: inti
       concept_variants: AB
       concept_semantic: kuat
-      concept_elements: {A: [e], B: [c]}
+      concept_elements: {A: [e], B: [d]}
       alternatives:
         - {component: theory, location: s20, variants: AB, semantic: kuat}
         - {component: lab, location: act-03.c01–c03, variants: AB, semantic: lemah}
       note: "Teori s20 vB (9 in skor → False) dan pernyataan salah '2/80 in dict bernilai True' di concept menguji kunci vs nilai. Lab act-03 dapat memakai in pada list nama, maka lemah"
   equivalence:
-    - {slot: s01, competency_core: "Memetakan bentuk penulisan nilai ke tipenya (int, float, str, bool)", vA: "42, 4.2, \"42\", False; pengecoh list", vB: "\"True\", True, 0.5, -7; pengecoh list", comparison: "Empat nilai, satu per tipe, di kedua varian; masing-masing memuat satu teks yang menyerupai tipe lain (\"42\" / \"True\"); vB menambah tanda minus pada int dan mengacak urutan kiri; 4 kiri, 5 kanan, 4 poin", status: PASS}
+    - {slot: s01, competency_core: "Memetakan bentuk penulisan nilai ke tipenya (int, float, str, bool)", vA: "\"42\", False, 42, 4.2; pengecoh list", vB: "\"True\", True, 0.5, -7; pengecoh list", comparison: "Empat nilai, satu per tipe, di kedua varian; masing-masing memuat satu teks yang menyerupai tipe lain (\"42\" / \"True\"); vB menambah tanda minus pada int; urutan kiri kedua varian diacak berbeda; 4 kiri, 5 kanan, 4 poin", status: PASS}
     - {slot: s02, competency_core: "Mengurutkan langkah input → strip → isdigit → int agar konversi aman", vA: "\" 42 \" → \"42\" → True → 42", vB: "\" 007 \" → \"007\" → True → 7", comparison: "Empat item dengan peran identik; vB menambah nol di depan (int membuangnya) tanpa langkah baru; acak tampilan berbeda; CE-S3 3 poin", status: PASS}
     - {slot: s03, competency_core: "Menemukan baris slicing yang salah karena indeks 1-based dan batas ikut, lalu memilih koreksi yang menerapkan indeks 0 dan batas akhir tidak ikut", vA: "MALANG[1:4] diklaim MALA; kunci ALA; pengecoh ALAN (batas ikut), MAL (1-based), list", vB: "SEMARANG[2:5] diklaim EMAR; kunci MAR; pengecoh MARA, EMA, list", comparison: "Struktur identik (5 baris, baris salah 3, tiga pengecoh jenis sama, baris benar: indeks 0, len, -1, slicing ke akhir); panjang potongan 3 di kedua varian; P = 4", status: PASS}
     - {slot: s04, competency_core: "Menjelaskan f-string: ekspresi dihitung, :.Nf menampilkan N angka di belakang titik, nilai variabel tetap", vA: "harga * 2 dengan :.2f (25.00), lalu print(harga) = 12.5", vB: "jarak / 2 dengan :.1f (3.5), lalu print(jarak) = 7", comparison: "Kunci kedua varian memuat ketiga konsep; tiga pengecoh identik (ubah permanen; dicetak apa adanya; angka penting); operasi * vs /, N = 2 vs 1; CE-S1 3 poin", status: PASS}
@@ -483,7 +484,7 @@ W12: {concepts: [], equivalence: []}
 | Modul | Tugas | Status validator | Konsep wajib (data) | PASS | OPEN | GAP | Kesetaraan PASS/OPEN | Klaim cakupan |
 |---|---|---|---|---|---|---|---|---|
 | W9 | CB-3.1 | PASS | 18 | 18 | 0 | 0 | 6/0 | Lolos pemeriksaan dokumentasi penulis; belum review independen/penerimaan owner |
-| W10 | CB-3.2 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
+| W10 | CB-3.2 | PASS | 18 | 18 | 0 | 0 | 6/0 | Lolos pemeriksaan dokumentasi penulis; belum review independen/penerimaan owner |
 | W11 | CB-3.3 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
 | W12 | CB-3.4 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
 <!-- RINGKASAN-OTOMATIS:SELESAI -->

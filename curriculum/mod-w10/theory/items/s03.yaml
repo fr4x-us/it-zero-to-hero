@@ -38,21 +38,21 @@ variants:
   stem: Pilih **semua** nilai yang bertipe `str`.
   options:
   - id: a
-    text: '`"0"`'
-  - id: b
     text: '`0`'
+  - id: b
+    text: '`"0"`'
   - id: c
     text: '`''False''`'
   - id: d
-    text: '`False`'
-  - id: e
     text: '`str(12)`'
+  - id: e
+    text: '`False`'
   key:
-  - a
+  - b
   - c
-  - e
+  - d
   scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
   distractor_rationale:
-    b: Bilangan bulat (int)
-    d: Nilai Boolean (bool), tanpa tanda kutip
+    a: Bilangan bulat (int)
+    e: Nilai Boolean (bool), tanpa tanda kutip
   explanation: Nilai bertanda kutip dan hasil `str()` bertipe str; `0` dan `False` tidak.
