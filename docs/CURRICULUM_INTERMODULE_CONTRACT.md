@@ -413,6 +413,20 @@ variants:
         # jenis lain: branch_exists, branch_own_commits, merged, no_conflict_markers, file_equals
 ```
 
+Pemeriksaan historis berikut membaca keadaan yang tersimpan di model
+GS-A. Aturan lama dan subset perintah GT-2 tetap berlaku.
+
+| `rule.type` | Field | Kondisi lulus |
+|---|---|---|
+| `historical_file_equals` | `branch`, `first_parent_index`, `file`, `content` | Urutkan jalur induk pertama dari commit akar ke ujung branch. Commit pada indeks berbasis satu harus ada dan berisi berkas dengan teks yang diminta. CRLF dinormalkan menjadi LF seperti pada `file_equals`. |
+| `branch_origin` | `branch`, `source`, opsional `first_parent_index` | Saat `branch` dibuat, `source` adalah branch aktif dan commit basisnya tercatat. Jika indeks diberikan, basis itu harus sama dengan commit pada indeks tersebut di jalur induk pertama `source`. Nama dan commit basis diperiksa terpisah. |
+| `conflict_resolved` | `branch` (penerima), `source`, `file` | Ujung penerima memiliki dua induk. Induk kedua adalah ujung sumber. Kedua induk memiliki keadaan berbeda untuk berkas yang sama dan keduanya berbeda dari basis gabung yang dipilih GS-A. Berkas hasil harus ada pada snapshot ujung penerima dan bebas penanda konflik. Isi kesepakatan dapat diperiksa terpisah dengan `file_equals`. |
+
+Indeks kosong atau di luar jalur dan riwayat yang hanya fast-forward gagal
+ketika bukti historis atau struktural yang diminta tidak ada. Uji negatif
+harus membedakan keadaan salah walau snapshot ujung tampak benar. Periksa
+graf dan isi commit, tanpa mengunci pesan commit atau langkah yang setara.
+
 ### A.5 Rubrik proyek W9–W15 dan capstone W16 (INT02-F04)
 
 | ID | Aturan (validator: FAIL bila dilanggar, PARTIAL bila bukti belum ada) |

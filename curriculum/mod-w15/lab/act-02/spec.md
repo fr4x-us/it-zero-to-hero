@@ -1,6 +1,6 @@
 # Lab 2 — Branch fitur dan merge fast-forward
 
-ID `mod-w15.lab.act-02` · versi 1.0 · 55 menit. Prasyarat Pelajaran 1–3.
+ID `mod-w15.lab.act-02` · versi 2.0 · 55 menit. Prasyarat Pelajaran 1–3.
 
 ## Skenario dan fixture
 
@@ -36,13 +36,15 @@ pesan commit tertentu tidak menjadi kunci.
 | ID | Pemeriksaan akhir | Poin |
 |---|---|---:|
 | C01 | Tepat tiga commit terjangkau dari main. | 8 |
-| C02 | Nama fitur tersedia. | 8 |
-| C03 | Fitur memiliki commit sendiri sejak dibuat. | 8 |
+| C02 | Fitur dibuat saat main aktif pada commit pertama main. | 8 |
+| C03 | Fitur memiliki tepat dua commit sendiri sejak dibuat. | 8 |
 | C04 | Ujung fitur terjangkau dari main. | 8 |
 | C05 | Hasil jadwal akhir tercatat di README.txt pada ujung main. | 8 |
 
 Contoh gagal: dua commit tercatat pada fitur, tetapi pelajar hanya
 berpindah ke main tanpa menggabungkan. C03 dapat lulus dan C04 gagal.
+Tiga commit yang tampak tepat juga belum cukup bila fitur baru dibuat
+setelah commit kedua di main. Situasi itu gagal C02 dan C03.
 Model menolak switch ketika pohon kerja atau staging belum bersih.
 Gunakan status dan kelas kasus untuk mendiagnosis, lalu buat attempt
 baru dengan varian VA-2 bila remedial. Seluruh aktivitas offline.

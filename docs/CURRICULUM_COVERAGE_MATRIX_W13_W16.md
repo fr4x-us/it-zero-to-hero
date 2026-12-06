@@ -867,7 +867,7 @@ W15:
       B:
       - c
     alternatives: []
-    note: Opsi menilai isi committed ketika working tree berbeda.
+    note: Opsi membandingkan snapshot commit dengan working tree. Lab 1 C05–C06 pada kedua varian membedakan isi staging yang tercatat pertama dari hasil yang baru benar di ujung main.
   - slot: s02
     concept: Commit biasa menelusur ke satu induk sebelumnya
     class: inti
@@ -913,7 +913,7 @@ W15:
       B:
       - b
     alternatives: []
-    note: Nama baru dibuat pada snapshot ketika HEAD masih main.
+    note: Opsi membedakan saat nama dibuat dari saat HEAD berpindah. Lab 2 C02 dan proyek K1.c02 memeriksa asal fitur yang tercatat, termasuk basis pertama main pada kedua varian lab.
   - slot: s03
     concept: Switch bersih mengaktifkan branch dan memuat snapshot ujungnya
     class: inti
@@ -1041,11 +1041,19 @@ W15:
     class: pendukung
     concept_variants: ''
     alternatives:
+    - component: lab
+      location: act-03.c07
+      variants: AB
+      semantic: kuat
+    - component: project
+      location: K1.c05
+      variants: '*'
+      semantic: kuat
     - component: project
       location: K4.q3
       variants: '*'
       semantic: kuat
-    note: Kunci meminta kedua induk dari konflik proyek.
+    note: Lab 3 C07 dan proyek K1.c05 menguji dua induk, sumber, dan konflik README terhadap basis. Jalur linear dengan isi akhir benar gagal. K4.q3 meminta alasan tentang kedua induk.
   - slot: s06
     concept: Remote merujuk repositori lain dalam konsep Git
     class: inti
@@ -1117,15 +1125,14 @@ W15:
     competency_core: Snapshot, induk, dan pengamatan
     vA: Commit B setelah A
     vB: Commit L setelah K
-    comparison: Keduanya membedakan isi staging dari draf, satu induk, serta peran status dan log.
+    comparison: Keduanya membedakan isi staging dari draf, satu induk, serta peran status dan log. Lab 1 A/B memakai pemeriksaan historis serta akhir dengan bobot yang sama.
     status: PASS
     independent_review: NOT_RUN
   - slot: s03
     competency_core: Penunjuk dan snapshot saat berpindah
     vA: Jalur poster
     vB: Jalur papan
-    comparison: Urutan branch, switch, dan commit identik secara struktur. Tiga keputusan bernilai diuji di masing-masing
-      varian.
+    comparison: Ketiga keputusan branch, switch, dan commit dinilai di masing-masing varian. Lab 2 A/B memeriksa sumber dan basis yang sama serta tepat dua commit fitur.
     status: PASS
     independent_review: NOT_RUN
   - slot: s04
@@ -1139,8 +1146,7 @@ W15:
     competency_core: Urutan resolusi dan pencatatan
     vA: Konflik jadwal
     vB: Konflik lokasi
-    comparison: Empat tindakan dengan tiga pasangan bernilai. Versi sumber dan penerima didiagnosis sebelum menyiapkan
-      isi yang bebas penanda.
+    comparison: Empat tindakan dengan tiga pasangan bernilai untuk membaca versi, menyiapkan, dan merekam resolusi. Lab 3 A/B memakai syarat dua induk dan konflik README yang sama.
     status: PASS
     independent_review: NOT_RUN
   - slot: s06

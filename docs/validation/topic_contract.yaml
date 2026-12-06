@@ -51,7 +51,8 @@ git:                               # KA-05 (GT-1–GT-4)
   commands: [init, status, add, commit, log, branch, switch, merge]
   main_branch: main
   feature_branch: fitur
-  rule_types: [commit_count, branch_exists, branch_own_commits, merged, no_conflict_markers, file_equals]
+  rule_types: [commit_count, branch_exists, branch_own_commits, merged, no_conflict_markers, file_equals,
+               historical_file_equals, branch_origin, conflict_resolved]
 html:                              # Lampiran A.3 (HV-A, HT-1–HT-5)
   rule_types: [doctype, html_lang, element_count, attribute_nonempty, descendant_count, css_declaration]
 capstone:                          # KA-10

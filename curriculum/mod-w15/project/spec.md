@@ -1,6 +1,6 @@
 # Mini-project W15 — Riwayat proyek dengan branch
 
-ID `mod-w15.project` · versi 1.0 · 90 menit. Prasyarat Pelajaran 1–4.
+ID `mod-w15.project` · versi 2.0 · 90 menit. Prasyarat Pelajaran 1–4.
 
 ## Tujuan dan fixture
 
@@ -55,19 +55,20 @@ Isi bisa cocok, tetapi graf tidak menunjukkan resolusi tiga arah.
 K1 memeriksa enam keadaan berikut yang masing-masing bernilai 10.
 
 1. Sedikitnya empat commit terjangkau dari ujung main.
-2. Branch fitur tersedia setelah pembuatan dari main. Pemeriksa
-   `branch_exists` memberi bukti keberadaan. K3.c01 memeriksa nama branch
-   dan basisnya untuk membedakan jalur yang menyisipkan branch lain.
+2. Branch fitur dibuat ketika main aktif. K1.c02 membaca asal yang
+   tercatat saat branch dibuat. Dua branch yang menunjuk basis sama
+   belum membuktikan nama branch asalnya.
 3. Fitur punya sedikitnya satu commit sendiri sejak dibuat.
 4. Ujung fitur terjangkau dari main.
-5. Snapshot ujung main bebas penanda konflik pada seluruh berkas.
+5. Ujung main adalah commit resolusi dengan dua induk. K1.c05 memeriksa
+   ujung fitur sebagai induk kedua, perubahan README yang berbeda dari
+   basis pada kedua jalur, dan resolusi README bebas penanda.
 6. Isi README pada commit ujung main tepat seperti kesepakatan.
 
-K3.c02 memeriksa bahwa kedua induk mengubah README secara berbeda
-dari basisnya dan hasil akhir sudah bebas penanda. K1 membandingkan
-sifat keadaan dengan aturan GS-A. Metadata K2 dan K3 menyatakan
-pemeriksaan rubrik deterministik. Pemeriksa dokumentasi otomatis
-uji K1, sedangkan audit penulis terpisah memeriksa contoh K2 dan K3.
+K3 tetap memeriksa struktur yang diminta, termasuk dua nama branch,
+basis pada jalur main, dan bentuk graf resolusi. Bukti asal dan konflik
+tetap dinilai langsung di K1. Pemeriksa dokumentasi menjalankan aturan
+GS-A K1. Audit penulis terpisah memeriksa contoh aturan K2 dan K3.
 
 Jika isian repositori kosong, K1–K3 tidak memperoleh kredit, dan
 jawaban K4 masih dapat dinilai. Pernyataan selesai dan teks pesan

@@ -49,7 +49,7 @@ objective_mapping:
     - s02
     - s03
     lab:
-    - act-01.c02–c04
+    - act-01.c02–c06
     project:
     - K4.q1
     concept_slots:
@@ -66,7 +66,7 @@ objective_mapping:
     - s05
     - s06
     lab:
-    - act-01.c01–c04
+    - act-01.c01–c06
     project:
     - K1.c01
     - K1.c06
@@ -116,7 +116,7 @@ objective_mapping:
     - s15
     - s16
     lab:
-    - act-03.c01–c06
+    - act-03.c01–c07
     project:
     - K1.c05–c06
     - K4.q3
@@ -133,7 +133,7 @@ objective_mapping:
     - s19
     - s20
     lab:
-    - act-03.c04–c06
+    - act-03.c04–c07
     project:
     - K3.c01–c02
     - K4.q5

@@ -1,5 +1,5 @@
 activity_id: mod-w15.lab.act-01
-content_version: '1.0'
+content_version: '2.0'
 lab_kind: git
 max_points: 30
 evaluation: 'GS-A menilai graf, penunjuk dan snapshot akhir. Teks perintah yang setara tidak dinilai sebagai
@@ -70,6 +70,31 @@ variants:
   - git status
   negative_steps:
   - - git init
+    - edit:
+        file: README.txt
+        content: 'Panduan awal salah
+
+          '
+    - git add README.txt
+    - git commit -m "Catat draf salah"
+    - edit:
+        file: README.txt
+        content: 'Status: ruang baca siap
+
+          '
+    - edit:
+        file: KATALOG.txt
+        content: 'Indeks: Pemula
+
+          '
+    - edit:
+        file: CATATAN.txt
+        content: 'Catatan: bawa kartu
+
+          '
+    - git add .
+    - git commit -m "Simpan isi akhir benar"
+  - - git init
     - git status
     - *id001
     - git add README.txt
@@ -126,6 +151,7 @@ variants:
           '
     - git commit -m "Belum add"
   negative_case_labels:
+  - 'F01: Snapshot pertama salah dan belum memuat katalog'
   - Berhenti sebelum commit kedua
   - README akhir tidak tercatat
   - Katalog salah tersimpan
@@ -144,7 +170,7 @@ variants:
       value: 2
   - check_id: mod-w15.lab.act-01.vA.c02
     kind: git_state
-    points: 9
+    points: 5
     visibility: hidden
     case_description: Isi panduan akhir tercatat di main
     rule:
@@ -156,9 +182,9 @@ variants:
         '
   - check_id: mod-w15.lab.act-01.vA.c03
     kind: git_state
-    points: 6
+    points: 3
     visibility: hidden
-    case_description: Isi katalog tercatat di main
+    case_description: Isi katalog tercatat di ujung main
     rule:
       type: file_equals
       branch: main
@@ -176,6 +202,32 @@ variants:
       branch: main
       file: CATATAN.txt
       content: 'Catatan: bawa kartu
+
+        '
+  - check_id: mod-w15.lab.act-01.vA.c05
+    kind: git_state
+    points: 4
+    visibility: hidden
+    case_description: README pada commit pertama memuat draf yang ditentukan
+    rule:
+      type: historical_file_equals
+      branch: main
+      first_parent_index: 1
+      file: README.txt
+      content: 'Status: draf ruang baca
+
+        '
+  - check_id: mod-w15.lab.act-01.vA.c06
+    kind: git_state
+    points: 3
+    visibility: hidden
+    case_description: Katalog sudah tercatat pada commit pertama
+    rule:
+      type: historical_file_equals
+      branch: main
+      first_parent_index: 1
+      file: KATALOG.txt
+      content: 'Indeks: Pemula
 
         '
 - variant_id: mod-w15.lab.act-01.vB
@@ -238,6 +290,31 @@ variants:
   - git status
   negative_steps:
   - - git init
+    - edit:
+        file: README.txt
+        content: 'Panduan awal salah
+
+          '
+    - git add README.txt
+    - git commit -m "Catat draf salah"
+    - edit:
+        file: README.txt
+        content: 'Status: studio siap
+
+          '
+    - edit:
+        file: KATALOG.txt
+        content: 'Indeks: Praktik
+
+          '
+    - edit:
+        file: CATATAN.txt
+        content: 'Catatan: bawa alat
+
+          '
+    - git add .
+    - git commit -m "Simpan isi akhir benar"
+  - - git init
     - git status
     - *id005
     - git add README.txt
@@ -294,6 +371,7 @@ variants:
           '
     - git commit -m "Belum add"
   negative_case_labels:
+  - 'F01: Snapshot pertama salah dan belum memuat katalog'
   - Berhenti sebelum commit kedua
   - README akhir tidak tercatat
   - Katalog salah tersimpan
@@ -312,7 +390,7 @@ variants:
       value: 2
   - check_id: mod-w15.lab.act-01.vB.c02
     kind: git_state
-    points: 9
+    points: 5
     visibility: hidden
     case_description: Isi panduan akhir tercatat di main
     rule:
@@ -324,9 +402,9 @@ variants:
         '
   - check_id: mod-w15.lab.act-01.vB.c03
     kind: git_state
-    points: 6
+    points: 3
     visibility: hidden
-    case_description: Isi katalog tercatat di main
+    case_description: Isi katalog tercatat di ujung main
     rule:
       type: file_equals
       branch: main
@@ -344,5 +422,31 @@ variants:
       branch: main
       file: CATATAN.txt
       content: 'Catatan: bawa alat
+
+        '
+  - check_id: mod-w15.lab.act-01.vB.c05
+    kind: git_state
+    points: 4
+    visibility: hidden
+    case_description: README pada commit pertama memuat draf yang ditentukan
+    rule:
+      type: historical_file_equals
+      branch: main
+      first_parent_index: 1
+      file: README.txt
+      content: 'Status: draf studio
+
+        '
+  - check_id: mod-w15.lab.act-01.vB.c06
+    kind: git_state
+    points: 3
+    visibility: hidden
+    case_description: Katalog sudah tercatat pada commit pertama
+    rule:
+      type: historical_file_equals
+      branch: main
+      first_parent_index: 1
+      file: KATALOG.txt
+      content: 'Indeks: Praktik
 
         '

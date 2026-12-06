@@ -1,5 +1,5 @@
 activity_id: mod-w15.lab.act-03
-content_version: '1.0'
+content_version: '2.0'
 lab_kind: git
 max_points: 30
 evaluation: 'GS-A menilai graf, penunjuk dan snapshot akhir. Teks perintah yang setara tidak dinilai sebagai
@@ -113,6 +113,42 @@ variants:
   - git add .
   - git commit -m "Catat hasil rekonsiliasi"
   negative_steps:
+  - - git init
+    - *id001
+    - git add README.txt
+    - git commit -m "Rekam teks dasar"
+    - git branch fitur
+    - git switch fitur
+    - edit:
+        file: README.txt
+        content: 'Lokasi: barat
+
+          '
+    - edit:
+        file: CATATAN.txt
+        content: 'Catatan: bawa botol
+
+          '
+    - git add .
+    - git commit -m "Catat fitur"
+    - git switch main
+    - git merge fitur
+    - edit:
+        file: README.txt
+        content: 'Isi perantara
+
+          '
+    - git add README.txt
+    - git commit -m "Catat langkah lurus"
+    - edit:
+        file: README.txt
+        content: 'Lokasi: barat
+
+          Pembukaan: timur
+
+          '
+    - git add README.txt
+    - git commit -m "Rekam resolusi yang disepakati"
   - - git init
     - *id001
     - git add README.txt
@@ -294,6 +330,7 @@ variants:
     - git add README.txt
     - git commit -m "Perbarui main"
   negative_case_labels:
+  - 'F03: Jalur linear tanpa konflik dengan snapshot akhir benar'
   - Berhenti ketika konflik terlihat
   - Main tidak menggabungkan fitur
   - Resolusi diedit tetapi belum di-add
@@ -305,7 +342,7 @@ variants:
   checks:
   - check_id: mod-w15.lab.act-03.vA.c01
     kind: git_state
-    points: 5
+    points: 3
     visibility: hidden
     case_description: Sedikitnya empat commit terjangkau dari main
     rule:
@@ -334,7 +371,7 @@ variants:
       into: main
   - check_id: mod-w15.lab.act-03.vA.c04
     kind: git_state
-    points: 5
+    points: 2
     visibility: hidden
     case_description: Tidak ada penanda konflik tersimpan pada snapshot main
     rule:
@@ -366,6 +403,16 @@ variants:
       content: 'Catatan: bawa botol
 
         '
+  - check_id: mod-w15.lab.act-03.vA.c07
+    kind: git_state
+    points: 5
+    visibility: hidden
+    case_description: Ujung main membuktikan resolusi konflik README dari kedua induk
+    rule:
+      type: conflict_resolved
+      branch: main
+      source: fitur
+      file: README.txt
 - variant_id: mod-w15.lab.act-03.vB
   fixture:
     scenario: Meja kunjungan museum
@@ -469,6 +516,42 @@ variants:
   - git add .
   - git commit -m "Catat hasil rekonsiliasi"
   negative_steps:
+  - - git init
+    - *id006
+    - git add README.txt
+    - git commit -m "Rekam teks dasar"
+    - git branch fitur
+    - git switch fitur
+    - edit:
+        file: README.txt
+        content: 'Meja: selatan
+
+          '
+    - edit:
+        file: CATATAN.txt
+        content: 'Catatan: bawa tiket
+
+          '
+    - git add .
+    - git commit -m "Catat fitur"
+    - git switch main
+    - git merge fitur
+    - edit:
+        file: README.txt
+        content: 'Isi perantara
+
+          '
+    - git add README.txt
+    - git commit -m "Catat langkah lurus"
+    - edit:
+        file: README.txt
+        content: 'Meja: selatan
+
+          Pengantar: utara
+
+          '
+    - git add README.txt
+    - git commit -m "Rekam resolusi yang disepakati"
   - - git init
     - *id006
     - git add README.txt
@@ -650,6 +733,7 @@ variants:
     - git add README.txt
     - git commit -m "Perbarui main"
   negative_case_labels:
+  - 'F03: Jalur linear tanpa konflik dengan snapshot akhir benar'
   - Berhenti ketika konflik terlihat
   - Main tidak menggabungkan fitur
   - Resolusi diedit tetapi belum di-add
@@ -661,7 +745,7 @@ variants:
   checks:
   - check_id: mod-w15.lab.act-03.vB.c01
     kind: git_state
-    points: 5
+    points: 3
     visibility: hidden
     case_description: Sedikitnya empat commit terjangkau dari main
     rule:
@@ -690,7 +774,7 @@ variants:
       into: main
   - check_id: mod-w15.lab.act-03.vB.c04
     kind: git_state
-    points: 5
+    points: 2
     visibility: hidden
     case_description: Tidak ada penanda konflik tersimpan pada snapshot main
     rule:
@@ -722,3 +806,13 @@ variants:
       content: 'Catatan: bawa tiket
 
         '
+  - check_id: mod-w15.lab.act-03.vB.c07
+    kind: git_state
+    points: 5
+    visibility: hidden
+    case_description: Ujung main membuktikan resolusi konflik README dari kedua induk
+    rule:
+      type: conflict_resolved
+      branch: main
+      source: fitur
+      file: README.txt

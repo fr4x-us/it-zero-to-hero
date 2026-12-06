@@ -1,6 +1,6 @@
 # Lab 3 — Gabungkan dua jalur yang berkonflik
 
-ID `mod-w15.lab.act-03` · versi 1.0 · 50 menit. Prasyarat Pelajaran 1–4.
+ID `mod-w15.lab.act-03` · versi 2.0 · 50 menit. Prasyarat Pelajaran 1–4.
 
 ## Skenario dan fixture
 
@@ -36,15 +36,16 @@ dengan isi kesepakatan. Draf yang tampak bersih belum membuktikan merge.
 
 | ID | Pemeriksaan akhir | Poin |
 |---|---|---:|
-| C01 | Sedikitnya empat commit terjangkau dari main. | 5 |
+| C01 | Sedikitnya empat commit terjangkau dari main. | 3 |
 | C02 | Fitur memiliki commit sendiri. | 5 |
 | C03 | Riwayat fitur terjangkau dari main. | 5 |
-| C04 | Snapshot main bebas penanda konflik. | 5 |
+| C04 | Snapshot main bebas penanda konflik. | 2 |
 | C05 | Resolusi README yang disepakati tercatat di main. | 5 |
 | C06 | Isi CATATAN.txt yang tidak berkonflik tetap tercatat. | 5 |
+| C07 | Ujung main berinduk dua dan membuktikan resolusi konflik README.txt dari kedua jalur, dengan fitur sebagai sumber. | 5 |
 
-Satu resolusi dengan isi salah dapat memenuhi C04 dan gagal C05.
-Penilaian model berfokus pada keadaan akhir, sehingga C04 sendiri tidak
-membuktikan konflik benar-benar terjadi. Periksa dua induk dan kedua
-versi sebelum merge saat membaca graf. Umpan balik berupa status dan
+Resolusi yang isinya salah dapat memenuhi C04 dan C07 serta gagal C05.
+Riwayat linear dengan isi akhir benar dapat memenuhi C05 serta gagal C07.
+Periksa dua induk, basis bersama dan kedua versi sebelum merge saat
+membaca graf. Umpan balik berupa status dan
 kelas kasus. Untuk remedial pilih attempt baru mengikuti VA-2.

@@ -1,6 +1,6 @@
 # Lab 1 — Menyiapkan dua snapshot
 
-ID `mod-w15.lab.act-01` · versi 1.0 · 45 menit. Prasyarat Pelajaran 1.
+ID `mod-w15.lab.act-01` · versi 2.0 · 45 menit. Prasyarat Pelajaran 1.
 
 ## Skenario dan fixture
 
@@ -28,17 +28,19 @@ diperbarui. Contoh ini satu berkas dan bukan jawaban untuk fixture lab.
 
 ## Penyerahan, skor, dan remedial
 
-Konfirmasi keadaan repositori pada isian lab. Evaluasi membaca graf
-dan snapshot akhir. Urutan yang menghasilkan keadaan sama dapat lulus.
-Jejak yang memperlihatkan staging lama dilatih melalui skenario di atas
-dan dinilai secara langsung pada bank soal keadaan.
+Konfirmasi keadaan repositori pada isian lab. Evaluasi membaca graf,
+snapshot pertama pada jalur induk pertama main, dan snapshot ujung.
+Urutan yang menghasilkan keadaan historis dan akhir yang sama dapat
+lulus. Bank soal keadaan juga menilai perbedaan draf dan staging.
 
 | ID | Pemeriksaan akhir | Poin |
 |---|---|---:|
 | C01 | Tepat dua commit dapat dicapai dari main. | 9 |
-| C02 | Isi akhir README.txt berada pada commit ujung main. | 9 |
-| C03 | Isi KATALOG.txt benar pada commit ujung main. | 6 |
+| C02 | Isi akhir README.txt berada pada commit ujung main. | 5 |
+| C03 | Isi KATALOG.txt benar pada commit ujung main. | 3 |
 | C04 | Isi CATATAN.txt benar pada commit ujung main. | 6 |
+| C05 | README.txt pada commit pertama main masih memuat panduan draf yang ditentukan. | 4 |
+| C06 | KATALOG.txt dengan isi yang diminta sudah tercatat pada commit pertama main. | 3 |
 
 Jika draf paling baru belum dicatat, C02 atau C04 dapat gagal walaupun
 pohon kerja terlihat benar. Cek `status` dan snapshot, lalu konfirmasi

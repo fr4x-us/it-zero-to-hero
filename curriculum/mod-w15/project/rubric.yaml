@@ -1,10 +1,10 @@
 component: mod-w15.project
-content_version: '1.0'
+content_version: '2.0'
 project_kind: git
 max_points: 100
 reference_steps:
 - git init
-- &id001
+- &id003
   edit:
     file: README.txt
     content: 'Layanan: membaca di tempat
@@ -13,7 +13,7 @@ reference_steps:
 - git add README.txt
 - git commit -m "Rekam teks dasar"
 - git branch fitur
-- &id002
+- &id001
   edit:
     file: README.txt
     content: 'Layanan: periksa kartu
@@ -22,7 +22,7 @@ reference_steps:
 - git add README.txt
 - git commit -m "Catat kebutuhan main"
 - git switch fitur
-- &id003
+- &id002
   edit:
     file: README.txt
     content: 'Layanan: pinjam terjadwal
@@ -83,174 +83,7 @@ alternative_steps:
 - git commit -m "Catat kesepakatan layanan"
 - git status
 negative_steps:
-- - git init
-  - edit:
-      file: README.txt
-      content: 'Layanan: membaca di tempat
-
-        '
-  - git add README.txt
-  - git commit -m "Dasar"
-  - edit:
-      file: README.txt
-      content: 'Layanan: periksa kartu
-
-        '
-  - git add README.txt
-  - git commit -m "Catat main"
-- - git init
-  - edit:
-      file: README.txt
-      content: 'Layanan: membaca di tempat
-
-        '
-  - git add README.txt
-  - git commit -m "Dasar"
-  - git branch fitur
-  - edit:
-      file: README.txt
-      content: 'Layanan: periksa kartu
-
-        '
-  - git add README.txt
-  - git commit -m "Catat main"
-- - git init
-  - *id001
-  - git add README.txt
-  - git commit -m "Rekam teks dasar"
-  - git branch fitur
-  - *id002
-  - git add README.txt
-  - git commit -m "Catat kebutuhan main"
-  - git switch fitur
-  - *id003
-  - git add README.txt
-  - git commit -m "Catat kebutuhan fitur"
-  - git switch main
-  - git status
-- - git init
-  - *id001
-  - git add README.txt
-  - git commit -m "Rekam teks dasar"
-  - git branch fitur
-  - *id002
-  - git add README.txt
-  - git commit -m "Catat kebutuhan main"
-  - git switch fitur
-  - *id003
-  - git add README.txt
-  - git commit -m "Catat kebutuhan fitur"
-  - git switch main
-  - git status
-  - git merge fitur
-- - git init
-  - *id001
-  - git add README.txt
-  - git commit -m "Rekam teks dasar"
-  - git branch fitur
-  - *id002
-  - git add README.txt
-  - git commit -m "Catat kebutuhan main"
-  - git switch fitur
-  - *id003
-  - git add README.txt
-  - git commit -m "Catat kebutuhan fitur"
-  - git switch main
-  - git status
-  - git merge fitur
-  - edit:
-      file: README.txt
-      content: 'Layanan: pinjam terjadwal
-
-        Persiapan: periksa kartu
-
-        '
-  - git commit -m "Coba tanpa stage"
-- - git init
-  - *id001
-  - git add README.txt
-  - git commit -m "Rekam teks dasar"
-  - git branch fitur
-  - *id002
-  - git add README.txt
-  - git commit -m "Catat kebutuhan main"
-  - git switch fitur
-  - *id003
-  - git add README.txt
-  - git commit -m "Catat kebutuhan fitur"
-  - git switch main
-  - git status
-  - git merge fitur
-  - git add .
-  - git commit -m "Coba berpenanda"
-- - git init
-  - *id001
-  - git add README.txt
-  - git commit -m "Rekam teks dasar"
-  - git branch fitur
-  - *id002
-  - git add README.txt
-  - git commit -m "Catat kebutuhan main"
-  - git switch fitur
-  - *id003
-  - git add README.txt
-  - git commit -m "Catat kebutuhan fitur"
-  - git switch main
-  - git status
-  - git merge fitur
-  - edit:
-      file: README.txt
-      content: 'Layanan: periksa kartu
-
-        '
-  - git add README.txt
-  - git commit -m "Rekam resolusi yang disepakati"
-- - git init
-  - *id001
-  - git add README.txt
-  - git commit -m "Rekam teks dasar"
-  - git branch fitur
-  - *id002
-  - git add README.txt
-  - git commit -m "Catat kebutuhan main"
-  - git switch fitur
-  - *id003
-  - git add README.txt
-  - git commit -m "Catat kebutuhan fitur"
-  - git switch main
-  - git status
-  - git merge fitur
-  - *id004
-  - git add README.txt
-  - git commit -m "Rekam resolusi yang disepakati"
-  - git log
-  - edit:
-      file: README.txt
-      content: '<<<<<<< HEAD
-
-        Versi A
-
-        =======
-
-        Versi B
-
-        >>>>>>> fitur
-
-        '
-  - git add README.txt
-  - git commit -m "Commit yang keliru"
-negative_case_labels:
-- Tidak membuat fitur
-- Fitur dibuat tanpa commit sendiri
-- Fitur berkembang tetapi belum digabung
-- Berhenti pada konflik
-- Edit resolusi tanpa stage
-- Stage penanda lalu commit
-- Isi resolusi berbeda
-- Penanda pada snapshot akhir
-structural_negative_steps:
-- name: Jalur lurus tanpa konflik menyelesaikan semua K1 tetapi tidak K3.c02
-  steps:
+- &id005
   - git init
   - edit:
       file: README.txt
@@ -286,8 +119,7 @@ structural_negative_steps:
         '
   - git add INFO.txt
   - git commit -m "Tambah informasi"
-- name: Branch fitur melewati nama perantara sehingga K3.c01 gagal
-  steps:
+- &id006
   - git init
   - edit:
       file: README.txt
@@ -300,11 +132,11 @@ structural_negative_steps:
   - git switch sela
   - git branch fitur
   - git switch main
-  - *id002
+  - *id001
   - git add README.txt
   - git commit -m "Catat kebutuhan main"
   - git switch fitur
-  - *id003
+  - *id002
   - git add README.txt
   - git commit -m "Catat kebutuhan fitur"
   - git switch main
@@ -319,6 +151,178 @@ structural_negative_steps:
         '
   - git add README.txt
   - git commit -m "Rekam resolusi yang disepakati"
+- - git init
+  - edit:
+      file: README.txt
+      content: 'Layanan: membaca di tempat
+
+        '
+  - git add README.txt
+  - git commit -m "Dasar"
+  - edit:
+      file: README.txt
+      content: 'Layanan: periksa kartu
+
+        '
+  - git add README.txt
+  - git commit -m "Catat main"
+- - git init
+  - edit:
+      file: README.txt
+      content: 'Layanan: membaca di tempat
+
+        '
+  - git add README.txt
+  - git commit -m "Dasar"
+  - git branch fitur
+  - edit:
+      file: README.txt
+      content: 'Layanan: periksa kartu
+
+        '
+  - git add README.txt
+  - git commit -m "Catat main"
+- - git init
+  - *id003
+  - git add README.txt
+  - git commit -m "Rekam teks dasar"
+  - git branch fitur
+  - *id001
+  - git add README.txt
+  - git commit -m "Catat kebutuhan main"
+  - git switch fitur
+  - *id002
+  - git add README.txt
+  - git commit -m "Catat kebutuhan fitur"
+  - git switch main
+  - git status
+- - git init
+  - *id003
+  - git add README.txt
+  - git commit -m "Rekam teks dasar"
+  - git branch fitur
+  - *id001
+  - git add README.txt
+  - git commit -m "Catat kebutuhan main"
+  - git switch fitur
+  - *id002
+  - git add README.txt
+  - git commit -m "Catat kebutuhan fitur"
+  - git switch main
+  - git status
+  - git merge fitur
+- - git init
+  - *id003
+  - git add README.txt
+  - git commit -m "Rekam teks dasar"
+  - git branch fitur
+  - *id001
+  - git add README.txt
+  - git commit -m "Catat kebutuhan main"
+  - git switch fitur
+  - *id002
+  - git add README.txt
+  - git commit -m "Catat kebutuhan fitur"
+  - git switch main
+  - git status
+  - git merge fitur
+  - edit:
+      file: README.txt
+      content: 'Layanan: pinjam terjadwal
+
+        Persiapan: periksa kartu
+
+        '
+  - git commit -m "Coba tanpa stage"
+- - git init
+  - *id003
+  - git add README.txt
+  - git commit -m "Rekam teks dasar"
+  - git branch fitur
+  - *id001
+  - git add README.txt
+  - git commit -m "Catat kebutuhan main"
+  - git switch fitur
+  - *id002
+  - git add README.txt
+  - git commit -m "Catat kebutuhan fitur"
+  - git switch main
+  - git status
+  - git merge fitur
+  - git add .
+  - git commit -m "Coba berpenanda"
+- - git init
+  - *id003
+  - git add README.txt
+  - git commit -m "Rekam teks dasar"
+  - git branch fitur
+  - *id001
+  - git add README.txt
+  - git commit -m "Catat kebutuhan main"
+  - git switch fitur
+  - *id002
+  - git add README.txt
+  - git commit -m "Catat kebutuhan fitur"
+  - git switch main
+  - git status
+  - git merge fitur
+  - edit:
+      file: README.txt
+      content: 'Layanan: periksa kartu
+
+        '
+  - git add README.txt
+  - git commit -m "Rekam resolusi yang disepakati"
+- - git init
+  - *id003
+  - git add README.txt
+  - git commit -m "Rekam teks dasar"
+  - git branch fitur
+  - *id001
+  - git add README.txt
+  - git commit -m "Catat kebutuhan main"
+  - git switch fitur
+  - *id002
+  - git add README.txt
+  - git commit -m "Catat kebutuhan fitur"
+  - git switch main
+  - git status
+  - git merge fitur
+  - *id004
+  - git add README.txt
+  - git commit -m "Rekam resolusi yang disepakati"
+  - git log
+  - edit:
+      file: README.txt
+      content: '<<<<<<< HEAD
+
+        Versi A
+
+        =======
+
+        Versi B
+
+        >>>>>>> fitur
+
+        '
+  - git add README.txt
+  - git commit -m "Commit yang keliru"
+negative_case_labels:
+- 'F04: Tanpa konflik, isi akhir benar'
+- 'F04: Fitur dibuat dari branch perantara'
+- Tidak membuat fitur
+- Fitur dibuat tanpa commit sendiri
+- Fitur berkembang tetapi belum digabung
+- Berhenti pada konflik
+- Edit resolusi tanpa stage
+- Stage penanda lalu commit
+- Isi resolusi berbeda
+- Penanda pada snapshot akhir
+structural_negative_steps:
+- name: Jalur lurus tanpa konflik gagal K1.c05 dan K3.c02
+  steps: *id005
+- name: Branch fitur melewati nama perantara sehingga K1.c02 dan K3.c01 gagal
+  steps: *id006
 field_rules:
   deliverable: Satu repositori GS-A dari isian langkah simulasi dan lima jawaban K4 terpisah.
   credit: Poin per pemeriksaan. Isian repositori hilang hanya meniadakan K1–K3, jawaban K4 tetap dinilai (MR-2).
@@ -344,13 +348,14 @@ criteria:
       kind: git_state
       points: 10
       visibility: hidden
-      case_description: Branch fitur yang diminta ada setelah dibuat dari main
+      case_description: Branch fitur dibuat saat main aktif
       depends_on:
       - repositori
-      rule_description: Branch fitur yang diminta ada setelah dibuat dari main
+      rule_description: Branch fitur dibuat saat main aktif
       rule:
-        type: branch_exists
+        type: branch_origin
         branch: fitur
+        source: main
     - id: mod-w15.project.K1.c03
       kind: git_state
       points: 10
@@ -380,13 +385,15 @@ criteria:
       kind: git_state
       points: 10
       visibility: hidden
-      case_description: Snapshot main bebas penanda konflik
+      case_description: Ujung main membuktikan resolusi konflik README dan hasil bebas penanda
       depends_on:
       - repositori
-      rule_description: Snapshot main bebas penanda konflik
+      rule_description: Ujung main membuktikan resolusi konflik README dan hasil bebas penanda
       rule:
-        type: no_conflict_markers
+        type: conflict_resolved
         branch: main
+        source: fitur
+        file: README.txt
     - id: mod-w15.project.K1.c06
       kind: git_state
       points: 10
@@ -515,11 +522,11 @@ reviewer_examples:
   K4: 10
   total: 90
 - case: Urutan lurus menggabungkan fitur dan menghasilkan isi benar, tetapi tanpa merge tiga arah.
-  K1: 60
+  K1: 50
   K2: 20
   K3: 5
   K4: 10
-  total: 95
+  total: 85
 - case: Isian repositori kosong, seluruh alasan benar.
   K1: 0
   K2: 0

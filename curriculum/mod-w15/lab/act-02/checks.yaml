@@ -1,5 +1,5 @@
 activity_id: mod-w15.lab.act-02
-content_version: '1.0'
+content_version: '2.0'
 lab_kind: git
 max_points: 40
 evaluation: 'GS-A menilai graf, penunjuk dan snapshot akhir. Teks perintah yang setara tidak dinilai sebagai
@@ -69,6 +69,28 @@ variants:
   - git merge fitur
   - git status
   negative_steps:
+  - - git init
+    - *id001
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
+    - edit:
+        file: README.txt
+        content: 'Agenda: pameran pagi
+
+          '
+    - git add README.txt
+    - git commit -m "Commit kedua di main"
+    - git branch fitur
+    - git switch fitur
+    - edit:
+        file: README.txt
+        content: 'Agenda: pameran pagi dan sore
+
+          '
+    - git add README.txt
+    - git commit -m "Satu commit fitur"
+    - git switch main
+    - git merge fitur
   - - git init
     - *id001
     - git add README.txt
@@ -167,6 +189,7 @@ variants:
           '
     - git switch main
   negative_case_labels:
+  - 'F02: Fitur dibuat dari commit kedua dan hanya punya satu commit'
   - Satu commit fitur kurang
   - Arah salah dan fitur tidak dibuat
   - Nama fitur tanpa riwayat sendiri
@@ -188,20 +211,22 @@ variants:
     kind: git_state
     points: 8
     visibility: hidden
-    case_description: Nama fitur tersedia
+    case_description: Fitur dibuat dari main pada commit dasar
     rule:
-      type: branch_exists
+      type: branch_origin
       branch: fitur
+      source: main
+      first_parent_index: 1
   - check_id: mod-w15.lab.act-02.vA.c03
     kind: git_state
     points: 8
     visibility: hidden
-    case_description: Fitur memiliki commit sendiri
+    case_description: Fitur memiliki tepat dua commit sendiri
     rule:
       type: branch_own_commits
       branch: fitur
-      op: '>='
-      value: 1
+      op: ==
+      value: 2
   - check_id: mod-w15.lab.act-02.vA.c04
     kind: git_state
     points: 8
@@ -286,6 +311,28 @@ variants:
     - *id004
     - git add README.txt
     - git commit -m "Rekam pengumuman awal"
+    - edit:
+        file: README.txt
+        content: 'Jadwal: sesi awal
+
+          '
+    - git add README.txt
+    - git commit -m "Commit kedua di main"
+    - git branch fitur
+    - git switch fitur
+    - edit:
+        file: README.txt
+        content: 'Jadwal: sesi awal dan akhir
+
+          '
+    - git add README.txt
+    - git commit -m "Satu commit fitur"
+    - git switch main
+    - git merge fitur
+  - - git init
+    - *id004
+    - git add README.txt
+    - git commit -m "Rekam pengumuman awal"
     - git branch fitur
     - git switch fitur
     - *id005
@@ -380,6 +427,7 @@ variants:
           '
     - git switch main
   negative_case_labels:
+  - 'F02: Fitur dibuat dari commit kedua dan hanya punya satu commit'
   - Satu commit fitur kurang
   - Arah salah dan fitur tidak dibuat
   - Nama fitur tanpa riwayat sendiri
@@ -401,20 +449,22 @@ variants:
     kind: git_state
     points: 8
     visibility: hidden
-    case_description: Nama fitur tersedia
+    case_description: Fitur dibuat dari main pada commit dasar
     rule:
-      type: branch_exists
+      type: branch_origin
       branch: fitur
+      source: main
+      first_parent_index: 1
   - check_id: mod-w15.lab.act-02.vB.c03
     kind: git_state
     points: 8
     visibility: hidden
-    case_description: Fitur memiliki commit sendiri
+    case_description: Fitur memiliki tepat dua commit sendiri
     rule:
       type: branch_own_commits
       branch: fitur
-      op: '>='
-      value: 1
+      op: ==
+      value: 2
   - check_id: mod-w15.lab.act-02.vB.c04
     kind: git_state
     points: 8
