@@ -1,0 +1,30 @@
+slot_id: mod-w13.theory.s20
+competency: comp-w13-verify-01
+format: TF-3
+difficulty: D3
+max_points: 4
+estimated_seconds: 120
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s20-a
+  variant_id: mod-w13.theory.s20.vA
+  item_version: '1.0'
+  stem: 'Tipe wajib: integer; urutan bebas; hasil acuan punya dua salinan angka 1. Hasil pelajar berisi
+    integer 1 dan teks ''1''. Berapa sel integer yang hilang untuk lulus? Tulis angka.'
+  accepted_answers:
+  - '1'
+  normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
+    digit desimal tanpa pemisah.
+  explanation: Representasi teks tidak menjadi integer; hanya satu sel integer cocok.
+- item_id: item-w13-t-s20-b
+  variant_id: mod-w13.theory.s20.vB
+  item_version: '1.0'
+  stem: 'Tipe wajib: integer; urutan bebas; hasil acuan punya tiga salinan angka 5. Hasil pelajar berisi
+    integer 5 dan dua salinan teks ''5''. Berapa sel integer yang hilang untuk lulus? Tulis angka.'
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
+    digit desimal tanpa pemisah.
+  explanation: Hanya satu sel integer cocok; dua string tidak menggantikan dua integer.

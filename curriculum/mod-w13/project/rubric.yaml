@@ -1,0 +1,394 @@
+component: mod-w13.project
+content_version: '1.0'
+project_kind: sql
+max_points: 100
+schema_sql: 'CREATE TABLE pelanggan (id INTEGER PRIMARY KEY, nama TEXT NOT NULL, kota TEXT);
+
+  CREATE TABLE produk (id INTEGER PRIMARY KEY, nama TEXT NOT NULL, kategori TEXT NOT NULL, harga INTEGER NOT
+  NULL, stok INTEGER NOT NULL);
+
+  CREATE TABLE pesanan (id INTEGER PRIMARY KEY, pelanggan_id INTEGER NOT NULL REFERENCES pelanggan(id), tanggal
+  TEXT NOT NULL, status TEXT NOT NULL, catatan TEXT);
+
+  CREATE TABLE item_pesanan (id INTEGER PRIMARY KEY, pesanan_id INTEGER NOT NULL REFERENCES pesanan(id), produk_id
+  INTEGER NOT NULL REFERENCES produk(id), jumlah INTEGER NOT NULL);
+
+  '
+fixtures:
+  visible:
+  - INSERT INTO pelanggan VALUES (54, 'Intan', 'Manado');
+  - INSERT INTO pelanggan VALUES (51, 'Galih', 'Bitung');
+  - INSERT INTO pelanggan VALUES (56, 'Sari', 'Manado');
+  - INSERT INTO pelanggan VALUES (52, 'Bayu', NULL);
+  - INSERT INTO pelanggan VALUES (53, 'Dini', 'Medan');
+  - INSERT INTO produk VALUES (505, 'Senter', 'daya', 22, 6);
+  - INSERT INTO produk VALUES (501, 'Baterai', 'daya', 36, 4);
+  - INSERT INTO produk VALUES (506, 'Tali', 'ikat', 36, 0);
+  - INSERT INTO produk VALUES (502, 'Lampu', 'daya', 36, 5);
+  - INSERT INTO produk VALUES (504, 'Kabel', 'daya', 55, 7);
+  - INSERT INTO produk VALUES (503, 'Saklar', 'ikat', 15, 0);
+  - INSERT INTO pesanan VALUES (5003, 54, '2026-10-07', 'selesai', NULL);
+  - INSERT INTO pesanan VALUES (5006, 54, '2026-10-03', 'baru', 'kirim');
+  - INSERT INTO pesanan VALUES (5004, 51, '2026-10-05', 'selesai', NULL);
+  - INSERT INTO pesanan VALUES (5002, 54, '2026-10-05', 'selesai', 'loket');
+  - INSERT INTO pesanan VALUES (5001, 56, '2026-10-01', 'batal', NULL);
+  - INSERT INTO pesanan VALUES (5005, 51, '2026-10-09', 'baru', 'ambil');
+  - INSERT INTO item_pesanan VALUES (50007, 5003, 505, 13);
+  - INSERT INTO item_pesanan VALUES (50002, 5003, 505, 13);
+  - INSERT INTO item_pesanan VALUES (50006, 5006, 501, 21);
+  - INSERT INTO item_pesanan VALUES (50003, 5004, 502, 6);
+  - INSERT INTO item_pesanan VALUES (50001, 5002, 506, 8);
+  - INSERT INTO item_pesanan VALUES (50005, 5001, 504, 14);
+  - INSERT INTO item_pesanan VALUES (50004, 5005, 501, 6);
+  hidden:
+  - INSERT INTO pelanggan VALUES (64, 'Intan', 'Samarinda');
+  - INSERT INTO pelanggan VALUES (61, 'Galih', 'Bontang');
+  - INSERT INTO pelanggan VALUES (66, 'Sari', 'Samarinda');
+  - INSERT INTO pelanggan VALUES (62, 'Bayu', NULL);
+  - INSERT INTO pelanggan VALUES (63, 'Dini', 'Palu');
+  - INSERT INTO produk VALUES (605, 'Gembok', 'logam', 23, 6);
+  - INSERT INTO produk VALUES (601, 'Kabel', 'ikat', 38, 4);
+  - INSERT INTO produk VALUES (606, 'Paku', 'logam', 38, 0);
+  - INSERT INTO produk VALUES (602, 'Baut', 'logam', 38, 5);
+  - INSERT INTO produk VALUES (604, 'Sekrup', 'logam', 57, 7);
+  - INSERT INTO produk VALUES (603, 'Engsel', 'ikat', 16, 0);
+  - INSERT INTO pesanan VALUES (6003, 64, '2026-11-07', 'selesai', NULL);
+  - INSERT INTO pesanan VALUES (6006, 64, '2026-11-03', 'baru', 'kirim');
+  - INSERT INTO pesanan VALUES (6004, 61, '2026-11-05', 'selesai', NULL);
+  - INSERT INTO pesanan VALUES (6002, 64, '2026-11-05', 'selesai', 'loket');
+  - INSERT INTO pesanan VALUES (6001, 66, '2026-11-01', 'batal', NULL);
+  - INSERT INTO pesanan VALUES (6005, 61, '2026-11-09', 'baru', 'ambil');
+  - INSERT INTO item_pesanan VALUES (60007, 6003, 605, 14);
+  - INSERT INTO item_pesanan VALUES (60002, 6003, 605, 14);
+  - INSERT INTO item_pesanan VALUES (60006, 6006, 601, 23);
+  - INSERT INTO item_pesanan VALUES (60003, 6004, 602, 9);
+  - INSERT INTO item_pesanan VALUES (60001, 6002, 606, 6);
+  - INSERT INTO item_pesanan VALUES (60005, 6001, 604, 15);
+  - INSERT INTO item_pesanan VALUES (60004, 6005, 601, 7);
+field_rules:
+  shape: Q1–Q5 adalah isian terpisah, masing-masing satu SELECT dalam subset KA-04. K2 tidak menilai kebenaran
+    keluaran. K3 memeriksa bentuk kolom; K1 membandingkan hasil bertipe sesuai SQ-4–SQ-7.
+  credit: 'MR-2: setiap butir bergantung pada isian yang disebut saja. Tidak ada gerbang nol global. MR-7/EVALUATION_ERROR
+    mengikuti IE-2.'
+criteria:
+  K1:
+    name: Kebenaran fungsional
+    points: 60
+    checks:
+    - kind: sql_query
+      points: 12
+      visibility: hidden
+      case_description: Rekap unit pelanggan
+      reference_query: SELECT o.pelanggan_id, SUM(i.jumlah) AS total_unit FROM pesanan AS o INNER JOIN item_pesanan
+        AS i ON o.id = i.pesanan_id GROUP BY o.pelanggan_id ORDER BY o.pelanggan_id ASC
+      order_required: true
+      column_names:
+      - pelanggan_id
+      - total_unit
+      round_decimals: null
+      expected_rows:
+        visible:
+        - - 51
+          - 12
+        - - 54
+          - 55
+        - - 56
+          - 14
+        hidden:
+        - - 61
+          - 16
+        - - 64
+          - 57
+        - - 66
+          - 15
+      negative_examples:
+      - SELECT o.pelanggan_id, COUNT(*) AS total_unit FROM pesanan AS o INNER JOIN item_pesanan AS i ON o.id
+        = i.pesanan_id GROUP BY o.pelanggan_id ORDER BY o.pelanggan_id ASC
+      id: mod-w13.project.K1.c01
+      depends_on:
+      - Q1 dapat dieksekusi sesuai ruang lingkup baca
+    - kind: sql_query
+      points: 12
+      visibility: hidden
+      case_description: Tanpa pesanan; nullable bukan bukti absensi
+      reference_query: SELECT p.id, p.nama FROM pelanggan AS p LEFT JOIN pesanan AS o ON p.id = o.pelanggan_id
+        WHERE o.id IS NULL ORDER BY p.id ASC
+      order_required: true
+      column_names:
+      - id
+      - nama
+      round_decimals: null
+      expected_rows:
+        visible:
+        - - 52
+          - Bayu
+        - - 53
+          - Dini
+        hidden:
+        - - 62
+          - Bayu
+        - - 63
+          - Dini
+      negative_examples:
+      - SELECT p.id, p.nama FROM pelanggan AS p LEFT JOIN pesanan AS o ON p.id = o.pelanggan_id WHERE o.catatan
+        IS NULL ORDER BY p.id ASC
+      id: mod-w13.project.K1.c02
+      depends_on:
+      - Q2 dapat dieksekusi sesuai ruang lingkup baca
+    - kind: sql_query
+      points: 12
+      visibility: hidden
+      case_description: Peringkat tanggal dengan tie-break
+      reference_query: SELECT o.tanggal, SUM(i.jumlah) AS total_unit FROM pesanan AS o INNER JOIN item_pesanan
+        AS i ON o.id = i.pesanan_id GROUP BY o.tanggal ORDER BY total_unit DESC, o.tanggal ASC LIMIT 3
+      order_required: true
+      column_names:
+      - tanggal
+      - total_unit
+      round_decimals: null
+      expected_rows:
+        visible:
+        - - '2026-10-07'
+          - 26
+        - - '2026-10-03'
+          - 21
+        - - '2026-10-01'
+          - 14
+        hidden:
+        - - '2026-11-07'
+          - 28
+        - - '2026-11-03'
+          - 23
+        - - '2026-11-01'
+          - 15
+      negative_examples:
+      - SELECT o.tanggal, SUM(i.jumlah) AS total_unit FROM pesanan AS o INNER JOIN item_pesanan AS i ON o.id
+        = i.pesanan_id GROUP BY o.tanggal ORDER BY total_unit DESC, o.tanggal DESC LIMIT 3
+      id: mod-w13.project.K1.c03
+      depends_on:
+      - Q3 dapat dieksekusi sesuai ruang lingkup baca
+    - kind: sql_query
+      points: 12
+      visibility: hidden
+      case_description: Agregasi harga setelah filter ketersediaan
+      reference_query: SELECT kategori, MIN(harga) AS termurah, MAX(harga) AS termahal FROM produk WHERE stok
+        > 0 GROUP BY kategori HAVING COUNT(*) >= 2 ORDER BY kategori ASC
+      order_required: true
+      column_names:
+      - kategori
+      - termurah
+      - termahal
+      round_decimals: null
+      expected_rows:
+        visible:
+        - - daya
+          - 22
+          - 55
+        hidden:
+        - - logam
+          - 23
+          - 57
+      negative_examples:
+      - SELECT kategori, MIN(harga) AS termurah, MAX(harga) AS termahal FROM produk GROUP BY kategori HAVING
+        COUNT(*) >= 2 ORDER BY kategori ASC
+      - SELECT kategori, MIN(harga) AS termurah, MAX(harga) AS termahal FROM produk WHERE stok > 0 GROUP BY
+        kategori ORDER BY kategori ASC
+      id: mod-w13.project.K1.c04
+      depends_on:
+      - Q4 dapat dieksekusi sesuai ruang lingkup baca
+    - kind: sql_query
+      points: 12
+      visibility: hidden
+      case_description: Tiga tabel dengan kontribusi tiap baris item
+      reference_query: SELECT p.nama AS nama_produk, o.tanggal FROM item_pesanan AS i INNER JOIN produk AS
+        p ON p.id = i.produk_id INNER JOIN pesanan AS o ON o.id = i.pesanan_id WHERE i.jumlah >= 2 AND o.status
+        = 'selesai'
+      order_required: false
+      column_names:
+      - nama_produk
+      - tanggal
+      round_decimals: null
+      expected_rows:
+        visible:
+        - - Senter
+          - '2026-10-07'
+        - - Senter
+          - '2026-10-07'
+        - - Lampu
+          - '2026-10-05'
+        - - Tali
+          - '2026-10-05'
+        hidden:
+        - - Gembok
+          - '2026-11-07'
+        - - Gembok
+          - '2026-11-07'
+        - - Baut
+          - '2026-11-05'
+        - - Paku
+          - '2026-11-05'
+      negative_examples:
+      - SELECT DISTINCT p.nama AS nama_produk, o.tanggal FROM item_pesanan AS i INNER JOIN produk AS p ON p.id
+        = i.produk_id INNER JOIN pesanan AS o ON o.id = i.pesanan_id WHERE i.jumlah >= 2 AND o.status = 'selesai'
+      id: mod-w13.project.K1.c05
+      depends_on:
+      - Q5 dapat dieksekusi sesuai ruang lingkup baca
+  K2:
+    name: Kelengkapan deliverable
+    points: 20
+    checks:
+    - id: mod-w13.project.K2.c01
+      rule: Q1 ada, di respons yang benar, dan merupakan satu pernyataan baca SELECT yang tidak kosong serta
+        lolos batas subset; kebutuhan hasil dinilai di K1.
+      depends_on:
+      - Q1
+      points: 4
+    - id: mod-w13.project.K2.c02
+      rule: Q2 ada, di respons yang benar, dan merupakan satu pernyataan baca SELECT yang tidak kosong serta
+        lolos batas subset; kebutuhan hasil dinilai di K1.
+      depends_on:
+      - Q2
+      points: 4
+    - id: mod-w13.project.K2.c03
+      rule: Q3 ada, di respons yang benar, dan merupakan satu pernyataan baca SELECT yang tidak kosong serta
+        lolos batas subset; kebutuhan hasil dinilai di K1.
+      depends_on:
+      - Q3
+      points: 4
+    - id: mod-w13.project.K2.c04
+      rule: Q4 ada, di respons yang benar, dan merupakan satu pernyataan baca SELECT yang tidak kosong serta
+        lolos batas subset; kebutuhan hasil dinilai di K1.
+      depends_on:
+      - Q4
+      points: 4
+    - id: mod-w13.project.K2.c05
+      rule: Q5 ada, di respons yang benar, dan merupakan satu pernyataan baca SELECT yang tidak kosong serta
+        lolos batas subset; kebutuhan hasil dinilai di K1.
+      depends_on:
+      - Q5
+      points: 4
+  K3:
+    name: Struktur dan format
+    points: 10
+    checks:
+    - id: mod-w13.project.K3.c01
+      rule: Q1 dapat dijalankan, daftar nama kolom dari metadata hasil tepat ['pelanggan_id', 'total_unit'];
+        urutan dan jumlah kolom diperiksa dari daftar itu.
+      depends_on:
+      - Q1 dapat dibaca
+      points: 2
+    - id: mod-w13.project.K3.c02
+      rule: Q2 dapat dijalankan, daftar nama kolom dari metadata hasil tepat ['id', 'nama']; urutan dan jumlah
+        kolom diperiksa dari daftar itu.
+      depends_on:
+      - Q2 dapat dibaca
+      points: 2
+    - id: mod-w13.project.K3.c03
+      rule: Q3 dapat dijalankan, daftar nama kolom dari metadata hasil tepat ['tanggal', 'total_unit']; urutan
+        dan jumlah kolom diperiksa dari daftar itu.
+      depends_on:
+      - Q3 dapat dibaca
+      points: 2
+    - id: mod-w13.project.K3.c04
+      rule: Q4 dapat dijalankan, daftar nama kolom dari metadata hasil tepat ['kategori', 'termurah', 'termahal'];
+        urutan dan jumlah kolom diperiksa dari daftar itu.
+      depends_on:
+      - Q4 dapat dibaca
+      points: 2
+    - id: mod-w13.project.K3.c05
+      rule: Q5 dapat dijalankan, daftar nama kolom dari metadata hasil tepat ['nama_produk', 'tanggal']; urutan
+        dan jumlah kolom diperiksa dari daftar itu.
+      depends_on:
+      - Q5 dapat dibaca
+      points: 2
+  K4:
+    name: Penjelasan proyek
+    format: CE-S1
+    points: 10
+    items:
+    - id: mod-w13.project.K4.q1
+      format: CE-S1
+      stem: Mengapa Q1 memakai satu baris per pelanggan, bukan satu baris per item?
+      options:
+        a: Rekap perlu total yang bisa dibandingkan untuk tiap pelanggan.
+        b: Setiap item wajib memiliki ID pelanggan tersendiri.
+        c: Semua pelanggan mempunyai satu item saja.
+        d: Nama pelanggan selalu unik.
+      key: a
+      points: 2
+      feedback: Satuan laporan adalah pelanggan, sedangkan kontribusi awal berasal dari item.
+    - id: mod-w13.project.K4.q2
+      format: CE-S1
+      stem: Apa akibat bila Q2 memeriksa catatan nullable sebagai tanda tidak ada pesanan?
+      options:
+        a: Seluruh pelanggan otomatis hilang.
+        b: Satu pelanggan dengan pesanan nyata bisa salah masuk.
+        c: Semua catatan terisi berganti NULL.
+        d: Pelanggan tanpa pesanan terhapus dari basis data.
+      key: b
+      points: 2
+      feedback: NULL atribut biasa juga ada pada pesanan nyata.
+    - id: mod-w13.project.K4.q3
+      format: CE-S1
+      stem: Mengapa Q3 menetapkan pemutus seri di batas tiga?
+      options:
+        a: Agar tanggal yang sama dihitung dua kali.
+        b: Agar total maksimum diubah menjadi minimum.
+        c: Agar tanggal mana yang lolos dapat ditentukan saat total seri.
+        d: Agar semua tanggal yang seri dikembalikan meski ada LIMIT.
+      key: c
+      points: 2
+      feedback: Urutan penuh membuat pemilihan tiga tanggal deterministik.
+    - id: mod-w13.project.K4.q4
+      format: CE-S1
+      stem: Apa beda calon baris Q4 dan kategori yang dilaporkan?
+      options:
+        a: Pemeriksaan stok baru boleh sesudah menghitung semua harga.
+        b: Setiap kategori harus punya harga sama.
+        c: Kategori yang tidak punya produk selalu dilaporkan.
+        d: Stok menyaring produk sebelum agregasi; jumlah produk menyaring kelompok.
+      key: d
+      points: 2
+      feedback: WHERE bekerja sebelum GROUP BY, HAVING menyeleksi kelompok.
+    - id: mod-w13.project.K4.q5
+      format: CE-S1
+      stem: Dua baris item Q5 memuat produk dan tanggal sama. Apa akibat menggunakan DISTINCT?
+      options:
+        a: Laporan bisa kehilangan salah satu item nyata.
+        b: Keduanya selalu tetap muncul.
+        c: Tanggal berubah nilai.
+        d: Jumlah kolom bertambah.
+      key: a
+      points: 2
+      feedback: Q5 memakai multiset; baris proyeksi sama masih mewakili kontribusi terpisah.
+reviewer_examples:
+- case: Lima referensi benar pada kedua fixture; lima alasan benar.
+  K1: 60
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 100
+- case: Q2 kosong; Q lain dan lima alasan benar.
+  K1: 48
+  K2: 16
+  K3: 8
+  K4: 10
+  total: 82
+- case: Q3 salah arah tie-break; bentuk dan alias benar; sisanya acuan.
+  K1: 48
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 88
+- case: Q5 memakai DISTINCT; bentuk dan alias benar; dua alasan salah.
+  K1: 48
+  K2: 20
+  K3: 10
+  K4: 6
+  total: 84
+- case: Q1–Q5 dan K4 semua kosong.
+  K1: 0
+  K2: 0
+  K3: 0
+  K4: 0
+  total: 0

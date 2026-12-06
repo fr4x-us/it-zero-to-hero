@@ -1,0 +1,52 @@
+slot_id: mod-w13.theory.s09
+competency: comp-w13-group-01
+format: TF-4
+difficulty: D3
+max_points: 4
+estimated_seconds: 150
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s09-a
+  variant_id: mod-w13.theory.s09.vA
+  item_version: '1.0'
+  stem: 'Data `(ruang,menit)`: (A,10),(B,25),(A,15),(C,25),(D,30). Setelah GROUP BY ruang, urutkan total
+    menurun lalu ruang naik; LIMIT 3. Ruang apa yang tampil, berurutan?'
+  options:
+  - id: a
+    text: D, A, B
+  - id: b
+    text: D, C, A
+  - id: c
+    text: D, B, A
+  - id: d
+    text: A, B, D
+  key: a
+  distractor_rationale:
+    b: Saat total 25 seri, A dan B mendahului C.
+    c: Tie-break menaik meletakkan A sebelum B.
+    d: Kunci primer urutan adalah total menurun.
+  explanation: Total A=B=C=25, D=30; ruang menaik menyingkirkan C di batas tiga.
+  option_order: urutan tetap
+- item_id: item-w13-t-s09-b
+  variant_id: mod-w13.theory.s09.vB
+  item_version: '1.0'
+  stem: 'Data `(lorong,detik)`: (K,8),(N,22),(L,16),(K,8),(M,17). Setelah GROUP BY lorong, urutkan total
+    menurun lalu lorong naik; LIMIT 3. Hasil berurutan?'
+  options:
+  - id: a
+    text: N, M, L
+  - id: b
+    text: N, K, M
+  - id: c
+    text: N, M, K
+  - id: d
+    text: K, M, N
+  key: c
+  distractor_rationale:
+    a: K dan L seri 16; K sebelum L.
+    b: M 17 mendahului K 16.
+    d: Arah total seharusnya turun.
+  explanation: N=22, M=17, K=L=16. Kunci lorong memilih K di batas.
+  option_order: urutan tetap

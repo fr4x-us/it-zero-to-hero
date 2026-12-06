@@ -1,0 +1,51 @@
+slot_id: mod-w13.theory.s11
+competency: comp-w13-join-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s11-a
+  variant_id: mod-w13.theory.s11.vA
+  item_version: '1.0'
+  stem: Untuk mempertahankan setiap baris ruang walau tidak ada pemesanan, letakkan ruang di kiri dan
+    pilih …
+  options:
+  - id: a
+    text: INNER JOIN
+  - id: b
+    text: LEFT JOIN
+  - id: c
+    text: DISTINCT
+  - id: d
+    text: LIMIT 1
+  key: b
+  distractor_rationale:
+    a: Membuang entitas tanpa pasangan.
+    c: Menghapus duplikasi, bukan memulihkan baris hilang.
+    d: Mengurangi keluaran; tidak menentukan cakupan pasangan.
+  explanation: LEFT JOIN mempertahankan seluruh populasi kiri.
+  option_order: urutan tetap
+- item_id: item-w13-t-s11-b
+  variant_id: mod-w13.theory.s11.vB
+  item_version: '1.0'
+  stem: Setiap mesin harus muncul, termasuk mesin tanpa catatan sensor. Dengan mesin di kiri, pilih …
+  options:
+  - id: a
+    text: WHERE catatan IS NOT NULL
+  - id: b
+    text: INNER JOIN
+  - id: c
+    text: GROUP BY hasil
+  - id: d
+    text: LEFT JOIN
+  key: d
+  distractor_rationale:
+    a: Membuang pelengkap yang NULL.
+    b: Hanya pasangan nyata.
+    c: Tidak menciptakan baris mesin yang hilang.
+  explanation: Baris mesin tak berpasangan diberi NULL pada sisi kanan.
+  option_order: urutan tetap

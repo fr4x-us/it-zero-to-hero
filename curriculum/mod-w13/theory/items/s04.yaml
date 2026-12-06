@@ -1,0 +1,51 @@
+slot_id: mod-w13.theory.s04
+competency: comp-w13-filter-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s04-a
+  variant_id: mod-w13.theory.s04.vA
+  item_version: '1.0'
+  stem: Satuan data tertunda diberi NULL pada kolom `waktu`. Ekspresi mana memilih baris tanpa waktu?
+  options:
+  - id: a
+    text: '`waktu = NULL`'
+  - id: b
+    text: '`waktu IS NULL`'
+  - id: c
+    text: '`waktu <> 0`'
+  - id: d
+    text: '`waktu IS NOT NULL`'
+  key: b
+  distractor_rationale:
+    a: Persamaan dengan NULL adalah unknown.
+    c: Perbandingan NULL tetap unknown.
+    d: Memilih data dengan waktu.
+  explanation: Gunakan IS NULL untuk nilai tak tercatat.
+  option_order: urutan tetap
+- item_id: item-w13-t-s04-b
+  variant_id: mod-w13.theory.s04.vB
+  item_version: '1.0'
+  stem: Kolom `kode` memakai NULL untuk belum ditetapkan. Ekspresi apa memilih kode yang sudah ditetapkan,
+    termasuk teks kosong?
+  options:
+  - id: a
+    text: '`kode <> ''''`'
+  - id: b
+    text: '`kode = NULL`'
+  - id: c
+    text: '`kode IS NULL`'
+  - id: d
+    text: '`kode IS NOT NULL`'
+  key: d
+  distractor_rationale:
+    a: Membuang teks kosong, padahal nilai itu tercatat.
+    b: Tidak menguji keberadaan.
+    c: Memilih yang belum ditetapkan.
+  explanation: Nilai kosong dan NULL berbeda; IS NOT NULL menguji keberadaan.
+  option_order: urutan tetap

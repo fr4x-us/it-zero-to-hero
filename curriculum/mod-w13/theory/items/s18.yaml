@@ -1,0 +1,30 @@
+slot_id: mod-w13.theory.s18
+competency: comp-w13-verify-01
+format: TF-3
+difficulty: D1
+max_points: 2
+estimated_seconds: 60
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s18-a
+  variant_id: mod-w13.theory.s18.vA
+  item_version: '1.0'
+  stem: Pembanding hasil tanpa urutan wajib melihat daftar satu kolom X, X, Y. Berapa salinan X harus
+    dikembalikan? Tulis angka.
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
+    digit desimal tanpa pemisah.
+  explanation: Multiset menghitung kedua kemunculan.
+- item_id: item-w13-t-s18-b
+  variant_id: mod-w13.theory.s18.vB
+  item_version: '1.0'
+  stem: Pembanding tanpa urutan wajib melihat hasil Z, Q, Z. Berapa salinan Z harus dikembalikan? Tulis
+    angka.
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
+    digit desimal tanpa pemisah.
+  explanation: Permutasi sah, dan penghapusan duplikat tidak sah.

@@ -1,0 +1,52 @@
+slot_id: mod-w13.theory.s08
+competency: comp-w13-group-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s08-a
+  variant_id: mod-w13.theory.s08.vA
+  item_version: '1.0'
+  stem: Laporan membuang sesi di bawah 10 menit, kemudian menyisakan kelompok yang jumlahnya minimal 40.
+    Bagaimana memisahkan dua tes?
+  options:
+  - id: a
+    text: '`WHERE SUM(menit) >= 40` lalu HAVING menit >= 10'
+  - id: b
+    text: HAVING untuk keduanya
+  - id: c
+    text: WHERE menit >= 40
+  - id: d
+    text: '`WHERE menit >= 10`, lalu `HAVING SUM(menit) >= 40`'
+  key: d
+  distractor_rationale:
+    a: Salah tingkat perincian dan agregat belum terbentuk.
+    b: Filter menit tidak menyeleksi setiap baris sebelum agregasi.
+    c: Mengganti tes total dengan tes satu baris.
+  explanation: WHERE membatasi masukan sebelum grouping, HAVING memeriksa hasil kelompok.
+  option_order: urutan tetap
+- item_id: item-w13-t-s08-b
+  variant_id: mod-w13.theory.s08.vB
+  item_version: '1.0'
+  stem: Laporan memakai hanya kunjungan berbayar dan menampilkan cabang jika memiliki minimal tiga kunjungan
+    berbayar. Bagaimana?
+  options:
+  - id: a
+    text: Kelompok per bayar
+  - id: b
+    text: '`WHERE bayar = 1`, kelompok per cabang, lalu `HAVING COUNT(*) >= 3`'
+  - id: c
+    text: WHERE COUNT(*) >= 3
+  - id: d
+    text: HAVING bayar = 1 saja
+  key: b
+  distractor_rationale:
+    a: Tidak menghasilkan satu baris per cabang.
+    c: COUNT kelompok belum tersedia.
+    d: Tidak memeriksa jumlah dan tidak menyaring tiap kunjungan.
+  explanation: Pilih baris berbayar, lalu tes jumlah kelompok.
+  option_order: urutan tetap

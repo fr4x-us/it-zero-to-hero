@@ -1,0 +1,779 @@
+activity_id: mod-w13.lab.act-03
+content_version: '1.0'
+lab_kind: sql
+max_points: 30
+scoring: 'LW-B/LR-A: satu pemeriksaan lulus hanya jika kedua fixture lulus; skor per pemeriksaan independen.'
+answer_validation: 'Kosong/tidak terbaca: INVALID_ANSWER. SQL salah/out-of-scope atau hasil keliru: pemeriksaan
+  gagal. EVALUATION_ERROR mengikuti IE-2.'
+hidden_test_feedback: 'Fase umpan balik: hasil pemeriksaan dan deskripsi kasus; tidak membocorkan nilai fixture
+  tersembunyi.'
+runtime: SQLite desktop untuk validasi dokumentasi; Android dan isolasi LB-6 NOT VERIFIED.
+variants:
+- variant_id: mod-w13.lab.act-03.vA
+  schema_sql: 'CREATE TABLE pelanggan (id INTEGER PRIMARY KEY, nama TEXT NOT NULL, kota TEXT);
+
+    CREATE TABLE produk (id INTEGER PRIMARY KEY, nama TEXT NOT NULL, kategori TEXT NOT NULL, harga INTEGER
+    NOT NULL, stok INTEGER NOT NULL);
+
+    CREATE TABLE pesanan (id INTEGER PRIMARY KEY, pelanggan_id INTEGER NOT NULL REFERENCES pelanggan(id), tanggal
+    TEXT NOT NULL, status TEXT NOT NULL, catatan TEXT);
+
+    CREATE TABLE item_pesanan (id INTEGER PRIMARY KEY, pesanan_id INTEGER NOT NULL REFERENCES pesanan(id),
+    produk_id INTEGER NOT NULL REFERENCES produk(id), jumlah INTEGER NOT NULL);
+
+    '
+  fixtures:
+    visible:
+    - INSERT INTO pelanggan VALUES (14, 'Intan', 'Bogor');
+    - INSERT INTO pelanggan VALUES (11, 'Galih', 'Solo');
+    - INSERT INTO pelanggan VALUES (16, 'Sari', 'Bogor');
+    - INSERT INTO pelanggan VALUES (12, 'Bayu', NULL);
+    - INSERT INTO pelanggan VALUES (13, 'Dini', 'Kupang');
+    - INSERT INTO produk VALUES (105, 'Kertas', 'tulis', 18, 6);
+    - INSERT INTO produk VALUES (101, 'Binder', 'tulis', 30, 4);
+    - INSERT INTO produk VALUES (106, 'Map', 'arsip', 30, 0);
+    - INSERT INTO produk VALUES (102, 'Pena', 'tulis', 30, 5);
+    - INSERT INTO produk VALUES (104, 'Kotak', 'arsip', 45, 7);
+    - INSERT INTO produk VALUES (103, 'Klip', 'tulis', 14, 0);
+    - INSERT INTO pesanan VALUES (1003, 14, '2026-02-07', 'selesai', NULL);
+    - INSERT INTO pesanan VALUES (1006, 14, '2026-02-03', 'baru', 'kirim');
+    - INSERT INTO pesanan VALUES (1004, 11, '2026-02-05', 'selesai', NULL);
+    - INSERT INTO pesanan VALUES (1002, 14, '2026-02-05', 'selesai', 'loket');
+    - INSERT INTO pesanan VALUES (1001, 16, '2026-02-01', 'batal', NULL);
+    - INSERT INTO pesanan VALUES (1005, 11, '2026-02-09', 'baru', 'ambil');
+    - INSERT INTO item_pesanan VALUES (10007, 1003, 105, 9);
+    - INSERT INTO item_pesanan VALUES (10002, 1003, 105, 9);
+    - INSERT INTO item_pesanan VALUES (10006, 1006, 101, 16);
+    - INSERT INTO item_pesanan VALUES (10003, 1004, 102, 6);
+    - INSERT INTO item_pesanan VALUES (10001, 1002, 106, 4);
+    - INSERT INTO item_pesanan VALUES (10005, 1001, 104, 10);
+    - INSERT INTO item_pesanan VALUES (10004, 1005, 101, 3);
+    hidden:
+    - INSERT INTO pelanggan VALUES (24, 'Intan', 'Serang');
+    - INSERT INTO pelanggan VALUES (21, 'Galih', 'Solo');
+    - INSERT INTO pelanggan VALUES (26, 'Sari', 'Serang');
+    - INSERT INTO pelanggan VALUES (22, 'Bayu', NULL);
+    - INSERT INTO pelanggan VALUES (23, 'Dini', 'Ambon');
+    - INSERT INTO produk VALUES (205, 'Buku', 'tulis', 18, 6);
+    - INSERT INTO produk VALUES (201, 'Label', 'arsip', 35, 4);
+    - INSERT INTO produk VALUES (206, 'Pita', 'arsip', 32, 0);
+    - INSERT INTO produk VALUES (202, 'Tinta', 'tulis', 32, 5);
+    - INSERT INTO produk VALUES (204, 'Baki', 'arsip', 48, 7);
+    - INSERT INTO produk VALUES (203, 'Segel', 'tulis', 12, 0);
+    - INSERT INTO pesanan VALUES (2003, 24, '2026-04-07', 'selesai', NULL);
+    - INSERT INTO pesanan VALUES (2006, 24, '2026-04-03', 'baru', 'kirim');
+    - INSERT INTO pesanan VALUES (2004, 21, '2026-04-05', 'selesai', NULL);
+    - INSERT INTO pesanan VALUES (2002, 24, '2026-04-05', 'selesai', 'loket');
+    - INSERT INTO pesanan VALUES (2001, 26, '2026-04-01', 'batal', NULL);
+    - INSERT INTO pesanan VALUES (2005, 21, '2026-04-09', 'baru', 'ambil');
+    - INSERT INTO item_pesanan VALUES (20007, 2003, 205, 11);
+    - INSERT INTO item_pesanan VALUES (20002, 2003, 205, 11);
+    - INSERT INTO item_pesanan VALUES (20006, 2006, 201, 17);
+    - INSERT INTO item_pesanan VALUES (20003, 2004, 202, 5);
+    - INSERT INTO item_pesanan VALUES (20001, 2002, 206, 7);
+    - INSERT INTO item_pesanan VALUES (20005, 2001, 204, 12);
+    - INSERT INTO item_pesanan VALUES (20004, 2005, 201, 2);
+  visible_example:
+    points: 0
+    note: Contoh loket ada pada spec.md; skema berbeda.
+  checks:
+  - check_id: mod-w13.lab.act-03.vA.c01
+    kind: sql_state
+    points: 5
+    visibility: hidden
+    case_description: Tabel baru dengan dua kolom dan catatan awal
+    reference_query: CREATE TABLE catat_kemas (id INTEGER PRIMARY KEY, label TEXT NOT NULL); INSERT INTO catat_kemas
+      (id, label) VALUES (900, 'Kemas');
+    order_required: false
+    column_names:
+    - id
+    - label
+    round_decimals: null
+    expected_rows:
+      visible:
+      - - 900
+        - Kemas
+      hidden:
+      - - 900
+        - Kemas
+    negative_examples:
+    - CREATE TABLE catat_kemas (id INTEGER PRIMARY KEY, label TEXT NOT NULL);
+    - CREATE TABLE catat_kemas (id INTEGER PRIMARY KEY, label TEXT NOT NULL); INSERT INTO catat_kemas (id,
+      label) VALUES (901, 'Kemas');
+    check_table: catat_kemas
+  - check_id: mod-w13.lab.act-03.vA.c02
+    kind: sql_state
+    points: 5
+    visibility: hidden
+    case_description: Sisipan katalog dengan tetangga tetap
+    reference_query: INSERT INTO produk (id, nama, kategori, harga, stok) VALUES (900, 'Paket Uji', 'promosi',
+      26, 8);
+    order_required: false
+    column_names: null
+    round_decimals: null
+    expected_rows:
+      visible:
+      - - 105
+        - Kertas
+        - tulis
+        - 18
+        - 6
+      - - 101
+        - Binder
+        - tulis
+        - 30
+        - 4
+      - - 106
+        - Map
+        - arsip
+        - 30
+        - 0
+      - - 102
+        - Pena
+        - tulis
+        - 30
+        - 5
+      - - 104
+        - Kotak
+        - arsip
+        - 45
+        - 7
+      - - 103
+        - Klip
+        - tulis
+        - 14
+        - 0
+      - - 900
+        - Paket Uji
+        - promosi
+        - 26
+        - 8
+      hidden:
+      - - 205
+        - Buku
+        - tulis
+        - 18
+        - 6
+      - - 201
+        - Label
+        - arsip
+        - 35
+        - 4
+      - - 206
+        - Pita
+        - arsip
+        - 32
+        - 0
+      - - 202
+        - Tinta
+        - tulis
+        - 32
+        - 5
+      - - 204
+        - Baki
+        - arsip
+        - 48
+        - 7
+      - - 203
+        - Segel
+        - tulis
+        - 12
+        - 0
+      - - 900
+        - Paket Uji
+        - promosi
+        - 26
+        - 8
+    negative_examples:
+    - INSERT INTO produk (id, nama, kategori, harga, stok) VALUES (900, 'Paket Uji', 'promosi', 8, 26);
+    check_table: produk
+  - check_id: mod-w13.lab.act-03.vA.c03
+    kind: sql_state
+    points: 5
+    visibility: hidden
+    case_description: Koreksi stok nol tanpa menyentuh stok aktif
+    reference_query: UPDATE produk SET stok = 8 WHERE stok = 0;
+    order_required: false
+    column_names: null
+    round_decimals: null
+    expected_rows:
+      visible:
+      - - 105
+        - Kertas
+        - tulis
+        - 18
+        - 6
+      - - 101
+        - Binder
+        - tulis
+        - 30
+        - 4
+      - - 106
+        - Map
+        - arsip
+        - 30
+        - 8
+      - - 102
+        - Pena
+        - tulis
+        - 30
+        - 5
+      - - 104
+        - Kotak
+        - arsip
+        - 45
+        - 7
+      - - 103
+        - Klip
+        - tulis
+        - 14
+        - 8
+      hidden:
+      - - 205
+        - Buku
+        - tulis
+        - 18
+        - 6
+      - - 201
+        - Label
+        - arsip
+        - 35
+        - 4
+      - - 206
+        - Pita
+        - arsip
+        - 32
+        - 8
+      - - 202
+        - Tinta
+        - tulis
+        - 32
+        - 5
+      - - 204
+        - Baki
+        - arsip
+        - 48
+        - 7
+      - - 203
+        - Segel
+        - tulis
+        - 12
+        - 8
+    negative_examples:
+    - UPDATE produk SET stok = 8;
+    - UPDATE produk SET stok = 8 WHERE stok <> 0;
+    check_table: produk
+  - check_id: mod-w13.lab.act-03.vA.c04
+    kind: sql_state
+    points: 5
+    visibility: hidden
+    case_description: Penghapusan terbatas dengan saksi batas
+    reference_query: DELETE FROM item_pesanan WHERE jumlah <= 4;
+    order_required: false
+    column_names: null
+    round_decimals: null
+    expected_rows:
+      visible:
+      - - 10007
+        - 1003
+        - 105
+        - 9
+      - - 10002
+        - 1003
+        - 105
+        - 9
+      - - 10006
+        - 1006
+        - 101
+        - 16
+      - - 10003
+        - 1004
+        - 102
+        - 6
+      - - 10005
+        - 1001
+        - 104
+        - 10
+      hidden:
+      - - 20007
+        - 2003
+        - 205
+        - 11
+      - - 20002
+        - 2003
+        - 205
+        - 11
+      - - 20006
+        - 2006
+        - 201
+        - 17
+      - - 20003
+        - 2004
+        - 202
+        - 5
+      - - 20001
+        - 2002
+        - 206
+        - 7
+      - - 20005
+        - 2001
+        - 204
+        - 12
+    negative_examples:
+    - DELETE FROM item_pesanan;
+    - DELETE FROM item_pesanan WHERE jumlah < 4;
+    check_table: item_pesanan
+  - check_id: mod-w13.lab.act-03.vA.c05
+    kind: sql_query
+    points: 5
+    visibility: hidden
+    case_description: Peringkat tanggal dengan seri di posisi ketiga
+    reference_query: SELECT o.tanggal, SUM(i.jumlah) AS total_unit FROM pesanan AS o INNER JOIN item_pesanan
+      AS i ON o.id = i.pesanan_id GROUP BY o.tanggal ORDER BY total_unit DESC, o.tanggal ASC LIMIT 3
+    order_required: true
+    column_names:
+    - tanggal
+    - total_unit
+    round_decimals: null
+    expected_rows:
+      visible:
+      - - '2026-02-07'
+        - 18
+      - - '2026-02-03'
+        - 16
+      - - '2026-02-01'
+        - 10
+      hidden:
+      - - '2026-04-07'
+        - 22
+      - - '2026-04-03'
+        - 17
+      - - '2026-04-01'
+        - 12
+    negative_examples:
+    - SELECT o.tanggal, SUM(i.jumlah) AS total_unit FROM pesanan AS o INNER JOIN item_pesanan AS i ON o.id
+      = i.pesanan_id GROUP BY o.tanggal ORDER BY total_unit DESC, o.tanggal DESC LIMIT 3
+    - SELECT o.tanggal, SUM(i.jumlah) AS total_unit FROM pesanan AS o INNER JOIN item_pesanan AS i ON o.id
+      = i.pesanan_id GROUP BY o.tanggal ORDER BY total_unit DESC LIMIT 2
+  - check_id: mod-w13.lab.act-03.vA.c06
+    kind: sql_query
+    points: 5
+    visibility: hidden
+    case_description: Preservasi pelanggan dan penghitungan nol
+    reference_query: SELECT p.id, COUNT(o.id) AS jumlah_order FROM pelanggan AS p LEFT JOIN pesanan AS o ON
+      p.id = o.pelanggan_id GROUP BY p.id ORDER BY p.id ASC
+    order_required: true
+    column_names:
+    - id
+    - jumlah_order
+    round_decimals: null
+    expected_rows:
+      visible:
+      - - 11
+        - 2
+      - - 12
+        - 0
+      - - 13
+        - 0
+      - - 14
+        - 3
+      - - 16
+        - 1
+      hidden:
+      - - 21
+        - 2
+      - - 22
+        - 0
+      - - 23
+        - 0
+      - - 24
+        - 3
+      - - 26
+        - 1
+    negative_examples:
+    - SELECT p.id, COUNT(*) AS jumlah_order FROM pelanggan AS p LEFT JOIN pesanan AS o ON p.id = o.pelanggan_id
+      GROUP BY p.id ORDER BY p.id ASC
+- variant_id: mod-w13.lab.act-03.vB
+  schema_sql: 'CREATE TABLE pelanggan (id INTEGER PRIMARY KEY, nama TEXT NOT NULL, kota TEXT);
+
+    CREATE TABLE produk (id INTEGER PRIMARY KEY, nama TEXT NOT NULL, kategori TEXT NOT NULL, harga INTEGER
+    NOT NULL, stok INTEGER NOT NULL);
+
+    CREATE TABLE pesanan (id INTEGER PRIMARY KEY, pelanggan_id INTEGER NOT NULL REFERENCES pelanggan(id), tanggal
+    TEXT NOT NULL, status TEXT NOT NULL, catatan TEXT);
+
+    CREATE TABLE item_pesanan (id INTEGER PRIMARY KEY, pesanan_id INTEGER NOT NULL REFERENCES pesanan(id),
+    produk_id INTEGER NOT NULL REFERENCES produk(id), jumlah INTEGER NOT NULL);
+
+    '
+  fixtures:
+    visible:
+    - INSERT INTO pelanggan VALUES (34, 'Intan', 'Malang');
+    - INSERT INTO pelanggan VALUES (31, 'Galih', 'Kediri');
+    - INSERT INTO pelanggan VALUES (36, 'Sari', 'Malang');
+    - INSERT INTO pelanggan VALUES (32, 'Bayu', NULL);
+    - INSERT INTO pelanggan VALUES (33, 'Dini', 'Padang');
+    - INSERT INTO produk VALUES (305, 'Wadah', 'dapur', 19, 6);
+    - INSERT INTO produk VALUES (301, 'Tutup', 'dapur', 33, 4);
+    - INSERT INTO produk VALUES (306, 'Sikat', 'bersih', 33, 0);
+    - INSERT INTO produk VALUES (302, 'Gelas', 'dapur', 33, 5);
+    - INSERT INTO produk VALUES (304, 'Kendi', 'dapur', 49, 7);
+    - INSERT INTO produk VALUES (303, 'Lap', 'bersih', 13, 0);
+    - INSERT INTO pesanan VALUES (3003, 34, '2026-06-07', 'selesai', NULL);
+    - INSERT INTO pesanan VALUES (3006, 34, '2026-06-03', 'baru', 'kirim');
+    - INSERT INTO pesanan VALUES (3004, 31, '2026-06-05', 'selesai', NULL);
+    - INSERT INTO pesanan VALUES (3002, 34, '2026-06-05', 'selesai', 'loket');
+    - INSERT INTO pesanan VALUES (3001, 36, '2026-06-01', 'batal', NULL);
+    - INSERT INTO pesanan VALUES (3005, 31, '2026-06-09', 'baru', 'ambil');
+    - INSERT INTO item_pesanan VALUES (30007, 3003, 305, 10);
+    - INSERT INTO item_pesanan VALUES (30002, 3003, 305, 10);
+    - INSERT INTO item_pesanan VALUES (30006, 3006, 301, 15);
+    - INSERT INTO item_pesanan VALUES (30003, 3004, 302, 4);
+    - INSERT INTO item_pesanan VALUES (30001, 3002, 306, 7);
+    - INSERT INTO item_pesanan VALUES (30005, 3001, 304, 11);
+    - INSERT INTO item_pesanan VALUES (30004, 3005, 301, 4);
+    hidden:
+    - INSERT INTO pelanggan VALUES (44, 'Intan', 'Mataram');
+    - INSERT INTO pelanggan VALUES (41, 'Galih', 'Bima');
+    - INSERT INTO pelanggan VALUES (46, 'Sari', 'Mataram');
+    - INSERT INTO pelanggan VALUES (42, 'Bayu', NULL);
+    - INSERT INTO pelanggan VALUES (43, 'Dini', 'Ende');
+    - INSERT INTO produk VALUES (405, 'Baskom', 'dapur', 19, 6);
+    - INSERT INTO produk VALUES (401, 'Piring', 'dapur', 39, 4);
+    - INSERT INTO produk VALUES (406, 'Kain', 'bersih', 34, 0);
+    - INSERT INTO produk VALUES (402, 'Sendok', 'dapur', 34, 5);
+    - INSERT INTO produk VALUES (404, 'Rantang', 'dapur', 52, 7);
+    - INSERT INTO produk VALUES (403, 'Sapu', 'bersih', 11, 0);
+    - INSERT INTO pesanan VALUES (4003, 44, '2026-08-07', 'selesai', NULL);
+    - INSERT INTO pesanan VALUES (4006, 44, '2026-08-03', 'baru', 'kirim');
+    - INSERT INTO pesanan VALUES (4004, 41, '2026-08-05', 'selesai', NULL);
+    - INSERT INTO pesanan VALUES (4002, 44, '2026-08-05', 'selesai', 'loket');
+    - INSERT INTO pesanan VALUES (4001, 46, '2026-08-01', 'batal', NULL);
+    - INSERT INTO pesanan VALUES (4005, 41, '2026-08-09', 'baru', 'ambil');
+    - INSERT INTO item_pesanan VALUES (40007, 4003, 405, 12);
+    - INSERT INTO item_pesanan VALUES (40002, 4003, 405, 12);
+    - INSERT INTO item_pesanan VALUES (40006, 4006, 401, 20);
+    - INSERT INTO item_pesanan VALUES (40003, 4004, 402, 7);
+    - INSERT INTO item_pesanan VALUES (40001, 4002, 406, 6);
+    - INSERT INTO item_pesanan VALUES (40005, 4001, 404, 13);
+    - INSERT INTO item_pesanan VALUES (40004, 4005, 401, 5);
+  visible_example:
+    points: 0
+    note: Contoh loket ada pada spec.md; skema berbeda.
+  checks:
+  - check_id: mod-w13.lab.act-03.vB.c01
+    kind: sql_state
+    points: 5
+    visibility: hidden
+    case_description: Tabel baru dengan dua kolom dan catatan awal
+    reference_query: CREATE TABLE catat_rak (id INTEGER PRIMARY KEY, label TEXT NOT NULL); INSERT INTO catat_rak
+      (id, label) VALUES (901, 'Rak');
+    order_required: false
+    column_names:
+    - id
+    - label
+    round_decimals: null
+    expected_rows:
+      visible:
+      - - 901
+        - Rak
+      hidden:
+      - - 901
+        - Rak
+    negative_examples:
+    - CREATE TABLE catat_rak (id INTEGER PRIMARY KEY, label TEXT NOT NULL);
+    - CREATE TABLE catat_rak (id INTEGER PRIMARY KEY, label TEXT NOT NULL); INSERT INTO catat_rak (id, label)
+      VALUES (902, 'Rak');
+    check_table: catat_rak
+  - check_id: mod-w13.lab.act-03.vB.c02
+    kind: sql_state
+    points: 5
+    visibility: hidden
+    case_description: Sisipan katalog dengan tetangga tetap
+    reference_query: INSERT INTO produk (id, nama, kategori, harga, stok) VALUES (901, 'Set Uji', 'promosi',
+      26, 9);
+    order_required: false
+    column_names: null
+    round_decimals: null
+    expected_rows:
+      visible:
+      - - 305
+        - Wadah
+        - dapur
+        - 19
+        - 6
+      - - 301
+        - Tutup
+        - dapur
+        - 33
+        - 4
+      - - 306
+        - Sikat
+        - bersih
+        - 33
+        - 0
+      - - 302
+        - Gelas
+        - dapur
+        - 33
+        - 5
+      - - 304
+        - Kendi
+        - dapur
+        - 49
+        - 7
+      - - 303
+        - Lap
+        - bersih
+        - 13
+        - 0
+      - - 901
+        - Set Uji
+        - promosi
+        - 26
+        - 9
+      hidden:
+      - - 405
+        - Baskom
+        - dapur
+        - 19
+        - 6
+      - - 401
+        - Piring
+        - dapur
+        - 39
+        - 4
+      - - 406
+        - Kain
+        - bersih
+        - 34
+        - 0
+      - - 402
+        - Sendok
+        - dapur
+        - 34
+        - 5
+      - - 404
+        - Rantang
+        - dapur
+        - 52
+        - 7
+      - - 403
+        - Sapu
+        - bersih
+        - 11
+        - 0
+      - - 901
+        - Set Uji
+        - promosi
+        - 26
+        - 9
+    negative_examples:
+    - INSERT INTO produk (id, nama, kategori, harga, stok) VALUES (901, 'Set Uji', 'promosi', 9, 26);
+    check_table: produk
+  - check_id: mod-w13.lab.act-03.vB.c03
+    kind: sql_state
+    points: 5
+    visibility: hidden
+    case_description: Koreksi stok nol tanpa menyentuh stok aktif
+    reference_query: UPDATE produk SET stok = 9 WHERE stok = 0;
+    order_required: false
+    column_names: null
+    round_decimals: null
+    expected_rows:
+      visible:
+      - - 305
+        - Wadah
+        - dapur
+        - 19
+        - 6
+      - - 301
+        - Tutup
+        - dapur
+        - 33
+        - 4
+      - - 306
+        - Sikat
+        - bersih
+        - 33
+        - 9
+      - - 302
+        - Gelas
+        - dapur
+        - 33
+        - 5
+      - - 304
+        - Kendi
+        - dapur
+        - 49
+        - 7
+      - - 303
+        - Lap
+        - bersih
+        - 13
+        - 9
+      hidden:
+      - - 405
+        - Baskom
+        - dapur
+        - 19
+        - 6
+      - - 401
+        - Piring
+        - dapur
+        - 39
+        - 4
+      - - 406
+        - Kain
+        - bersih
+        - 34
+        - 9
+      - - 402
+        - Sendok
+        - dapur
+        - 34
+        - 5
+      - - 404
+        - Rantang
+        - dapur
+        - 52
+        - 7
+      - - 403
+        - Sapu
+        - bersih
+        - 11
+        - 9
+    negative_examples:
+    - UPDATE produk SET stok = 9;
+    - UPDATE produk SET stok = 9 WHERE stok <> 0;
+    check_table: produk
+  - check_id: mod-w13.lab.act-03.vB.c04
+    kind: sql_state
+    points: 5
+    visibility: hidden
+    case_description: Penghapusan terbatas dengan saksi batas
+    reference_query: DELETE FROM item_pesanan WHERE jumlah <= 5;
+    order_required: false
+    column_names: null
+    round_decimals: null
+    expected_rows:
+      visible:
+      - - 30007
+        - 3003
+        - 305
+        - 10
+      - - 30002
+        - 3003
+        - 305
+        - 10
+      - - 30006
+        - 3006
+        - 301
+        - 15
+      - - 30001
+        - 3002
+        - 306
+        - 7
+      - - 30005
+        - 3001
+        - 304
+        - 11
+      hidden:
+      - - 40007
+        - 4003
+        - 405
+        - 12
+      - - 40002
+        - 4003
+        - 405
+        - 12
+      - - 40006
+        - 4006
+        - 401
+        - 20
+      - - 40003
+        - 4004
+        - 402
+        - 7
+      - - 40001
+        - 4002
+        - 406
+        - 6
+      - - 40005
+        - 4001
+        - 404
+        - 13
+    negative_examples:
+    - DELETE FROM item_pesanan;
+    - DELETE FROM item_pesanan WHERE jumlah < 5;
+    check_table: item_pesanan
+  - check_id: mod-w13.lab.act-03.vB.c05
+    kind: sql_query
+    points: 5
+    visibility: hidden
+    case_description: Peringkat tanggal dengan seri di posisi ketiga
+    reference_query: SELECT o.tanggal, SUM(i.jumlah) AS total_unit FROM pesanan AS o INNER JOIN item_pesanan
+      AS i ON o.id = i.pesanan_id GROUP BY o.tanggal ORDER BY total_unit DESC, o.tanggal ASC LIMIT 3
+    order_required: true
+    column_names:
+    - tanggal
+    - total_unit
+    round_decimals: null
+    expected_rows:
+      visible:
+      - - '2026-06-07'
+        - 20
+      - - '2026-06-03'
+        - 15
+      - - '2026-06-01'
+        - 11
+      hidden:
+      - - '2026-08-07'
+        - 24
+      - - '2026-08-03'
+        - 20
+      - - '2026-08-01'
+        - 13
+    negative_examples:
+    - SELECT o.tanggal, SUM(i.jumlah) AS total_unit FROM pesanan AS o INNER JOIN item_pesanan AS i ON o.id
+      = i.pesanan_id GROUP BY o.tanggal ORDER BY total_unit DESC, o.tanggal DESC LIMIT 3
+    - SELECT o.tanggal, SUM(i.jumlah) AS total_unit FROM pesanan AS o INNER JOIN item_pesanan AS i ON o.id
+      = i.pesanan_id GROUP BY o.tanggal ORDER BY total_unit DESC LIMIT 2
+  - check_id: mod-w13.lab.act-03.vB.c06
+    kind: sql_query
+    points: 5
+    visibility: hidden
+    case_description: Preservasi pelanggan dan penghitungan nol
+    reference_query: SELECT p.id, COUNT(o.id) AS jumlah_order FROM pelanggan AS p LEFT JOIN pesanan AS o ON
+      p.id = o.pelanggan_id GROUP BY p.id ORDER BY p.id ASC
+    order_required: true
+    column_names:
+    - id
+    - jumlah_order
+    round_decimals: null
+    expected_rows:
+      visible:
+      - - 31
+        - 2
+      - - 32
+        - 0
+      - - 33
+        - 0
+      - - 34
+        - 3
+      - - 36
+        - 1
+      hidden:
+      - - 41
+        - 2
+      - - 42
+        - 0
+      - - 43
+        - 0
+      - - 44
+        - 3
+      - - 46
+        - 1
+    negative_examples:
+    - SELECT p.id, COUNT(*) AS jumlah_order FROM pelanggan AS p LEFT JOIN pesanan AS o ON p.id = o.pelanggan_id
+      GROUP BY p.id ORDER BY p.id ASC

@@ -1,0 +1,58 @@
+slot_id: mod-w13.theory.s02
+competency: comp-w13-schema-01
+format: TF-2
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s02-a
+  variant_id: mod-w13.theory.s02.vA
+  item_version: '1.0'
+  stem: Satu kebun dapat memiliki banyak petak. Pilih semua rancangan yang menjaga identitas dan relasi.
+  options:
+  - id: a
+    text: Kebun.id unik sebagai kunci primer
+  - id: b
+    text: Petak.id_kebun mengacu pada Kebun.id
+  - id: c
+    text: Nama kebun wajib menjadi satu-satunya kunci
+  - id: d
+    text: Petak.id unik sebagai kunci primer
+  - id: e
+    text: Petak.id_kebun wajib unik
+  key:
+  - a
+  - b
+  - d
+  distractor_rationale:
+    c: Nama bukan pengenal yang pasti unik.
+    e: Akan melarang beberapa petak per kebun.
+  explanation: Setiap tabel punya identitas; FK dapat diulang di sisi banyak.
+  option_order: urutan tetap
+- item_id: item-w13-t-s02-b
+  variant_id: mod-w13.theory.s02.vB
+  item_version: '1.0'
+  stem: Satu stasiun dapat memiliki banyak sensor. Pilih semua rancangan yang menjaga identitas dan relasi.
+  options:
+  - id: a
+    text: Sensor.id_stasiun wajib unik
+  - id: b
+    text: Sensor.id unik sebagai kunci primer
+  - id: c
+    text: Stasiun.id unik sebagai kunci primer
+  - id: d
+    text: Ketinggian stasiun menjadi identitas wajib
+  - id: e
+    text: Sensor.id_stasiun mengacu pada Stasiun.id
+  key:
+  - b
+  - c
+  - e
+  distractor_rationale:
+    a: Membatasi satu sensor per stasiun.
+    d: Ketinggian dapat sama.
+  explanation: Kunci penghubung menjaga referensi tanpa menghapus relasi satu-ke-banyak.
+  option_order: urutan tetap

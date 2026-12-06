@@ -1,0 +1,73 @@
+slot_id: mod-w13.concept.s02
+competency: comp-w13-filter-01
+required_concepts:
+- Proyeksi kolom dan alias hanya mengubah keluaran
+- Batas filter dengan AND, OR, NOT
+- IS NULL / IS NOT NULL dan nilai unknown
+- Perbandingan = dan <> serta OR dan batas <
+- Batas >=, <= dan > digabung dengan AND
+- IS NOT NULL dengan negasi NOT
+- DISTINCT termasuk satu representasi NULL
+format: CE-S2
+max_points: 3
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID jawaban mentah, earned, max_soal, penanda validasi, dan versi soal pada attempt.'
+- 'CE-V7: kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w13-c-s02-a
+  variant_id: mod-w13.concept.s02.vA
+  item_version: '1.0'
+  stem: Kueri `SELECT id, nilai AS ukuran FROM ukur WHERE nilai >= 12 AND NOT (mode = 'uji')`. Pilih semua
+    yang benar.
+  options:
+  - id: a
+    text: ID dengan mode uji dan nilai 12 pasti lolos.
+  - id: b
+    text: Hasil memiliki dua kolom; alias ukuran tidak menamai ulang tabel.
+  - id: c
+    text: Nilai NULL selalu lebih kecil dari 12.
+  - id: d
+    text: Nilai 12 dengan mode normal lolos batas ini.
+  - id: e
+    text: Jika nilai NULL, tes >= 12 memberi unknown; IS NULL diperlukan untuk memilihnya.
+  key:
+  - b
+  - d
+  - e
+  distractor_rationale:
+    a: Mode uji dikeluarkan.
+    c: Perbandingan NULL adalah unknown.
+  option_order: urutan tetap
+  feedback: Seleksi baris berbeda dari pemilihan kolom, batas 12 termasuk, dan NULL diperiksa tersendiri.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih); penuh hanya himpunan tepat (D-23).
+- item_id: item-w13-c-s02-b
+  variant_id: mod-w13.concept.s02.vB
+  item_version: '1.0'
+  stem: Kueri `SELECT kode, jarak AS panjang FROM rute WHERE jarak <= 8 AND NOT (status = 'tutup')`. Pilih
+    semua yang benar.
+  options:
+  - id: a
+    text: Rute tutup dengan jarak 8 selalu muncul.
+  - id: b
+    text: Rute buka yang berjarak 8 lolos kondisi.
+  - id: c
+    text: Jarak NULL tidak memenuhi <= 8; uji keberadaan memakai IS NOT NULL atau IS NULL.
+  - id: d
+    text: Alias mengubah nama kolom di tabel rute.
+  - id: e
+    text: Hasil mempunyai dua kolom, kedua diberi alias panjang.
+  key:
+  - b
+  - c
+  - e
+  distractor_rationale:
+    a: NOT mengeluarkan rute tutup.
+    d: Alias memengaruhi keluaran saja.
+  option_order: urutan tetap
+  feedback: Periksa batas dan kondisi bersama, lalu bedakan label dan data NULL.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih); penuh hanya himpunan tepat (D-23).

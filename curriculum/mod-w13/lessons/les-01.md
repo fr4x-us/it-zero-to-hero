@@ -1,11 +1,19 @@
 ---
 lesson_id: mod-w13.les-01
 practice_id: mod-w13.prac-01
-content_version: "1.0"
+content_version: '1.0'
 duration_minutes: 35
-competencies: [comp-w13-schema-01, comp-w13-filter-01]
-prerequisites: ["Membaca tabel dan membandingkan bilangan; tidak memerlukan Python"]
-accessibility: "Semua tabel mempunyai kepala kolom. SQL dan hasil dijelaskan dengan teks; warna dan video tidak diperlukan."
+competencies:
+- comp-w13-schema-01
+- comp-w13-filter-01
+prerequisites:
+- Membaca tabel dan membandingkan bilangan; tidak memerlukan Python
+accessibility:
+  alt_text: Semua tabel mempunyai kepala kolom. SQL dan hasil dijelaskan dengan teks; warna dan video
+    tidak diperlukan.
+  language: id
+  tables_with_core_data: true
+  english_terms: Dijelaskan dalam konteks dan glosarium
 ---
 # 1. Membaca tabel dan memilih data
 

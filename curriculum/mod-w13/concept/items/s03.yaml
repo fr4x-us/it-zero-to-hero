@@ -1,0 +1,74 @@
+slot_id: mod-w13.concept.s03
+competency: comp-w13-group-01
+required_concepts:
+- SUM dan GROUP BY menghasilkan satu baris per kelompok
+- HAVING menyaring hasil kelompok
+- ORDER BY dengan arah berbeda dan LIMIT setelah urutan penuh
+- COUNT(*) versus COUNT(kolom)
+- MIN, MAX, AVG dan ROUND dua desimal
+- Top tiga dengan seri tepat pada batas
+format: CE-S3
+max_points: 3
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID jawaban mentah, earned, max_soal, penanda validasi, dan versi soal pada attempt.'
+- 'CE-V7: kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w13-c-s03-a
+  variant_id: mod-w13.concept.s03.vA
+  item_version: '1.0'
+  stem: Susun proses laporan tiga rak dengan total barang tertinggi. Gunakan urutan logis hasil, bukan urutan
+    mesin.
+  items:
+  - id: l
+    text: Ambil tiga kelompok pertama
+  - id: h
+    text: Singkirkan kelompok dengan total di bawah ambang
+  - id: o
+    text: Urutkan total turun lalu kode rak unik naik
+  - id: g
+    text: Kelompokkan kode rak dan hitung SUM barang
+  display_order:
+  - l
+  - h
+  - o
+  - g
+  accepted_sequences:
+  - - g
+    - h
+    - o
+    - l
+  feedback: Agregat mendahului filter total; urutan penuh mendahului LIMIT.
+  credit_rule: Maksimum banyak pasangan bertetangga yang cocok terhadap satu urutan diterima; tidak mencampur
+    urutan (D-23).
+- item_id: item-w13-c-s03-b
+  variant_id: mod-w13.concept.s03.vB
+  item_version: '1.0'
+  stem: Susun proses laporan tiga zona dengan total menit tertinggi. Gunakan urutan logis hasil, bukan urutan
+    mesin.
+  items:
+  - id: p
+    text: Urutkan total turun lalu kode zona unik naik
+  - id: r
+    text: Batasi tiga baris awal
+  - id: h
+    text: Kelompokkan kode zona lalu hitung SUM menit
+  - id: v
+    text: Singkirkan kelompok yang totalnya di bawah ambang
+  display_order:
+  - p
+  - r
+  - h
+  - v
+  accepted_sequences:
+  - - h
+    - v
+    - p
+    - r
+  feedback: Kelompok dan SUM, filter total, urutan penuh, baru pemotongan.
+  credit_rule: Maksimum banyak pasangan bertetangga yang cocok terhadap satu urutan diterima; tidak mencampur
+    urutan (D-23).

@@ -1,0 +1,52 @@
+slot_id: mod-w13.theory.s13
+competency: comp-w13-join-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s13-a
+  variant_id: mod-w13.theory.s13.vA
+  item_version: '1.0'
+  stem: Cari gedung tanpa kunjungan. `k.id` adalah kunci primer kunjungan dan `k.catatan` boleh NULL.
+    Setelah LEFT JOIN dari gedung, pilih filter yang tepat.
+  options:
+  - id: a
+    text: '`k.catatan IS NULL`'
+  - id: b
+    text: '`k.id IS NOT NULL`'
+  - id: c
+    text: '`k.id IS NULL`'
+  - id: d
+    text: '`k.id = NULL`'
+  key: c
+  distractor_rationale:
+    a: Kunjungan nyata dengan catatan kosong juga terambil.
+    b: Memilih gedung dengan kunjungan.
+    d: UNKNOWN, tidak lolos WHERE.
+  explanation: Kunci anak non-NULL pada pasangan nyata; NULL pada hasil menandai tidak ada pasangan.
+  option_order: urutan tetap
+- item_id: item-w13-t-s13-b
+  variant_id: mod-w13.theory.s13.vB
+  item_version: '1.0'
+  stem: Cari perangkat tanpa pengukuran. `p.id` adalah kunci primer, `p.nilai` boleh NULL. Setelah LEFT
+    JOIN dari perangkat, pilih filter.
+  options:
+  - id: a
+    text: '`p.id IS NULL`'
+  - id: b
+    text: '`p.nilai IS NULL`'
+  - id: c
+    text: '`p.id <> NULL`'
+  - id: d
+    text: '`p.id IS NOT NULL`'
+  key: a
+  distractor_rationale:
+    b: Nilai NULL bisa berasal dari pengukuran nyata.
+    c: Perbandingan NULL menghasilkan UNKNOWN.
+    d: Menjaring pengukuran yang ada.
+  explanation: Penanda absensi adalah kunci anak NULL, bukan nilai nullable.
+  option_order: urutan tetap
