@@ -1,0 +1,56 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s04
+competency: comp-w09-print-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s04-a
+  variant_id: mod-w09.theory.s04.vA
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    # menghitung luas persegi panjang
+    print(3 * 4)  # panjang kali lebar
+  options:
+  - id: a
+    text: '`# menghitung luas persegi panjang` lalu `12`'
+  - id: b
+    text: '`12`'
+  - id: c
+    text: '`3 * 4`'
+  - id: d
+    text: '`12 # panjang kali lebar`'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Komentar tidak dicetak
+    c: Tanpa tanda kutip, 3 * 4 dihitung
+    d: Komentar di akhir baris juga diabaikan
+  explanation: Komentar diawali `#` diabaikan interpreter; hanya `print(3 * 4)` yang dijalankan.
+- item_id: item-w09-t-s04-b
+  variant_id: mod-w09.theory.s04.vB
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    # print(100)
+    print(25 + 5)
+  options:
+  - id: a
+    text: '`100` lalu `30`'
+  - id: b
+    text: '`100`'
+  - id: c
+    text: '`25 + 5`'
+  - id: d
+    text: '`30`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Baris pertama adalah komentar
+    b: Baris pertama tidak dijalankan
+    c: Ekspresi tanpa tanda kutip dihitung
+  explanation: Baris pertama seluruhnya komentar sehingga `print(100)` tidak dijalankan.

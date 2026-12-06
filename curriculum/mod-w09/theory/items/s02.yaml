@@ -1,0 +1,58 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s02
+competency: comp-w09-program-01
+format: TF-2
+difficulty: D1
+max_points: 2
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s02-a
+  variant_id: mod-w09.theory.s02.vA
+  item_version: '1.0'
+  stem: Pilih **semua** pernyataan yang benar tentang program Python.
+  options:
+  - id: a
+    text: Program adalah urutan instruksi yang dapat dijalankan komputer
+  - id: b
+    text: Berkas program Python biasanya berakhiran `.py`
+  - id: c
+    text: Interpreter menjalankan baris berikutnya setelah baris sebelumnya selesai
+  - id: d
+    text: Pelajar harus menerjemahkan program menjadi biner sendiri sebelum dijalankan
+  - id: e
+    text: Satu program hanya boleh berisi satu baris
+  key:
+  - a
+  - b
+  - c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    d: Interpreter yang menerjemahkan
+    e: Program boleh berisi banyak baris
+  explanation: Program = urutan instruksi; berkas .py; eksekusi berurutan.
+- item_id: item-w09-t-s02-b
+  variant_id: mod-w09.theory.s02.vB
+  item_version: '1.0'
+  stem: Pilih **semua** pernyataan yang benar tentang menjalankan program Python.
+  options:
+  - id: a
+    text: Python adalah bahasa pemrograman
+  - id: b
+    text: Komputer menebak maksud instruksi yang ditulis salah
+  - id: c
+    text: Program yang sama dapat dijalankan berkali-kali dengan input berbeda
+  - id: d
+    text: Urutan baris menentukan urutan hasil
+  - id: e
+    text: Interpreter melewati baris yang tidak ia pahami tanpa pesan apa pun
+  key:
+  - a
+  - c
+  - d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Interpreter berhenti dengan pesan error, tidak menebak
+    e: Interpreter berhenti dan menampilkan pesan error
+  explanation: Program dapat dijalankan ulang; urutan baris menentukan urutan hasil; komputer tidak menebak.

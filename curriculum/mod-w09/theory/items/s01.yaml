@@ -1,0 +1,50 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s01
+competency: comp-w09-program-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.1'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s01-a
+  variant_id: mod-w09.theory.s01.vA
+  item_version: '1.1'
+  stem: Apa tugas **interpreter** Python ketika sebuah program dijalankan?
+  options:
+  - id: a
+    text: Membaca lalu menjalankan pernyataan program satu per satu
+  - id: b
+    text: Menggambar flowchart dari program secara otomatis
+  - id: c
+    text: Membuktikan bahwa algoritma benar untuk semua input
+  - id: d
+    text: Mengirim program ke internet agar dapat dijalankan
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Interpreter tidak membuat flowchart
+    c: Kebenaran harus diuji dengan kasus uji (W8); interpreter hanya menjalankan
+    d: Menjalankan program tidak berarti mengirimnya ke internet; interpreter menjalankannya di perangkat itu sendiri
+  explanation: Interpreter membaca dan menjalankan pernyataan satu per satu.
+- item_id: item-w09-t-s01-b
+  variant_id: mod-w09.theory.s01.vB
+  item_version: '1.0'
+  stem: Berkas `hitung.py` berisi lima baris pernyataan dan dijalankan. Bagaimana interpreter mengerjakannya?
+  options:
+  - id: a
+    text: Semua baris sekaligus dalam urutan acak
+  - id: b
+    text: Dari baris terakhir ke baris pertama
+  - id: c
+    text: Dari baris pertama ke baris terakhir, satu pernyataan setelah yang lain
+  - id: d
+    text: Hanya baris yang berisi `print`
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Urutan eksekusi pasti dan berurutan
+    b: Arah eksekusi dari atas ke bawah
+    d: Semua pernyataan dijalankan, bukan hanya print
+  explanation: Eksekusi berurutan dari atas ke bawah.

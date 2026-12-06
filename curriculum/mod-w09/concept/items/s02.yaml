@@ -1,0 +1,84 @@
+# W9 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.concept.s02
+competency: comp-w09-print-01
+required_concepts:
+- komentar diabaikan interpreter
+- string literal dicetak apa adanya
+- ekspresi dihitung sebelum dicetak
+- beberapa argumen print dipisah satu spasi
+format: CE-S4
+max_points: 4
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w09-c-s02-a
+  variant_id: mod-w09.concept.s02.vA
+  item_version: '1.0'
+  stem: Cocokkan setiap baris program dengan yang dilakukannya.
+  left:
+  - id: L1
+    text: '`# catatan untuk pembaca`'
+  - id: L2
+    text: '`print("7 + 1")`'
+  - id: L3
+    text: '`print(7 + 1)`'
+  - id: L4
+    text: '`print("Nilai:", 8)`'
+  right:
+  - id: R1
+    text: Diabaikan interpreter
+  - id: R2
+    text: Mencetak teks `7 + 1` apa adanya
+  - id: R3
+    text: Mencetak `8`
+  - id: R4
+    text: 'Mencetak `Nilai: 8`'
+  - id: R5
+    text: Menyebabkan SyntaxError
+  key_mapping:
+    L1: R1
+    L2: R2
+    L3: R3
+    L4: R4
+  credit_rule: 1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali
+    → INVALID_ANSWER (CE-V3)
+  feedback: 'R5 adalah pengecoh: keempat baris sah.'
+- item_id: item-w09-c-s02-b
+  variant_id: mod-w09.concept.s02.vB
+  item_version: '1.0'
+  stem: Cocokkan setiap baris program dengan yang dilakukannya.
+  left:
+  - id: L1
+    text: '`print("Skor", 9)`'
+  - id: L2
+    text: '`print(3 * 3)`'
+  - id: L3
+    text: '`# print(9)`'
+  - id: L4
+    text: '`print("3 * 3")`'
+  right:
+  - id: R1
+    text: Mencetak `9`
+  - id: R2
+    text: Mencetak `Skor 9`
+  - id: R3
+    text: Mencetak teks `3 * 3` apa adanya
+  - id: R4
+    text: Diabaikan interpreter
+  - id: R5
+    text: Menyebabkan SyntaxError
+  key_mapping:
+    L1: R2
+    L2: R1
+    L3: R4
+    L4: R3
+  credit_rule: 1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali
+    → INVALID_ANSWER (CE-V3)
+  feedback: 'R5 adalah pengecoh: keempat baris sah.'

@@ -1,0 +1,202 @@
+# W9 — pemeriksaan lab kode (kunci; tidak ditampilkan sebelum dievaluasi). Kontrak KA-01–KA-03, KA-08
+activity_id: mod-w09.lab.act-02
+name: Total dan rata-rata (prioritas operator)
+lab_kind: python
+competencies:
+- comp-w09-arith-01
+- comp-w09-var-01
+- comp-w09-input-01
+max_points: 40
+estimated_minutes: 50
+content_version: '1.0'
+xp: Tidak ada identitas XP per aktivitas; XP pada identitas komponen mod-w09.lab (D-28 XI-2)
+io_contract: 'KA-02: stdin satu nilai per baris; input() tanpa prompt; stdout dinormalisasi (CRLF → LF, spasi/tab
+  akhir baris dan baris kosong di akhir dibuang) lalu dibandingkan persis; float sederhana diverifikasi CPython
+  desktop (R-A)'
+result_codes: PASS / FAIL_OUTPUT / FAIL_ERROR / FAIL_TIMEOUT / FAIL_OUTPUT_LIMIT / NOT_RUN_LEARNER / EVALUATION_ERROR
+  (CU-6 §5, D-24)
+answer_validation: Program kosong → setiap test FAIL_ERROR (0 poin); test lain tetap dinilai (kredit per test, LW-B)
+infrastructure: Kegagalan infrastruktur → EVALUATION_ERROR, evaluasi diulang dari submission yang sama tanpa attempt
+  baru (D-24 IE-2); bukan skor 0
+hidden_test_feedback: Test tersembunyi hanya menampilkan kode hasil dan case_description; tanpa input mentah, output
+  diharapkan, atau output pelajar (D-36 HF-A). Test terlihat menampilkan semuanya
+runtime: 'Lab kode Python: runtime aplikasi O-04 NOT VERIFIED (dapat diterima sebagai perencanaan, RM:RV-1); kunci
+  dan fixture diverifikasi CPython desktop (I54:K-4), bukan runtime Android'
+feedback_stage: 'Setelah aktivitas dievaluasi: kode hasil per test; test terlihat beserta input dan output'
+variants:
+- variant_id: mod-w09.lab.act-02.vA
+  reference_solution: |
+    tugas1 = int(input())
+    tugas2 = int(input())
+    tugas3 = int(input())
+    tugas4 = int(input())
+    total = tugas1 + tugas2 + tugas3 + tugas4
+    print("total:", total)
+    print("rata-rata:", total / 4)
+  negative_examples:
+  - name: lupa tanda kurung pada rata-rata
+    code: |
+      tugas1 = int(input())
+      tugas2 = int(input())
+      tugas3 = int(input())
+      tugas4 = int(input())
+      total = tugas1 + tugas2 + tugas3 + tugas4
+      print("total:", total)
+      print("rata-rata:", tugas1 + tugas2 + tugas3 + tugas4 / 4)
+  - name: memakai // sehingga desimal hilang
+    code: |
+      tugas1 = int(input())
+      tugas2 = int(input())
+      tugas3 = int(input())
+      tugas4 = int(input())
+      total = tugas1 + tugas2 + tugas3 + tugas4
+      print("total:", total)
+      print("rata-rata:", total // 4)
+  checks:
+  - check_id: mod-w09.lab.act-02.vA.c01
+    kind: python_io
+    test_index: 1
+    visibility: visible
+    t_ms: 600
+    points: 10
+    stdin:
+    - '80'
+    - '90'
+    - '75'
+    - '85'
+    expected_stdout: |
+      total: 330
+      rata-rata: 82.5
+  - check_id: mod-w09.lab.act-02.vA.c02
+    kind: python_io
+    test_index: 2
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '100'
+    - '100'
+    - '100'
+    - '100'
+    expected_stdout: |
+      total: 400
+      rata-rata: 100.0
+    case_description: semua nilai sama
+  - check_id: mod-w09.lab.act-02.vA.c03
+    kind: python_io
+    test_index: 3
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '0'
+    - '0'
+    - '0'
+    - '1'
+    expected_stdout: |
+      total: 1
+      rata-rata: 0.25
+    case_description: rata-rata kurang dari satu
+  - check_id: mod-w09.lab.act-02.vA.c04
+    kind: python_io
+    test_index: 4
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '70'
+    - '71'
+    - '72'
+    - '73'
+    expected_stdout: |
+      total: 286
+      rata-rata: 71.5
+    case_description: rata-rata berakhir setengah
+- variant_id: mod-w09.lab.act-02.vB
+  reference_solution: |
+    harga1 = int(input())
+    harga2 = int(input())
+    harga3 = int(input())
+    harga4 = int(input())
+    total = harga1 + harga2 + harga3 + harga4
+    print("total:", total)
+    print("rata-rata:", total / 4)
+  negative_examples:
+  - name: lupa tanda kurung pada rata-rata
+    code: |
+      harga1 = int(input())
+      harga2 = int(input())
+      harga3 = int(input())
+      harga4 = int(input())
+      total = harga1 + harga2 + harga3 + harga4
+      print("total:", total)
+      print("rata-rata:", harga1 + harga2 + harga3 + harga4 / 4)
+  - name: memakai // sehingga desimal hilang
+    code: |
+      harga1 = int(input())
+      harga2 = int(input())
+      harga3 = int(input())
+      harga4 = int(input())
+      total = harga1 + harga2 + harga3 + harga4
+      print("total:", total)
+      print("rata-rata:", total // 4)
+  checks:
+  - check_id: mod-w09.lab.act-02.vB.c01
+    kind: python_io
+    test_index: 1
+    visibility: visible
+    t_ms: 600
+    points: 10
+    stdin:
+    - '12000'
+    - '15000'
+    - '9000'
+    - '14000'
+    expected_stdout: |
+      total: 50000
+      rata-rata: 12500.0
+  - check_id: mod-w09.lab.act-02.vB.c02
+    kind: python_io
+    test_index: 2
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '5000'
+    - '5000'
+    - '5000'
+    - '5000'
+    expected_stdout: |
+      total: 20000
+      rata-rata: 5000.0
+    case_description: semua harga sama
+  - check_id: mod-w09.lab.act-02.vB.c03
+    kind: python_io
+    test_index: 3
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '1'
+    - '0'
+    - '0'
+    - '0'
+    expected_stdout: |
+      total: 1
+      rata-rata: 0.25
+    case_description: rata-rata kurang dari satu
+  - check_id: mod-w09.lab.act-02.vB.c04
+    kind: python_io
+    test_index: 4
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '2500'
+    - '2501'
+    - '2502'
+    - '2503'
+    expected_stdout: |
+      total: 10006
+      rata-rata: 2501.5
+    case_description: rata-rata berakhir setengah

@@ -1,0 +1,62 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s03
+competency: comp-w09-program-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s03-a
+  variant_id: mod-w09.theory.s03.vA
+  item_version: '1.0'
+  stem: Program berikut dijalankan. Apa yang tampil?
+  code: |
+    harga = 5000
+    print("mulai")
+    print(harga)
+    print(hrga)
+    print("selesai")
+  options:
+  - id: a
+    text: '`mulai`, `5000`, `selesai` (baris yang salah dilewati)'
+  - id: b
+    text: Hanya pesan NameError tanpa output apa pun
+  - id: c
+    text: '`mulai`, `5000`, `hrga`, `selesai`'
+  - id: d
+    text: '`mulai` dan `5000`, lalu pesan NameError; `selesai` tidak tampil'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Program berhenti di baris yang error, tidak melewatinya
+    b: NameError terjadi saat baris 4 dijalankan; baris sebelumnya sudah dijalankan
+    c: '`hrga` adalah nama, bukan teks; tidak dicetak'
+  explanation: Baris 1–3 dijalankan; baris 4 memakai nama `hrga` yang belum diberi nilai → NameError; baris 5 tidak
+    pernah dijalankan.
+- item_id: item-w09-t-s03-b
+  variant_id: mod-w09.theory.s03.vB
+  item_version: '1.0'
+  stem: Program berikut dijalankan. Apa yang tampil?
+  code: |
+    skor = 80
+    print("awal")
+    print(skr)
+    print(skor)
+  options:
+  - id: a
+    text: '`awal` dan `80`'
+  - id: b
+    text: '`awal`, lalu pesan NameError; `80` tidak tampil'
+  - id: c
+    text: Hanya pesan NameError tanpa output apa pun
+  - id: d
+    text: '`awal`, `skr`, `80`'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Program berhenti di baris 3 sebelum mencetak 80
+    c: Baris 2 sudah dijalankan sebelum error
+    d: '`skr` adalah nama yang belum ada, bukan teks'
+  explanation: Baris 1–2 dijalankan; baris 3 memakai `skr` yang belum diberi nilai → NameError; baris 4 tidak dijalankan.

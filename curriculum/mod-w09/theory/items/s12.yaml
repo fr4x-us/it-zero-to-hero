@@ -1,0 +1,60 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s12
+competency: comp-w09-var-01
+format: TF-4
+difficulty: D2
+max_points: 3
+estimated_seconds: 120
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s12-a
+  variant_id: mod-w09.theory.s12.vA
+  item_version: '1.0'
+  stem: Telusuri program berikut. Apa outputnya?
+  code: |
+    x = 4
+    y = x + 1
+    x = x * y
+    print(x, y)
+  options:
+  - id: a
+    text: '`4 5`'
+  - id: b
+    text: '`20 20`'
+  - id: c
+    text: '`16 5`'
+  - id: d
+    text: '`20 5`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: x diganti pada baris 3
+    b: y tidak berubah setelah baris 2
+    c: Baris 3 memakai y = 5, bukan x × x
+  explanation: y = 4 + 1 = 5; x = 4 × 5 = 20 (ruas kanan memakai nilai x lama); output `20 5`.
+- item_id: item-w09-t-s12-b
+  variant_id: mod-w09.theory.s12.vB
+  item_version: '1.0'
+  stem: Telusuri program berikut. Apa outputnya?
+  code: |
+    p = 10
+    q = p - 3
+    p = p - q
+    print(p, q)
+  options:
+  - id: a
+    text: '`3 7`'
+  - id: b
+    text: '`10 7`'
+  - id: c
+    text: '`3 3`'
+  - id: d
+    text: '`7 3`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: p diganti pada baris 3
+    c: q tidak berubah setelah baris 2
+    d: 'Urutan argumen print: p lalu q'
+  explanation: q = 10 − 3 = 7; p = 10 − 7 = 3; output `3 7`.

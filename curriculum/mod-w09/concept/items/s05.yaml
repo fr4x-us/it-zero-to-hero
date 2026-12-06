@@ -1,0 +1,69 @@
+# W9 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.concept.s05
+competency: comp-w09-input-01
+required_concepts:
+- input() menghasilkan teks
+- int()/float() mengubah teks menjadi bilangan
+- konversi gagal dengan ValueError bila teks bukan bilangan yang sah
+format: CE-S2
+max_points: 3
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w09-c-s05-a
+  variant_id: mod-w09.concept.s05.vA
+  item_version: '1.0'
+  stem: Program berisi `n = int(input())` lalu `print(n * 2)`. Pilih **semua** pernyataan yang benar.
+  options:
+  - id: a
+    text: '`input()` selalu menghasilkan teks'
+  - id: b
+    text: '`input()` otomatis mengenali angka'
+  - id: c
+    text: '`int()` mengubah teks seperti `"21"` menjadi bilangan 21'
+  - id: d
+    text: Bila pelajar mengetik `2.5`, `int()` gagal dengan ValueError
+  - id: e
+    text: '`int()` membulatkan `"2.5"` menjadi 3'
+  key:
+  - a
+  - c
+  - d
+  distractor_rationale:
+    b: Hasil input() selalu teks
+    e: int() tidak membulatkan teks desimal
+  credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
+    hanya di soal ini, tidak pernah negatif
+  feedback: Teks dari input() dikonversi; teks yang bukan bilangan bulat membuat ValueError.
+- item_id: item-w09-c-s05-b
+  variant_id: mod-w09.concept.s05.vB
+  item_version: '1.0'
+  stem: Program berisi `harga = float(input())` lalu `print(harga * 2)`. Pilih **semua** pernyataan yang benar.
+  options:
+  - id: a
+    text: '`float()` membulatkan hasil ke bilangan bulat'
+  - id: b
+    text: '`input()` selalu menghasilkan teks'
+  - id: c
+    text: Teks `"12,5"` (koma) membuat `float()` gagal dengan ValueError
+  - id: d
+    text: Nilai input sudah tersimpan sebelum pelajar mengetik
+  - id: e
+    text: '`float()` mengubah teks `"12.5"` menjadi bilangan 12.5'
+  key:
+  - b
+  - c
+  - e
+  distractor_rationale:
+    a: float() menghasilkan bilangan desimal
+    d: Program menunggu pelajar mengetik
+  credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
+    hanya di soal ini, tidak pernah negatif
+  feedback: Python memakai titik untuk desimal; float() mengubah teks yang sah menjadi bilangan.

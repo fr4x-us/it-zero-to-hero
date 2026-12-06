@@ -1,0 +1,51 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s14
+competency: comp-w09-input-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s14-a
+  variant_id: mod-w09.theory.s14.vA
+  item_version: '1.0'
+  stem: '`input()` mengembalikan nilai bertipe apa, apa pun yang diketik pelajar?'
+  options:
+  - id: a
+    text: Bilangan bulat (`int`)
+  - id: b
+    text: Teks (string)
+  - id: c
+    text: Bilangan desimal (`float`)
+  - id: d
+    text: Tergantung apa yang diketik
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Angka yang diketik tetap teks sampai dikonversi
+    c: Konversi tidak terjadi otomatis
+    d: Tipe hasil `input()` selalu sama
+  explanation: '`input()` selalu mengembalikan teks (string); untuk berhitung harus dikonversi dengan `int()` atau
+    `float()`.'
+- item_id: item-w09-t-s14-b
+  variant_id: mod-w09.theory.s14.vB
+  item_version: '1.0'
+  stem: Pelajar mengetik `25` untuk pernyataan `x = input()`. Pernyataan mana yang benar?
+  options:
+  - id: a
+    text: '`x` berisi bilangan 25'
+  - id: b
+    text: '`x` berisi bilangan desimal 25.0'
+  - id: c
+    text: '`x` berisi teks `"25"`; perlu `int()` sebelum dipakai berhitung'
+  - id: d
+    text: '`x` kosong sampai dicetak'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: input() tidak mengonversi
+    b: input() tidak mengonversi
+    d: Nilai disimpan saat baris dijalankan
+  explanation: '`x` berisi teks `"25"`; perlu `int(x)` atau `int(input())` sebelum berhitung.'

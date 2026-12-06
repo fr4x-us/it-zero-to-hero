@@ -1,0 +1,65 @@
+# W9 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.concept.s04
+competency: comp-w09-var-01
+required_concepts:
+- pemberian nilai menyimpan nilai ke variabel
+- ruas kanan dihitung lebih dulu dengan nilai lama
+- nilai lama diganti nilai baru
+format: CE-S1
+max_points: 3
+content_version: '2.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w09-c-s04-a
+  variant_id: mod-w09.concept.s04.vA
+  item_version: '2.0'
+  stem: Program `stok = 40`, lalu `stok = stok - 15`, lalu `print(stok)` mencetak `25`. Penjelasan mana yang benar
+    tentang baris `stok = stok - 15`?
+  options:
+  - id: a
+    text: '`=` berarti "sama dengan", sehingga Python memeriksa apakah kedua ruas bernilai sama'
+  - id: b
+    text: Ruas kanan `stok - 15` dihitung lebih dulu dengan nilai lama 40, lalu hasilnya, 25, disimpan ke `stok`
+      menggantikan 40
+  - id: c
+    text: Variabel kini menyimpan dua nilai, yang lama dan yang baru, dan `print` memilih yang terakhir
+  - id: d
+    text: Variabel diganti lebih dulu, lalu ruas kanan dihitung dari nilai yang baru
+  key: b
+  distractor_rationale:
+    a: '`=` adalah pemberian nilai, bukan perbandingan'
+    c: Variabel menyimpan satu nilai; nilai lama diganti
+    d: Ruas kanan selalu dihitung sebelum hasilnya disimpan
+  credit_rule: 3 bila pilihan = kunci; selain itu 0
+  feedback: 'Pemberian nilai: hitung ruas kanan dengan nilai saat ini, lalu simpan hasilnya ke nama di kiri; nilai
+    lama diganti (seperti `←` di W8).'
+- item_id: item-w09-c-s04-b
+  variant_id: mod-w09.concept.s04.vB
+  item_version: '2.0'
+  stem: Program `n = 6`, lalu `n = n * 3`, lalu `print(n)` mencetak `18`. Penjelasan mana yang benar tentang baris
+    `n = n * 3`?
+  options:
+  - id: a
+    text: '`=` berarti "sama dengan", sehingga Python memeriksa apakah kedua ruas bernilai sama'
+  - id: b
+    text: Variabel kini menyimpan dua nilai, yang lama dan yang baru, dan `print` memilih yang terakhir
+  - id: c
+    text: Ruas kanan `n * 3` dihitung lebih dulu dengan nilai lama 6, lalu hasilnya, 18, disimpan ke `n` menggantikan
+      6
+  - id: d
+    text: Variabel diganti lebih dulu, lalu ruas kanan dihitung dari nilai yang baru
+  key: c
+  distractor_rationale:
+    a: '`=` adalah pemberian nilai, bukan perbandingan'
+    b: Variabel menyimpan satu nilai; nilai lama diganti
+    d: Ruas kanan selalu dihitung sebelum hasilnya disimpan
+  credit_rule: 3 bila pilihan = kunci; selain itu 0
+  feedback: 'Pemberian nilai: hitung ruas kanan dengan nilai saat ini, lalu simpan hasilnya ke nama di kiri; nilai
+    lama diganti (seperti `←` di W8).'
