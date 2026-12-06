@@ -1,0 +1,874 @@
+activity_id: mod-w14.lab.act-02
+content_version: '1.0'
+lab_kind: html
+max_points: 40
+scoring: 'LW-B: pemeriksaan lulus ketika seluruh aturan kelompok terpenuhi. Jumlahkan poin pemeriksaan yang lulus.'
+answer_validation: Submission kosong atau tidak terbaca tidak memberi poin pemeriksaan terkait. Galat evaluator
+  adalah EVALUATION_ERROR (IE-2).
+hidden_test_feedback: Setelah evaluasi tampilkan status dan deskripsi kelas kasus. Jangan tampilkan solusi acuan,
+  fixture tersembunyi, atau isi submission.
+runtime: Model parser dokumentasi HV-A. Pratinjau tidak dinilai; WebView Android dan isolasi tidak diverifikasi.
+variants:
+- variant_id: mod-w14.lab.act-02.vA
+  fixture:
+    scenario: Jadwal Kebun
+    delivery: Satu dokumen HTML statis dengan aset lokal atau tersemat.
+  visible_example:
+    points: 0
+    note: Contoh pembanding dengan konteks berbeda tersedia pada spec.md.
+  reference_solution: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Jadwal Kebun</title>
+    </head>
+    <body>
+      <header><h1>Jadwal Kebun</h1></header>
+      <main>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+             alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+    <table>
+      <caption>Jadwal Kebun</caption>
+      <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+      <tbody>
+        <tr><td>Rabu</td><td>Menyiram</td></tr>
+        <tr><td>Jumat</td><td>Menyiapkan bibit</td></tr>
+      </tbody>
+    </table>
+    <form>
+      <p><label for="pilihan">Kegiatan pilihan</label> <input id="pilihan" name="pilihan" type="text"></p>
+      <p><label for="waktu">Waktu pilihan</label> <input id="waktu" name="waktu" type="text"></p>
+      <button type="button">Coba pilihan</button>
+    </form>
+      </main>
+    </body>
+    </html>
+  alternative_solution: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Jadwal Kebun</title>
+    </head>
+    <body>
+      <header><h1 class="judul-utama"><span>Jadwal Kebun</span></h1></header>
+      <main>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+             alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+    <table>
+      <caption>Jadwal Kebun</caption>
+      <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+      <tbody>
+        <tr><td>Rabu</td><td>Menyiram</td></tr>
+        <tr><td>Jumat</td><td>Menyiapkan bibit</td></tr>
+      </tbody>
+    </table>
+    <form>
+      <p><label for="pilihan">Kegiatan pilihan</label> <input id="pilihan" name="pilihan" type="text"></p>
+      <p><label for="waktu">Waktu pilihan</label> <input id="waktu" name="waktu" type="text"></p>
+      <button type="button">Coba pilihan</button>
+    </form>
+      </main>
+    </body>
+    </html>
+  negative_examples:
+  - name: alt kosong
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Kebun</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Kebun</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="" width="32" height="20">
+      <table>
+        <caption>Jadwal Kebun</caption>
+        <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Rabu</td><td>Menyiram</td></tr>
+          <tr><td>Jumat</td><td>Menyiapkan bibit</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="pilihan">Kegiatan pilihan</label> <input id="pilihan" name="pilihan" type="text"></p>
+        <p><label for="waktu">Waktu pilihan</label> <input id="waktu" name="waktu" type="text"></p>
+        <button type="button">Coba pilihan</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: gambar tanpa sumber
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Kebun</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Kebun</h1></header>
+        <main>
+      <img src=""
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Kebun</caption>
+        <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Rabu</td><td>Menyiram</td></tr>
+          <tr><td>Jumat</td><td>Menyiapkan bibit</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="pilihan">Kegiatan pilihan</label> <input id="pilihan" name="pilihan" type="text"></p>
+        <p><label for="waktu">Waktu pilihan</label> <input id="waktu" name="waktu" type="text"></p>
+        <button type="button">Coba pilihan</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: caption di luar tabel
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Kebun</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Kebun</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <p>Jadwal Kebun</p>
+      <table>
+        <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Rabu</td><td>Menyiram</td></tr>
+          <tr><td>Jumat</td><td>Menyiapkan bibit</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="pilihan">Kegiatan pilihan</label> <input id="pilihan" name="pilihan" type="text"></p>
+        <p><label for="waktu">Waktu pilihan</label> <input id="waktu" name="waktu" type="text"></p>
+        <button type="button">Coba pilihan</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: kepala diganti sel data
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Kebun</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Kebun</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Kebun</caption>
+        <thead><tr><td>Hari</td><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Rabu</td><td>Menyiram</td></tr>
+          <tr><td>Jumat</td><td>Menyiapkan bibit</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="pilihan">Kegiatan pilihan</label> <input id="pilihan" name="pilihan" type="text"></p>
+        <p><label for="waktu">Waktu pilihan</label> <input id="waktu" name="waktu" type="text"></p>
+        <button type="button">Coba pilihan</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: sel data hilang
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Kebun</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Kebun</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Kebun</caption>
+        <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Rabu</td><td>Menyiram</td></tr>
+          <tr><td>Jumat</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="pilihan">Kegiatan pilihan</label> <input id="pilihan" name="pilihan" type="text"></p>
+        <p><label for="waktu">Waktu pilihan</label> <input id="waktu" name="waktu" type="text"></p>
+        <button type="button">Coba pilihan</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: kontrol dikeluarkan dari formulir
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Kebun</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Kebun</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Kebun</caption>
+        <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Rabu</td><td>Menyiram</td></tr>
+          <tr><td>Jumat</td><td>Menyiapkan bibit</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="pilihan">Kegiatan pilihan</label> </p>
+        <p><label for="waktu">Waktu pilihan</label> <input id="waktu" name="waktu" type="text"></p>
+        <button type="button">Coba pilihan</button>
+      </form>
+      <input id="pilihan" name="pilihan" type="text">
+        </main>
+      </body>
+      </html>
+  - name: label tanpa for
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Kebun</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Kebun</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Kebun</caption>
+        <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Rabu</td><td>Menyiram</td></tr>
+          <tr><td>Jumat</td><td>Menyiapkan bibit</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="">Kegiatan pilihan</label> <input id="pilihan" name="pilihan" type="text"></p>
+        <p><label for="waktu">Waktu pilihan</label> <input id="waktu" name="waktu" type="text"></p>
+        <button type="button">Coba pilihan</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: input tanpa name
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Kebun</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Kebun</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Kebun</caption>
+        <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Rabu</td><td>Menyiram</td></tr>
+          <tr><td>Jumat</td><td>Menyiapkan bibit</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="pilihan">Kegiatan pilihan</label> <input id="pilihan" name="" type="text"></p>
+        <p><label for="waktu">Waktu pilihan</label> <input id="waktu" name="waktu" type="text"></p>
+        <button type="button">Coba pilihan</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: tombol kehilangan type
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Kebun</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Kebun</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Kebun</caption>
+        <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Rabu</td><td>Menyiram</td></tr>
+          <tr><td>Jumat</td><td>Menyiapkan bibit</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="pilihan">Kegiatan pilihan</label> <input id="pilihan" name="pilihan" type="text"></p>
+        <p><label for="waktu">Waktu pilihan</label> <input id="waktu" name="waktu" type="text"></p>
+        <button type="">Coba pilihan</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  checks:
+  - check_id: mod-w14.lab.act-02.vA.c01
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Satu gambar dengan sumber dan alternatif teks terisi
+    rules: &id001
+    - type: element_count
+      tag: img
+      op: ==
+      value: 1
+    - type: attribute_nonempty
+      tag: img
+      attribute: src
+    - type: attribute_nonempty
+      tag: img
+      attribute: alt
+  - check_id: mod-w14.lab.act-02.vA.c02
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Satu tabel dengan caption yang bersarang di tabel
+    rules: &id002
+    - type: element_count
+      tag: table
+      op: ==
+      value: 1
+    - type: element_count
+      tag: caption
+      op: ==
+      value: 1
+    - type: descendant_count
+      parent: table
+      tag: caption
+      op: ==
+      value: 1
+  - check_id: mod-w14.lab.act-02.vA.c03
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Dua kepala kolom dalam kelompok kepala tabel
+    rules: &id003
+    - type: element_count
+      tag: thead
+      op: ==
+      value: 1
+    - type: descendant_count
+      parent: table
+      tag: thead
+      op: ==
+      value: 1
+    - type: element_count
+      tag: th
+      op: ==
+      value: 2
+    - type: descendant_count
+      parent: thead
+      tag: th
+      op: ==
+      value: 2
+    - type: attribute_nonempty
+      tag: th
+      attribute: scope
+  - check_id: mod-w14.lab.act-02.vA.c04
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Dua baris data dengan empat sel dalam kelompok isi tabel
+    rules: &id004
+    - type: element_count
+      tag: tbody
+      op: ==
+      value: 1
+    - type: descendant_count
+      parent: table
+      tag: tbody
+      op: ==
+      value: 1
+    - type: descendant_count
+      parent: tbody
+      tag: tr
+      op: ==
+      value: 2
+    - type: element_count
+      tag: td
+      op: ==
+      value: 4
+    - type: descendant_count
+      parent: tbody
+      tag: td
+      op: ==
+      value: 4
+  - check_id: mod-w14.lab.act-02.vA.c05
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Satu formulir dengan dua label dan dua input di dalamnya
+    rules: &id005
+    - type: element_count
+      tag: form
+      op: ==
+      value: 1
+    - type: element_count
+      tag: label
+      op: ==
+      value: 2
+    - type: element_count
+      tag: input
+      op: ==
+      value: 2
+    - type: descendant_count
+      parent: form
+      tag: label
+      op: ==
+      value: 2
+    - type: descendant_count
+      parent: form
+      tag: input
+      op: ==
+      value: 2
+  - check_id: mod-w14.lab.act-02.vA.c06
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Setiap label menyediakan atribut for
+    rules: &id006
+    - type: attribute_nonempty
+      tag: label
+      attribute: for
+  - check_id: mod-w14.lab.act-02.vA.c07
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Setiap input mempunyai id, name, dan type
+    rules: &id007
+    - type: attribute_nonempty
+      tag: input
+      attribute: id
+    - type: attribute_nonempty
+      tag: input
+      attribute: name
+    - type: attribute_nonempty
+      tag: input
+      attribute: type
+  - check_id: mod-w14.lab.act-02.vA.c08
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Satu tombol bertipe terisi di dalam formulir
+    rules: &id008
+    - type: element_count
+      tag: button
+      op: ==
+      value: 1
+    - type: descendant_count
+      parent: form
+      tag: button
+      op: ==
+      value: 1
+    - type: attribute_nonempty
+      tag: button
+      attribute: type
+- variant_id: mod-w14.lab.act-02.vB
+  fixture:
+    scenario: Jadwal Lokakarya
+    delivery: Satu dokumen HTML statis dengan aset lokal atau tersemat.
+  visible_example:
+    points: 0
+    note: Contoh pembanding dengan konteks berbeda tersedia pada spec.md.
+  reference_solution: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Jadwal Lokakarya</title>
+    </head>
+    <body>
+      <header><h1>Jadwal Lokakarya</h1></header>
+      <main>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+             alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+    <table>
+      <caption>Jadwal Lokakarya</caption>
+      <thead><tr><th scope="col">Sesi</th><th scope="col">Kegiatan</th></tr></thead>
+      <tbody>
+        <tr><td>Pagi</td><td>Melipat kertas</td></tr>
+        <tr><td>Sore</td><td>Membuat penanda</td></tr>
+      </tbody>
+    </table>
+    <form>
+      <p><label for="tema">Tema pilihan</label> <input id="tema" name="tema" type="text"></p>
+      <p><label for="sesi">Sesi pilihan</label> <input id="sesi" name="sesi" type="text"></p>
+      <button type="button">Lihat simulasi</button>
+    </form>
+      </main>
+    </body>
+    </html>
+  alternative_solution: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Jadwal Lokakarya</title>
+    </head>
+    <body>
+      <header><h1 class="judul-utama"><span>Jadwal Lokakarya</span></h1></header>
+      <main>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+             alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+    <table>
+      <caption>Jadwal Lokakarya</caption>
+      <thead><tr><th scope="col">Sesi</th><th scope="col">Kegiatan</th></tr></thead>
+      <tbody>
+        <tr><td>Pagi</td><td>Melipat kertas</td></tr>
+        <tr><td>Sore</td><td>Membuat penanda</td></tr>
+      </tbody>
+    </table>
+    <form>
+      <p><label for="tema">Tema pilihan</label> <input id="tema" name="tema" type="text"></p>
+      <p><label for="sesi">Sesi pilihan</label> <input id="sesi" name="sesi" type="text"></p>
+      <button type="button">Lihat simulasi</button>
+    </form>
+      </main>
+    </body>
+    </html>
+  negative_examples:
+  - name: alt kosong
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Lokakarya</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Lokakarya</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="" width="32" height="20">
+      <table>
+        <caption>Jadwal Lokakarya</caption>
+        <thead><tr><th scope="col">Sesi</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Pagi</td><td>Melipat kertas</td></tr>
+          <tr><td>Sore</td><td>Membuat penanda</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="tema">Tema pilihan</label> <input id="tema" name="tema" type="text"></p>
+        <p><label for="sesi">Sesi pilihan</label> <input id="sesi" name="sesi" type="text"></p>
+        <button type="button">Lihat simulasi</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: gambar tanpa sumber
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Lokakarya</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Lokakarya</h1></header>
+        <main>
+      <img src=""
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Lokakarya</caption>
+        <thead><tr><th scope="col">Sesi</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Pagi</td><td>Melipat kertas</td></tr>
+          <tr><td>Sore</td><td>Membuat penanda</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="tema">Tema pilihan</label> <input id="tema" name="tema" type="text"></p>
+        <p><label for="sesi">Sesi pilihan</label> <input id="sesi" name="sesi" type="text"></p>
+        <button type="button">Lihat simulasi</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: caption di luar tabel
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Lokakarya</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Lokakarya</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <p>Jadwal Lokakarya</p>
+      <table>
+        <thead><tr><th scope="col">Sesi</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Pagi</td><td>Melipat kertas</td></tr>
+          <tr><td>Sore</td><td>Membuat penanda</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="tema">Tema pilihan</label> <input id="tema" name="tema" type="text"></p>
+        <p><label for="sesi">Sesi pilihan</label> <input id="sesi" name="sesi" type="text"></p>
+        <button type="button">Lihat simulasi</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: kepala diganti sel data
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Lokakarya</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Lokakarya</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Lokakarya</caption>
+        <thead><tr><td>Sesi</td><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Pagi</td><td>Melipat kertas</td></tr>
+          <tr><td>Sore</td><td>Membuat penanda</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="tema">Tema pilihan</label> <input id="tema" name="tema" type="text"></p>
+        <p><label for="sesi">Sesi pilihan</label> <input id="sesi" name="sesi" type="text"></p>
+        <button type="button">Lihat simulasi</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: sel data hilang
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Lokakarya</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Lokakarya</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Lokakarya</caption>
+        <thead><tr><th scope="col">Sesi</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Pagi</td><td>Melipat kertas</td></tr>
+          <tr><td>Sore</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="tema">Tema pilihan</label> <input id="tema" name="tema" type="text"></p>
+        <p><label for="sesi">Sesi pilihan</label> <input id="sesi" name="sesi" type="text"></p>
+        <button type="button">Lihat simulasi</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: kontrol dikeluarkan dari formulir
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Lokakarya</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Lokakarya</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Lokakarya</caption>
+        <thead><tr><th scope="col">Sesi</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Pagi</td><td>Melipat kertas</td></tr>
+          <tr><td>Sore</td><td>Membuat penanda</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="tema">Tema pilihan</label> </p>
+        <p><label for="sesi">Sesi pilihan</label> <input id="sesi" name="sesi" type="text"></p>
+        <button type="button">Lihat simulasi</button>
+      </form>
+      <input id="tema" name="tema" type="text">
+        </main>
+      </body>
+      </html>
+  - name: label tanpa for
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Lokakarya</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Lokakarya</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Lokakarya</caption>
+        <thead><tr><th scope="col">Sesi</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Pagi</td><td>Melipat kertas</td></tr>
+          <tr><td>Sore</td><td>Membuat penanda</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="">Tema pilihan</label> <input id="tema" name="tema" type="text"></p>
+        <p><label for="sesi">Sesi pilihan</label> <input id="sesi" name="sesi" type="text"></p>
+        <button type="button">Lihat simulasi</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: input tanpa name
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Lokakarya</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Lokakarya</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Lokakarya</caption>
+        <thead><tr><th scope="col">Sesi</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Pagi</td><td>Melipat kertas</td></tr>
+          <tr><td>Sore</td><td>Membuat penanda</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="tema">Tema pilihan</label> <input id="tema" name="" type="text"></p>
+        <p><label for="sesi">Sesi pilihan</label> <input id="sesi" name="sesi" type="text"></p>
+        <button type="button">Lihat simulasi</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  - name: tombol kehilangan type
+    code: |
+      <!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="utf-8">
+        <title>Jadwal Lokakarya</title>
+      </head>
+      <body>
+        <header><h1>Jadwal Lokakarya</h1></header>
+        <main>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+               alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+      <table>
+        <caption>Jadwal Lokakarya</caption>
+        <thead><tr><th scope="col">Sesi</th><th scope="col">Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Pagi</td><td>Melipat kertas</td></tr>
+          <tr><td>Sore</td><td>Membuat penanda</td></tr>
+        </tbody>
+      </table>
+      <form>
+        <p><label for="tema">Tema pilihan</label> <input id="tema" name="tema" type="text"></p>
+        <p><label for="sesi">Sesi pilihan</label> <input id="sesi" name="sesi" type="text"></p>
+        <button type="">Lihat simulasi</button>
+      </form>
+        </main>
+      </body>
+      </html>
+  checks:
+  - check_id: mod-w14.lab.act-02.vB.c01
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Satu gambar dengan sumber dan alternatif teks terisi
+    rules: *id001
+  - check_id: mod-w14.lab.act-02.vB.c02
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Satu tabel dengan caption yang bersarang di tabel
+    rules: *id002
+  - check_id: mod-w14.lab.act-02.vB.c03
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Dua kepala kolom dalam kelompok kepala tabel
+    rules: *id003
+  - check_id: mod-w14.lab.act-02.vB.c04
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Dua baris data dengan empat sel dalam kelompok isi tabel
+    rules: *id004
+  - check_id: mod-w14.lab.act-02.vB.c05
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Satu formulir dengan dua label dan dua input di dalamnya
+    rules: *id005
+  - check_id: mod-w14.lab.act-02.vB.c06
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Setiap label menyediakan atribut for
+    rules: *id006
+  - check_id: mod-w14.lab.act-02.vB.c07
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Setiap input mempunyai id, name, dan type
+    rules: *id007
+  - check_id: mod-w14.lab.act-02.vB.c08
+    kind: html_rules
+    points: 5
+    visibility: hidden
+    case_description: Satu tombol bertipe terisi di dalam formulir
+    rules: *id008

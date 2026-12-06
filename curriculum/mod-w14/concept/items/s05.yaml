@@ -1,0 +1,71 @@
+slot_id: mod-w14.concept.s05
+competency: comp-w14-layout-01
+required_concepts:
+- Flex diaktifkan pada wadah dan menata anak langsung
+- Flex-wrap mengizinkan pindah jalur ketika ruang kurang
+- Gap memberi jarak antaritem flex
+format: CE-S2
+max_points: 3
+content_version: '2.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID jawaban mentah, earned, maksimum, penanda validasi, dan versi soal pada attempt.'
+- 'CE-V7: kunci hilang atau konten rusak → EVALUATION_ERROR.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w14-c-s05-a
+  variant_id: mod-w14.concept.s05.vA
+  item_version: '2.0'
+  stem: Dua artikel adalah anak langsung div class="deret". Setiap artikel memiliki satu judul di dalamnya.
+    Tata kartu berjarak dan boleh pindah baris. Pilih semua pernyataan yang benar.
+  options:
+  - id: a
+    text: 'Flex-wrap: wrap pada .deret mengizinkan baris baru bila perlu.'
+  - id: b
+    text: Aktifkan flex hanya pada setiap artikel untuk menata artikel bersaudara.
+  - id: c
+    text: 'Display: flex pada .deret menjadikan kedua artikel sebagai item flex. Judul di dalamnya tidak menjadi item flex .deret.'
+  - id: d
+    text: Gap pada .deret memberi jarak antarartikel.
+  - id: e
+    text: Wrap menetapkan bahwa selalu tepat dua baris.
+  key:
+  - a
+  - c
+  - d
+  distractor_rationale:
+    b: Wadah artikel yang perlu flex.
+    e: Jumlah baris bergantung pada ukuran.
+  option_order: urutan tetap
+  feedback: Flex pada wadah menata artikel sebagai anak langsung. Judul tetap isi artikel. Atur pembungkusan
+    dan jarak antaritem pada wadah.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
+- item_id: item-w14-c-s05-b
+  variant_id: mod-w14.concept.s05.vB
+  item_version: '2.0'
+  stem: Tiga panel adalah anak langsung section class="pita". Setiap panel memiliki satu judul di dalamnya.
+    Panel harus berjarak dan boleh pindah baris. Pilih semua pernyataan yang benar.
+  options:
+  - id: a
+    text: 'Display: flex pada .pita menjadikan ketiga panel sebagai item flex. Judul di dalamnya tidak menjadi item flex .pita.'
+  - id: b
+    text: 'Flex-wrap: wrap pada .pita membolehkan pembungkusan saat ruang menyempit.'
+  - id: c
+    text: Padding pada panel mengatur jarak antaritem flex secara langsung.
+  - id: d
+    text: Gap pada .pita memberi jarak antar panel.
+  - id: e
+    text: Mengaktifkan flex pada judul panel cukup.
+  key:
+  - a
+  - b
+  - d
+  distractor_rationale:
+    e: Judul tidak membungkus panel.
+    c: Padding mengatur ruang di dalam panel.
+  option_order: urutan tetap
+  feedback: Flex pada wadah menata panel sebagai anak langsung. Judul tetap isi panel. Atur pembungkusan
+    dan jarak antaritem pada wadah.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).

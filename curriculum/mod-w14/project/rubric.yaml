@@ -1,0 +1,991 @@
+component: mod-w14.project
+content_version: '1.0'
+project_kind: html
+max_points: 100
+reference_solution: |
+  <!DOCTYPE html>
+  <html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <title>Profil Statis Nara</title>
+    <style>
+      .deret-profil { display: flex; flex-wrap: wrap; gap: 16px; }
+      .kartu-profil { padding: 12px; border: 1px solid #304b78; margin: 4px; }
+    </style>
+  </head>
+  <body>
+    <header><h1>Profil Nara</h1></header>
+    <nav>
+      <a href="#tentang">Tentang</a>
+      <a href="#kegiatan">Kegiatan</a>
+      <a href="#kontak">Kontak simulasi</a>
+    </nav>
+    <main>
+      <section id="tentang">
+        <h2>Tentang</h2>
+        <p>Nara adalah tokoh rekaan yang mendokumentasikan cerita lingkungan setempat.</p>
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+           alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+        <ul><li>Membaca arsip</li><li>Mencatat peta</li><li>Merawat koleksi</li></ul>
+      </section>
+      <section id="kegiatan">
+        <h2>Kegiatan</h2>
+        <div class="deret-profil">
+          <article class="kartu-profil"><h3>Arsip Keluarga</h3><p>Menyusun empat catatan.</p></article>
+          <article class="kartu-profil"><h3>Peta Kampung</h3><p>Menandai tiga titik.</p></article>
+        </div>
+        <table>
+    <caption>Jadwal belajar</caption>
+    <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+    <tbody>
+      <tr><td>Senin</td><td>Membaca arsip</td></tr>
+      <tr><td>Rabu</td><td>Menelaah peta</td></tr>
+    </tbody>
+  </table>
+      </section>
+      <section id="kontak">
+        <h2>Kontak simulasi</h2>
+        <p>Formulir ini untuk latihan, tanpa pengiriman data.</p>
+        <form>
+    <p><label for="sapaan">Sapaan rekaan</label> <input id="sapaan" name="sapaan" type="text"></p>
+    <button type="button">Lihat contoh</button>
+  </form>
+      </section>
+    </main>
+    <footer>Profil latihan offline.</footer>
+  </body>
+  </html>
+alternative_solution: |
+  <!DOCTYPE html>
+  <html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <title>Profil Statis Nara</title>
+    <style>
+      .deret-profil { flex-wrap: wrap; display: flex; gap: 16px; }
+      .kartu-profil { padding: 12px; border: 1px solid #304b78; margin: 4px; }
+    </style>
+  </head>
+  <body>
+    <header><h1 class="judul-utama"><span>Profil Nara</span></h1></header>
+    <nav>
+      <p><a href="#tentang">Tentang</a></p>
+      <p><a href="#kegiatan">Kegiatan</a></p>
+      <p><a href="#kontak">Kontak simulasi</a></p>
+    </nav>
+    <main>
+      <section id="tentang">
+        <h2>Tentang</h2>
+        <p>Nara adalah tokoh rekaan yang mendokumentasikan cerita lingkungan setempat.</p>
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+           alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+        <ul><li>Membaca arsip</li><li>Mencatat peta</li><li>Merawat koleksi</li></ul>
+      </section>
+      <section id="kegiatan">
+        <h2>Kegiatan</h2>
+        <div class="deret-profil">
+          <article class="kartu-profil"><h3>Arsip Keluarga</h3><p>Menyusun empat catatan.</p></article>
+          <article class="kartu-profil"><h3>Peta Kampung</h3><p>Menandai tiga titik.</p></article>
+        </div>
+        <table>
+    <caption>Jadwal belajar</caption>
+    <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+    <tbody>
+      <tr><td>Senin</td><td>Membaca arsip</td></tr>
+      <tr><td>Rabu</td><td>Menelaah peta</td></tr>
+    </tbody>
+  </table>
+      </section>
+      <section id="kontak">
+        <h2>Kontak simulasi</h2>
+        <p>Formulir ini untuk latihan, tanpa pengiriman data.</p>
+        <form>
+    <p><label for="sapaan">Sapaan rekaan</label> <input id="sapaan" name="sapaan" type="text"></p>
+    <button type="button">Lihat contoh</button>
+  </form>
+      </section>
+    </main>
+    <footer>Profil latihan offline.</footer>
+  </body>
+  </html>
+negative_examples:
+- name: judul utama ganda
+  code: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Profil Statis Nara</title>
+      <style>
+        .deret-profil { display: flex; flex-wrap: wrap; gap: 16px; }
+        .kartu-profil { padding: 12px; border: 1px solid #304b78; margin: 4px; }
+      </style>
+    </head>
+    <body>
+      <header><h1>Profil Nara</h1><h1>Judul kedua</h1></header>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#kegiatan">Kegiatan</a>
+        <a href="#kontak">Kontak simulasi</a>
+      </nav>
+      <main>
+        <section id="tentang">
+          <h2>Tentang</h2>
+          <p>Nara adalah tokoh rekaan yang mendokumentasikan cerita lingkungan setempat.</p>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+             alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+          <ul><li>Membaca arsip</li><li>Mencatat peta</li><li>Merawat koleksi</li></ul>
+        </section>
+        <section id="kegiatan">
+          <h2>Kegiatan</h2>
+          <div class="deret-profil">
+            <article class="kartu-profil"><h3>Arsip Keluarga</h3><p>Menyusun empat catatan.</p></article>
+            <article class="kartu-profil"><h3>Peta Kampung</h3><p>Menandai tiga titik.</p></article>
+          </div>
+          <table>
+      <caption>Jadwal belajar</caption>
+      <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+      <tbody>
+        <tr><td>Senin</td><td>Membaca arsip</td></tr>
+        <tr><td>Rabu</td><td>Menelaah peta</td></tr>
+      </tbody>
+    </table>
+        </section>
+        <section id="kontak">
+          <h2>Kontak simulasi</h2>
+          <p>Formulir ini untuk latihan, tanpa pengiriman data.</p>
+          <form>
+      <p><label for="sapaan">Sapaan rekaan</label> <input id="sapaan" name="sapaan" type="text"></p>
+      <button type="button">Lihat contoh</button>
+    </form>
+        </section>
+      </main>
+      <footer>Profil latihan offline.</footer>
+    </body>
+    </html>
+- name: tautan di luar nav
+  code: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Profil Statis Nara</title>
+      <style>
+        .deret-profil { display: flex; flex-wrap: wrap; gap: 16px; }
+        .kartu-profil { padding: 12px; border: 1px solid #304b78; margin: 4px; }
+      </style>
+    </head>
+    <body>
+      <header><h1>Profil Nara</h1></header>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#kegiatan">Kegiatan</a>
+      </nav>
+        <a href="#kontak">Kontak simulasi</a>
+      <main>
+        <section id="tentang">
+          <h2>Tentang</h2>
+          <p>Nara adalah tokoh rekaan yang mendokumentasikan cerita lingkungan setempat.</p>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+             alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+          <ul><li>Membaca arsip</li><li>Mencatat peta</li><li>Merawat koleksi</li></ul>
+        </section>
+        <section id="kegiatan">
+          <h2>Kegiatan</h2>
+          <div class="deret-profil">
+            <article class="kartu-profil"><h3>Arsip Keluarga</h3><p>Menyusun empat catatan.</p></article>
+            <article class="kartu-profil"><h3>Peta Kampung</h3><p>Menandai tiga titik.</p></article>
+          </div>
+          <table>
+      <caption>Jadwal belajar</caption>
+      <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+      <tbody>
+        <tr><td>Senin</td><td>Membaca arsip</td></tr>
+        <tr><td>Rabu</td><td>Menelaah peta</td></tr>
+      </tbody>
+    </table>
+        </section>
+        <section id="kontak">
+          <h2>Kontak simulasi</h2>
+          <p>Formulir ini untuk latihan, tanpa pengiriman data.</p>
+          <form>
+      <p><label for="sapaan">Sapaan rekaan</label> <input id="sapaan" name="sapaan" type="text"></p>
+      <button type="button">Lihat contoh</button>
+    </form>
+        </section>
+      </main>
+      <footer>Profil latihan offline.</footer>
+    </body>
+    </html>
+- name: alt kosong
+  code: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Profil Statis Nara</title>
+      <style>
+        .deret-profil { display: flex; flex-wrap: wrap; gap: 16px; }
+        .kartu-profil { padding: 12px; border: 1px solid #304b78; margin: 4px; }
+      </style>
+    </head>
+    <body>
+      <header><h1>Profil Nara</h1></header>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#kegiatan">Kegiatan</a>
+        <a href="#kontak">Kontak simulasi</a>
+      </nav>
+      <main>
+        <section id="tentang">
+          <h2>Tentang</h2>
+          <p>Nara adalah tokoh rekaan yang mendokumentasikan cerita lingkungan setempat.</p>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+             alt="" width="32" height="20">
+          <ul><li>Membaca arsip</li><li>Mencatat peta</li><li>Merawat koleksi</li></ul>
+        </section>
+        <section id="kegiatan">
+          <h2>Kegiatan</h2>
+          <div class="deret-profil">
+            <article class="kartu-profil"><h3>Arsip Keluarga</h3><p>Menyusun empat catatan.</p></article>
+            <article class="kartu-profil"><h3>Peta Kampung</h3><p>Menandai tiga titik.</p></article>
+          </div>
+          <table>
+      <caption>Jadwal belajar</caption>
+      <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+      <tbody>
+        <tr><td>Senin</td><td>Membaca arsip</td></tr>
+        <tr><td>Rabu</td><td>Menelaah peta</td></tr>
+      </tbody>
+    </table>
+        </section>
+        <section id="kontak">
+          <h2>Kontak simulasi</h2>
+          <p>Formulir ini untuk latihan, tanpa pengiriman data.</p>
+          <form>
+      <p><label for="sapaan">Sapaan rekaan</label> <input id="sapaan" name="sapaan" type="text"></p>
+      <button type="button">Lihat contoh</button>
+    </form>
+        </section>
+      </main>
+      <footer>Profil latihan offline.</footer>
+    </body>
+    </html>
+- name: kepala tabel diganti data
+  code: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Profil Statis Nara</title>
+      <style>
+        .deret-profil { display: flex; flex-wrap: wrap; gap: 16px; }
+        .kartu-profil { padding: 12px; border: 1px solid #304b78; margin: 4px; }
+      </style>
+    </head>
+    <body>
+      <header><h1>Profil Nara</h1></header>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#kegiatan">Kegiatan</a>
+        <a href="#kontak">Kontak simulasi</a>
+      </nav>
+      <main>
+        <section id="tentang">
+          <h2>Tentang</h2>
+          <p>Nara adalah tokoh rekaan yang mendokumentasikan cerita lingkungan setempat.</p>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+             alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+          <ul><li>Membaca arsip</li><li>Mencatat peta</li><li>Merawat koleksi</li></ul>
+        </section>
+        <section id="kegiatan">
+          <h2>Kegiatan</h2>
+          <div class="deret-profil">
+            <article class="kartu-profil"><h3>Arsip Keluarga</h3><p>Menyusun empat catatan.</p></article>
+            <article class="kartu-profil"><h3>Peta Kampung</h3><p>Menandai tiga titik.</p></article>
+          </div>
+          <table>
+      <caption>Jadwal belajar</caption>
+      <thead><tr><td>Hari</td><th scope="col">Kegiatan</th></tr></thead>
+      <tbody>
+        <tr><td>Senin</td><td>Membaca arsip</td></tr>
+        <tr><td>Rabu</td><td>Menelaah peta</td></tr>
+      </tbody>
+    </table>
+        </section>
+        <section id="kontak">
+          <h2>Kontak simulasi</h2>
+          <p>Formulir ini untuk latihan, tanpa pengiriman data.</p>
+          <form>
+      <p><label for="sapaan">Sapaan rekaan</label> <input id="sapaan" name="sapaan" type="text"></p>
+      <button type="button">Lihat contoh</button>
+    </form>
+        </section>
+      </main>
+      <footer>Profil latihan offline.</footer>
+    </body>
+    </html>
+- name: label tanpa for
+  code: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Profil Statis Nara</title>
+      <style>
+        .deret-profil { display: flex; flex-wrap: wrap; gap: 16px; }
+        .kartu-profil { padding: 12px; border: 1px solid #304b78; margin: 4px; }
+      </style>
+    </head>
+    <body>
+      <header><h1>Profil Nara</h1></header>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#kegiatan">Kegiatan</a>
+        <a href="#kontak">Kontak simulasi</a>
+      </nav>
+      <main>
+        <section id="tentang">
+          <h2>Tentang</h2>
+          <p>Nara adalah tokoh rekaan yang mendokumentasikan cerita lingkungan setempat.</p>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+             alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+          <ul><li>Membaca arsip</li><li>Mencatat peta</li><li>Merawat koleksi</li></ul>
+        </section>
+        <section id="kegiatan">
+          <h2>Kegiatan</h2>
+          <div class="deret-profil">
+            <article class="kartu-profil"><h3>Arsip Keluarga</h3><p>Menyusun empat catatan.</p></article>
+            <article class="kartu-profil"><h3>Peta Kampung</h3><p>Menandai tiga titik.</p></article>
+          </div>
+          <table>
+      <caption>Jadwal belajar</caption>
+      <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+      <tbody>
+        <tr><td>Senin</td><td>Membaca arsip</td></tr>
+        <tr><td>Rabu</td><td>Menelaah peta</td></tr>
+      </tbody>
+    </table>
+        </section>
+        <section id="kontak">
+          <h2>Kontak simulasi</h2>
+          <p>Formulir ini untuk latihan, tanpa pengiriman data.</p>
+          <form>
+      <p><label for="">Sapaan rekaan</label> <input id="sapaan" name="sapaan" type="text"></p>
+      <button type="button">Lihat contoh</button>
+    </form>
+        </section>
+      </main>
+      <footer>Profil latihan offline.</footer>
+    </body>
+    </html>
+- name: flex dipindah ke kartu
+  code: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Profil Statis Nara</title>
+      <style>
+        .kartu-profil { display: flex; flex-wrap: wrap; gap: 16px; }
+        .kartu-profil { padding: 12px; border: 1px solid #304b78; margin: 4px; }
+      </style>
+    </head>
+    <body>
+      <header><h1>Profil Nara</h1></header>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#kegiatan">Kegiatan</a>
+        <a href="#kontak">Kontak simulasi</a>
+      </nav>
+      <main>
+        <section id="tentang">
+          <h2>Tentang</h2>
+          <p>Nara adalah tokoh rekaan yang mendokumentasikan cerita lingkungan setempat.</p>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+             alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+          <ul><li>Membaca arsip</li><li>Mencatat peta</li><li>Merawat koleksi</li></ul>
+        </section>
+        <section id="kegiatan">
+          <h2>Kegiatan</h2>
+          <div class="deret-profil">
+            <article class="kartu-profil"><h3>Arsip Keluarga</h3><p>Menyusun empat catatan.</p></article>
+            <article class="kartu-profil"><h3>Peta Kampung</h3><p>Menandai tiga titik.</p></article>
+          </div>
+          <table>
+      <caption>Jadwal belajar</caption>
+      <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+      <tbody>
+        <tr><td>Senin</td><td>Membaca arsip</td></tr>
+        <tr><td>Rabu</td><td>Menelaah peta</td></tr>
+      </tbody>
+    </table>
+        </section>
+        <section id="kontak">
+          <h2>Kontak simulasi</h2>
+          <p>Formulir ini untuk latihan, tanpa pengiriman data.</p>
+          <form>
+      <p><label for="sapaan">Sapaan rekaan</label> <input id="sapaan" name="sapaan" type="text"></p>
+      <button type="button">Lihat contoh</button>
+    </form>
+        </section>
+      </main>
+      <footer>Profil latihan offline.</footer>
+    </body>
+    </html>
+- name: dokumen tanpa deklarasi
+  code: |
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Profil Statis Nara</title>
+      <style>
+        .deret-profil { display: flex; flex-wrap: wrap; gap: 16px; }
+        .kartu-profil { padding: 12px; border: 1px solid #304b78; margin: 4px; }
+      </style>
+    </head>
+    <body>
+      <header><h1>Profil Nara</h1></header>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#kegiatan">Kegiatan</a>
+        <a href="#kontak">Kontak simulasi</a>
+      </nav>
+      <main>
+        <section id="tentang">
+          <h2>Tentang</h2>
+          <p>Nara adalah tokoh rekaan yang mendokumentasikan cerita lingkungan setempat.</p>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+             alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+          <ul><li>Membaca arsip</li><li>Mencatat peta</li><li>Merawat koleksi</li></ul>
+        </section>
+        <section id="kegiatan">
+          <h2>Kegiatan</h2>
+          <div class="deret-profil">
+            <article class="kartu-profil"><h3>Arsip Keluarga</h3><p>Menyusun empat catatan.</p></article>
+            <article class="kartu-profil"><h3>Peta Kampung</h3><p>Menandai tiga titik.</p></article>
+          </div>
+          <table>
+      <caption>Jadwal belajar</caption>
+      <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+      <tbody>
+        <tr><td>Senin</td><td>Membaca arsip</td></tr>
+        <tr><td>Rabu</td><td>Menelaah peta</td></tr>
+      </tbody>
+    </table>
+        </section>
+        <section id="kontak">
+          <h2>Kontak simulasi</h2>
+          <p>Formulir ini untuk latihan, tanpa pengiriman data.</p>
+          <form>
+      <p><label for="sapaan">Sapaan rekaan</label> <input id="sapaan" name="sapaan" type="text"></p>
+      <button type="button">Lihat contoh</button>
+    </form>
+        </section>
+      </main>
+      <footer>Profil latihan offline.</footer>
+    </body>
+    </html>
+- name: gaya terletak di badan
+  code: |
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="utf-8">
+      <title>Profil Statis Nara</title>
+    </head>
+    <body>
+      <style>
+        .deret-profil { display: flex; flex-wrap: wrap; gap: 16px; }
+        .kartu-profil { padding: 12px; border: 1px solid #304b78; margin: 4px; }
+      </style>
+      <header><h1>Profil Nara</h1></header>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#kegiatan">Kegiatan</a>
+        <a href="#kontak">Kontak simulasi</a>
+      </nav>
+      <main>
+        <section id="tentang">
+          <h2>Tentang</h2>
+          <p>Nara adalah tokoh rekaan yang mendokumentasikan cerita lingkungan setempat.</p>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAAVklEQVR42mN88vYrAy0BEwONwdC3gAWZ4xPXTFBDj+QSgmo0Om+OxgGZcQAB57e0Ywoa+lSiiTjPfoypbG+qLGELMM3CCjDNGs1ooxYMVQsYRyscQgAATdER7tQDZ3sAAAAASUVORK5CYII="
+             alt="Ikon buku terbuka berwarna biru dan jingga" width="32" height="20">
+          <ul><li>Membaca arsip</li><li>Mencatat peta</li><li>Merawat koleksi</li></ul>
+        </section>
+        <section id="kegiatan">
+          <h2>Kegiatan</h2>
+          <div class="deret-profil">
+            <article class="kartu-profil"><h3>Arsip Keluarga</h3><p>Menyusun empat catatan.</p></article>
+            <article class="kartu-profil"><h3>Peta Kampung</h3><p>Menandai tiga titik.</p></article>
+          </div>
+          <table>
+      <caption>Jadwal belajar</caption>
+      <thead><tr><th scope="col">Hari</th><th scope="col">Kegiatan</th></tr></thead>
+      <tbody>
+        <tr><td>Senin</td><td>Membaca arsip</td></tr>
+        <tr><td>Rabu</td><td>Menelaah peta</td></tr>
+      </tbody>
+    </table>
+        </section>
+        <section id="kontak">
+          <h2>Kontak simulasi</h2>
+          <p>Formulir ini untuk latihan, tanpa pengiriman data.</p>
+          <form>
+      <p><label for="sapaan">Sapaan rekaan</label> <input id="sapaan" name="sapaan" type="text"></p>
+      <button type="button">Lihat contoh</button>
+    </form>
+        </section>
+      </main>
+      <footer>Profil latihan offline.</footer>
+    </body>
+    </html>
+field_rules:
+  deliverable: Satu isian profil.html berisi dokumen HTML statis. Lima jawaban alasan dinilai terpisah di K4.
+  credit: 'MR-2: pemeriksaan yang bergantung pada isian kosong mendapat 0; jawaban alasan tetap dinilai. Pratinjau
+    tidak dinilai.'
+criteria:
+  K1:
+    name: Kebenaran struktur dan deklarasi
+    points: 60
+    checks:
+    - id: mod-w14.project.K1.c01
+      rule: Satu h1 dan tiga bagian h2 di dalam isi utama
+      depends_on:
+      - profil.html
+      kind: html_rules
+      points: 10
+      visibility: hidden
+      case_description: Satu h1 dan tiga bagian h2 di dalam isi utama
+      rules:
+      - type: element_count
+        tag: h1
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: body
+        tag: h1
+        op: ==
+        value: 1
+      - type: element_count
+        tag: main
+        op: ==
+        value: 1
+      - type: element_count
+        tag: section
+        op: ==
+        value: 3
+      - type: descendant_count
+        parent: main
+        tag: section
+        op: ==
+        value: 3
+      - type: element_count
+        tag: h2
+        op: ==
+        value: 3
+      - type: descendant_count
+        parent: main
+        tag: h2
+        op: ==
+        value: 3
+      - type: attribute_nonempty
+        tag: section
+        attribute: id
+    - id: mod-w14.project.K1.c02
+      rule: Tiga tautan berhref di dalam nav dan tiga item di dalam ul
+      depends_on:
+      - profil.html
+      kind: html_rules
+      points: 10
+      visibility: hidden
+      case_description: Tiga tautan berhref di dalam nav dan tiga item di dalam ul
+      rules:
+      - type: element_count
+        tag: nav
+        op: ==
+        value: 1
+      - type: element_count
+        tag: a
+        op: ==
+        value: 3
+      - type: descendant_count
+        parent: nav
+        tag: a
+        op: ==
+        value: 3
+      - type: attribute_nonempty
+        tag: a
+        attribute: href
+      - type: element_count
+        tag: ul
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: main
+        tag: ul
+        op: ==
+        value: 1
+      - type: element_count
+        tag: li
+        op: ==
+        value: 3
+      - type: descendant_count
+        parent: ul
+        tag: li
+        op: ==
+        value: 3
+    - id: mod-w14.project.K1.c03
+      rule: Satu gambar informatif dengan src dan alt terisi
+      depends_on:
+      - profil.html
+      kind: html_rules
+      points: 10
+      visibility: hidden
+      case_description: Satu gambar informatif dengan src dan alt terisi
+      rules:
+      - type: element_count
+        tag: img
+        op: ==
+        value: 1
+      - type: attribute_nonempty
+        tag: img
+        attribute: src
+      - type: attribute_nonempty
+        tag: img
+        attribute: alt
+    - id: mod-w14.project.K1.c04
+      rule: Satu tabel bercaption dengan dua kepala dan dua baris data
+      depends_on:
+      - profil.html
+      kind: html_rules
+      points: 10
+      visibility: hidden
+      case_description: Satu tabel bercaption dengan dua kepala dan dua baris data
+      rules:
+      - type: element_count
+        tag: table
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: main
+        tag: table
+        op: ==
+        value: 1
+      - type: element_count
+        tag: caption
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: table
+        tag: caption
+        op: ==
+        value: 1
+      - type: element_count
+        tag: thead
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: table
+        tag: thead
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: thead
+        tag: th
+        op: ==
+        value: 2
+      - type: attribute_nonempty
+        tag: th
+        attribute: scope
+      - type: element_count
+        tag: tbody
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: table
+        tag: tbody
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: tbody
+        tag: tr
+        op: ==
+        value: 2
+      - type: element_count
+        tag: td
+        op: ==
+        value: 4
+      - type: descendant_count
+        parent: tbody
+        tag: td
+        op: ==
+        value: 4
+    - id: mod-w14.project.K1.c05
+      rule: Formulir statis dengan label, satu input dan tombol
+      depends_on:
+      - profil.html
+      kind: html_rules
+      points: 10
+      visibility: hidden
+      case_description: Formulir statis dengan label, satu input dan tombol
+      rules:
+      - type: element_count
+        tag: form
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: main
+        tag: form
+        op: ==
+        value: 1
+      - type: element_count
+        tag: label
+        op: ==
+        value: 1
+      - type: element_count
+        tag: input
+        op: ==
+        value: 1
+      - type: element_count
+        tag: button
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: form
+        tag: label
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: form
+        tag: input
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: form
+        tag: button
+        op: ==
+        value: 1
+      - type: attribute_nonempty
+        tag: label
+        attribute: for
+      - type: attribute_nonempty
+        tag: input
+        attribute: id
+      - type: attribute_nonempty
+        tag: input
+        attribute: name
+      - type: attribute_nonempty
+        tag: input
+        attribute: type
+      - type: attribute_nonempty
+        tag: button
+        attribute: type
+    - id: mod-w14.project.K1.c06
+      rule: Dua artikel berkartu dan deklarasi kotak/flex di selektor yang diminta
+      depends_on:
+      - profil.html
+      kind: html_rules
+      points: 10
+      visibility: hidden
+      case_description: Dua artikel berkartu dan deklarasi kotak/flex di selektor yang diminta
+      rules:
+      - type: element_count
+        tag: article
+        op: ==
+        value: 2
+      - type: descendant_count
+        parent: main
+        tag: article
+        op: ==
+        value: 2
+      - type: attribute_nonempty
+        tag: article
+        attribute: class
+      - type: attribute_nonempty
+        tag: div
+        attribute: class
+      - type: css_declaration
+        selector: .deret-profil
+        property: display
+        value: flex
+      - type: css_declaration
+        selector: .deret-profil
+        property: flex-wrap
+        value: wrap
+      - type: css_declaration
+        selector: .deret-profil
+        property: gap
+        value: 16px
+      - type: css_declaration
+        selector: .kartu-profil
+        property: padding
+        value: 12px
+      - type: css_declaration
+        selector: .kartu-profil
+        property: border
+        value: '1px solid #304b78'
+      - type: css_declaration
+        selector: .kartu-profil
+        property: margin
+        value: 4px
+  K2:
+    name: Kelengkapan deliverable
+    points: 20
+    checks:
+    - id: mod-w14.project.K2.c01
+      rule: Isian profil.html tersedia dan berisi teks HTML yang dapat diurai menjadi sedikitnya satu elemen.
+      depends_on:
+      - profil.html
+      points: 20
+  K3:
+    name: Struktur dan format dokumen
+    points: 10
+    checks:
+    - id: mod-w14.project.K3.c01
+      rule: Dokumen memiliki deklarasi HTML dan atribut bahasa terisi
+      depends_on:
+      - profil.html
+      kind: html_rules
+      points: 5
+      visibility: hidden
+      case_description: Dokumen memiliki deklarasi HTML dan atribut bahasa terisi
+      rules:
+      - type: doctype
+      - type: html_lang
+    - id: mod-w14.project.K3.c02
+      rule: Kepala dan badan tunggal, title serta style berada pada head
+      depends_on:
+      - profil.html
+      kind: html_rules
+      points: 5
+      visibility: hidden
+      case_description: Kepala dan badan tunggal, title serta style berada pada head
+      rules:
+      - type: element_count
+        tag: head
+        op: ==
+        value: 1
+      - type: element_count
+        tag: body
+        op: ==
+        value: 1
+      - type: element_count
+        tag: title
+        op: ==
+        value: 1
+      - type: element_count
+        tag: style
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: head
+        tag: title
+        op: ==
+        value: 1
+      - type: descendant_count
+        parent: head
+        tag: style
+        op: ==
+        value: 1
+  K4:
+    name: Alasan tentang profil
+    format: CE-S1
+    points: 10
+    items:
+    - id: mod-w14.project.K4.q1
+      format: CE-S1
+      stem: Mengapa Tentang, Kegiatan, dan Kontak simulasi memakai tingkat judul yang sejajar?
+      options:
+        a: Bagian-bagian itu setingkat dalam outline profil.
+        b: Semua teks otomatis mempunyai lebar sama.
+        c: Heading menggantikan tautan internal.
+        d: Agar nama tab berubah.
+      key: a
+      points: 2
+      depends_on:
+      - jawaban K4.q1
+      feedback: Struktur heading merefleksikan hubungan bagian.
+    - id: mod-w14.project.K4.q2
+      format: CE-S1
+      stem: Apa kontribusi alt pada ikon buku yang memperkenalkan minat membaca Nara?
+      options:
+        a: Mengatur lebar gambar.
+        b: Menyampaikan informasi ikon bila gambar tidak tersedia.
+        c: Memastikan file berhasil dirender.
+        d: Memindahkan ikon ke dalam nav.
+      key: b
+      points: 2
+      depends_on:
+      - jawaban K4.q2
+      feedback: Alt menjelaskan makna gambar pada konteks tersebut.
+    - id: mod-w14.project.K4.q3
+      format: CE-S1
+      stem: Bagaimana label Sapaan rekaan terhubung ke satu input profil?
+      options:
+        a: Menyerupakan ukuran font.
+        b: Menyamakan for dan name walaupun ID berbeda.
+        c: Menyamakan for label dengan id input.
+        d: Menambah placeholder dengan teks saja.
+      key: c
+      points: 2
+      depends_on:
+      - jawaban K4.q3
+      feedback: For mengacu pada ID kontrol yang unik.
+    - id: mod-w14.project.K4.q4
+      format: CE-S1
+      stem: 'Mengapa display: flex diletakkan pada .deret-profil untuk kedua kartu kegiatan?'
+      options:
+        a: Supaya heading menjadi metadata.
+        b: Supaya semua article dalam dokumen otomatis berjarak.
+        c: Agar padding mengikuti warna.
+        d: Supaya dua artikel anak langsung menjadi item dari wadah yang sama.
+      key: d
+      points: 2
+      depends_on:
+      - jawaban K4.q4
+      feedback: Konteks flex memengaruhi susunan anak langsung wadah.
+    - id: mod-w14.project.K4.q5
+      format: CE-S1
+      stem: Bukti apa yang dinilai untuk jarak 16 px pada kartu kegiatan?
+      options:
+        a: 'Deklarasi gap: 16px pada .deret-profil.'
+        b: Jumlah piksel dari tangkapan layar pada satu perangkat.
+        c: Pernyataan pelajar bahwa kartu tampak rapi.
+        d: Perubahan warna pada .kartu-profil.
+      key: a
+      points: 2
+      depends_on:
+      - jawaban K4.q5
+      feedback: HV-A menilai deklarasi gap pada selektor yang ditentukan.
+reviewer_examples:
+- case: Profil acuan dan semua alasan benar.
+  K1: 60
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 100
+- case: Profil lengkap, alt kosong, semua alasan benar.
+  K1: 50
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 90
+- case: Profil lengkap tanpa doctype, semua alasan benar.
+  K1: 60
+  K2: 20
+  K3: 5
+  K4: 10
+  total: 95
+- case: Profil tidak diserahkan, semua alasan benar.
+  K1: 0
+  K2: 0
+  K3: 0
+  K4: 10
+  total: 10
+- case: Profil acuan, satu alasan salah.
+  K1: 60
+  K2: 20
+  K3: 10
+  K4: 8
+  total: 98

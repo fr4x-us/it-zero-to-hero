@@ -1,0 +1,29 @@
+slot_id: mod-w14.theory.s20
+competency: comp-w14-verify-01
+format: TF-3
+difficulty: D3
+max_points: 4
+estimated_seconds: 120
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s20-a
+  variant_id: mod-w14.theory.s20.vA
+  item_version: '1.0'
+  stem: 'Empat pemeriksaan: tepat 1 h1, 3 a dalam nav, alt img terisi, dan .rak display: flex. Dokumen punya 1
+    h1, 2 a dalam nav dan 1 di luar, img dengan alt kosong, serta deklarasi flex yang diminta. Berapa yang lulus?
+    Tulis angka.'
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: h1 dan flex lulus; nav dan alt gagal.
+- item_id: item-w14-t-s20-b
+  variant_id: mod-w14.theory.s20.vB
+  item_version: '1.0'
+  stem: 'Empat pemeriksaan: tepat 1 h1, 3 a dalam nav, alt img terisi, dan .pita display: flex. Dokumen punya
+    2 h1, 3 a dalam nav, img alt “Peta jalur”, dan flex hanya pada .panel. Berapa yang lulus? Tulis angka.'
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Nav dan alt lulus; h1 berlebih dan selektor keliru.

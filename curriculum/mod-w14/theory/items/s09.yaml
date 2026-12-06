@@ -1,0 +1,52 @@
+slot_id: mod-w14.theory.s09
+competency: comp-w14-data-01
+format: TF-4
+difficulty: D3
+max_points: 4
+estimated_seconds: 150
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s09-a
+  variant_id: mod-w14.theory.s09.vA
+  item_version: '1.0'
+  stem: Dua input punya pasangan atribut id/name judul/teks dan catatan/judul. Label Judul dan Catatan saat ini
+    menunjuk teks dan judul. Perbaikan nilai for adalah …
+  options:
+  - id: a
+    text: Judul → judul; Catatan → catatan
+  - id: b
+    text: Judul → teks; Catatan → judul
+  - id: c
+    text: Keduanya → judul
+  - id: d
+    text: Judul → catatan; Catatan → judul
+  key: a
+  distractor_rationale:
+    b: Ini mengikuti name.
+    c: Keduanya menunjuk ke satu input.
+    d: Target tertukar.
+  explanation: Target label memakai id walau name berbeda.
+  option_order: urutan tetap
+- item_id: item-w14-t-s09-b
+  variant_id: mod-w14.theory.s09.vB
+  item_version: '1.0'
+  stem: Dua input punya pasangan id/name waktu/jadwal dan lokasi/waktu. Label Waktu dan Lokasi saat ini menunjuk
+    jadwal dan waktu. Perbaikan nilai for adalah …
+  options:
+  - id: a
+    text: Waktu → jadwal; Lokasi → waktu
+  - id: b
+    text: Waktu → lokasi; Lokasi → waktu
+  - id: c
+    text: Waktu → waktu; Lokasi → lokasi
+  - id: d
+    text: Keduanya → waktu
+  key: c
+  distractor_rationale:
+    a: Ini mengikuti name.
+    b: Target tertukar.
+    d: Satu input kehilangan label yang sesuai.
+  explanation: Cocokkan nama label dengan ID kontrol.
+  option_order: urutan tetap

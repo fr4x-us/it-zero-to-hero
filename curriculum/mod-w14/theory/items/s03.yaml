@@ -1,0 +1,28 @@
+slot_id: mod-w14.theory.s03
+competency: comp-w14-doc-01
+format: TF-3
+difficulty: D1
+max_points: 2
+estimated_seconds: 60
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s03-a
+  variant_id: mod-w14.theory.s03.vA
+  item_version: '1.0'
+  stem: Outline alat punya satu judul utama dan dua bagian sejajar. Berapa h1 yang diperlukan menurut pola W14?
+    Tulis angka.
+  accepted_answers:
+  - '1'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Judul utama memakai h1; judul bagian sejajar memakai h2.
+- item_id: item-w14-t-s03-b
+  variant_id: mod-w14.theory.s03.vB
+  item_version: '1.0'
+  stem: Outline acara punya satu judul utama, tiga bagian, dan satu subbagian. Berapa h1 yang diperlukan menurut
+    pola W14? Tulis angka.
+  accepted_answers:
+  - '1'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: Subbagian tidak menambah judul utama.

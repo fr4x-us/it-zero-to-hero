@@ -1,0 +1,50 @@
+slot_id: mod-w14.theory.s04
+competency: comp-w14-content-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s04-a
+  variant_id: mod-w14.theory.s04.vA
+  item_version: '1.0'
+  stem: Prosedur membuka ruang terdiri dari tiga langkah berurutan. Pembungkus tiga li adalah …
+  options:
+  - id: a
+    text: ul
+  - id: b
+    text: ol
+  - id: c
+    text: table
+  - id: d
+    text: nav
+  key: b
+  distractor_rationale:
+    a: Urutan tidak diberi makna.
+    c: Menandai data tabular.
+    d: Menandai navigasi.
+  explanation: Urutan langkah bermakna.
+  option_order: urutan tetap
+- item_id: item-w14-t-s04-b
+  variant_id: mod-w14.theory.s04.vB
+  item_version: '1.0'
+  stem: Tiga warna merupakan pilihan sejajar dengan urutan bebas. Pembungkus tiga li adalah …
+  options:
+  - id: a
+    text: ol
+  - id: b
+    text: form
+  - id: c
+    text: h2
+  - id: d
+    text: ul
+  key: d
+  distractor_rationale:
+    a: Memberi makna urutan.
+    b: Menampung kontrol.
+    c: Menandai judul.
+  explanation: Daftar tak berurutan cocok untuk pilihan sejajar.
+  option_order: urutan tetap

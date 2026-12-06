@@ -1,0 +1,28 @@
+slot_id: mod-w14.theory.s12
+competency: comp-w14-style-01
+format: TF-3
+difficulty: D2
+max_points: 3
+estimated_seconds: 90
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot. Selain itu 0 (TP-B).'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w14-t-s12-a
+  variant_id: mod-w14.theory.s12.vA
+  item_version: '1.0'
+  stem: Cuplikan memuat p dengan class info, article dengan class catatan info, p dengan id info, dan p dengan
+    class catatan. Berapa elemen cocok dengan .info? Tulis angka.
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: p pertama dan article memiliki token kelas info.
+- item_id: item-w14-t-s12-b
+  variant_id: mod-w14.theory.s12.vB
+  item_version: '1.0'
+  stem: Cuplikan memuat div dengan id petunjuk, p dengan class petunjuk tip, span dengan class tip, dan aside
+    dengan class petunjuk. Berapa elemen cocok dengan .petunjuk? Tulis angka.
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi. Terima digit desimal tanpa pemisah; bentuk lain tidak cocok.
+  explanation: p dan aside memiliki token kelas petunjuk.
