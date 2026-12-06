@@ -5,12 +5,12 @@ format: TF-1
 difficulty: D1
 max_points: 2
 estimated_seconds: 45
-content_version: '1.0'
+content_version: '1.1'
 feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
 variants:
 - item_id: item-w09-t-s01-a
   variant_id: mod-w09.theory.s01.vA
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Apa tugas **interpreter** Python ketika sebuah program dijalankan?
   options:
   - id: a

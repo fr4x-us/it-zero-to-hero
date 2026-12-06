@@ -1,6 +1,6 @@
 ---
 module_id: mod-w09
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: definisi floor division (review W09-F01)
 template: TPL-14
 purpose: "Penjelasan ulang dan latihan tambahan per kompetensi untuk persiapan remedial (tidak dinilai)"
 ---
@@ -96,7 +96,9 @@ lain yang bernilai 32 juga benar).
 
 **Ingat kembali:**
 
-- `/` selalu `float`; `//` hasil bagi dibulatkan ke bawah; `%` sisa;
+- `/` selalu `float`; `//` hasil bagi dibulatkan ke bawah (*floor*:
+  `13 // 4` = `3` karena 13 / 4 = 3.25; bukan pembulatan ke terdekat);
+  `%` sisa;
   `a == (a // b) * b + a % b`.
 - Prioritas: kurung → `**` → minus di depan → `* / // %` → `+ -`;
   setingkat dikerjakan kiri ke kanan (kecuali `**`).

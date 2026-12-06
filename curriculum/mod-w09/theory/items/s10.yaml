@@ -5,12 +5,12 @@ format: TF-4
 difficulty: D3
 max_points: 4
 estimated_seconds: 150
-content_version: '1.0'
+content_version: '1.1'
 feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
 variants:
 - item_id: item-w09-t-s10-a
   variant_id: mod-w09.theory.s10.vA
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Telusuri program berikut. Apa tiga baris outputnya (dipisah `/`)?
   code: |
     a = 7
@@ -31,12 +31,13 @@ variants:
   scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
   distractor_rationale:
     b: '`/` tidak membulatkan'
-    c: '`//` membuang bagian desimal'
+    c: '`//` bukan pembagian biasa: hasil bagi dibulatkan ke bawah (floor), ⌊7 / 2⌋ = ⌊3.5⌋ = 3'
     d: '`%` adalah sisa bilangan bulat, 7 − 3 × 2 = 1'
-  explanation: '`/` selalu menghasilkan bilangan desimal (3.5); `//` hasil bagi bulat (3); `%` sisa (1).'
+  explanation: '`/` selalu menghasilkan bilangan desimal (3.5); `//` membulatkan hasil bagi ke bawah (⌊3.5⌋ = 3);
+    `%` sisa (1).'
 - item_id: item-w09-t-s10-b
   variant_id: mod-w09.theory.s10.vB
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Telusuri program berikut. Apa tiga baris outputnya (dipisah `/`)?
   code: |
     x = 9
@@ -57,6 +58,6 @@ variants:
   scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
   distractor_rationale:
     a: '`/` tidak membulatkan'
-    b: '`//` membuang bagian desimal'
+    b: '`//` bukan pembagian biasa: hasil bagi dibulatkan ke bawah (floor), ⌊9 / 4⌋ = ⌊2.25⌋ = 2'
     d: '`%` adalah sisa bilangan bulat, 9 − 2 × 4 = 1'
-  explanation: '`/` menghasilkan 2.25; `//` hasil bagi bulat 2; `%` sisa 1.'
+  explanation: '`/` menghasilkan 2.25; `//` membulatkan hasil bagi ke bawah (⌊2.25⌋ = 2); `%` sisa 1.'

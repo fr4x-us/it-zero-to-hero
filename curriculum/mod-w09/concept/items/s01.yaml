@@ -7,7 +7,7 @@ required_concepts:
 - program selesai setelah baris terakhir dijalankan
 format: CE-S3
 max_points: 3
-content_version: '1.0'
+content_version: '1.1'
 validation:
 - CE-V1 kosong → 0 poin
 - CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
@@ -19,7 +19,7 @@ feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
 variants:
 - item_id: item-w09-c-s01-a
   variant_id: mod-w09.concept.s01.vA
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Program dua baris `print("A")` lalu `print("B")` dijalankan. Urutkan apa yang terjadi.
   items:
   - id: A
@@ -45,7 +45,7 @@ variants:
   feedback: Program disimpan, lalu interpreter menjalankan baris dari atas ke bawah sampai baris terakhir.
 - item_id: item-w09-c-s01-b
   variant_id: mod-w09.concept.s01.vB
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Program dua baris `x = 2` lalu `print(x)` dijalankan. Urutkan apa yang terjadi.
   items:
   - id: A

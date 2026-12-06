@@ -5,12 +5,12 @@ format: TF-3
 difficulty: D1
 max_points: 2
 estimated_seconds: 60
-content_version: '1.0'
+content_version: '1.1'
 feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
 variants:
 - item_id: item-w09-t-s07-a
   variant_id: mod-w09.theory.s07.vA
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Tulis output `print(17 // 5)`.
   code: |
     print(17 // 5)
@@ -19,10 +19,11 @@ variants:
   normalization: Buang spasi di awal dan akhir isian; tulis bilangan persis seperti keluaran Python (titik sebagai
     pemisah desimal, tanpa pemisah ribuan)
   scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
-  explanation: '`//` adalah pembagian bulat: 17 = 3 × 5 + 2, hasil bagi bulat 3.'
+  explanation: '`//` adalah pembagian bulat ke bawah (floor division): 17 / 5 = 3.4 dibulatkan ke bawah menjadi
+    3 (periksa: 17 = 3 × 5 + 2).'
 - item_id: item-w09-t-s07-b
   variant_id: mod-w09.theory.s07.vB
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Tulis output `print(23 // 4)`.
   code: |
     print(23 // 4)
@@ -31,4 +32,5 @@ variants:
   normalization: Buang spasi di awal dan akhir isian; tulis bilangan persis seperti keluaran Python (titik sebagai
     pemisah desimal, tanpa pemisah ribuan)
   scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
-  explanation: '`//` adalah pembagian bulat: 23 = 5 × 4 + 3, hasil bagi bulat 5.'
+  explanation: '`//` adalah pembagian bulat ke bawah (floor division): 23 / 4 = 5.75 dibulatkan ke bawah menjadi
+    5, bukan ke terdekat 6 (periksa: 23 = 5 × 4 + 3).'

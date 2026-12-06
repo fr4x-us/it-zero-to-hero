@@ -157,23 +157,23 @@ W09:
     - slot: s03
       concept: "% menghasilkan sisa pembagian"
       class: inti
-      concept_variants: A
+      concept_variants: AB
       concept_semantic: kuat
       alternatives:
         - {component: theory, location: s08, variants: AB, semantic: kuat}
         - {component: theory, location: s10, variants: AB, semantic: kuat}
-        - {component: lab, location: act-01.c01–c03, variants: AB, semantic: kuat}
-      note: "Baris salah concept vA = baris %; vB memuat % hanya sebagai baris benar (tidak dihitung)"
+        - {component: lab, location: act-01.c01–c03, variants: AB, semantic: lemah}
+      note: "W09-F02: baris salah kedua varian memuat % (3 + 14 % 8; 20 - 14 % 4); koreksi kunci menuntut nilai sisa (6; 2) dan menolak pengecoh / dan //. Lab act-01 lemah: sisa dapat dihitung tanpa % (a - (a // b) * b)"
     - slot: s03
       concept: "prioritas operator: ** lalu * / // %, lalu + -"
       class: inti
-      concept_variants: B
+      concept_variants: AB
       concept_semantic: kuat
       alternatives:
         - {component: theory, location: s09, variants: AB, semantic: kuat}
         - {component: lab, location: act-02.c01–c04, variants: AB, semantic: lemah}
         - {component: project, location: K1.c01–c05, variants: '*', semantic: lemah}
-      note: "Lab act-02 dan proyek dapat diselesaikan dengan variabel antara tanpa ekspresi berprioritas, maka lemah"
+      note: "W09-F02: baris salah kedua varian adalah salah prioritas (% dikira setelah + / -); koreksi kunci menuntut % lebih dulu. Lab act-02 dan proyek dapat diselesaikan dengan variabel antara tanpa ekspresi berprioritas, maka lemah"
     # s04 CE-S1 (LO4) — pemberian nilai
     - slot: s04
       concept: "pemberian nilai menyimpan nilai ke variabel"
@@ -183,23 +183,23 @@ W09:
       alternatives:
         - {component: theory, location: s11, variants: AB, semantic: kuat}
         - {component: lab, location: act-02.c01–c04, variants: AB, semantic: lemah}
-      note: "Kunci vA (nilai baru mengganti) dan vB (hasil disimpan ke x) sama-sama menuntut pemberian nilai sebagai penyimpanan"
+      note: "W09-F03: kunci kedua varian menyatakan hasil disimpan ke variabel (stok; n); pengecoh a (= sebagai perbandingan) ditolak"
     - slot: s04
       concept: "ruas kanan dihitung lebih dulu dengan nilai lama"
       class: inti
-      concept_variants: B
+      concept_variants: AB
       concept_semantic: kuat
       alternatives:
         - {component: theory, location: s12, variants: AB, semantic: kuat}
-      note: "Penelusuran s12 (x = x * y; p = p - q) hanya benar bila ruas kanan memakai nilai lama"
+      note: "W09-F03: kunci kedua varian menyatakan ruas kanan dihitung dulu dengan nilai lama (40; 6); pengecoh d (ganti dulu, hitung kemudian) ditolak. Penelusuran s12 juga hanya benar bila ruas kanan memakai nilai lama"
     - slot: s04
       concept: "nilai lama diganti nilai baru"
       class: inti
-      concept_variants: A
+      concept_variants: AB
       concept_semantic: kuat
       alternatives:
         - {component: theory, location: s12, variants: AB, semantic: kuat}
-      note: "Concept vA langsung (skor 70 diganti 85); kunci vB hanya menyiratkan penggantian, maka tidak dihitung (audit ulang A-05); dijamin teori s12 AB"
+      note: "W09-F03: kunci kedua varian menyatakan nilai baru menggantikan nilai lama (25 menggantikan 40; 18 menggantikan 6); pengecoh c (dua nilai tersimpan) ditolak. Menggantikan anotasi A-05 karena butir ditulis ulang (TPL-17 2.0)"
     # s05 CE-S2 (LO5) — input dan konversi
     - slot: s05
       concept: "input() menghasilkan teks"
@@ -242,8 +242,8 @@ W09:
       concept_elements: {A: [a], B: [b]}
       alternatives:
         - {component: theory, location: s20, variants: AB, semantic: kuat, elements: {A: [b, c, e], B: [a, d, e]}}
-        - {component: lab, location: act-03.c01–c03, variants: AB, semantic: kuat}
-      note: "Program awal act-03 gagal SyntaxError lebih dulu di kedua varian"
+        - {component: lab, location: act-03.c01–c03, variants: AB, semantic: lemah}
+      note: "W09-F04: lab act-03 menilai keluaran program yang sudah diperbaiki, bukan identifikasi jenis error; lulus test tidak membuktikan pelajar mengenali SyntaxError, maka lemah. Bukti kuat: concept AB dan teori s20 AB (memilih program yang SyntaxError)"
     - slot: s06
       concept: "NameError = nama belum diberi nilai atau salah eja"
       class: inti
@@ -254,8 +254,8 @@ W09:
         - {component: theory, location: s03, variants: AB, semantic: kuat}
         - {component: theory, location: s18, variants: A, semantic: kuat}
         - {component: theory, location: s19, variants: A, semantic: kuat}
-        - {component: lab, location: act-03.c01–c03, variants: AB, semantic: kuat}
-      note: ""
+        - {component: lab, location: act-03.c01–c03, variants: AB, semantic: lemah}
+      note: "W09-F04: lab act-03 lemah (keluaran benar tidak membuktikan identifikasi NameError). Bukti kuat: concept AB, teori s03 AB (keluaran sebelum NameError dari nama salah eja; opsi menyebut NameError secara eksplisit), s18 vA dan s19 vA (arti dan baris NameError)"
     - slot: s06
       concept: "ValueError = teks tidak dapat dikonversi"
       class: inti
@@ -270,8 +270,8 @@ W09:
   equivalence:
     - {slot: s01, competency_core: "Mengurutkan tahap menyimpan, menjalankan baris berurutan, dan selesai", vA: "Program dua print (A lalu B); urutkan 4 kejadian dari tampilan acak C,A,D,B", vB: "Program pemberian nilai lalu print; urutkan 4 kejadian dari tampilan acak B,D,A,C", comparison: "Empat item dengan struktur identik (simpan → baris 1 → baris 2 → selesai); vB menambah satu langkah pemberian nilai yang tidak menambah tahap; kredit sama", status: PASS}
     - {slot: s02, competency_core: "Memasangkan baris kode dengan efeknya (komentar, string literal, ekspresi, print dua argumen)", vA: "4 baris kiri berurutan komentar/string/ekspresi/dua argumen; 5 efek termasuk pengecoh SyntaxError", vB: "4 jenis baris yang sama dalam urutan diacak; 5 efek termasuk pengecoh SyntaxError", comparison: "Jenis baris dan jumlah pengecoh sama; hanya bilangan dan urutan berbeda", status: PASS}
-    - {slot: s03, competency_core: "Menemukan satu pernyataan aritmetika yang salah dan memilih koreksinya", vA: "Baris salah tentang hasil %", vB: "Baris salah tentang prioritas * sebelum +", comparison: "Konsep yang diuji berbeda (% vs prioritas) tetapi keduanya tercakup lokasi lain AB (s08/s10, s09); lima baris, satu salah, empat koreksi di kedua varian; tingkat D2 setara", status: PASS}
-    - {slot: s04, competency_core: "Menjelaskan mekanisme pemberian nilai", vA: "Mengapa pemberian nilai kedua mengganti nilai pertama", vB: "Mengapa x = x + 1 sah (ruas kanan dulu dengan nilai lama)", comparison: "Keduanya menuntut model 'hitung kanan, simpan ke kiri, ganti nilai lama'; vB menekankan urutan evaluasi yang dicakup AB oleh s12", status: PASS}
+    - {slot: s03, competency_core: "Menemukan pernyataan aritmetika yang salah karena % dan prioritas, lalu memilih koreksi yang menghitung sisa dengan prioritas benar", vA: "Baris salah 3 + 14 % 8 = 1 (dikira (3 + 14) % 8); kunci 9 (14 % 8 = 6 dulu); pengecoh / (4.75), // (4), float (9.0); baris benar lain //, %, (..) %, /", vB: "Baris salah 20 - 14 % 4 = 2 (dikira (20 - 14) % 4); kunci 18 (14 % 4 = 2 dulu); pengecoh / (16.5), // (17), float (18.0); baris benar lain //, %, (..) %, /", comparison: "W09-F02 (TPL-17 2.0): kedua varian kini menilai KEDUA konsep wajib dalam satu baris salah dengan struktur identik (operator + vs -, satu baris kurung pembanding, tiga pengecoh dengan miskonsepsi yang sama); 5 baris, baris salah 3, 4 koreksi, P = 4, D2", status: PASS}
+    - {slot: s04, competency_core: "Menjelaskan pemberian nilai yang memakai variabel itu sendiri: ruas kanan dihitung dengan nilai lama, hasil disimpan, nilai lama diganti", vA: "stok = 40; stok = stok - 15 → 25; kunci b menyatakan ketiga langkah", vB: "n = 6; n = n * 3 → 18; kunci c menyatakan ketiga langkah", comparison: "W09-F03 (TPL-17 2.0): kunci kedua varian memuat ketiga konsep wajib; tiga pengecoh identik (= sebagai perbandingan; dua nilai tersimpan; ganti dulu baru hitung); operasi - vs *, satu langkah; CE-S1, 3 poin", status: PASS}
     - {slot: s05, competency_core: "Memilih pernyataan benar tentang input() dan konversi tipe", vA: "Benar: input teks, int() mengonversi \"21\", int() gagal pada 2.5", vB: "Benar: input teks, float() mengonversi \"12.5\", float() gagal pada koma", comparison: "Tiga pernyataan benar dan dua pengecoh di kedua varian; pasangan int/float simetris", status: PASS}
     - {slot: s06, competency_core: "Mencocokkan jenis error dengan penyebab khas", vA: "Benar: Syntax (kurung/kutip), Name (belum diberi nilai/salah eja), Value (teks tak dapat diubah)", vB: "Benar: Value (int(\"tiga\")), Syntax (kurung), Name (salah eja)", comparison: "Tiga pasangan benar dan dua pasangan salah di kedua varian; vB memakai contoh kode konkret, vA deskripsi umum; tuntutan pemetaan sama", status: PASS}
 W10: {concepts: [], equivalence: []}

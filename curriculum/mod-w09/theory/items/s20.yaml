@@ -5,12 +5,12 @@ format: TF-2
 difficulty: D3
 max_points: 4
 estimated_seconds: 135
-content_version: '1.0'
+content_version: '1.1'
 feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
 variants:
 - item_id: item-w09-t-s20-a
   variant_id: mod-w09.theory.s20.vA
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Setiap pilihan adalah program satu baris. Pilih **semua** yang menghasilkan **SyntaxError**.
   options:
   - id: a

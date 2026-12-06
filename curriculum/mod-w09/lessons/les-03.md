@@ -2,7 +2,7 @@
 lesson_id: mod-w09.les-03
 practice_id: mod-w09.prac-03
 module_id: mod-w09
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: A-01 (== di W11), kontras int() vs // (review W09-F01)
 title: "Variabel, Pemberian Nilai, Input, dan Konversi Tipe"
 language: id
 duration_minutes: 40        # materi 28 + latihan terbimbing 12
@@ -352,8 +352,9 @@ Memakai `int()` untuk data seperti itu membuat program berhenti dengan
 
 `int()` juga dapat menerima **bilangan** `float` (bukan teks). Hasilnya
 bagian bulatnya, dengan membuang bagian desimal ke arah nol:
-`int(7.9)` bernilai `7`. Ini berbeda dari `int("7.9")` yang menghasilkan
-`ValueError`. Di W9 kamu jarang membutuhkannya; yang penting adalah
+`int(7.9)` bernilai `7` dan `int(-3.5)` bernilai `-3`. Ini berbeda dari
+`int("7.9")` yang menghasilkan `ValueError`, dan juga berbeda dari `//`
+(pelajaran 2) yang membulatkan **ke bawah**: `-7 // 2` bernilai `-4`. Di W9 kamu jarang membutuhkannya; yang penting adalah
 mengonversi teks input dengan fungsi yang tepat.
 
 ## 5. Contoh terbimbing

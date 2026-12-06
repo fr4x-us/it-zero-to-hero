@@ -7,7 +7,7 @@ required_concepts:
 - nilai lama diganti nilai baru
 format: CE-S1
 max_points: 3
-content_version: '1.0'
+content_version: '2.0'
 validation:
 - CE-V1 kosong → 0 poin
 - CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
@@ -19,41 +19,47 @@ feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
 variants:
 - item_id: item-w09-c-s04-a
   variant_id: mod-w09.concept.s04.vA
-  item_version: '1.0'
-  stem: Mengapa setelah `skor = 70` lalu `skor = 85`, pernyataan `print(skor)` mencetak `85`?
+  item_version: '2.0'
+  stem: Program `stok = 40`, lalu `stok = stok - 15`, lalu `print(stok)` mencetak `25`. Penjelasan mana yang benar
+    tentang baris `stok = stok - 15`?
   options:
   - id: a
-    text: Python menjumlahkan kedua nilai
+    text: '`=` berarti "sama dengan", sehingga Python memeriksa apakah kedua ruas bernilai sama'
   - id: b
-    text: Variabel menyimpan satu nilai; pemberian nilai yang baru mengganti nilai lama
+    text: Ruas kanan `stok - 15` dihitung lebih dulu dengan nilai lama 40, lalu hasilnya, 25, disimpan ke `stok`
+      menggantikan 40
   - id: c
-    text: Pemberian nilai pertama diabaikan
+    text: Variabel kini menyimpan dua nilai, yang lama dan yang baru, dan `print` memilih yang terakhir
   - id: d
-    text: '`print` selalu mencetak nilai terbesar'
+    text: Variabel diganti lebih dulu, lalu ruas kanan dihitung dari nilai yang baru
   key: b
   distractor_rationale:
-    a: Tidak ada penjumlahan
-    c: Keduanya dijalankan berurutan; yang kedua mengganti
-    d: print mencetak isi variabel saat itu
+    a: '`=` adalah pemberian nilai, bukan perbandingan'
+    c: Variabel menyimpan satu nilai; nilai lama diganti
+    d: Ruas kanan selalu dihitung sebelum hasilnya disimpan
   credit_rule: 3 bila pilihan = kunci; selain itu 0
-  feedback: Variabel seperti kotak bernama berisi satu nilai; isi diganti saat diberi nilai baru.
+  feedback: 'Pemberian nilai: hitung ruas kanan dengan nilai saat ini, lalu simpan hasilnya ke nama di kiri; nilai
+    lama diganti (seperti `←` di W8).'
 - item_id: item-w09-c-s04-b
   variant_id: mod-w09.concept.s04.vB
-  item_version: '1.0'
-  stem: Mengapa `x = x + 1` sah di Python walaupun tidak masuk akal sebagai persamaan matematika?
+  item_version: '2.0'
+  stem: Program `n = 6`, lalu `n = n * 3`, lalu `print(n)` mencetak `18`. Penjelasan mana yang benar tentang baris
+    `n = n * 3`?
   options:
   - id: a
-    text: Python mengabaikan `x` di ruas kanan
+    text: '`=` berarti "sama dengan", sehingga Python memeriksa apakah kedua ruas bernilai sama'
   - id: b
-    text: '`=` berarti "sama dengan" seperti di matematika'
+    text: Variabel kini menyimpan dua nilai, yang lama dan yang baru, dan `print` memilih yang terakhir
   - id: c
-    text: Ruas kanan dihitung lebih dulu memakai nilai `x` yang lama, lalu hasilnya disimpan ke `x`
+    text: Ruas kanan `n * 3` dihitung lebih dulu dengan nilai lama 6, lalu hasilnya, 18, disimpan ke `n` menggantikan
+      6
   - id: d
-    text: '`x` otomatis menjadi 1'
+    text: Variabel diganti lebih dulu, lalu ruas kanan dihitung dari nilai yang baru
   key: c
   distractor_rationale:
-    a: Nilai x lama dipakai
-    b: '`=` adalah pemberian nilai'
-    d: x menjadi nilai lama + 1
+    a: '`=` adalah pemberian nilai, bukan perbandingan'
+    b: Variabel menyimpan satu nilai; nilai lama diganti
+    d: Ruas kanan selalu dihitung sebelum hasilnya disimpan
   credit_rule: 3 bila pilihan = kunci; selain itu 0
-  feedback: '`=` adalah pemberian nilai (seperti `←` W8), bukan persamaan.'
+  feedback: 'Pemberian nilai: hitung ruas kanan dengan nilai saat ini, lalu simpan hasilnya ke nama di kiri; nilai
+    lama diganti (seperti `←` di W8).'

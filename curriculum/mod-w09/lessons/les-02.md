@@ -2,7 +2,7 @@
 lesson_id: mod-w09.les-02
 practice_id: mod-w09.prac-02
 module_id: mod-w09
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: klarifikasi floor division (review W09-F01)
 title: "Aritmetika Python: Operator, Prioritas, Bilangan Bulat dan Desimal"
 language: id
 duration_minutes: 35        # materi 25 + latihan terbimbing 10
@@ -101,6 +101,23 @@ a == (a // b) * b + (a % b)        dan        0 ≤ a % b < b
 Contoh: `31 == 7 * 4 + 3`. Hubungan ini berguna untuk **memeriksa
 jawabanmu sendiri**.
 
+### Definisi tepat: `//` membulatkan ke bawah (*floor division*)
+
+`a // b` adalah **pembagian bulat ke bawah**: Python menghitung hasil bagi
+`a / b`, lalu mengambil **bilangan bulat terbesar yang tidak lebih besar**
+daripada hasil bagi itu. Dalam matematika ditulis ⌊a ÷ b⌋ ("lantai").
+
+| Ekspresi | Hasil bagi biasa | Dibulatkan ke bawah | Hasil `//` |
+|---|---|---|---|
+| `31 // 4` | 7.75 | 7 (bukan 8, walaupun 7.75 lebih dekat ke 8) | `7` |
+| `20 // 5` | 4.0 | 4 | `4` |
+| `7.5 // 2` | 3.75 | 3 | `3.0` (ada operand `float`, jadi hasilnya `float`) |
+
+Untuk hasil bagi **positif**, membulatkan ke bawah kebetulan sama dengan
+"membuang angka di belakang titik". Itu **bukan** definisinya: untuk hasil
+bagi negatif keduanya berbeda (lihat catatan lanjutan di bawah). Ingat
+definisinya sebagai **pembulatan ke bawah**.
+
 ### Kegunaan `//` dan `%`
 
 | Kebutuhan | Pola | Contoh | Hasil |
@@ -108,7 +125,7 @@ jawabanmu sendiri**.
 | Mengubah menit ke jam penuh | `menit // 60` | `135 // 60` | `2` |
 | Sisa menit setelah jam penuh | `menit % 60` | `135 % 60` | `15` |
 | Angka satuan sebuah bilangan | `n % 10` | `347 % 10` | `7` |
-| Membuang angka satuan | `n // 10` | `347 // 10` | `34` |
+| Menghapus angka satuan (n ≥ 0) | `n // 10` | `347 // 10` | `34` |
 | Genap atau ganjil? | `n % 2` | `14 % 2`, `15 % 2` | `0` (genap), `1` (ganjil) |
 | Habis dibagi? | `a % b` bernilai `0` | `36 % 9` | `0` |
 
@@ -126,10 +143,13 @@ khususnya tidak dibahas di modul ini.
 ### Catatan lanjutan (tidak diujikan di W9): bilangan negatif
 
 `//` membulatkan **ke bawah** (ke arah bilangan yang lebih kecil), bukan
-"membuang angka di belakang koma". Untuk bilangan positif keduanya sama,
-tetapi untuk bilangan negatif berbeda: `-7 // 2` bernilai `-4` (bukan
-`-3`) dan `-7 % 2` bernilai `1`, sehingga `-7 == (-4) * 2 + 1` tetap
-berlaku. Seluruh soal dan test W9 hanya memakai operand tidak negatif
+"membuang angka di belakang titik". Untuk hasil bagi positif keduanya sama,
+tetapi untuk hasil bagi negatif berbeda: `-7 / 2` = `-3.5`, dibulatkan ke
+bawah menjadi `-4`, jadi `-7 // 2` bernilai `-4` (bukan `-3`). Sisa
+mengikuti hubungan yang sama: `-7 % 2` bernilai `1`, sehingga
+`-7 == (-4) * 2 + 1` tetap berlaku. "Membuang angka di belakang titik"
+(memotong ke arah nol) adalah perilaku `int()` pada bilangan desimal
+(pelajaran 3): `int(-3.5)` bernilai `-3`. Seluruh soal dan test W9 hanya memakai operand tidak negatif
 untuk `//` dan `%`.
 
 ## 3. Bilangan bulat dan bilangan desimal
@@ -309,6 +329,7 @@ walaupun 500 habis dibagi 4, operator `/` menghasilkan `float`.
 |---|---|
 | "`8 / 2` menghasilkan `4`" | `/` selalu `float`: `4.0` |
 | "`//` membulatkan ke bilangan terdekat" | `//` membulatkan **ke bawah**: `29 // 10` = `2`, bukan `3` |
+| "`//` artinya membuang angka di belakang titik" | `//` membulatkan **ke bawah** (*floor*); hasilnya kebetulan sama hanya untuk hasil bagi positif (`-7 // 2` = `-4`, bukan `-3`) |
 | "`%` adalah persen" | `%` adalah **sisa bagi**: `29 % 10` = `9` |
 | "`2 ^ 3` adalah pangkat" | Pangkat ditulis `2 ** 3` |
 | "Python menghitung dari kiri ke kanan saja" | Ikuti prioritas operator; hanya operator setingkat yang kiri ke kanan (kecuali `**`) |
@@ -372,7 +393,7 @@ jadi dibutuhkan 3 bus. Memilih rumus yang benar menuntut kamu memahami
 ## Ringkasan
 
 - Operator: `+ - * / // % **` dan minus di depan bilangan.
-- `a // b` = hasil bagi dibulatkan ke bawah; `a % b` = sisanya;
+- `a // b` = hasil bagi dibulatkan ke bawah (⌊a ÷ b⌋, *floor*); `a % b` = sisanya;
   `a == (a // b) * b + a % b`.
 - `/` selalu menghasilkan `float`; operasi dengan `float` menghasilkan
   `float`; `int` dengan `int` (selain `/`) menghasilkan `int`.
@@ -387,7 +408,7 @@ jadi dibutuhkan 3 bus. Memilih rumus yang benar menuntut kamu memahami
 |---|---|---|
 | Operator | operator | Simbol operasi, misalnya `+` atau `//` |
 | Operand | operand | Nilai yang dikenai operator |
-| Pembagian bulat | floor division | `//`: hasil bagi dibulatkan ke bawah |
+| Pembagian bulat | floor division | `//`: hasil bagi dibulatkan ke bawah (bilangan bulat terbesar yang tidak lebih besar daripada `a / b`) |
 | Sisa bagi | modulo | `%`: sisa setelah pembagian bulat |
 | Pangkat | exponentiation | `**` |
 | Prioritas operator | operator precedence | Aturan operator mana yang dihitung lebih dulu |
