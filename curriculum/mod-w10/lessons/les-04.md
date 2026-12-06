@@ -280,36 +280,36 @@ yaitu yang terakhir (`85`).
 
 ## 4. Contoh terbimbing
 
-**Soal:** Dua baris masukan berisi nama kota dan jumlah penduduk (dalam
-ribu), dipisah `:`, misalnya `Depok:2100`. Baris ketiga adalah nama kota
-yang dicari. Simpan data dalam dict, catat semua jumlah penduduk dalam
-list, lalu tampilkan dict, list, banyak kota, dan apakah kota yang dicari
-ada.
+**Soal:** Program sudah berisi dict jadwal piket
+`{"Senin": "Ani", "Selasa": "Bayu"}`. Satu baris masukan berisi hari dan
+nama petugas, dipisah `=`, misalnya `Rabu=Citra`. Tambahkan atau perbarui
+jadwal sesuai masukan, lalu tampilkan jadwal, daftar hari (`keys()`), dan
+banyak hari.
+
+**Penyelesaian:**
+
+1. `split("=")` memecah baris menjadi list dua teks; `strip()` setiap
+   bagian.
+2. `jadwal[hari] = nama`: bila hari sudah ada, petugasnya diganti dan
+   posisinya tetap; bila belum, pasangan baru ditambah di akhir.
 
 ```python
-b1 = input().split(":")
-b2 = input().split(":")
-cari = input().strip()
-penduduk = {b1[0].strip(): int(b1[1]), b2[0].strip(): int(b2[1])}
-catatan = [int(b1[1])]
-catatan.append(int(b2[1]))
-print(penduduk)
-print(catatan)
-print(len(penduduk))
-print(f"ada {cari}: {cari in penduduk}")
+jadwal = {"Senin": "Ani", "Selasa": "Bayu"}
+bagian = input().split("=")
+jadwal[bagian[0].strip()] = bagian[1].strip()
+print(jadwal)
+print(jadwal.keys())
+print(len(jadwal))
 ```
 
-Dengan masukan `Depok:2100`, ` Bekasi :2600`, `Bogor`:
+| Masukan | Keluaran baris pertama | Banyak hari |
+|---|---|---|
+| `Rabu=Citra` | `{'Senin': 'Ani', 'Selasa': 'Bayu', 'Rabu': 'Citra'}` | `3` |
+| ` Senin = Dodi ` | `{'Senin': 'Dodi', 'Selasa': 'Bayu'}` | `2` |
 
-```text
-{'Depok': 2100, 'Bekasi': 2600}
-[2100, 2600]
-2
-ada Bogor: False
-```
-
-`strip()` pada kunci penting: tanpa itu, kunci kedua menjadi `" Bekasi "`
-(dengan spasi), dan pencarian `"Bekasi"` akan gagal.
+Masukan kedua mengubah petugas hari Senin; `"Senin"` tetap di posisi
+pertama. Tanpa `strip()`, kuncinya menjadi `" Senin "` (dengan spasi),
+sehingga Python menambah pasangan baru alih-alih memperbarui `"Senin"`.
 
 ## 5. Miskonsepsi umum
 

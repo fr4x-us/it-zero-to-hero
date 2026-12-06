@@ -274,7 +274,204 @@ W09:
     - {slot: s04, competency_core: "Menjelaskan pemberian nilai yang memakai variabel itu sendiri: ruas kanan dihitung dengan nilai lama, hasil disimpan, nilai lama diganti", vA: "stok = 40; stok = stok - 15 → 25; kunci b menyatakan ketiga langkah", vB: "n = 6; n = n * 3 → 18; kunci c menyatakan ketiga langkah", comparison: "W09-F03 (TPL-17 2.0): kunci kedua varian memuat ketiga konsep wajib; tiga pengecoh identik (= sebagai perbandingan; dua nilai tersimpan; ganti dulu baru hitung); operasi - vs *, satu langkah; CE-S1, 3 poin", status: PASS}
     - {slot: s05, competency_core: "Memilih pernyataan benar tentang input() dan konversi tipe", vA: "Benar: input teks, int() mengonversi \"21\", int() gagal pada 2.5", vB: "Benar: input teks, float() mengonversi \"12.5\", float() gagal pada koma", comparison: "Tiga pernyataan benar dan dua pengecoh di kedua varian; pasangan int/float simetris", status: PASS}
     - {slot: s06, competency_core: "Mencocokkan jenis error dengan penyebab khas", vA: "Benar: Syntax (kurung/kutip), Name (belum diberi nilai/salah eja), Value (teks tak dapat diubah)", vB: "Benar: Value (int(\"tiga\")), Syntax (kurung), Name (salah eja)", comparison: "Tiga pasangan benar dan dua pasangan salah di kedua varian; vB memakai contoh kode konkret, vA deskripsi umum; tuntutan pemetaan sama", status: PASS}
-W10: {concepts: [], equivalence: []}
+W10:
+  concepts:
+    # s01 CE-S4 (LO1) — tipe dari bentuk penulisan
+    - slot: s01
+      concept: "bilangan tanpa titik desimal bertipe int"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      concept_elements: {A: [L1], B: [L4]}
+      alternatives:
+        - {component: theory, location: s02, variants: AB, semantic: lemah}
+      note: "vA 42, vB -7 (tanda minus tetap int). Teori s02 menilai tipe hasil operasi (pengecoh int), bukan literal, maka lemah"
+    - slot: s01
+      concept: "bilangan dengan titik desimal bertipe float"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      concept_elements: {A: [L2], B: [L3]}
+      alternatives:
+        - {component: theory, location: s01, variants: B, semantic: kuat}
+        - {component: theory, location: s02, variants: AB, semantic: kuat}
+      note: "Teori s01 vB (25.0 bertipe float); s02 AB (hasil / dan int×float bertipe float)"
+    - slot: s01
+      concept: "nilai di antara tanda kutip bertipe str"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      concept_elements: {A: [L3], B: [L1]}
+      alternatives:
+        - {component: theory, location: s01, variants: A, semantic: kuat}
+        - {component: theory, location: s03, variants: B, semantic: kuat, elements: {B: [a, c, e]}}
+      note: "vA \"42\", vB \"True\": keduanya teks yang menyerupai tipe lain"
+    - slot: s01
+      concept: "True dan False bertipe bool"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      concept_elements: {A: [L4], B: [L2]}
+      alternatives:
+        - {component: theory, location: s03, variants: A, semantic: kuat, elements: {A: [a, c, e]}}
+      note: "Teori s03 vA memilih nilai bertipe bool (True, False, hasil in) dan menolak \"True\" dan 1"
+    # s02 CE-S3 (LO2) — periksa sebelum konversi
+    - slot: s02
+      concept: "input() menghasilkan teks"
+      class: inti
+      concept_variants: AB
+      concept_semantic: lemah
+      concept_elements: {A: [A], B: [A]}
+      alternatives:
+        - {component: lab, location: act-02.c01–c04, variants: AB, semantic: kuat}
+        - {component: project, location: K1.c01–c05, variants: '*', semantic: kuat}
+      note: "Item A selalu pertama; urutan tidak menuntut pengetahuan tipe, maka lemah. Lab act-02 dan proyek: tanpa int()/float() pada bagian teks, jumlah menjadi penggabungan teks atau TypeError; subset W10 tidak memberi jalan lain"
+    - slot: s02
+      concept: "strip() membuang spasi di awal dan akhir sebelum teks diperiksa"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      concept_elements: {A: [B], B: [B]}
+      alternatives:
+        - {component: theory, location: s09, variants: AB, semantic: kuat}
+        - {component: lab, location: act-02.c02, variants: AB, semantic: kuat}
+        - {component: lab, location: act-02.c04, variants: AB, semantic: kuat}
+        - {component: lab, location: act-01.c01–c03, variants: AB, semantic: kuat}
+      note: "Item C menyatakan isdigit pada teks yang sudah di-strip; menempatkan B sebelum C menuntut tahu bahwa spasi membuat isdigit False. Lab act-02 c02/c04: kode angka berspasi harus menghasilkan True; spasi tepi berbeda-beda sehingga hanya strip() yang dapat membuangnya di subset W10. Teori s09: len setelah strip"
+    - slot: s02
+      concept: "isdigit() diperiksa sebelum int() agar konversi tidak gagal"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      concept_elements: {A: [C, D], B: [C, D]}
+      alternatives:
+        - {component: lab, location: act-02.c01–c04, variants: AB, semantic: kuat}
+        - {component: project, location: K1.c04, variants: '*', semantic: kuat}
+      note: "Urutan C sebelum D (periksa lalu konversi) adalah inti KA-08.4. Lab act-02 dan proyek K1.c04: hasil isdigit (True/False) bergantung pada masukan; proyek K1.c04 tahun berhuruf harus False tanpa int() (int() akan ValueError)"
+    # s03 CE-S5 (LO3) — indeks dan slicing
+    - slot: s03
+      concept: "indeks teks dimulai dari 0"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      alternatives:
+        - {component: theory, location: s07, variants: AB, semantic: kuat}
+        - {component: theory, location: s08, variants: AB, semantic: kuat}
+        - {component: lab, location: act-01.c01–c03, variants: AB, semantic: kuat}
+        - {component: project, location: K1.c01–c05, variants: '*', semantic: kuat}
+      note: "Baris salah kedua varian memakai model 1-based + batas ikut; koreksi kunci menuntut kedua konsep; pengecoh memisahkan tiap miskonsepsi. Lab act-01 (huruf pertama) dan proyek (inisial, bulan di indeks 5–6) gagal dengan indeks 1-based"
+    - slot: s03
+      concept: "slicing [a:b] berhenti sebelum indeks b"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      alternatives:
+        - {component: theory, location: s08, variants: AB, semantic: kuat}
+        - {component: lab, location: act-01.c01–c03, variants: AB, semantic: lemah}
+        - {component: project, location: K1.c01–c05, variants: '*', semantic: lemah}
+      note: "Lab act-01 [:3] dan proyek [5:7] dapat diganti penggabungan indeks tunggal, maka lemah. Teori s08: pengecoh 'batas akhir ikut' dan '1-based' ditolak"
+    # s04 CE-S1 (LO4) — f-string
+    - slot: s04
+      concept: "ekspresi di dalam kurung kurawal f-string dihitung lalu nilainya ditampilkan"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      alternatives:
+        - {component: theory, location: s12, variants: AB, semantic: kuat}
+        - {component: theory, location: s13, variants: AB, semantic: lemah}
+      note: "Kunci kedua varian menyatakan ekspresi dihitung (25.0; 3.5); pengecoh 'dicetak apa adanya' ditolak. Teori s12: opsi tanpa awalan f atau tanpa kurung ditolak. s13 hanya urutan baris, maka lemah"
+    - slot: s04
+      concept: "penentu :.Nf menampilkan tepat N angka di belakang titik"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      alternatives:
+        - {component: theory, location: s11, variants: AB, semantic: kuat}
+        - {component: lab, location: act-02.c01–c04, variants: AB, semantic: kuat}
+        - {component: project, location: K1.c05, variants: '*', semantic: kuat}
+      note: "Lab act-02: 100.00 dan pembulatan ke atas (mis. 31.67) tidak dapat dihasilkan oleh print/str/int di subset W10. Proyek K1.c05: 157.8 tampil 158, pemotongan int() memberi 157 (negative example)"
+    - slot: s04
+      concept: "penentu format hanya mengubah tampilan, bukan nilai variabel"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      alternatives:
+        - {component: project, location: K4.q4, variants: '*', semantic: kuat}
+      note: "Stem kedua varian mencetak nilai variabel setelah f-string (12.5; 7); kunci menyatakan nilai tetap; pengecoh 'diubah permanen' ditolak. K4.q4 menolak opsi ':.0f mengubah tinggi menjadi bilangan bulat permanen'"
+    # s05 CE-S2 (LO5) — list
+    - slot: s05
+      concept: "split() memecah teks menjadi list"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      concept_elements: {A: [a], B: [d]}
+      alternatives:
+        - {component: theory, location: s16, variants: AB, semantic: kuat}
+        - {component: theory, location: s09, variants: AB, semantic: kuat}
+        - {component: lab, location: act-02.c01–c04, variants: AB, semantic: kuat}
+        - {component: project, location: K1.c01–c05, variants: '*', semantic: kuat}
+      note: "Lab act-02 dan proyek: panjang bagian berbeda-beda, sehingga hanya split() yang dapat memisahkannya di subset W10 (tanpa find/perulangan)"
+    - slot: s05
+      concept: "append() menambah satu elemen di akhir list"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      concept_elements: {A: [e], B: [b]}
+      alternatives:
+        - {component: theory, location: s15, variants: AB, semantic: kuat}
+        - {component: project, location: K4.q3, variants: '*', semantic: kuat}
+        - {component: lab, location: act-03.c01–c03, variants: AB, semantic: lemah}
+        - {component: project, location: K1.c01–c05, variants: '*', semantic: lemah}
+      note: "W09-F04: lab act-03 (riwayat) dan proyek (hobi) dapat diselesaikan tanpa append (list literal tiga elemen; split atas teks gabungan), maka lemah. Bukti kuat: concept AB, teori s15 AB (pengecoh 'append di awal' dan 'append diabaikan'), K4.q3"
+    - slot: s05
+      concept: "len() menghitung jumlah elemen list"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      concept_elements: {A: [c], B: [e]}
+      alternatives:
+        - {component: theory, location: s15, variants: AB, semantic: kuat}
+        - {component: theory, location: s17, variants: AB, semantic: kuat, elements: {A: [b], B: [b]}}
+        - {component: project, location: K1.c01–c05, variants: '*', semantic: kuat}
+        - {component: lab, location: act-02.c01–c04, variants: AB, semantic: lemah}
+      note: "Proyek: jumlah_hobi berbeda per test (2–4), hanya len() yang dapat menghitungnya tanpa perulangan. Lab act-02 'jumlah data' selalu 5 menurut domain (dapat ditulis tetap), maka lemah"
+    # s06 CE-S2 (LO6) — dict
+    - slot: s06
+      concept: "nilai dict diambil lewat kuncinya"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      concept_elements: {A: [a], B: [e]}
+      alternatives:
+        - {component: theory, location: s18, variants: AB, semantic: kuat}
+      note: "Teori s18: pengecoh 'nilai kunci lain', 'kunci itu sendiri', dan KeyError ditolak"
+    - slot: s06
+      concept: "pemberian nilai ke kunci yang ada mengubah nilainya, ke kunci baru menambah pasangan di akhir"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      concept_elements: {A: [c], B: [a]}
+      alternatives:
+        - {component: theory, location: s19, variants: AB, semantic: kuat}
+        - {component: lab, location: act-03.c01–c03, variants: AB, semantic: kuat}
+      note: "Lab act-03: c01/c02 mengubah kunci yang ada (posisi tetap, 2 kunci), c03 menambah (3 kunci, di akhir); tanpa if, hanya semantik dict yang menghasilkan kedua keluaran dengan program yang sama"
+    - slot: s06
+      concept: "operator in pada dict memeriksa kunci, bukan nilai"
+      class: inti
+      concept_variants: AB
+      concept_semantic: kuat
+      concept_elements: {A: [e], B: [c]}
+      alternatives:
+        - {component: theory, location: s20, variants: AB, semantic: kuat}
+        - {component: lab, location: act-03.c01–c03, variants: AB, semantic: lemah}
+      note: "Teori s20 vB (9 in skor → False) dan pernyataan salah '2/80 in dict bernilai True' di concept menguji kunci vs nilai. Lab act-03 dapat memakai in pada list nama, maka lemah"
+  equivalence:
+    - {slot: s01, competency_core: "Memetakan bentuk penulisan nilai ke tipenya (int, float, str, bool)", vA: "42, 4.2, \"42\", False; pengecoh list", vB: "\"True\", True, 0.5, -7; pengecoh list", comparison: "Empat nilai, satu per tipe, di kedua varian; masing-masing memuat satu teks yang menyerupai tipe lain (\"42\" / \"True\"); vB menambah tanda minus pada int dan mengacak urutan kiri; 4 kiri, 5 kanan, 4 poin", status: PASS}
+    - {slot: s02, competency_core: "Mengurutkan langkah input → strip → isdigit → int agar konversi aman", vA: "\" 42 \" → \"42\" → True → 42", vB: "\" 007 \" → \"007\" → True → 7", comparison: "Empat item dengan peran identik; vB menambah nol di depan (int membuangnya) tanpa langkah baru; acak tampilan berbeda; CE-S3 3 poin", status: PASS}
+    - {slot: s03, competency_core: "Menemukan baris slicing yang salah karena indeks 1-based dan batas ikut, lalu memilih koreksi yang menerapkan indeks 0 dan batas akhir tidak ikut", vA: "MALANG[1:4] diklaim MALA; kunci ALA; pengecoh ALAN (batas ikut), MAL (1-based), list", vB: "SEMARANG[2:5] diklaim EMAR; kunci MAR; pengecoh MARA, EMA, list", comparison: "Struktur identik (5 baris, baris salah 3, tiga pengecoh jenis sama, baris benar: indeks 0, len, -1, slicing ke akhir); panjang potongan 3 di kedua varian; P = 4", status: PASS}
+    - {slot: s04, competency_core: "Menjelaskan f-string: ekspresi dihitung, :.Nf menampilkan N angka di belakang titik, nilai variabel tetap", vA: "harga * 2 dengan :.2f (25.00), lalu print(harga) = 12.5", vB: "jarak / 2 dengan :.1f (3.5), lalu print(jarak) = 7", comparison: "Kunci kedua varian memuat ketiga konsep; tiga pengecoh identik (ubah permanen; dicetak apa adanya; angka penting); operasi * vs /, N = 2 vs 1; CE-S1 3 poin", status: PASS}
+    - {slot: s05, competency_core: "Menjelaskan efek split, append, dan len pada list", vA: "\"baca,lari\".split(\",\") + append(\"renang\") → 3 renang", vB: "\"4 8 15\".split() + append(\"16\") → 4 4", comparison: "Tiga pernyataan benar (satu per konsep) dan dua salah identik jenisnya (append di awal; len menghitung karakter) di kedua varian; vB split tanpa argumen; posisi opsi diacak; CE-S2 3 poin", status: PASS}
+    - {slot: s06, competency_core: "Menjelaskan akses, ubah/tambah kunci (urutan sisipan), dan in pada kunci dict", vA: "stok pena/buku: tambah buku lalu ubah pena → {'pena': 9, 'buku': 2}", vB: "nilai Ani/Budi: tambah Budi lalu ubah Ani → {'Ani': 75, 'Budi': 80}", comparison: "Urutan operasi identik (tambah lalu ubah kunci pertama); tiga pernyataan benar dan dua salah identik jenisnya (kunci ganda; in memeriksa nilai); posisi opsi diacak; CE-S2 3 poin", status: PASS}
 W11: {concepts: [], equivalence: []}
 W12: {concepts: [], equivalence: []}
 ```

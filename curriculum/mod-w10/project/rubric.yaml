@@ -113,6 +113,28 @@ negative_examples:
     print(f"hobi terakhir: {hobi[-1]}")
     print(f"suka membaca: {'membaca' in hobi}")
     print(f"profil: {profil}")
+- name: tinggi dipotong dengan int() alih-alih ditampilkan :.0f
+  code: |
+    # Pengolah profil teks
+    bagian = input().split(";")
+    hobi_baru = input().strip()
+    nama = bagian[0].strip()
+    tanggal = bagian[1].strip()
+    kota = bagian[2].strip()
+    tinggi = float(bagian[3])
+    hobi = bagian[4].strip().split(",")
+    hobi.append(hobi_baru)
+    profil = {"nama": nama, "kota": kota.upper(), "jumlah_hobi": len(hobi)}
+    print(f"nama: {nama}")
+    print(f"inisial: {nama[0].upper()}")
+    print(f"tahun daftar: {tanggal[:4]}")
+    print(f"bulan daftar: {tanggal[5:7]}")
+    print(f"tahun berupa angka: {tanggal[:4].isdigit()}")
+    print(f"tinggi: {int(tinggi * 100)} cm")
+    print(f"hobi: {hobi}")
+    print(f"hobi terakhir: {hobi[-1]}")
+    print(f"suka membaca: {'membaca' in hobi}")
+    print(f"profil: {profil}")
 constants:
   key:
     F2: '07'
@@ -231,7 +253,7 @@ criteria:
       t_ms: 400
       points: 10
       stdin:
-      - Nia Ramadhani;2022-12-31;Palu;1.49;membaca
+      - Nia Ramadhani;2022-12-31;Palu;1.578;membaca
       - membaca
       expected_stdout: |
         nama: Nia Ramadhani
@@ -239,12 +261,12 @@ criteria:
         tahun daftar: 2022
         bulan daftar: 12
         tahun berupa angka: True
-        tinggi: 149 cm
+        tinggi: 158 cm
         hobi: ['membaca', 'membaca']
         hobi terakhir: membaca
         suka membaca: True
         profil: {'nama': 'Nia Ramadhani', 'kota': 'PALU', 'jumlah_hobi': 2}
-      case_description: hobi baru sama dengan hobi lama
+      case_description: hobi baru sama dengan hobi lama; sentimeter dibulatkan ke atas
     - id: mod-w10.project.K1.c06
       rule: F2 = 07 (setelah text_readable)
       depends_on:
