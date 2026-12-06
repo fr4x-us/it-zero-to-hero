@@ -1,0 +1,79 @@
+# W10 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.concept.s02
+competency: comp-w10-convert-01
+required_concepts:
+- input() menghasilkan teks
+- strip() membuang spasi di awal dan akhir sebelum teks diperiksa
+- isdigit() diperiksa sebelum int() agar konversi tidak gagal
+format: CE-S3
+max_points: 3
+content_version: '1.1'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w10-c-s02-a
+  variant_id: mod-w10.concept.s02.vA
+  item_version: '1.1'
+  stem: Masukan pengguna adalah `" 42 "` (dengan spasi). Urutkan langkah agar teks itu diperiksa dulu, lalu dikonversi
+    dengan aman menjadi bilangan.
+  items:
+  - id: A
+    text: '`input()` menghasilkan teks `" 42 "`'
+  - id: B
+    text: '`strip()` menghasilkan teks `"42"`'
+  - id: C
+    text: '`isdigit()` pada teks `"42"` bernilai `True`, jadi teks itu aman dikonversi'
+  - id: D
+    text: '`int()` mengubah teks `"42"` menjadi bilangan `42`'
+  display_order:
+  - C
+  - A
+  - D
+  - B
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  credit_rule: Skor = jumlah pasangan berurutan (x_i, x_{i+1}) yang juga berurutan di SATU urutan diterima; maksimum
+    atas urutan diterima; pasangan dari urutan berbeda tidak digabung (CE-S3a–S3c)
+  feedback: 'Strip dulu: `" 42 ".isdigit()` bernilai False karena ada spasi. Periksa dengan isdigit sebelum int()
+    agar konversi tidak gagal (KA-08.4). Jaminan itu berlaku dalam domain kursus: masukan hanya memuat karakter
+    keyboard biasa (ASCII), sehingga digit berarti 0–9. Python juga menganggap karakter lain sebagai digit, misalnya
+    `"²"`: `"²".isdigit()` bernilai True, tetapi `int("²")` menghasilkan ValueError.'
+- item_id: item-w10-c-s02-b
+  variant_id: mod-w10.concept.s02.vB
+  item_version: '1.1'
+  stem: Masukan pengguna adalah `" 007 "` (dengan spasi). Urutkan langkah agar teks itu diperiksa dulu, lalu dikonversi
+    dengan aman menjadi bilangan.
+  items:
+  - id: A
+    text: '`input()` menghasilkan teks `" 007 "`'
+  - id: B
+    text: '`strip()` menghasilkan teks `"007"`'
+  - id: C
+    text: '`isdigit()` pada teks `"007"` bernilai `True`, jadi teks itu aman dikonversi'
+  - id: D
+    text: '`int()` mengubah teks `"007"` menjadi bilangan `7`'
+  display_order:
+  - B
+  - D
+  - A
+  - C
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  credit_rule: Skor = jumlah pasangan berurutan (x_i, x_{i+1}) yang juga berurutan di SATU urutan diterima; maksimum
+    atas urutan diterima; pasangan dari urutan berbeda tidak digabung (CE-S3a–S3c)
+  feedback: 'Strip dulu: `" 007 ".isdigit()` bernilai False karena ada spasi. Periksa dengan isdigit sebelum int()
+    agar konversi tidak gagal (KA-08.4). Jaminan itu berlaku dalam domain kursus: masukan hanya memuat karakter
+    keyboard biasa (ASCII), sehingga digit berarti 0–9. Python juga menganggap karakter lain sebagai digit, misalnya
+    `"²"`: `"²".isdigit()` bernilai True, tetapi `int("²")` menghasilkan ValueError.'

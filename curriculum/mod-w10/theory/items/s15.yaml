@@ -1,0 +1,64 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s15
+competency: comp-w10-list-01
+format: TF-4
+difficulty: D2
+max_points: 3
+estimated_seconds: 120
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s15-a
+  variant_id: mod-w10.theory.s15.vA
+  item_version: '1.0'
+  stem: Telusuri program berikut. Apa tiga baris outputnya (dipisah ` / `)?
+  code: |
+    tas = ["buku", "pensil"]
+    tas.append("penggaris")
+    print(len(tas))
+    print("pensil" in tas)
+    print(tas[-1])
+  options:
+  - id: a
+    text: '`2 / True / pensil`'
+  - id: b
+    text: '`3 / True / buku`'
+  - id: c
+    text: '`3 / True / penggaris`'
+  - id: d
+    text: '`3 / False / penggaris`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`append` mengubah list: elemennya menjadi 3'
+    b: '`append` menambah di akhir, bukan di awal'
+    d: '`"pensil"` ada di dalam list'
+  explanation: '`append` menambah satu elemen di akhir (3 elemen); `in` memeriksa keanggotaan; `[-1]` elemen terakhir,
+    yaitu yang baru ditambahkan.'
+- item_id: item-w10-t-s15-b
+  variant_id: mod-w10.theory.s15.vB
+  item_version: '1.0'
+  stem: Telusuri program berikut. Apa tiga baris outputnya (dipisah ` / `)?
+  code: |
+    antrian = ["Ani", "Budi"]
+    antrian.append("Citra")
+    print(len(antrian))
+    print("Dodi" in antrian)
+    print(antrian[0])
+  options:
+  - id: a
+    text: '`2 / False / Ani`'
+  - id: b
+    text: '`3 / False / Ani`'
+  - id: c
+    text: '`3 / False / Citra`'
+  - id: d
+    text: '`3 / True / Ani`'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`append` mengubah list: elemennya menjadi 3'
+    c: '`append` menambah di akhir, sehingga elemen pertama tetap Ani'
+    d: '`"Dodi"` tidak ada di dalam list'
+  explanation: '`append` menambah satu elemen di akhir (3 elemen); `in` memeriksa keanggotaan; `[0]` elemen pertama
+    tidak berubah oleh append.'

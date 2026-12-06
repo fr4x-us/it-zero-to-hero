@@ -1,0 +1,116 @@
+# W9 — ikhtisar modul (TPL-01, TPL-02, TPL-03, TPL-15, TPL-17, TPL-18). Dokumentasi konten; bukan kode aplikasi.
+module_id: mod-w09
+phase: phase-3
+week: 9
+title: "Dasar Python"
+locked_scope: "W9 Dasar Python (B01 M-02, D-01 M-02; CUR §2 baris 9: menulis dan menjalankan program pertama; lab Python, runtime O-04)"
+language: id
+content_version: "1.0"
+status:
+  documentation: PRODUCED          # konten lengkap ditulis (CB-3.1)
+  reviewed: CLAUDE_SELF_REVIEW     # review dokumentasi oleh penyusun; lihat review.md
+  owner_accepted: NO               # belum diterima owner; penerimaan dicatat tugas INT jangkar (MULTI_AGENT_PROTOCOL MA-P8)
+  runtime_verified: NOT_VERIFIED   # runtime Python aplikasi O-04/LB-2 NOT VERIFIED; kunci diverifikasi CPython desktop (I54:K-4), bukan runtime Android
+  learner_tested: NO               # estimasi durasi belum diuji dengan pelajar
+audience: "Pemula total tanpa pengalaman pemrograman; telah menyelesaikan W1–W8"
+prerequisites: [mod-w08]
+nominal_minutes: 480
+objective_source: "Topik PB-A W9 (D-32, CURRICULUM_CONTENT_DECISION_SHEETS §E.1 topik 1–7) dan subset Python W9 kontrak KA-01. Rumusan LO rinci disusun penyusun mengikuti pola W1–W8 (CU-1 tetap PROPOSED) — bukan keputusan owner baru"
+python_scope: "Subset W9 (KA-01): pernyataan ekspresi, pemberian nilai `=`, literal int/float/str, operator + - * / // % ** dan unary -, komentar, print, input, int, float. Tanpa percabangan, perulangan, fungsi buatan sendiri, f-string, round(), import, atau try/except (D-32, KA-01, KA-08)"
+io_contract: "Lab dan proyek mengikuti KA-02 (stdin per baris, input() tanpa prompt, normalisasi stdout, float sederhana R-A) dan KA-08 (error dinilai dari jenis dan nomor baris)"
+notation: "Python memakai `=` untuk pemberian nilai (W8 memakai `←`; jembatan KA-06 di pelajaran 3). Bilangan desimal Python memakai titik (`2.5`), berbeda dari penulisan W5 NB-5 yang memakai koma"
+
+learning_objectives:
+  - id: LO1
+    competency: comp-w09-program-01
+    text: "Menjelaskan program, interpreter, dan eksekusi berurutan; memperkirakan apa yang sudah dijalankan ketika program berhenti karena error"
+  - id: LO2
+    competency: comp-w09-print-01
+    text: "Menulis keluaran dengan print, membedakan string literal dari ekspresi, dan memakai komentar"
+  - id: LO3
+    competency: comp-w09-arith-01
+    text: "Menghitung ekspresi dengan + - * / // % ** sesuai prioritas operator dan tanda kurung, termasuk membedakan hasil bilangan bulat dan desimal"
+  - id: LO4
+    competency: comp-w09-var-01
+    text: "Memakai variabel dan pemberian nilai, termasuk menelusuri nilai variabel yang diganti"
+  - id: LO5
+    competency: comp-w09-input-01
+    text: "Membaca input sebagai teks dan mengonversinya dengan int() atau float() sebelum berhitung"
+  - id: LO6
+    competency: comp-w09-error-01
+    text: "Membaca pesan error SyntaxError, NameError, dan ValueError beserta nomor barisnya untuk memperbaiki program"
+
+objective_mapping:
+  LO1: {lessons: [les-01], practice: [prac-01], theory_slots: [s01, s02, s03], lab: [act-03.c01–c03], project: [K4.q5], concept_slots: [s01]}
+  LO2: {lessons: [les-01], practice: [prac-01], theory_slots: [s04, s05, s06], lab: [act-01.c01–c03], project: [K1.c01–c05, K4.q4], concept_slots: [s02]}
+  LO3: {lessons: [les-02], practice: [prac-02], theory_slots: [s07, s08, s09, s10], lab: [act-01.c01–c03, act-02.c01–c04], project: [K1.c01–c05, K1.c06, K4.q2, K4.q3], concept_slots: [s03]}
+  LO4: {lessons: [les-03], practice: [prac-03], theory_slots: [s11, s12, s13], lab: [act-02.c01–c04], project: [K1.c01–c05], concept_slots: [s04]}
+  LO5: {lessons: [les-03], practice: [prac-03], theory_slots: [s14, s15, s16, s17], lab: [act-02.c01–c04, act-03.c01–c03], project: [K1.c01–c05, K4.q1], concept_slots: [s05]}
+  LO6: {lessons: [les-04], practice: [prac-04], theory_slots: [s18, s19, s20], lab: [act-03.c01–c03], project: [], concept_slots: [s06]}
+
+lessons:
+  - {id: mod-w09.les-01, file: lessons/les-01.md, minutes: 40}
+  - {id: mod-w09.les-02, file: lessons/les-02.md, minutes: 35}
+  - {id: mod-w09.les-03, file: lessons/les-03.md, minutes: 40}
+  - {id: mod-w09.les-04, file: lessons/les-04.md, minutes: 35}
+practice_sets:
+  - {id: mod-w09.prac-01, lesson: mod-w09.les-01}
+  - {id: mod-w09.prac-02, lesson: mod-w09.les-02}
+  - {id: mod-w09.prac-03, lesson: mod-w09.les-03}
+  - {id: mod-w09.prac-04, lesson: mod-w09.les-04}
+
+components:
+  - {id: mod-w09.theory, weight_percent: 30, max_points: 56, blueprint: theory/blueprint.yaml, items_dir: theory/items, slots: 20, variants_per_slot: 2, items: 40}
+  - {id: mod-w09.lab, weight_percent: 40, max_points: 100, activities: [lab/act-01, lab/act-02, lab/act-03], activity_max_points: [30, 40, 30], variants_per_activity: 2, specifications: 6, attempt_scope: "RA-1 (seluruh komponen)", lab_kind: python}
+  - {id: mod-w09.project, weight_percent: 20, max_points: 100, spec: project/spec.md, rubric: project/rubric.yaml, remedial: MPV-A, project_kind: python}
+  - {id: mod-w09.concept, weight_percent: 10, max_points: 20, items_dir: concept/items, slots: 6, variants_per_slot: 2, items: 12, slot_max_points: {s01: 3, s02: 4, s03: 4, s04: 3, s05: 3, s06: 3}}
+pass_rule: "PASSED ⇔ 4·e ≥ 3·m untuk setiap komponen (skor terbaik) DAN Σ bobot·e/m ≥ 80% secara eksak (NP-4, D-04, D-12)"
+
+unscored_reflection:
+  id: mod-w09.reflection
+  prompt: "Tuliskan satu error yang kamu temui minggu ini, baris berapa terjadinya, dan bagaimana kamu memperbaikinya."
+  scored: false
+  xp: none
+
+xp:
+  identities:
+    - {xp_id: mod-w09.les-01, amount: 5, eligibility: "Pelajaran dibuka sampai bagian akhir untuk pertama kali (XE-4)"}
+    - {xp_id: mod-w09.les-02, amount: 5, eligibility: "idem"}
+    - {xp_id: mod-w09.les-03, amount: 5, eligibility: "idem"}
+    - {xp_id: mod-w09.les-04, amount: 5, eligibility: "idem"}
+    - {xp_id: mod-w09.prac-01, amount: 10, eligibility: "Set latihan diselesaikan pertama kali, berapa pun hasilnya (XE-4)"}
+    - {xp_id: mod-w09.prac-02, amount: 10, eligibility: "idem"}
+    - {xp_id: mod-w09.prac-03, amount: 10, eligibility: "idem"}
+    - {xp_id: mod-w09.prac-04, amount: 10, eligibility: "idem"}
+    - {xp_id: mod-w09.theory, amount: 50, eligibility: "Attempt selesai pertama dengan 4·e ≥ 3·56 (e ≥ 42) (XE-B, XE-1)"}
+    - {xp_id: mod-w09.lab, amount: 70, eligibility: "Attempt komponen selesai pertama (LA-2) dengan 4·e ≥ 3·100 (e ≥ 75)"}
+    - {xp_id: mod-w09.project, amount: 50, eligibility: "Attempt selesai pertama dengan 4·e ≥ 3·100 (e ≥ 75)"}
+    - {xp_id: mod-w09.concept, amount: 25, eligibility: "Attempt selesai pertama dengan 4·e ≥ 3·20 (e ≥ 15)"}
+    - {xp_id: mod-w09.passed, amount: 50, eligibility: "Modul W9 pertama kali berstatus PASSED (XE-5)"}
+  total_obtainable: 305
+  not_identities: ["aktivitas lab individual (XI-2)", "varian soal (XI-5)", "Jalankan/latihan lab (menjalankan kode tanpa menyerahkan)", "refleksi tanpa skor", "attempt remedial atau perbaikan setelah award"]
+
+schedule:             # HA-A fase 3 (D-32): M 150, U 45, L 150, P 90, C 30, R 15 = 480 menit
+  allocation_minutes: {material_and_practice: 150, theory_exam_and_review: 45, laboratory: 150, mini_project: 90, concept_explanation: 30, scheduled_review_and_remedial_preparation: 15}
+  total_minutes: 480
+  lab_activity_minutes: {act-01: 50, act-02: 50, act-03: 50}
+  theory_exam:
+    standard_minutes: 33                 # rumus A.4 dari blueprint W9: S = 1.650 → ⌈1.815/60⌉ + 2
+    scheduled_feedback_review_minutes: 12
+    accessibility_TA_B_minutes: 50      # ⌈33 × 3/2⌉; di luar 480 menit nominal (TA-3)
+    optional_additional_review: "Di luar nominal; bergantung pelajar"
+  suggested_sessions:
+    - {session: 1, minutes: 200, content: "les-01 (40) · les-02 (35) · les-03 (40) · les-04 (35) · lab act-01 (50)"}
+    - {session: 2, minutes: 280, content: "lab act-02 (50) · lab act-03 (50) · mini-project (90) · concept (30) · review terjadwal (15) · ujian teori (33) + review umpan balik (12)"}
+  outside_nominal: ["perpanjangan aksesibilitas", "attempt remedial", "review tambahan opsional"]
+
+versioning:
+  module: "1.0"
+  rule: "Perubahan typo/klarifikasi → minor (1.1); perubahan kunci, poin, test, atau isi soal → mayor (2.0); xp_id dan item_id tidak berubah bila tujuan belajar sama (XI-6)"
+counts:
+  lessons: 4
+  practice_sets: 4
+  theory_items: 40
+  lab_specifications: 6
+  mini_projects: 1
+  concept_items: 12

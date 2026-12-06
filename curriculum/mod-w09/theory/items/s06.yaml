@@ -1,0 +1,56 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s06
+competency: comp-w09-print-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s06-a
+  variant_id: mod-w09.theory.s06.vA
+  item_version: '1.0'
+  stem: Apa output dua baris berikut, berurutan?
+  code: |
+    print("2 + 3")
+    print(2 + 3)
+  options:
+  - id: a
+    text: '`5` lalu `5`'
+  - id: b
+    text: '`2 + 3` lalu `2 + 3`'
+  - id: c
+    text: '`2 + 3` lalu `5`'
+  - id: d
+    text: '`5` lalu `2 + 3`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Teks dalam tanda kutip tidak dihitung
+    b: Baris kedua tanpa tanda kutip sehingga dihitung
+    d: Urutan output mengikuti urutan baris
+  explanation: Teks di dalam tanda kutip dicetak apa adanya; ekspresi tanpa tanda kutip dihitung.
+- item_id: item-w09-t-s06-b
+  variant_id: mod-w09.theory.s06.vB
+  item_version: '1.0'
+  stem: Apa output dua baris berikut, berurutan?
+  code: |
+    print(4 * 2)
+    print("4 * 2")
+  options:
+  - id: a
+    text: '`8` lalu `4 * 2`'
+  - id: b
+    text: '`8` lalu `8`'
+  - id: c
+    text: '`4 * 2` lalu `8`'
+  - id: d
+    text: '`4 * 2` lalu `4 * 2`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Teks dalam tanda kutip tidak dihitung
+    c: Urutan dan perlakuan tertukar
+    d: Baris pertama tanpa tanda kutip sehingga dihitung
+  explanation: Baris 1 ekspresi dihitung (8); baris 2 string literal dicetak apa adanya.

@@ -1,0 +1,54 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s08
+competency: comp-w09-arith-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s08-a
+  variant_id: mod-w09.theory.s08.vA
+  item_version: '1.0'
+  stem: Apa hasil `17 % 5` di Python?
+  code: |
+    print(17 % 5)
+  options:
+  - id: a
+    text: '`3` (hasil bagi bulat)'
+  - id: b
+    text: '`2` (sisa pembagian)'
+  - id: c
+    text: '`3.4` (hasil bagi desimal)'
+  - id: d
+    text: '`85` (perkalian)'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Itu hasil `17 // 5`
+    c: Itu hasil `17 / 5`
+    d: Perkalian ditulis `*`
+  explanation: '`%` menghasilkan sisa pembagian: 17 = 3 × 5 + 2.'
+- item_id: item-w09-t-s08-b
+  variant_id: mod-w09.theory.s08.vB
+  item_version: '1.0'
+  stem: Apa hasil `20 % 6` di Python?
+  code: |
+    print(20 % 6)
+  options:
+  - id: a
+    text: '`3` (hasil bagi bulat)'
+  - id: b
+    text: '`3.3333333333333335` (hasil bagi desimal)'
+  - id: c
+    text: '`120` (perkalian)'
+  - id: d
+    text: '`2` (sisa pembagian)'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Itu hasil `20 // 6`
+    b: Itu hasil `20 / 6`
+    c: Perkalian ditulis `*`
+  explanation: '`%` menghasilkan sisa pembagian: 20 = 3 × 6 + 2.'

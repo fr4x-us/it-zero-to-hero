@@ -1,0 +1,59 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s17
+competency: comp-w10-list-01
+format: TF-2
+difficulty: D1
+max_points: 2
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s17-a
+  variant_id: mod-w10.theory.s17.vA
+  item_version: '1.0'
+  stem: Diketahui `nilai = [80, 75, 90]`. Pilih **semua** pernyataan yang benar.
+  options:
+  - id: a
+    text: '`nilai[0]` bernilai 80'
+  - id: b
+    text: '`len(nilai)` bernilai 3'
+  - id: c
+    text: '`nilai[3]` bernilai 90'
+  - id: d
+    text: '`75 in nilai` bernilai `True`'
+  - id: e
+    text: '`nilai.append(60)` menambah 60 di awal list'
+  key:
+  - a
+  - b
+  - d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    c: Indeks terakhir adalah 2; `nilai[3]` menimbulkan IndexError
+    e: '`append` menambah di akhir'
+  explanation: Indeks mulai 0; `len` menghitung elemen; `in` memeriksa keanggotaan; `append` menambah di akhir.
+- item_id: item-w10-t-s17-b
+  variant_id: mod-w10.theory.s17.vB
+  item_version: '1.0'
+  stem: Diketahui `kota = ["Solo", "Malang", "Bogor"]`. Pilih **semua** pernyataan yang benar.
+  options:
+  - id: a
+    text: '`kota[-1]` bernilai `"Bogor"`'
+  - id: b
+    text: '`len(kota)` bernilai 2'
+  - id: c
+    text: '`"Malang" in kota` bernilai `True`'
+  - id: d
+    text: '`kota[1]` bernilai `"Solo"`'
+  - id: e
+    text: Setelah `kota.append("Bali")`, `len(kota)` bernilai 4
+  key:
+  - a
+  - c
+  - e
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: List berisi 3 elemen
+    d: Indeks 1 adalah elemen kedua, `"Malang"`
+  explanation: Indeks mulai 0 (indeks -1 elemen terakhir); `len` menghitung elemen; `in` memeriksa keanggotaan;
+    `append` menambah satu elemen.

@@ -1,0 +1,84 @@
+# W10 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.concept.s01
+competency: comp-w10-type-01
+required_concepts:
+- bilangan tanpa titik desimal bertipe int
+- bilangan dengan titik desimal bertipe float
+- nilai di antara tanda kutip bertipe str
+- True dan False bertipe bool
+format: CE-S4
+max_points: 4
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w10-c-s01-a
+  variant_id: mod-w10.concept.s01.vA
+  item_version: '1.0'
+  stem: Cocokkan setiap nilai dengan tipenya.
+  left:
+  - id: L1
+    text: '`"42"`'
+  - id: L2
+    text: '`False`'
+  - id: L3
+    text: '`42`'
+  - id: L4
+    text: '`4.2`'
+  right:
+  - id: R1
+    text: '`int`'
+  - id: R2
+    text: '`float`'
+  - id: R3
+    text: '`str`'
+  - id: R4
+    text: '`bool`'
+  - id: R5
+    text: '`list`'
+  key_mapping:
+    L1: R3
+    L2: R4
+    L3: R1
+    L4: R2
+  credit_rule: 1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali
+    → INVALID_ANSWER (CE-V3)
+  feedback: 'R5 (`list`) adalah pengecoh: tidak ada nilai yang ditulis dengan kurung siku.'
+- item_id: item-w10-c-s01-b
+  variant_id: mod-w10.concept.s01.vB
+  item_version: '1.0'
+  stem: Cocokkan setiap nilai dengan tipenya.
+  left:
+  - id: L1
+    text: '`"True"`'
+  - id: L2
+    text: '`True`'
+  - id: L3
+    text: '`0.5`'
+  - id: L4
+    text: '`-7`'
+  right:
+  - id: R1
+    text: '`int`'
+  - id: R2
+    text: '`float`'
+  - id: R3
+    text: '`str`'
+  - id: R4
+    text: '`bool`'
+  - id: R5
+    text: '`list`'
+  key_mapping:
+    L1: R3
+    L2: R4
+    L3: R2
+    L4: R1
+  credit_rule: 1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali
+    → INVALID_ANSWER (CE-V3)
+  feedback: 'R5 (`list`) adalah pengecoh: tidak ada nilai yang ditulis dengan kurung siku.'

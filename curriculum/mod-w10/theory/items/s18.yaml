@@ -1,0 +1,50 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s18
+competency: comp-w10-dict-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s18-a
+  variant_id: mod-w10.theory.s18.vA
+  item_version: '1.0'
+  stem: 'Diketahui `stok = {"pena": 12, "buku": 5}`. Apa hasil `stok["buku"]`?'
+  options:
+  - id: a
+    text: '`12`'
+  - id: b
+    text: '`"buku"`'
+  - id: c
+    text: '`5`'
+  - id: d
+    text: KeyError
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Itu nilai untuk kunci "pena"
+    b: Yang dihasilkan nilai, bukan kunci
+    d: Kunci "buku" ada di dalam dict
+  explanation: 'Nilai dict diambil lewat kuncinya: kunci `"buku"` memetakan ke 5.'
+- item_id: item-w10-t-s18-b
+  variant_id: mod-w10.theory.s18.vB
+  item_version: '1.0'
+  stem: 'Diketahui `harga = {"teh": 3000, "kopi": 5000}`. Apa hasil `harga["kopi"]`?'
+  options:
+  - id: a
+    text: '`5000`'
+  - id: b
+    text: '`3000`'
+  - id: c
+    text: '`"kopi"`'
+  - id: d
+    text: KeyError
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Itu nilai untuk kunci "teh"
+    c: Yang dihasilkan nilai, bukan kunci
+    d: Kunci "kopi" ada di dalam dict
+  explanation: 'Nilai dict diambil lewat kuncinya: kunci `"kopi"` memetakan ke 5000.'

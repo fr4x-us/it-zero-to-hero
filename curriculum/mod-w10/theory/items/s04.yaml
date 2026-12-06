@@ -1,0 +1,51 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s04
+competency: comp-w10-convert-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s04-a
+  variant_id: mod-w10.theory.s04.vA
+  item_version: '1.0'
+  stem: Apa output `print(bool("0"))`?
+  options:
+  - id: a
+    text: '`True`'
+  - id: b
+    text: '`False`, karena isinya nol'
+  - id: c
+    text: '`0`'
+  - id: d
+    text: Program berhenti dengan ValueError
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Yang diperiksa teks kosong atau tidak, bukan isinya
+    c: '`bool()` menghasilkan True/False'
+    d: '`bool()` tidak pernah gagal untuk teks'
+  explanation: '`bool()` dari teks bernilai `False` hanya untuk teks kosong `""`; `"0"` berisi satu karakter sehingga
+    `True`.'
+- item_id: item-w10-t-s04-b
+  variant_id: mod-w10.theory.s04.vB
+  item_version: '1.0'
+  stem: Apa output `print(bool(0.0))`?
+  options:
+  - id: a
+    text: '`True`, karena ada titik desimal'
+  - id: b
+    text: '`False`'
+  - id: c
+    text: '`0.0`'
+  - id: d
+    text: Program berhenti dengan ValueError
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Yang diperiksa nol atau bukan nol
+    c: '`bool()` menghasilkan True/False'
+    d: '`bool()` tidak pernah gagal untuk bilangan'
+  explanation: '`bool()` dari bilangan bernilai `False` hanya untuk nol (`0` atau `0.0`).'

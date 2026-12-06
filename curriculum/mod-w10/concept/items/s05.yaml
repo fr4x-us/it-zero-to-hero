@@ -1,0 +1,72 @@
+# W10 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.concept.s05
+competency: comp-w10-list-01
+required_concepts:
+- split() memecah teks menjadi list
+- append() menambah satu elemen di akhir list
+- len() menghitung jumlah elemen list
+format: CE-S2
+max_points: 3
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w10-c-s05-a
+  variant_id: mod-w10.concept.s05.vA
+  item_version: '1.0'
+  stem: 'Program: `hobi = "baca,lari".split(",")`, lalu `hobi.append("renang")`, lalu `print(len(hobi), hobi[-1])`.
+    Pilih **semua** pernyataan yang benar.'
+  options:
+  - id: a
+    text: Sebelum `append`, `hobi` berisi list `['baca', 'lari']`
+  - id: b
+    text: '`append` menambah `"renang"` di awal list'
+  - id: c
+    text: Program mencetak `3 renang`
+  - id: d
+    text: '`len(hobi)` menghitung jumlah huruf semua hobi'
+  - id: e
+    text: '`hobi[-1]` bernilai `"renang"` karena `append` menambah di akhir'
+  key:
+  - a
+  - c
+  - e
+  distractor_rationale:
+    b: '`append` menambah di akhir list'
+    d: '`len` pada list menghitung jumlah elemen'
+  credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
+    hanya di soal ini, tidak pernah negatif
+  feedback: split membuat list dua teks; append menambah di akhir; len menghitung 3 elemen.
+- item_id: item-w10-c-s05-b
+  variant_id: mod-w10.concept.s05.vB
+  item_version: '1.0'
+  stem: 'Program: `angka = "4 8 15".split()`, lalu `angka.append("16")`, lalu `print(len(angka), angka[0])`. Pilih
+    **semua** pernyataan yang benar.'
+  options:
+  - id: a
+    text: '`len(angka)` menghitung jumlah karakter teks `"4 8 15"`'
+  - id: b
+    text: '`angka[-1]` bernilai `"16"` karena `append` menambah di akhir'
+  - id: c
+    text: '`append` menambah `"16"` di awal list'
+  - id: d
+    text: Sebelum `append`, `angka` berisi list `['4', '8', '15']`
+  - id: e
+    text: Program mencetak `4 4`
+  key:
+  - b
+  - d
+  - e
+  distractor_rationale:
+    a: '`len` pada list menghitung jumlah elemen'
+    c: '`append` menambah di akhir list'
+  credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
+    hanya di soal ini, tidak pernah negatif
+  feedback: split() tanpa argumen memecah di spasi menjadi list tiga teks; append menambah di akhir; len menghitung
+    4 elemen.

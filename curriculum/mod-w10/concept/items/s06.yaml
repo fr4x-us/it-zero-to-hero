@@ -1,0 +1,71 @@
+# W10 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.concept.s06
+competency: comp-w10-dict-01
+required_concepts:
+- nilai dict diambil lewat kuncinya
+- pemberian nilai ke kunci yang ada mengubah nilainya, ke kunci baru menambah pasangan di akhir
+- operator in pada dict memeriksa kunci, bukan nilai
+format: CE-S2
+max_points: 3
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w10-c-s06-a
+  variant_id: mod-w10.concept.s06.vA
+  item_version: '1.0'
+  stem: 'Program: `stok = {"pena": 5}`, lalu `stok["buku"] = 2`, lalu `stok["pena"] = 9`, lalu `print(stok)`. Pilih
+    **semua** pernyataan yang benar.'
+  options:
+  - id: a
+    text: '`stok["buku"]` bernilai `2`'
+  - id: b
+    text: '`stok["pena"] = 9` menambah pasangan kedua dengan kunci `"pena"`'
+  - id: c
+    text: 'Program mencetak `{''pena'': 9, ''buku'': 2}`'
+  - id: d
+    text: '`2 in stok` bernilai `True` karena 2 adalah salah satu nilai'
+  - id: e
+    text: '`"buku" in stok` bernilai `True`'
+  key:
+  - a
+  - c
+  - e
+  distractor_rationale:
+    b: Kunci dalam dict unik; pemberian nilai ke kunci yang ada mengubah nilainya
+    d: '`in` pada dict memeriksa kunci'
+  credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
+    hanya di soal ini, tidak pernah negatif
+  feedback: Akses lewat kunci; kunci yang ada diubah di tempat, kunci baru ditambah di akhir; in memeriksa kunci.
+- item_id: item-w10-c-s06-b
+  variant_id: mod-w10.concept.s06.vB
+  item_version: '1.0'
+  stem: 'Program: `nilai = {"Ani": 70}`, lalu `nilai["Budi"] = 80`, lalu `nilai["Ani"] = 75`, lalu `print(nilai)`.
+    Pilih **semua** pernyataan yang benar.'
+  options:
+  - id: a
+    text: '`80 in nilai` bernilai `True` karena 80 adalah salah satu nilai'
+  - id: b
+    text: 'Program mencetak `{''Ani'': 75, ''Budi'': 80}`'
+  - id: c
+    text: '`nilai["Ani"] = 75` menambah pasangan kedua dengan kunci `"Ani"`'
+  - id: d
+    text: '`"Budi" in nilai` bernilai `True`'
+  - id: e
+    text: '`nilai["Budi"]` bernilai `80`'
+  key:
+  - b
+  - d
+  - e
+  distractor_rationale:
+    a: '`in` pada dict memeriksa kunci'
+    c: Kunci dalam dict unik; pemberian nilai ke kunci yang ada mengubah nilainya
+  credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
+    hanya di soal ini, tidak pernah negatif
+  feedback: Akses lewat kunci; kunci yang ada diubah di tempat, kunci baru ditambah di akhir; in memeriksa kunci.

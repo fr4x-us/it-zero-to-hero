@@ -1,0 +1,58 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s15
+competency: comp-w09-input-01
+format: TF-2
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s15-a
+  variant_id: mod-w09.theory.s15.vA
+  item_version: '1.0'
+  stem: Pilih **semua** baris yang menyimpan input sebagai **bilangan** sehingga dapat dipakai berhitung.
+  options:
+  - id: a
+    text: '`n = int(input())`'
+  - id: b
+    text: '`n = input()`'
+  - id: c
+    text: '`n = float(input())`'
+  - id: d
+    text: '`n = "int(input())"`'
+  - id: e
+    text: '`n = input(int())`'
+  key:
+  - a
+  - c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Masih teks
+    d: Ini string literal, bukan pemanggilan fungsi
+    e: int() menjadi argumen input; hasil tetap teks
+  explanation: '`int()` dan `float()` mengubah teks hasil `input()` menjadi bilangan.'
+- item_id: item-w09-t-s15-b
+  variant_id: mod-w09.theory.s15.vB
+  item_version: '1.0'
+  stem: Pilih **semua** baris yang menyimpan input sebagai **bilangan** sehingga dapat dipakai berhitung.
+  options:
+  - id: a
+    text: '`x = float(input())`'
+  - id: b
+    text: '`x = input()`'
+  - id: c
+    text: '`x = "float(input())"`'
+  - id: d
+    text: '`x = int(input())`'
+  - id: e
+    text: '`x = input(float())`'
+  key:
+  - a
+  - d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Masih teks
+    c: Ini string literal
+    e: float() menjadi argumen input; hasil tetap teks
+  explanation: '`float()` dan `int()` mengubah teks hasil `input()` menjadi bilangan.'

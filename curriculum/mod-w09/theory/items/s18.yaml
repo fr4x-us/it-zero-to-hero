@@ -1,0 +1,50 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s18
+competency: comp-w09-error-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s18-a
+  variant_id: mod-w09.theory.s18.vA
+  item_version: '1.0'
+  stem: 'Pesan `NameError: name ''totl'' is not defined` berarti …'
+  options:
+  - id: a
+    text: Program memakai nama yang belum pernah diberi nilai, misalnya karena salah eja
+  - id: b
+    text: Ada tanda kurung atau tanda kutip yang belum ditutup
+  - id: c
+    text: Teks tidak dapat diubah menjadi bilangan
+  - id: d
+    text: Program dibagi dengan nol
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Itu SyntaxError
+    c: Itu ValueError
+    d: Itu ZeroDivisionError, bukan NameError
+  explanation: 'NameError: program memakai nama yang belum pernah diberi nilai, sering karena salah eja.'
+- item_id: item-w09-t-s18-b
+  variant_id: mod-w09.theory.s18.vB
+  item_version: '1.0'
+  stem: 'Pesan `ValueError: invalid literal for int() with base 10: ''dua''` berarti …'
+  options:
+  - id: a
+    text: Program memakai nama yang belum diberi nilai
+  - id: b
+    text: Ada tanda kurung yang belum ditutup
+  - id: c
+    text: Program dibagi dengan nol
+  - id: d
+    text: Teks yang diberikan ke `int()` tidak dapat diubah menjadi bilangan bulat
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Itu NameError
+    b: Itu SyntaxError
+    c: Itu ZeroDivisionError
+  explanation: 'ValueError: teks `''dua''` tidak dapat diubah menjadi bilangan bulat oleh `int()`.'

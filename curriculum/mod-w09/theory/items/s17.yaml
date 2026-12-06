@@ -1,0 +1,62 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s17
+competency: comp-w09-input-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s17-a
+  variant_id: mod-w09.theory.s17.vA
+  item_version: '1.0'
+  stem: Pelajar mengetik `7.5` untuk `n = int(input())`. Apa yang terjadi?
+  code: |
+    n = int(input())
+    print(n)
+  input_lines:
+  - '7.5'
+  options:
+  - id: a
+    text: '`n` berisi 7 (dibulatkan ke bawah)'
+  - id: b
+    text: '`n` berisi 8'
+  - id: c
+    text: Program berhenti dengan ValueError karena `"7.5"` bukan teks bilangan bulat
+  - id: d
+    text: '`n` berisi 7.5'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: int() tidak membulatkan teks desimal
+    b: Tidak ada pembulatan
+    d: int() tidak menghasilkan bilangan desimal
+  explanation: '`int()` hanya menerima teks bilangan bulat; teks `"7.5"` membuat ValueError. Gunakan `float()` untuk
+    bilangan desimal.'
+- item_id: item-w09-t-s17-b
+  variant_id: mod-w09.theory.s17.vB
+  item_version: '1.0'
+  stem: Pelajar mengetik `3,5` (memakai **koma**) untuk `n = float(input())`. Apa yang terjadi?
+  code: |
+    n = float(input())
+    print(n)
+  input_lines:
+  - 3,5
+  options:
+  - id: a
+    text: Program berhenti dengan ValueError karena Python memakai titik, bukan koma, sebagai pemisah desimal
+  - id: b
+    text: '`n` berisi 3.5'
+  - id: c
+    text: '`n` berisi 35'
+  - id: d
+    text: '`n` berisi 3'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Koma tidak dikenali sebagai pemisah desimal
+    c: Koma tidak dibuang
+    d: Tidak ada pemotongan
+  explanation: Python memakai **titik** sebagai pemisah desimal; teks `"3,5"` membuat ValueError. Ini berbeda dari
+    penulisan W5 (NB-5) yang memakai koma.

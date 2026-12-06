@@ -1,0 +1,50 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s14
+competency: comp-w10-list-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s14-a
+  variant_id: mod-w10.theory.s14.vA
+  item_version: '1.0'
+  stem: Diketahui `buah = ["apel", "jeruk", "mangga"]`. Apa hasil `buah[1]`?
+  options:
+  - id: a
+    text: '`"apel"`, karena elemen pertama berindeks 1'
+  - id: b
+    text: '`"jeruk"`'
+  - id: c
+    text: '`"mangga"`'
+  - id: d
+    text: IndexError
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Indeks dimulai dari 0
+    c: Itu `buah[2]` atau `buah[-1]`
+    d: Indeks 1 ada karena list berisi 3 elemen
+  explanation: 'Indeks list dimulai dari 0: `buah[1]` adalah elemen kedua.'
+- item_id: item-w10-t-s14-b
+  variant_id: mod-w10.theory.s14.vB
+  item_version: '1.0'
+  stem: Diketahui `warna = ["merah", "hijau", "biru", "kuning"]`. Apa hasil `warna[2]`?
+  options:
+  - id: a
+    text: '`"hijau"`, karena elemen pertama berindeks 1'
+  - id: b
+    text: '`"kuning"`'
+  - id: c
+    text: IndexError
+  - id: d
+    text: '`"biru"`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Indeks dimulai dari 0
+    b: Itu `warna[3]` atau `warna[-1]`
+    c: Indeks 2 ada karena list berisi 4 elemen
+  explanation: 'Indeks list dimulai dari 0: `warna[2]` adalah elemen ketiga.'

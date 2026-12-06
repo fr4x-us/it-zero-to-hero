@@ -1,0 +1,67 @@
+# W10 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.concept.s04
+competency: comp-w10-fstring-01
+required_concepts:
+- ekspresi di dalam kurung kurawal f-string dihitung lalu nilainya ditampilkan
+- penentu :.Nf menampilkan tepat N angka di belakang titik
+- penentu format hanya mengubah tampilan, bukan nilai variabel
+format: CE-S1
+max_points: 3
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w10-c-s04-a
+  variant_id: mod-w10.concept.s04.vA
+  item_version: '1.0'
+  stem: Program `harga = 12.5`, lalu `print(f"Total {harga * 2:.2f}")`, lalu `print(harga)` mencetak `Total 25.00`
+    lalu `12.5`. Penjelasan mana yang benar?
+  options:
+  - id: a
+    text: Huruf `f` membuat variabel di dalam kurung kurawal diubah permanen menjadi nilai yang dicetak
+  - id: b
+    text: Isi kurung kurawal dicetak apa adanya sebagai teks; penentu format hanya hiasan
+  - id: c
+    text: Penentu format menampilkan bilangan dengan banyak angka penting tertentu, bukan banyak angka di belakang
+      titik
+  - id: d
+    text: Ekspresi `harga * 2` di dalam kurung kurawal dihitung (25.0), lalu ditampilkan dengan tepat 2 angka di
+      belakang titik; nilai `harga` sendiri tetap 12.5
+  key: d
+  distractor_rationale:
+    a: Penentu format hanya mengubah tampilan; nilai variabel tetap
+    b: Isi kurung kurawal adalah ekspresi yang dihitung lalu diformat
+    c: '`:.Nf` menampilkan tepat N angka di belakang titik'
+  credit_rule: 3 bila pilihan = kunci; selain itu 0
+  feedback: 'f-string: kurung kurawal berisi ekspresi yang dihitung; `:.2f` hanya mengatur tampilan (tepat 2 angka
+    di belakang titik).'
+- item_id: item-w10-c-s04-b
+  variant_id: mod-w10.concept.s04.vB
+  item_version: '1.0'
+  stem: Program `jarak = 7`, lalu `print(f"Jarak {jarak / 2:.1f} km")`, lalu `print(jarak)` mencetak `Jarak 3.5
+    km` lalu `7`. Penjelasan mana yang benar?
+  options:
+  - id: a
+    text: Ekspresi `jarak / 2` di dalam kurung kurawal dihitung (3.5), lalu ditampilkan dengan tepat 1 angka di
+      belakang titik; nilai `jarak` sendiri tetap 7
+  - id: b
+    text: Huruf `f` membuat variabel di dalam kurung kurawal diubah permanen menjadi nilai yang dicetak
+  - id: c
+    text: Isi kurung kurawal dicetak apa adanya sebagai teks; penentu format hanya hiasan
+  - id: d
+    text: Penentu format menampilkan bilangan dengan banyak angka penting tertentu, bukan banyak angka di belakang
+      titik
+  key: a
+  distractor_rationale:
+    b: Penentu format hanya mengubah tampilan; nilai variabel tetap
+    c: Isi kurung kurawal adalah ekspresi yang dihitung lalu diformat
+    d: '`:.Nf` menampilkan tepat N angka di belakang titik'
+  credit_rule: 3 bila pilihan = kunci; selain itu 0
+  feedback: 'f-string: kurung kurawal berisi ekspresi yang dihitung; `:.1f` hanya mengatur tampilan (tepat 1 angka
+    di belakang titik).'

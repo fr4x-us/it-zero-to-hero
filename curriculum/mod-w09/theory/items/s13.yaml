@@ -1,0 +1,62 @@
+# W9 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w09.theory.s13
+competency: comp-w09-var-01
+format: TF-5
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w09-t-s13-a
+  variant_id: mod-w09.theory.s13.vA
+  item_version: '1.0'
+  stem: Program harus membaca **panjang** (baris input pertama) lalu **lebar** (baris input kedua), menghitung luas,
+    dan mencetaknya. Urutkan baris program.
+  items:
+  - id: A
+    text: '`panjang = int(input())`'
+  - id: B
+    text: '`lebar = int(input())`'
+  - id: C
+    text: '`luas = panjang * lebar`'
+  - id: D
+    text: '`print(luas)`'
+  display_order:
+  - D
+  - B
+  - A
+  - C
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: Variabel harus diberi nilai sebelum dipakai; input dibaca sesuai urutan baris input.
+- item_id: item-w09-t-s13-b
+  variant_id: mod-w09.theory.s13.vB
+  item_version: '1.0'
+  stem: Program harus membaca **harga** (baris input pertama) lalu **jumlah** (baris input kedua), menghitung total,
+    dan mencetaknya. Urutkan baris program.
+  items:
+  - id: A
+    text: '`harga = int(input())`'
+  - id: B
+    text: '`jumlah = int(input())`'
+  - id: C
+    text: '`total = harga * jumlah`'
+  - id: D
+    text: '`print(total)`'
+  display_order:
+  - C
+  - D
+  - B
+  - A
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: Variabel harus diberi nilai sebelum dipakai; input dibaca sesuai urutan baris input.

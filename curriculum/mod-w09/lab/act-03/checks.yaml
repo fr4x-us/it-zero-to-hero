@@ -1,0 +1,183 @@
+# W9 — pemeriksaan lab kode (kunci; tidak ditampilkan sebelum dievaluasi). Kontrak KA-01–KA-03, KA-08
+activity_id: mod-w09.lab.act-03
+name: Membaca pesan error dan memperbaiki program
+lab_kind: python
+competencies:
+- comp-w09-error-01
+- comp-w09-program-01
+- comp-w09-input-01
+max_points: 30
+estimated_minutes: 50
+content_version: '1.0'
+xp: Tidak ada identitas XP per aktivitas; XP pada identitas komponen mod-w09.lab (D-28 XI-2)
+io_contract: 'KA-02: stdin satu nilai per baris; input() tanpa prompt; stdout dinormalisasi (CRLF → LF, spasi/tab
+  akhir baris dan baris kosong di akhir dibuang) lalu dibandingkan persis; float sederhana diverifikasi CPython
+  desktop (R-A)'
+result_codes: PASS / FAIL_OUTPUT / FAIL_ERROR / FAIL_TIMEOUT / FAIL_OUTPUT_LIMIT / NOT_RUN_LEARNER / EVALUATION_ERROR
+  (CU-6 §5, D-24)
+answer_validation: Program kosong → setiap test FAIL_ERROR (0 poin); test lain tetap dinilai (kredit per test, LW-B)
+infrastructure: Kegagalan infrastruktur → EVALUATION_ERROR, evaluasi diulang dari submission yang sama tanpa attempt
+  baru (D-24 IE-2); bukan skor 0
+hidden_test_feedback: Test tersembunyi hanya menampilkan kode hasil dan case_description; tanpa input mentah, output
+  diharapkan, atau output pelajar (D-36 HF-A). Test terlihat menampilkan semuanya
+runtime: 'Lab kode Python: runtime aplikasi O-04 NOT VERIFIED (dapat diterima sebagai perencanaan, RM:RV-1); kunci
+  dan fixture diverifikasi CPython desktop (I54:K-4), bukan runtime Android'
+feedback_stage: 'Setelah aktivitas dievaluasi: kode hasil per test; test terlihat beserta input dan output'
+variants:
+- variant_id: mod-w09.lab.act-03.vA
+  reference_solution: |
+    # Program menghitung luas dan keliling persegi panjang
+    panjang = float(input())
+    lebar = float(input())
+    luas = panjang * lebar
+    keliling = 2 * (panjang + lebar)
+    print("luas:", luas)
+    print("keliling:", keliling)
+  negative_examples:
+  - name: program awal tanpa perbaikan
+    code: |
+      # Program menghitung luas dan keliling persegi panjang
+      panjang = int(input())
+      lebar = int(input()
+      luas = panjang * lebar
+      keliling = 2 * (panjang + lebr)
+      print("luas:", luas)
+      print("keliling:", keliling)
+  - name: SyntaxError dan NameError diperbaiki, int() belum diganti
+    code: |
+      # Program menghitung luas dan keliling persegi panjang
+      panjang = int(input())
+      lebar = int(input())
+      luas = panjang * lebar
+      keliling = 2 * (panjang + lebar)
+      print("luas:", luas)
+      print("keliling:", keliling)
+  starter_code: |
+    # Program menghitung luas dan keliling persegi panjang
+    panjang = int(input())
+    lebar = int(input()
+    luas = panjang * lebar
+    keliling = 2 * (panjang + lebr)
+    print("luas:", luas)
+    print("keliling:", keliling)
+  checks:
+  - check_id: mod-w09.lab.act-03.vA.c01
+    kind: python_io
+    test_index: 1
+    visibility: visible
+    t_ms: 600
+    points: 10
+    stdin:
+    - '4'
+    - '3'
+    expected_stdout: |
+      luas: 12.0
+      keliling: 14.0
+  - check_id: mod-w09.lab.act-03.vA.c02
+    kind: python_io
+    test_index: 2
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '2.5'
+    - '4'
+    expected_stdout: |
+      luas: 10.0
+      keliling: 13.0
+    case_description: panjang berupa bilangan desimal
+  - check_id: mod-w09.lab.act-03.vA.c03
+    kind: python_io
+    test_index: 3
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '0.5'
+    - '0.25'
+    expected_stdout: |
+      luas: 0.125
+      keliling: 1.5
+    case_description: kedua ukuran desimal kurang dari satu
+- variant_id: mod-w09.lab.act-03.vB
+  reference_solution: |
+    # Program menghitung total harga buah dan kembalian
+    berat = float(input())
+    harga_per_kg = int(input())
+    bayar = int(input())
+    total = berat * harga_per_kg
+    kembalian = bayar - total
+    print("total:", total)
+    print("kembalian:", kembalian)
+  negative_examples:
+  - name: program awal tanpa perbaikan
+    code: |
+      # Program menghitung total harga buah dan kembalian
+      berat = int(input())
+      harga_per_kg = int(input())
+      bayar = int(input())
+      total = berat * harga_per_kg
+      kembalian = bayar - totl
+      print("total:", total
+      print("kembalian:", kembalian)
+  - name: SyntaxError dan NameError diperbaiki, int() belum diganti
+    code: |
+      # Program menghitung total harga buah dan kembalian
+      berat = int(input())
+      harga_per_kg = int(input())
+      bayar = int(input())
+      total = berat * harga_per_kg
+      kembalian = bayar - total
+      print("total:", total)
+      print("kembalian:", kembalian)
+  starter_code: |
+    # Program menghitung total harga buah dan kembalian
+    berat = int(input())
+    harga_per_kg = int(input())
+    bayar = int(input())
+    total = berat * harga_per_kg
+    kembalian = bayar - totl
+    print("total:", total
+    print("kembalian:", kembalian)
+  checks:
+  - check_id: mod-w09.lab.act-03.vB.c01
+    kind: python_io
+    test_index: 1
+    visibility: visible
+    t_ms: 600
+    points: 10
+    stdin:
+    - '2'
+    - '20000'
+    - '50000'
+    expected_stdout: |
+      total: 40000.0
+      kembalian: 10000.0
+  - check_id: mod-w09.lab.act-03.vB.c02
+    kind: python_io
+    test_index: 2
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '1.5'
+    - '20000'
+    - '50000'
+    expected_stdout: |
+      total: 30000.0
+      kembalian: 20000.0
+    case_description: berat berupa bilangan desimal
+  - check_id: mod-w09.lab.act-03.vB.c03
+    kind: python_io
+    test_index: 3
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '0.25'
+    - '18000'
+    - '5000'
+    expected_stdout: |
+      total: 4500.0
+      kembalian: 500.0
+    case_description: berat kurang dari satu kilogram
