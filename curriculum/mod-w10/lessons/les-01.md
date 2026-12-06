@@ -2,7 +2,7 @@
 lesson_id: mod-w10.les-01
 practice_id: mod-w10.prac-01
 module_id: mod-w10
-content_version: "1.1"   # TPL-17 minor: batas domain digit ASCII untuk isdigit() → int(); pemeriksaan manual vs validasi otomatis (review W10-F01)
+content_version: "1.2"   # TPL-17 minor: 1.1 batas domain digit ASCII, pemeriksaan manual vs validasi otomatis (W10-F01); 1.2 aturan bool() lengkap untuk list/dict kosong (W10-F02); tanda + pada int(teks) (audit horizontal)
 title: "Tipe Data, type(), Nilai Boolean, dan Konversi Lengkap"
 language: id
 duration_minutes: 40        # materi 28 + latihan terbimbing 12
@@ -196,7 +196,7 @@ memakai `int()` dan `float()` untuk teks masukan. W10 melengkapinya dengan
 
 | Fungsi | Contoh | Hasil | Catatan |
 |---|---|---|---|
-| `int(teks)` | `int("2024")` | `2024` | Teks harus digit (boleh `-` di depan dan spasi di tepi) |
+| `int(teks)` | `int("2024")` | `2024` | Teks harus bilangan bulat yang ditulis dengan digit; boleh tanda `-` atau `+` di depan dan spasi di tepi |
 | `int(float)` | `int(3.99)` | `3` | Bagian desimal **dibuang** ke arah nol (bukan dibulatkan) |
 | `float(teks)` | `float("0.75")` | `0.75` | Titik desimal, bukan koma |
 | `float(int)` | `float(8)` | `8.0` | |
@@ -204,11 +204,16 @@ memakai `int()` dan `float()` untuk teks masukan. W10 melengkapinya dengan
 | `str(nilai)` | `str(True)` | `"True"` | |
 | `bool(bilangan)` | `bool(-3)`, `bool(0)` | `True`, `False` | `False` hanya untuk nol |
 | `bool(teks)` | `bool("a")`, `bool("")` | `True`, `False` | `False` hanya untuk teks kosong |
+| `bool(list atau dict)` | `bool([])`, `bool({})`, `bool([0])` | `False`, `False`, `True` | `False` hanya untuk list kosong dan dict kosong (list dan dict: pelajaran 4) |
 
 Aturan `bool()` sering mengejutkan: `bool()` **tidak** membaca isi teks.
 `bool("False")` bernilai `True`, karena teks `"False"` tidak kosong (berisi
-lima huruf). Aturan umumnya: nilai "kosong" atau nol menjadi `False`,
-selain itu `True`.
+lima huruf). Aturan lengkapnya untuk nilai di W10: `bool()` bernilai
+`False` **hanya** untuk nilai nol atau kosong, yaitu `False`, `0`, `0.0`,
+teks kosong `""`, list kosong `[]`, dan dict kosong `{}` (juga hasil
+`keys()`/`values()` dari dict kosong). Semua nilai lain bernilai `True`.
+Isi tidak dibaca: `bool([0])` dan `bool("False")` bernilai `True` karena
+tidak kosong.
 
 `str()` memperbaiki masalah `TypeError` di bagian 3:
 
@@ -415,7 +420,8 @@ dapat memilih langkah berdasarkan hasil itu (validasi otomatis memakai
 - Tipe hasil ditentukan operator dan operand; `str` + `int` → `TypeError`.
 - W6 BENAR/1 = `True`, SALAH/0 = `False` (huruf awal besar).
 - Konversi: `int()`, `float()`, `str()`, `bool()`. `bool()` bernilai
-  `False` hanya untuk nol dan teks kosong.
+  `False` hanya untuk nilai nol atau kosong: `False`, `0`, `0.0`, `""`,
+  `[]`, `{}`; selain itu `True`.
 - Teks bukan bilangan sah → `ValueError`. Periksa dulu: `strip()` lalu
   `isdigit()`, baru `int()`. Jaminan ini hanya untuk masukan ASCII (digit
   0–9): `"²".isdigit()` bernilai `True`, tetapi `int("²")` → `ValueError`.

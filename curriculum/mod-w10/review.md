@@ -1,6 +1,6 @@
 ---
 module_id: mod-w10
-content_version: "1.1"   # TPL-17 minor: tindak lanjut review W10-F01 (§17)
+content_version: "1.2"   # TPL-17 minor: 1.1 tindak lanjut W10-F01 (§17); 1.2 tindak lanjut W10-F02–F04 dan F01 lanjutan (§18)
 template: TPL-19, TPL-20
 review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-06, CB-3.2 (Issue #66). Belum direview independen; belum diterima owner"
 ---
@@ -13,14 +13,14 @@ review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-06, CB-3.2 (Iss
 |---|---|
 | Dokumentasi diproduksi | **YA** (CB-3.2) |
 | Review mandiri penyusun | **YA** (dokumen ini) |
-| Review independen (ChatGPT) | **Berjalan**: review PR #67 HEAD `4c3f06d` menghasilkan W10-F01 (ditindaklanjuti, §17); review atas revisi **belum** |
+| Review independen (ChatGPT) | **Berjalan**: review HEAD `4c3f06d` → W10-F01 (§17); review HEAD `a029917` → W10-F02–F04 dan F01 lanjutan (§18). Review atas revisi kedua **belum** |
 | Diterima owner | **BELUM** (penerimaan dicatat tugas INT jangkar, MULTI_AGENT_PROTOCOL MA-P8) |
 | Runtime Python aplikasi (O-04, LB-2) | **NOT VERIFIED**. Kunci, fixture, dan contoh hanya diverifikasi di **CPython desktop** 3.10.20, 3.11.18, 3.12.3, 3.13.18 (I54:K-4), bukan runtime Android |
 | Durasi diuji dengan pelajar | **TIDAK** |
 
 Acuan struktur: W1–W9 (W01-ACC–W09-ACC), kontrak antarmodul KA-01–KA-10
 ([CURRICULUM_INTERMODULE_CONTRACT.md](../../docs/CURRICULUM_INTERMODULE_CONTRACT.md)),
-dan temuan review W09-F01–F04 (§15) serta W10-F01 (§17). Isi W10 tidak menyalin isi modul lain.
+dan temuan review W09-F01–F04 (§15) serta W10-F01–F04 (§17, §18). Isi W10 tidak menyalin isi modul lain.
 
 ## 2. Inventaris (dihitung dari berkas)
 
@@ -90,8 +90,8 @@ CPython 3.10.20, 3.11.18, 3.12.3, 3.13.18:
 | Teori berkode: 16 varian dengan `code` (TF-3 ∈ `accepted_answers`; lainnya hasil identik antarversi), 8 opsi kode s12, 2 urutan kunci s13 | 26 | 104/104 |
 | Stem program concept s04 (hasil identik antarversi) | 2 | 8/8 |
 | `negative_examples` (6 varian lab × 3, proyek × 5) gagal ≥ 1 test | 23 pasangan | 92/92 |
-| Semua blok `python` pelajaran (30 blok; error `SENGAJA-SALAH`: jenis + baris) dan klaim tabel pelajaran (tipe, konversi, `isdigit` termasuk batas domain W10-F01, slicing, metode, format, list, dict) | 72 | 288/288 |
-| Contoh remedial, contoh format spec lab, klaim spec proyek (termasuk batas domain W10-F01) | 17 | 68/68 |
+| Semua blok `python` pelajaran (30 blok; error `SENGAJA-SALAH`: jenis + baris) dan klaim tabel pelajaran (tipe, konversi, `bool()` lengkap, `isdigit` termasuk batas domain, slicing termasuk batas `b - a`, tipe hasil metode, format, list, dict; W10-F01–F04) | 78 | 312/312 |
+| Contoh remedial, contoh format spec lab, klaim spec proyek (termasuk W10-F01–F04 dan masukan di luar domain R-CONVERT 3) | 21 | 84/84 |
 | Klaim les-03: tanda kutip sama di dalam f-string | 1 | `SyntaxError` di 3.10 dan 3.11; sah di 3.12 dan 3.13 (sesuai teks) |
 
 Semua kode bernilai dan solusi acuan memakai **tanda kutip berbeda** di
@@ -176,6 +176,7 @@ penulis). Ringkasan teori:
 | `<class 'int'>` dibaca "tipe int" | `class` adalah konsep pemrograman berorientasi objek | les-01 §2 |
 | `isdigit()` bernilai `True` → `int()` berhasil (untuk teks ASCII: bilangan bulat tidak negatif dengan digit 0–9) | `isdigit()` juga menerima karakter digit non-ASCII; sebagian ditolak `int()` (`"²"` → `ValueError`). Kursus membatasi domain masukan pada ASCII (W10-F01) | les-01 §6 (subbagian "Batas domain"); spec lab dan proyek; remedial R-CONVERT |
 | `strip()` membuang spasi | Juga membuang tab dan baris baru | les-02 §4 (disebut) |
+| `int(teks)` menerima bilangan bulat dengan digit, tanda `-`/`+`, spasi tepi | Juga menerima garis bawah pemisah digit (`int("1_000")` = 1000); bentuk itu tidak dipakai di kursus | les-01 §5; review §18 |
 | `:.Nf` membulatkan ke terdekat | Pembulatan mengikuti nilai biner tersimpan (mis. 2.675 → 2.67) | les-03 §3 |
 | Dict mempertahankan urutan sisipan | Dijamin sejak Python 3.7; kursus memakai ≥ 3.10 | les-04 §2 |
 | Lingkungan "jalankan program" | Runtime aplikasi O-04/LB-2 NOT VERIFIED | spec lab/proyek bagian Runtime; `module.yaml` status |
@@ -292,7 +293,7 @@ dengan keluaran model miskonsepsi itu.
 | F-24–F-27 | Keamanan skill, bukti aktivasi | Berlaku (proses) | Tidak diubah | — |
 | F-28–F-48 | Asumsi eksplisit, akurasi, kredit independen | Berlaku | Domain per varian, termasuk domain karakter ASCII (W10-F01); `isdigit` dijelaskan sebagai bilangan bulat tidak negatif untuk teks ASCII; float pendekatan | — |
 | F-49–F-59 | Temuan asli yang dipulihkan | Berlaku | Semua bentuk setara diterima (test I/O, bukan struktur kode) | `100 * tinggi` = 100 (E06) |
-| F-60–F-70 | Akurasi pelajaran, remedial, konsistensi | Berlaku | Semua contoh dijalankan di 4 versi | 288 + 68 pemeriksaan lulus |
+| F-60–F-70 | Akurasi pelajaran, remedial, konsistensi | Berlaku | Semua contoh dijalankan di 4 versi | 312 + 84 pemeriksaan lulus |
 | F-71–F-72 | Dependensi validitas, koleksi rusak | Berlaku | Isian kosong → hanya pemeriksaan terkait 0; formulir kosong (MR-6) | E12, E13 |
 
 ## 13. Batas penilaian objektif dan bukti reviewer
@@ -430,3 +431,67 @@ mengonversi. Bila W16 kelak menerima masukan non-ASCII, `int()` dapat gagal
 walau `isdigit()` bernilai `True`. W16 di luar lingkup reservasi #66, jadi
 yang dicatat di sini hanya rekomendasi kepada owner: domain masukan W16
 dinyatakan ASCII. KA-10 dan berkas Codex tidak diubah.
+
+## 18. Tindak lanjut review independen ChatGPT PR #67 (HEAD `a029917`): W10-F02–F04 dan W10-F01 lanjutan
+
+Semua klaim di bawah dijalankan di CPython 3.10.20, 3.11.18, 3.12.3,
+3.13.18 sebelum ditulis. Batas KA-01 tetap: tidak ada sintaks atau metode
+baru. Contoh hanya memakai literal, slicing, `bool()`, `type()`, dan
+metode W10. Kunci, poin, test, fixture, dan `required_concepts` tidak
+berubah.
+
+### 18.1 Disposisi per temuan
+
+| Temuan | Disposisi | Bukti teramati | Tindakan |
+|---|---|---|---|
+| **W10-F02** `bool()` hanya `False` untuk nol dan teks kosong | **DITERIMA, diperbaiki** | `bool([])`, `bool({})`, `bool({}.keys())`, `bool({}.values())`, `bool(False)`, `bool(0.0)` → `False`; `bool([0])`, `bool({"a": 0})`, `bool("False")` → `True` | Remedial R-CONVERT: daftar lengkap nilai nol/kosong di subset W10 (`False`, `0`, `0.0`, `""`, `[]`, `{}`, `keys()`/`values()` dict kosong); isi tidak dibaca. les-01: baris tabel `bool(list atau dict)`, paragraf "aturan lengkap", ringkasan. les-04: baris "Kosong?" di tabel operasi list, ringkasan list/dict. Teori s04 vA/vB sudah membatasi per tipe ("dari teks", "dari bilangan"), jadi benar dan tidak diubah |
+| **W10-F03** slicing `[a:b]` = `b - a` karakter tanpa syarat | **DITERIMA, diperbaiki** | `"abc"[0:10]` → `"abc"` (3); `"abc"[2:1]` → `""`; `"abc"[5:9]` → `""`; `"abc"[1:10]` → `"bc"`; `kata[-3:] == kata[5:]` | Remedial R-STRING: syarat `0 <= a <= b <= len(teks)`, contoh di luar syarat, kesalahan umum, latihan 4 baru (`k[4:20]` berisi 6 karakter, bukan 16). les-02 §3: syarat rumus, tabel "Batas rumus `b - a`", indeks negatif = `len + indeks`, `kata[5:20]` "3 karakter, bukan 15", miskonsepsi baru, cek pemahaman (syarat + `"abc"[1:10]`), ringkasan. Teori s08 dan concept s03 hanya memakai batas di dalam teks (BANDUNG[1:4], SURABAYA[2:5], MALANG[1:4], SEMARANG[2:5]), jadi benar dan tidak diubah |
+| **W10-F04** "metode menghasilkan teks baru" | **DITERIMA, diperbaiki** | `type(upper())` = `type(strip())` = `str`; `type(split())` = `list`; `type(isdigit())` = `bool` | Dibedakan dua hal: **tipe hasil** (str/list/bool) dan **imutabilitas** (tidak ada metode yang mengubah teks asli). Remedial R-STRING; les-02: tujuan 4, kolom tipe di tabel metode, subbagian "metode menghasilkan nilai baru" dengan tabel tipe hasil, miskonsepsi, ringkasan, glosarium *immutable*. Teori s10 vA/vB `explanation` (sebelumnya "Metode teks menghasilkan teks baru", bertentangan dengan opsi vB `isdigit()` → `False`) dan s09 vA/vB `explanation` ("`upper()` mengubah ke huruf besar" → "menghasilkan teks baru berhuruf besar (`bersih` tetap)"). les-04 tabel teks vs list hanya membahas `upper()`, jadi benar |
+| **W10-F01 lanjutan** latihan R-CONVERT 3 | **DITERIMA, diperbaiki** | Masukan `tiga` → baris 2 mencetak `angka: False`, baris 3 `ValueError` | Soal kini menyatakan **domain**: bilangan bulat tidak negatif dengan digit ASCII 0–9, mungkin dengan spasi tepi. Pembahasan menjelaskan bahwa baris 2 hanya pemeriksaan manual, bukan validasi otomatis; `int()` aman karena domain, bukan karena hasil dicetak; masukan di luar domain tetap `ValueError`; memilih langkah memakai `if` (W11) |
+
+### 18.2 Audit horizontal (seluruh W10)
+
+Dipindai: semua pelajaran, latihan, cek pemahaman, glosarium, deskripsi
+diagram, remedial, butir teori dan concept (stem, opsi, kunci, rasional,
+penjelasan, umpan balik), spec dan `checks.yaml` lab, spec dan rubrik
+proyek, `module.yaml`, serta matriks. Pola yang dicari: definisi `bool()`;
+rumus/jumlah karakter slicing; "teks baru"/"metode menghasilkan";
+konversi tanpa jaminan domain; dan klaim mutlak ("hanya", "selalu",
+"tidak pernah", "pasti").
+
+| Lokasi | Temuan audit | Tindakan |
+|---|---|---|
+| les-03 contoh terbimbing (`float(input())`, `int(input())`) | Sejenis F01 lanjutan: konversi masukan tanpa menyebut jaminan domain | Langkah 2 menyatakan domain soal menjamin bentuk masukan; program W10 tidak memeriksanya otomatis (`ValueError` di luar domain). les-03 `1.1` |
+| les-01 tabel konversi, remedial R-CONVERT, teori s06 vB `explanation` | "`int(teks)` hanya untuk digit (boleh `-`)": klaim mutlak yang tidak lengkap; `int("+5")` = 5 | Ditambah tanda `+`; "hanya" dihapus. Garis bawah (`1_000`) dicatat di §7 sebagai penyederhanaan model. Teori s06 vB `1.1` (vA tetap `1.0`) |
+| les-02 "Indeks terbesar selalu `len(teks) - 1`" | Tidak berlaku untuk teks kosong (`""[0]` → `IndexError`) | "Untuk teks yang tidak kosong …; teks kosong tidak punya indeks yang sah" |
+| Remedial R-CONVERT latihan 1(e) `bool(0.0)` | QC-06 bawaan sejak awal: fakta yang sama dengan teori s04 vB, padahal remedial dipelajari sebelum attempt varian lain | Diganti `bool(0 * 2.5)` (tetap `False`, menuntut penerapan). Contoh `bool("0")` (= teori s04 vA) di les-01/remedial diganti `bool("False")` |
+| les-04 "Slicing … tidak pernah IndexError"; lab act-01 `[:3]` (domain kota/kategori minimal 3 huruf); proyek `[:4]`, `[5:7]` (tanggal 10 karakter) | Berada di dalam syarat `b - a` | Tidak diubah |
+| Teori s01 opsi "`bool` hanya `True` dan `False`", s20 "`in` tidak pernah KeyError", s19 "KeyError hanya saat membaca", s02 "`/` selalu float", les-01 "`str()` selalu berhasil", "`input()` selalu teks" | Benar di subset W10 (dijalankan) | Tidak diubah |
+| Matriks W09_W12 | Tidak ada konsep, catatan, atau entri kesetaraan yang memuat ketiga klaim | Tidak diubah; anotasi `kuat`/`lemah` tetap |
+
+### 18.3 Versi (TPL-17)
+
+Semua perubahan adalah klarifikasi: kunci, poin, stem, opsi, dan test
+tidak berubah, sehingga versi naik minor.
+
+| Berkas | Versi |
+|---|---|
+| les-01, les-02, remedial | `1.1` → `1.2` |
+| les-03, les-04 | `1.0` → `1.1` |
+| Teori s09 (vA/vB), s10 (vA/vB) | butir dan berkas `1.1` |
+| Teori s06 | vB dan berkas `1.1`; vA tetap `1.0` |
+| review.md | `1.2` |
+
+`module.yaml`, concept, lab, proyek, dan matriks tidak berubah. `item_id`
+tetap (XI-6).
+
+### 18.4 Bukti
+
+- Generator penyusun: 328 asersi lulus. Asersi baru membuktikan `bool()`
+  list/dict, batas `b - a`, tipe hasil metode, dan tanda `+` pada `int()`.
+  Regenerasi deterministik hanya mengubah teori s06/s09/s10.
+- Lintas versi: pelajaran 312/312, remedial/spec 84/84 (termasuk masukan di
+  luar domain R-CONVERT 3), butir bernilai 53 kasus × 4 identik, negative
+  example 92/92.
+- QC-06: 10 hit, tetap generik atau berasal dari umpan balik pascanilai
+  (§17). Dua tumpang-tindih bawaan di remedial diperbaiki (lihat 18.2).

@@ -2,7 +2,7 @@
 lesson_id: mod-w10.les-02
 practice_id: mod-w10.prac-02
 module_id: mod-w10
-content_version: "1.1"   # TPL-17 minor: definisi isdigit() dengan batas domain ASCII (review W10-F01)
+content_version: "1.2"   # TPL-17 minor: 1.1 definisi isdigit() dengan batas domain ASCII (W10-F01); 1.2 syarat rumus b − a slicing, tipe hasil metode vs imutabilitas (W10-F03, W10-F04); indeks terbesar untuk teks tidak kosong (audit horizontal)
 title: "Mengolah Teks: len, Indeks, Slicing, dan Metode String"
 language: id
 duration_minutes: 40        # materi 28 + latihan terbimbing 12
@@ -27,7 +27,7 @@ accessibility:
         kotak. Potongan dari garis 2 sampai garis 5 diwarnai, mencakup
         M, P, U. Label: [2:5] mengambil indeks 2, 3, 4; indeks 5 tidak
         ikut.
-  tables_with_core_data: ["Tabel jembatan indeks W8", "Tabel slicing", "Tabel metode string", "Tabel split", "Tabel miskonsepsi"]
+  tables_with_core_data: ["Tabel jembatan indeks W8", "Tabel slicing", "Tabel batas rumus b - a", "Tabel metode string", "Tabel tipe hasil metode", "Tabel split", "Tabel miskonsepsi"]
   english_terms: [string, concatenation, length, index, negative index, slicing, method, immutable, whitespace, IndexError]
 ---
 
@@ -43,8 +43,9 @@ Setelah pelajaran ini kamu dapat:
    indeks negatif) dan menjelaskan perbedaannya dengan notasi `A[1]` di W8.
 3. Mengambil potongan teks dengan **slicing** `[a:b]` dan bentuk
    singkatnya.
-4. Memakai metode `upper()`, `strip()`, `split()`, dan `isdigit()`, dan
-   menjelaskan bahwa metode teks menghasilkan teks **baru**.
+4. Memakai metode `upper()`, `strip()`, `split()`, dan `isdigit()`,
+   menyebutkan tipe hasil masing-masing (teks, list, atau `bool`), dan
+   menjelaskan bahwa metode tidak mengubah teks aslinya.
 5. Memeriksa apakah sebuah potongan teks ada di dalam teks lain dengan
    `in`.
 
@@ -138,7 +139,8 @@ Traceback (most recent call last):
 IndexError: string index out of range
 ```
 
-Indeks terbesar selalu `len(teks) - 1`.
+Untuk teks yang tidak kosong, indeks terbesar adalah `len(teks) - 1`;
+teks kosong `""` tidak punya indeks yang sah.
 
 ## 3. Slicing: mengambil potongan teks
 
@@ -146,8 +148,8 @@ Indeks terbesar selalu `len(teks) - 1`.
 `KOMPUTER`; `[2:5]` mencakup M, P, U; indeks 5 tidak ikut.
 
 **Slicing** `teks[a:b]` mengambil potongan dari indeks `a` **sampai
-sebelum** indeks `b`. Karakter di indeks `b` **tidak ikut**. Banyaknya
-karakter hasil = `b - a`.
+sebelum** indeks `b`. Karakter di indeks `b` **tidak ikut**. Bila
+`0 <= a <= b <= len(teks)`, banyaknya karakter hasil tepat `b - a`.
 
 Cara paling mudah membayangkannya: indeks slicing menunjuk **garis potong
 di antara karakter**, bukan karakternya. `[2:5]` memotong di garis 2 dan
@@ -161,7 +163,19 @@ garis 5, sehingga yang terambil adalah tiga karakter di antaranya.
 | `kata[4:]` | `"UTER"` | `b` dikosongkan = sampai akhir |
 | `kata[-3:]` | `"TER"` | Tiga karakter terakhir |
 | `kata[:]` | `"KOMPUTER"` | Salinan utuh |
-| `kata[5:20]` | `"TER"` | Slicing tidak pernah IndexError; berhenti di akhir teks |
+| `kata[5:20]` | `"TER"` | Slicing tidak pernah IndexError; berhenti di akhir teks (3 karakter, bukan 20 − 5 = 15) |
+
+**Batas rumus `b - a`.** Rumus itu hanya berlaku bila kedua batas berada di
+dalam teks dan `a` tidak melewati `b`:
+
+| Kode | Hasil | Mengapa bukan `b - a` |
+|---|---|---|
+| `"abc"[0:10]` | `"abc"` (3 karakter) | `b` = 10 melewati panjang 3; slicing berhenti di akhir teks |
+| `"abc"[2:1]` | `""` (teks kosong) | `a` ≥ `b`: tidak ada karakter di antara kedua garis |
+| `"abc"[5:9]` | `""` (teks kosong) | `a` sudah melewati akhir teks |
+
+Indeks negatif diubah dulu menjadi `len(teks) + indeks`: `kata[-3:]` sama
+dengan `kata[5:]` karena `len(kata)` = 8.
 
 Contoh nyata: tanggal berformat `YYYY-MM-DD` selalu menaruh tahun di indeks
 0–3, tanda `-` di indeks 4 dan 7, bulan di indeks 5–6, dan tanggal di
@@ -192,22 +206,29 @@ berhitung, konversi dengan `int()`.
 
 | Metode | Hasil | Contoh | Hasil contoh |
 |---|---|---|---|
-| `upper()` | Teks baru dengan semua huruf besar | `"Jl. Mawar".upper()` | `"JL. MAWAR"` |
-| `strip()` | Teks baru tanpa spasi (dan tab/baris baru) di **awal dan akhir** | `"  Mawar  ".strip()` | `"Mawar"` |
-| `split(pemisah)` | **List** potongan teks yang dipisah oleh `pemisah` | `"a-b-c".split("-")` | `['a', 'b', 'c']` |
+| `upper()` | Teks (`str`) baru dengan semua huruf besar | `"Jl. Mawar".upper()` | `"JL. MAWAR"` |
+| `strip()` | Teks (`str`) baru tanpa spasi (dan tab/baris baru) di **awal dan akhir** | `"  Mawar  ".strip()` | `"Mawar"` |
+| `split(pemisah)` | **List** (`list`, bukan teks) berisi potongan teks yang dipisah oleh `pemisah` | `"a-b-c".split("-")` | `['a', 'b', 'c']` |
 | `split()` tanpa argumen | List kata, dipisah oleh spasi (berapa pun banyaknya) | `" a  b ".split()` | `['a', 'b']` |
-| `isdigit()` | `True` bila tidak kosong dan semua karakternya dianggap digit oleh Python (untuk karakter ASCII: hanya `0`–`9`; batas lengkapnya di pelajaran 1 §6) | `"2026".isdigit()` | `True` |
+| `isdigit()` | `True`/`False` (**`bool`**, bukan teks): `True` bila tidak kosong dan semua karakternya dianggap digit oleh Python (untuk karakter ASCII: hanya `0`–`9`; batas lengkapnya di pelajaran 1 §6) | `"2026".isdigit()` | `True` |
 
 Catatan penting tentang `strip()`: hanya membuang spasi di **tepi**. Spasi
 di tengah tetap ada: `"  Jl.  Mawar ".strip()` menghasilkan
 `"Jl.  Mawar"` (dua spasi di tengah tetap).
 
-### Teks tidak dapat diubah; metode menghasilkan teks baru
+### Teks tidak dapat diubah; metode menghasilkan nilai baru
 
-Teks di Python **tidak dapat diubah** (*immutable*). Metode seperti
-`upper()` dan `strip()` **tidak mengubah** teks aslinya; metode itu
-**menghasilkan teks baru**. Bila hasilnya ingin dipakai, simpan ke
-variabel.
+Teks di Python **tidak dapat diubah** (*immutable*): **tidak ada** metode
+yang mengubah teks aslinya. Setiap metode menghasilkan **nilai baru**, dan
+tipe nilai itu berbeda-beda:
+
+| Metode | Tipe hasil | Teks asli |
+|---|---|---|
+| `upper()`, `strip()` | teks (`str`) baru | tetap |
+| `split()` | list (`list`) berisi teks | tetap |
+| `isdigit()` | `bool` (`True`/`False`) | tetap |
+
+Bila hasilnya ingin dipakai, simpan ke variabel.
 
 ```python
 kota = "  palembang "
@@ -314,6 +335,8 @@ wali: IBU RATNA
 | "`teks[2:5]` mengambil indeks 2 sampai 5" | Sampai **sebelum** 5: indeks 2, 3, 4 |
 | "`teks[len(teks)]` adalah karakter terakhir" | `IndexError`; terakhir adalah `teks[len(teks) - 1]` atau `teks[-1]` |
 | "`kota.strip()` mengubah `kota`" | Menghasilkan teks baru; simpan dengan `kota = kota.strip()` |
+| "Semua metode teks menghasilkan teks" | `split()` menghasilkan list; `isdigit()` menghasilkan `bool` |
+| "`teks[a:b]` selalu berisi `b - a` karakter" | Hanya bila `0 <= a <= b <= len(teks)`; `"abc"[0:10]` berisi 3 karakter |
 | "`strip()` membuang semua spasi" | Hanya di awal dan akhir |
 | "`split(";")` membuang spasi di sekitar `;`" | Spasi tetap; strip setiap bagian |
 | "Hasil slicing `tgl[5:7]` adalah bilangan" | Hasilnya teks `"08"`; pakai `int()` untuk berhitung |
@@ -338,8 +361,8 @@ Gunakan `nama = "INDONESIA"` untuk nomor 1–3.
 
 ## 9. Cek pemahaman (tidak dinilai)
 
-- Mengapa `teks[a:b]` menghasilkan tepat `b - a` karakter (bila `a` dan
-  `b` berada di dalam teks)?
+- Mengapa `teks[a:b]` menghasilkan tepat `b - a` karakter bila
+  `0 <= a <= b <= len(teks)`? Berapa karakter `"abc"[1:10]`?
 - Program memanggil `nama.upper()` lalu `print(nama)`, tetapi yang tercetak
   masih huruf kecil. Apa penyebabnya, dan bagaimana memperbaikinya?
 
@@ -364,7 +387,9 @@ Gunakan `nama = "INDONESIA"` untuk nomor 1–3.
 6. `tgl[:4]` → `"2027"`, `tgl[5:7]` → `"01"`, `tgl[8:]` → `"05"`.
 
 Cek pemahaman: (1) slicing memotong di garis `a` dan garis `b`; di antara
-dua garis itu ada `b - a` karakter. (2) `upper()` menghasilkan teks baru
+dua garis itu ada `b - a` karakter. `"abc"[1:10]` → `"bc"` (2 karakter):
+garis 10 tidak ada, sehingga potongan berhenti di akhir teks. (2) `upper()`
+menghasilkan teks baru
 dan tidak mengubah `nama`. Perbaikan: `nama = nama.upper()` sebelum
 `print`.
 
@@ -374,9 +399,10 @@ dan tidak mengubah `nama`. Perbaikan: `nama = nama.upper()` sebelum
 - Indeks mulai **0** (W8 `A[1]` = Python `a[0]`); indeks negatif dari
   belakang; di luar jangkauan → `IndexError`.
 - Slicing `[a:b]` mengambil indeks `a` sampai sebelum `b`; `[:b]`, `[a:]`,
-  `[-n:]`; tidak pernah IndexError.
-- `upper()`, `strip()`, `split()`, `isdigit()`; teks tidak dapat diubah,
-  metode menghasilkan teks baru.
+  `[-n:]`; tidak pernah IndexError. Tepat `b - a` karakter hanya bila
+  `0 <= a <= b <= len(teks)`; selebihnya berhenti di akhir teks atau kosong.
+- `upper()`/`strip()` → teks baru; `split()` → list; `isdigit()` → `bool`.
+  Teks tidak dapat diubah: tidak ada metode yang mengubah teks aslinya.
 - `in` memeriksa potongan teks dan membedakan huruf besar/kecil.
 
 ## Glosarium
@@ -387,7 +413,7 @@ dan tidak mengubah `nama`. Perbaikan: `nama = nama.upper()` sebelum
 | Indeks | index | Nomor posisi karakter atau elemen, dimulai dari 0 |
 | Pemotongan (slicing) | slicing | Mengambil potongan `[a:b]`, dari indeks `a` sampai sebelum `b` |
 | Metode | method | Perintah yang menempel pada nilai, ditulis `nilai.metode()` |
-| Tidak dapat diubah | immutable | Sifat teks: metode menghasilkan teks baru, bukan mengubah yang lama |
+| Tidak dapat diubah | immutable | Sifat teks: isinya tidak dapat diubah; metode menghasilkan nilai baru (teks, list, atau `bool`), bukan mengubah yang lama |
 | Panjang | length | Jumlah karakter, dihitung `len()` |
 | Daftar (list) | list | Kumpulan nilai berurutan; hasil `split()` (pelajaran 4) |
 | Galat (error) | error | Di sini `IndexError`: indeks di luar jangkauan |

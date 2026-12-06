@@ -1,6 +1,6 @@
 ---
 module_id: mod-w10
-content_version: "1.1"   # TPL-17 minor: batas domain digit ASCII; pemeriksaan manual vs validasi otomatis (review W10-F01)
+content_version: "1.2"   # TPL-17 minor: 1.1 batas domain digit ASCII (W10-F01); 1.2 aturan bool() lengkap, syarat b − a slicing, tipe hasil metode, domain latihan R-CONVERT 3 (W10-F02–F04, F01 lanjutan)
 template: TPL-14
 purpose: "Penjelasan ulang dan latihan tambahan per kompetensi untuk persiapan remedial (tidak dinilai)"
 ---
@@ -48,10 +48,14 @@ bandingkan dengan dugaanmu sebelum menjalankan.
 
 **Ingat kembali:**
 
-- `int(teks)` hanya untuk digit (boleh `-` dan spasi tepi);
+- `int(teks)` untuk teks bilangan bulat yang ditulis dengan digit (boleh
+  tanda `-` atau `+` di depan dan spasi di tepi);
   `float(teks)` memakai titik; `str()` selalu berhasil.
-- `bool()` bernilai `False` hanya untuk nol dan teks kosong; `bool("0")`
-  bernilai `True`.
+- `bool()` bernilai `False` hanya untuk nilai **nol atau kosong**: `False`,
+  `0`, `0.0`, teks kosong `""`, list kosong `[]`, dict kosong `{}` (juga
+  `keys()`/`values()` dari dict kosong). Semua nilai lain di subset W10
+  bernilai `True`, termasuk `bool("False")`, `bool([0])`, dan
+  `bool({"a": 0})`: isinya tidak dibaca, hanya kosong atau tidaknya.
 - Teks yang bukan bilangan sah → `ValueError` (dibaca, tidak ditangani).
 - Urutan aman untuk masukan ASCII (karakter keyboard biasa):
   `strip()` → `isdigit()` → `int()`. Untuk karakter ASCII, digit hanya
@@ -69,14 +73,16 @@ berikutnya.
 **Latihan tambahan:**
 
 1. Tentukan hasilnya atau `ValueError`: (a) `int(" 30 ")` (b) `int("30.5")`
-   (c) `float("30")` (d) `bool(" ")` (e) `bool(0.0)` (f) `int(float("6.9"))`
+   (c) `float("30")` (d) `bool(" ")` (e) `bool(0 * 2.5)` (f) `int(float("6.9"))`
 2. Tentukan: (a) `" 30".isdigit()` (b) `" 30".strip().isdigit()`
    (c) `"3O".isdigit()` (huruf O) (d) `"-30".isdigit()`
-3. Masukan berisi jumlah siswa, mungkin dengan spasi. Tulis tiga baris
-   kode yang mencetak hasil pemeriksaan angka, lalu jumlah siswa + 1.
+3. Masukan berisi jumlah siswa. **Domain:** masukan dijamin bilangan bulat
+   tidak negatif yang ditulis dengan digit ASCII `0`–`9`, mungkin dengan
+   spasi di awal/akhir. Tulis tiga baris kode yang mencetak hasil
+   pemeriksaan angka, lalu jumlah siswa + 1.
 
 *Jawaban:* (1) (a) `30` (b) `ValueError` (c) `30.0` (d) `True` (satu spasi
-adalah teks tidak kosong) (e) `False` (f) `6`. (2) (a) `False` (b) `True`
+adalah teks tidak kosong) (e) `False` (`0 * 2.5` = `0.0`) (f) `6`. (2) (a) `False` (b) `True`
 (c) `False` (d) `False`. (3) Salah satu jawaban:
 
 ```python
@@ -84,6 +90,14 @@ jumlah = input().strip()
 print("angka:", jumlah.isdigit())
 print("tambah satu:", int(jumlah) + 1)
 ```
+
+Baris 2 hanya **menampilkan** hasil `isdigit()` (pemeriksaan manual); baris
+itu bukan validasi otomatis dan tidak mencegah apa pun. `int()` di baris 3
+aman karena **domain soal** menjamin masukan bilangan bulat dengan digit
+0–9, bukan karena hasil pemeriksaan dicetak. Bila masukan di luar domain
+(mis. `tiga`), baris 2 mencetak `angka: False` lalu baris 3 tetap
+menghasilkan `ValueError`. Memilih langkah berdasarkan hasil pemeriksaan
+memakai `if` (W11).
 
 **Cara memeriksa diri:** untuk setiap teks, tulis dulu karakter-karakternya
 satu per satu; `isdigit()` bernilai `True` hanya bila setiap karakter digit
@@ -95,13 +109,21 @@ satu per satu; `isdigit()` bernilai `True` hanya bila setiap karakter digit
 
 - Indeks mulai **0**; W8 `A[1]` = Python `a[0]`; `a[-1]` terakhir;
   di luar jangkauan → `IndexError`.
-- `teks[a:b]` mengambil indeks `a` sampai **sebelum** `b` (`b - a`
-  karakter); `[:b]`, `[a:]`, `[-n:]`.
-- `upper()`, `strip()` (tepi saja), `split(pemisah)` (hasil list),
-  `isdigit()`; metode menghasilkan teks **baru**.
+- `teks[a:b]` mengambil indeks `a` sampai **sebelum** `b`; `[:b]`, `[a:]`,
+  `[-n:]`. Banyaknya karakter tepat `b - a` **hanya bila**
+  `0 <= a <= b <= len(teks)`. Bila `b` melewati panjang teks, slicing
+  berhenti di akhir teks (`"abc"[0:10]` → `"abc"`, 3 karakter, bukan 10);
+  bila `a >= b`, hasilnya teks kosong (`"abc"[2:1]` → `""`). Slicing tidak
+  pernah `IndexError`.
+- Tipe hasil metode: `upper()` dan `strip()` (tepi saja) → teks (`str`)
+  **baru**; `split(pemisah)` → **list** teks; `isdigit()` → **`bool`**.
+- Teks tidak dapat diubah (*immutable*): tidak ada metode yang mengubah teks
+  aslinya. Hasil metode harus disimpan bila ingin dipakai.
 
 **Kesalahan yang paling sering:** menghitung karakter pertama sebagai
-indeks 1; mengambil batas akhir slicing; lupa menyimpan hasil `strip()`.
+indeks 1; mengambil batas akhir slicing; lupa menyimpan hasil `strip()`;
+memakai `b - a` saat `b` melewati panjang teks; mengira `split()` atau
+`isdigit()` menghasilkan teks.
 
 **Latihan tambahan:** `kode = "  TKJ-2026-B "`
 
@@ -109,9 +131,13 @@ indeks 1; mengambil batas akhir slicing; lupa menyimpan hasil `strip()`.
 2. Setelah `k = kode.strip()`, tentukan `k[0]`, `k[4:8]`, `k[-1]`,
    `k.split("-")`.
 3. Tulis padanan Python untuk W8 `A[2]` pada `k`.
+4. Tentukan hasil dan tipenya: (a) `k[4:20]` (b) `len(k[4:20])`
+   (c) `k.isdigit()` (d) `k[0:3].upper()`
 
 *Jawaban:* (1) `13` dan `10`. (2) `"T"`, `"2026"`, `"B"`,
-`['TKJ', '2026', 'B']`. (3) `k[1]` (`"K"`).
+`['TKJ', '2026', 'B']` (list). (3) `k[1]` (`"K"`). (4) (a) `"2026-B"`
+(`str`; berhenti di akhir teks) (b) `6`, bukan 20 − 4 = 16 (`int`)
+(c) `False` (`bool`) (d) `"TKJ"` (`str` baru; `k` tetap).
 
 **Cara memeriksa diri:** gambar kotak karakter dan tulis indeks 0, 1, 2, …
 di atasnya; untuk slicing, tandai garis potong `a` dan `b`.

@@ -5,7 +5,7 @@ format: TF-1
 difficulty: D3
 max_points: 4
 estimated_seconds: 105
-content_version: '1.0'
+content_version: '1.1'
 feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
 variants:
 - item_id: item-w10-t-s06-a
@@ -31,7 +31,7 @@ variants:
     diizinkan.'
 - item_id: item-w10-t-s06-b
   variant_id: mod-w10.theory.s06.vB
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Manakah yang menghentikan program dengan **ValueError**?
   options:
   - id: a
@@ -48,4 +48,5 @@ variants:
     a: Teks desimal sah untuk float
     c: Tanda minus diizinkan; hasilnya -8
     d: '`bool()` tidak pernah gagal; hasilnya False'
-  explanation: '`int()` dari teks hanya menerima digit (boleh diawali tanda minus); `"12a"` memuat huruf.'
+  explanation: '`int()` dari teks menerima bilangan bulat yang ditulis dengan digit (boleh diawali tanda `-` atau
+    `+`; spasi di tepi diabaikan); `"12a"` memuat huruf.'

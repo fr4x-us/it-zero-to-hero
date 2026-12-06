@@ -2,7 +2,7 @@
 lesson_id: mod-w10.les-04
 practice_id: mod-w10.prac-04
 module_id: mod-w10
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: bool() pada list dan dict kosong (W10-F02)
 title: "List dan Dict: Indeks, append, Kunci, dan Urutan Sisipan"
 language: id
 duration_minutes: 35        # materi 25 + latihan terbimbing 10
@@ -102,6 +102,7 @@ Indeks di luar jangkauan (`jadwal[3]`) menimbulkan `IndexError`. Slicing
 | Keanggotaan | `"Rab" in jadwal` | `False` | `"Rab"` bukan elemen (berbeda dengan `in` pada teks) |
 | Tambah | `jadwal.append("Sabtu")` | list menjadi 4 elemen | Menambah di **akhir** |
 | Ubah elemen | `jadwal[0] = "Selasa"` | elemen pertama diganti | |
+| Kosong? | `bool(jadwal)`, `bool([])` | `True`, `False` | Hanya list kosong bernilai `False`; isi tidak dibaca (`bool([0])` → `True`) |
 
 ### List dapat diubah
 
@@ -368,6 +369,8 @@ lewat label, bukan lewat posisi.
 - Dict: `{k: v}`; ambil `d[k]`; `d[k] = v` mengubah (kunci ada) atau
   menambah di akhir (kunci baru); membaca kunci yang tidak ada → `KeyError`.
 - Urutan sisipan dipertahankan; `keys()`, `values()`; `in` memeriksa kunci.
+- `bool()` pada list atau dict bernilai `False` hanya bila kosong (`[]`,
+  `{}`); `bool({"a": 0})` bernilai `True` (aturan nilai kosong, pelajaran 1).
 
 ## Glosarium
 

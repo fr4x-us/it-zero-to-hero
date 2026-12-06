@@ -5,12 +5,12 @@ format: TF-2
 difficulty: D2
 max_points: 3
 estimated_seconds: 105
-content_version: '1.0'
+content_version: '1.1'
 feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
 variants:
 - item_id: item-w10-t-s10-a
   variant_id: mod-w10.theory.s10.vA
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Diketahui `s = " Halo "` lalu `t = s.strip()`. Pilih **semua** pernyataan yang benar.
   options:
   - id: a
@@ -31,10 +31,11 @@ variants:
   distractor_rationale:
     c: Metode tidak mengubah teks asli
     e: '`upper()` menghasilkan teks baru; `t` tetap "Halo" kecuali diberi nilai ulang'
-  explanation: Metode teks menghasilkan teks **baru**; teks asli tidak berubah.
+  explanation: Metode teks tidak mengubah teks asli (teks tidak dapat diubah). `upper()` dan `strip()` menghasilkan
+    teks **baru**; `isdigit()` menghasilkan `bool`; `split()` menghasilkan list.
 - item_id: item-w10-t-s10-b
   variant_id: mod-w10.theory.s10.vB
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Diketahui `s = "kopi"` lalu `t = s.upper()`. Pilih **semua** pernyataan yang benar.
   options:
   - id: a
@@ -55,4 +56,5 @@ variants:
   distractor_rationale:
     b: Metode tidak mengubah teks asli
     e: '`"KOPI"` berisi 4 karakter'
-  explanation: Metode teks menghasilkan teks **baru**; teks asli tidak berubah.
+  explanation: Metode teks tidak mengubah teks asli (teks tidak dapat diubah). `upper()` dan `strip()` menghasilkan
+    teks **baru**; `isdigit()` menghasilkan `bool`; `split()` menghasilkan list.

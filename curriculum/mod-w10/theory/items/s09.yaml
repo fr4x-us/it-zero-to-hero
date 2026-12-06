@@ -5,12 +5,12 @@ format: TF-4
 difficulty: D3
 max_points: 4
 estimated_seconds: 150
-content_version: '1.0'
+content_version: '1.1'
 feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
 variants:
 - item_id: item-w10-t-s09-a
   variant_id: mod-w10.theory.s09.vA
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Telusuri program berikut. Apa tiga baris outputnya (dipisah ` / `)?
   code: |
     data = "  kopi susu  "
@@ -33,11 +33,11 @@ variants:
     b: '`len` dihitung dari `bersih`, yang sudah tanpa spasi awal/akhir'
     c: '`split()` tanpa argumen memecah di setiap spasi'
     d: '`upper()` menghasilkan teks huruf besar'
-  explanation: '`strip()` membuang spasi awal/akhir (9 karakter tersisa); `upper()` mengubah ke huruf besar; `split()`
-    tanpa argumen memecah di spasi menjadi list dua teks.'
+  explanation: '`strip()` membuang spasi awal/akhir (9 karakter tersisa); `upper()` menghasilkan teks baru berhuruf
+    besar (`bersih` tetap); `split()` tanpa argumen memecah di spasi menjadi list dua teks.'
 - item_id: item-w10-t-s09-b
   variant_id: mod-w10.theory.s09.vB
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Telusuri program berikut. Apa tiga baris outputnya (dipisah ` / `)?
   code: |
     data = " teh manis   "
@@ -60,5 +60,5 @@ variants:
     a: '`len` dihitung dari `bersih`, yang sudah tanpa spasi awal/akhir'
     b: '`split()` tanpa argumen memecah di setiap spasi'
     c: '`upper()` menghasilkan teks huruf besar'
-  explanation: '`strip()` membuang spasi awal/akhir (9 karakter tersisa); `upper()` mengubah ke huruf besar; `split()`
-    tanpa argumen memecah di spasi menjadi list dua teks.'
+  explanation: '`strip()` membuang spasi awal/akhir (9 karakter tersisa); `upper()` menghasilkan teks baru berhuruf
+    besar (`bersih` tetap); `split()` tanpa argumen memecah di spasi menjadi list dua teks.'
