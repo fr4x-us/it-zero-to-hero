@@ -1,0 +1,50 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s20
+competency: comp-w10-dict-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s20-a
+  variant_id: mod-w10.theory.s20.vA
+  item_version: '1.0'
+  stem: 'Diketahui `skor = {"Ani": 7, "Budi": 9}`. Apa output `print("Ani" in skor)`?'
+  options:
+  - id: a
+    text: '`True`'
+  - id: b
+    text: '`False`'
+  - id: c
+    text: '`7`'
+  - id: d
+    text: KeyError
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: '`"Ani"` adalah salah satu kunci'
+    c: '`in` menghasilkan True/False, bukan nilai'
+    d: '`in` tidak pernah menimbulkan KeyError'
+  explanation: Operator `in` pada dict memeriksa **kunci**; `"Ani"` adalah kunci.
+- item_id: item-w10-t-s20-b
+  variant_id: mod-w10.theory.s20.vB
+  item_version: '1.0'
+  stem: 'Diketahui `skor = {"Ani": 7, "Budi": 9}`. Apa output `print(9 in skor)`?'
+  options:
+  - id: a
+    text: '`True`, karena 9 ada di dalam dict'
+  - id: b
+    text: '`"Budi"`'
+  - id: c
+    text: '`False`'
+  - id: d
+    text: KeyError
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`in` pada dict hanya memeriksa kunci'
+    b: '`in` menghasilkan True/False'
+    d: '`in` tidak pernah menimbulkan KeyError'
+  explanation: Operator `in` pada dict memeriksa **kunci**, bukan nilai; 9 adalah nilai, bukan kunci.

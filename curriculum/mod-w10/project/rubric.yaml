@@ -1,0 +1,463 @@
+# W10 — rubrik mini-project (MR-A, D-33). Kunci, solusi acuan, contoh evaluasi hanya untuk reviewer/penilai;
+# tidak ditampilkan kepada pelajar sebelum dinilai.
+component: mod-w10.project
+content_version: '1.0'
+max_points: 100
+project_kind: python
+reference_solution: |
+  # Pengolah profil teks
+  bagian = input().split(";")
+  hobi_baru = input().strip()
+  nama = bagian[0].strip()
+  tanggal = bagian[1].strip()
+  kota = bagian[2].strip()
+  tinggi = float(bagian[3])
+  hobi = bagian[4].strip().split(",")
+  hobi.append(hobi_baru)
+  profil = {"nama": nama, "kota": kota.upper(), "jumlah_hobi": len(hobi)}
+  print(f"nama: {nama}")
+  print(f"inisial: {nama[0].upper()}")
+  print(f"tahun daftar: {tanggal[:4]}")
+  print(f"bulan daftar: {tanggal[5:7]}")
+  print(f"tahun berupa angka: {tanggal[:4].isdigit()}")
+  print(f"tinggi: {tinggi * 100:.0f} cm")
+  print(f"hobi: {hobi}")
+  print(f"hobi terakhir: {hobi[-1]}")
+  print(f"suka membaca: {'membaca' in hobi}")
+  print(f"profil: {profil}")
+negative_examples:
+- name: tidak strip bagian sehingga spasi ikut tampil
+  code: |
+    # Pengolah profil teks
+    bagian = input().split(";")
+    hobi_baru = input().strip()
+    nama = bagian[0]
+    tanggal = bagian[1].strip()
+    kota = bagian[2]
+    tinggi = float(bagian[3])
+    hobi = bagian[4].strip().split(",")
+    hobi.append(hobi_baru)
+    profil = {"nama": nama, "kota": kota.upper(), "jumlah_hobi": len(hobi)}
+    print(f"nama: {nama}")
+    print(f"inisial: {nama[0].upper()}")
+    print(f"tahun daftar: {tanggal[:4]}")
+    print(f"bulan daftar: {tanggal[5:7]}")
+    print(f"tahun berupa angka: {tanggal[:4].isdigit()}")
+    print(f"tinggi: {tinggi * 100:.0f} cm")
+    print(f"hobi: {hobi}")
+    print(f"hobi terakhir: {hobi[-1]}")
+    print(f"suka membaca: {'membaca' in hobi}")
+    print(f"profil: {profil}")
+- name: bulan diambil dengan [4:6] (lupa tanda hubung di indeks 4)
+  code: |
+    # Pengolah profil teks
+    bagian = input().split(";")
+    hobi_baru = input().strip()
+    nama = bagian[0].strip()
+    tanggal = bagian[1].strip()
+    kota = bagian[2].strip()
+    tinggi = float(bagian[3])
+    hobi = bagian[4].strip().split(",")
+    hobi.append(hobi_baru)
+    profil = {"nama": nama, "kota": kota.upper(), "jumlah_hobi": len(hobi)}
+    print(f"nama: {nama}")
+    print(f"inisial: {nama[0].upper()}")
+    print(f"tahun daftar: {tanggal[:4]}")
+    print(f"bulan daftar: {tanggal[4:6]}")
+    print(f"tahun berupa angka: {tanggal[:4].isdigit()}")
+    print(f"tinggi: {tinggi * 100:.0f} cm")
+    print(f"hobi: {hobi}")
+    print(f"hobi terakhir: {hobi[-1]}")
+    print(f"suka membaca: {'membaca' in hobi}")
+    print(f"profil: {profil}")
+- name: hobi baru tidak ditambahkan (lupa append)
+  code: |
+    # Pengolah profil teks
+    bagian = input().split(";")
+    hobi_baru = input().strip()
+    nama = bagian[0].strip()
+    tanggal = bagian[1].strip()
+    kota = bagian[2].strip()
+    tinggi = float(bagian[3])
+    hobi = bagian[4].strip().split(",")
+    profil = {"nama": nama, "kota": kota.upper(), "jumlah_hobi": len(hobi)}
+    print(f"nama: {nama}")
+    print(f"inisial: {nama[0].upper()}")
+    print(f"tahun daftar: {tanggal[:4]}")
+    print(f"bulan daftar: {tanggal[5:7]}")
+    print(f"tahun berupa angka: {tanggal[:4].isdigit()}")
+    print(f"tinggi: {tinggi * 100:.0f} cm")
+    print(f"hobi: {hobi}")
+    print(f"hobi terakhir: {hobi[-1]}")
+    print(f"suka membaca: {'membaca' in hobi}")
+    print(f"profil: {profil}")
+- name: tinggi tanpa penentu format
+  code: |
+    # Pengolah profil teks
+    bagian = input().split(";")
+    hobi_baru = input().strip()
+    nama = bagian[0].strip()
+    tanggal = bagian[1].strip()
+    kota = bagian[2].strip()
+    tinggi = float(bagian[3])
+    hobi = bagian[4].strip().split(",")
+    hobi.append(hobi_baru)
+    profil = {"nama": nama, "kota": kota.upper(), "jumlah_hobi": len(hobi)}
+    print(f"nama: {nama}")
+    print(f"inisial: {nama[0].upper()}")
+    print(f"tahun daftar: {tanggal[:4]}")
+    print(f"bulan daftar: {tanggal[5:7]}")
+    print(f"tahun berupa angka: {tanggal[:4].isdigit()}")
+    print(f"tinggi: {tinggi * 100} cm")
+    print(f"hobi: {hobi}")
+    print(f"hobi terakhir: {hobi[-1]}")
+    print(f"suka membaca: {'membaca' in hobi}")
+    print(f"profil: {profil}")
+constants:
+  key:
+    F2: '07'
+    F3: '3.14'
+  program_tests_t_ms_total: 2000
+field_rules:
+  program: P1 = isi program Python (berkas `program.py`); dinilai lewat test I/O (KA-02); kode kosong → setiap test
+    FAIL_ERROR
+  text_readable: 'F2: teks hasil slicing; dibaca setelah membuang spasi tepi dan satu pasang tanda kutip pembuka/penutup
+    bila ada (`07`, `"07"`, `''07''` dibaca sebagai 07); F3: bilangan bertitik atau berkoma desimal (`3.14`, `3,14`
+    dibaca sebagai 3.14)'
+  text_strict: 'K3 (bentuk, bukan nilai): F2 ditulis tanpa tanda kutip; F3 ditulis persis seperti keluaran Python
+    (digit, titik, dua digit)'
+  validity: Isian kosong/tidak terbaca → INVALID_ANSWER untuk isian itu saja; pemeriksaan yang depends_on isian
+    itu bernilai 0; isian lain tetap dinilai. Kegagalan aplikasi/konten → EVALUATION_ERROR (D-24 IE-2), bukan skor
+    0
+  value_compare: F2 dan F3 dibandingkan dengan kunci konstanta (bukan dengan program pelajar); program dinilai test
+    I/O (kredit independen MR-2)
+  dependency_rule: 'MR-2: pemeriksaan bernilai 0 bila isian yang dibutuhkannya kosong atau tidak terbaca; tanpa
+    gerbang nol global. Formulir tanpa isian sama sekali = 0 untuk K1–K3 (MR-6)'
+mr_a_mapping: K1 kebenaran nilai (lima test I/O + F2 + F3); K2 isian ada dan terbaca; K3 bentuk ketat F2/F3; K4
+  penjelasan proyek (K-A, 5 × CE-S1, P = 2). Test I/O membandingkan keluaran persis (KA-02.3); pemeriksaan struktur
+  kode tidak dipakai (D-33 CR-2)
+criteria:
+  K1:
+    name: Kebenaran fungsional
+    points: 60
+    checks:
+    - id: mod-w10.project.K1.c01
+      kind: python_io
+      test_index: 1
+      visibility: visible
+      t_ms: 400
+      points: 10
+      stdin:
+      - Rina Wijaya;2024-07-15;bandung;1.62;membaca,menggambar
+      - coding
+      expected_stdout: |
+        nama: Rina Wijaya
+        inisial: R
+        tahun daftar: 2024
+        bulan daftar: 07
+        tahun berupa angka: True
+        tinggi: 162 cm
+        hobi: ['membaca', 'menggambar', 'coding']
+        hobi terakhir: coding
+        suka membaca: True
+        profil: {'nama': 'Rina Wijaya', 'kota': 'BANDUNG', 'jumlah_hobi': 3}
+    - id: mod-w10.project.K1.c02
+      kind: python_io
+      test_index: 2
+      visibility: hidden
+      t_ms: 400
+      points: 10
+      stdin:
+      - '  budi ; 2023-11-02 ;  Solo ; 1.7 ;futsal'
+      - ' membaca '
+      expected_stdout: |
+        nama: budi
+        inisial: B
+        tahun daftar: 2023
+        bulan daftar: 11
+        tahun berupa angka: True
+        tinggi: 170 cm
+        hobi: ['futsal', 'membaca']
+        hobi terakhir: membaca
+        suka membaca: True
+        profil: {'nama': 'budi', 'kota': 'SOLO', 'jumlah_hobi': 2}
+      case_description: spasi di sekitar bagian dan hobi baru; satu hobi awal
+    - id: mod-w10.project.K1.c03
+      kind: python_io
+      test_index: 3
+      visibility: hidden
+      t_ms: 400
+      points: 10
+      stdin:
+      - Sri Lestari Ayu;2025-01-09;Makassar;1.553;membaca,menari,menyanyi
+      - memasak
+      expected_stdout: |
+        nama: Sri Lestari Ayu
+        inisial: S
+        tahun daftar: 2025
+        bulan daftar: 01
+        tahun berupa angka: True
+        tinggi: 155 cm
+        hobi: ['membaca', 'menari', 'menyanyi', 'memasak']
+        hobi terakhir: memasak
+        suka membaca: True
+        profil: {'nama': 'Sri Lestari Ayu', 'kota': 'MAKASSAR', 'jumlah_hobi': 4}
+      case_description: tinggi tiga angka desimal (hasil kali float tidak bulat); tiga hobi awal
+    - id: mod-w10.project.K1.c04
+      kind: python_io
+      test_index: 4
+      visibility: hidden
+      t_ms: 400
+      points: 10
+      stdin:
+      - Agus;20O4-03-21;medan;1.8;memancing,catur
+      - bersepeda
+      expected_stdout: |
+        nama: Agus
+        inisial: A
+        tahun daftar: 20O4
+        bulan daftar: 03
+        tahun berupa angka: False
+        tinggi: 180 cm
+        hobi: ['memancing', 'catur', 'bersepeda']
+        hobi terakhir: bersepeda
+        suka membaca: False
+        profil: {'nama': 'Agus', 'kota': 'MEDAN', 'jumlah_hobi': 3}
+      case_description: tahun memuat huruf; tidak suka membaca
+    - id: mod-w10.project.K1.c05
+      kind: python_io
+      test_index: 5
+      visibility: hidden
+      t_ms: 400
+      points: 10
+      stdin:
+      - Nia Ramadhani;2022-12-31;Palu;1.49;membaca
+      - membaca
+      expected_stdout: |
+        nama: Nia Ramadhani
+        inisial: N
+        tahun daftar: 2022
+        bulan daftar: 12
+        tahun berupa angka: True
+        tinggi: 149 cm
+        hobi: ['membaca', 'membaca']
+        hobi terakhir: membaca
+        suka membaca: True
+        profil: {'nama': 'Nia Ramadhani', 'kota': 'PALU', 'jumlah_hobi': 2}
+      case_description: hobi baru sama dengan hobi lama
+    - id: mod-w10.project.K1.c06
+      rule: F2 = 07 (setelah text_readable)
+      depends_on:
+      - F2 terbaca
+      points: 5
+    - id: mod-w10.project.K1.c07
+      rule: F3 = 3.14 (nilai; `3,14` dibaca sebagai 3.14)
+      depends_on:
+      - F3 terbaca
+      points: 5
+  K2:
+    name: Kelengkapan deliverable
+    points: 20
+    checks:
+    - id: mod-w10.project.K2.c01
+      rule: P1 tidak kosong (memuat minimal satu baris selain komentar)
+      depends_on:
+      - P1
+      points: 6
+    - id: mod-w10.project.K2.c02
+      rule: F2 terbaca menurut text_readable
+      depends_on:
+      - F2
+      points: 7
+    - id: mod-w10.project.K2.c03
+      rule: F3 terbaca menurut text_readable
+      depends_on:
+      - F3
+      points: 7
+  K3:
+    name: Struktur dan format
+    points: 10
+    checks:
+    - id: mod-w10.project.K3.c01
+      rule: F2 terbaca DAN text_strict (tanpa tanda kutip)
+      depends_on:
+      - F2
+      points: 5
+    - id: mod-w10.project.K3.c02
+      rule: F3 terbaca DAN text_strict (bentuk keluaran Python, titik desimal)
+      depends_on:
+      - F3
+      points: 5
+  K4:
+    name: Penjelasan proyek (komposisi K-A, 5 × CE-S1, P = 2)
+    points: 10
+    note: 'Soal tentang tugas proyek ini; terpisah dari komponen Concept explanation W10 (D-33 A.2a). Posisi kunci:
+      b, d, a, c, b'
+    items:
+    - id: mod-w10.project.K4.q1
+      lo: comp-w10-string-01
+      stem: Mengapa program memanggil `strip()` pada setiap bagian hasil `split(";")`?
+      options:
+        a: Agar teks menjadi huruf besar
+        b: Karena spasi di sekitar tanda `;` ikut menjadi bagian teks; `strip()` membuangnya dari awal dan akhir
+        c: Karena `split()` gagal bila ada spasi
+        d: Agar list menjadi dict
+      key: b
+      points: 2
+      feedback: '`split(";")` hanya memotong di tanda `;`; spasi di sekitarnya tetap ada sampai di-strip (pelajaran
+        2).'
+    - id: mod-w10.project.K4.q2
+      lo: comp-w10-string-01
+      stem: Untuk tanggal `"2024-07-15"`, mengapa bulan diambil dengan `tanggal[5:7]`?
+      options:
+        a: Karena bulan adalah huruf ke-5 sampai ke-7
+        b: Karena indeks 7 ikut diambil
+        c: Karena `[5:7]` mengambil 5 karakter
+        d: 'Karena indeks dimulai dari 0: indeks 4 adalah tanda `-`, dan `[5:7]` mengambil indeks 5 dan 6 (`"07"`)'
+      key: d
+      points: 2
+      feedback: Indeks mulai 0; batas akhir slicing tidak ikut (pelajaran 2).
+    - id: mod-w10.project.K4.q3
+      lo: comp-w10-list-01
+      stem: Hobi baru dibaca dari baris input kedua. Mengapa memakai `hobi.append(hobi_baru)`?
+      options:
+        a: Karena `append` menambah satu elemen di akhir list sehingga `hobi[-1]` adalah hobi baru
+        b: Karena `append` mengurutkan list
+        c: Karena `append` menggabung teks
+        d: Karena `append` membuat dict
+      key: a
+      points: 2
+      feedback: '`append` menambah di akhir list (pelajaran 4).'
+    - id: mod-w10.project.K4.q4
+      lo: comp-w10-fstring-01
+      stem: Mengapa tinggi dicetak dengan `{tinggi * 100:.0f}`, bukan `{tinggi * 100}`?
+      options:
+        a: Karena `:.0f` mengubah `tinggi` menjadi bilangan bulat permanen
+        b: Karena tanpa f-string program error
+        c: Karena hasil perkalian float dapat tampil dengan banyak digit (mis. `155.29999999999998`); `:.0f` menampilkan
+          tanpa angka di belakang titik
+        d: Karena `:.0f` membulatkan ke puluhan
+      key: c
+      points: 2
+      feedback: Penentu format hanya mengatur tampilan (pelajaran 3).
+    - id: mod-w10.project.K4.q5
+      lo: comp-w10-dict-01
+      stem: 'Baris `profil` dicetak sebagai `{''nama'': ..., ''kota'': ..., ''jumlah_hobi'': ...}`. Mengapa urutan
+        kuncinya selalu sama?'
+      options:
+        a: Karena kunci diurutkan menurut abjad
+        b: 'Karena dict mempertahankan urutan sisipan: kunci tampil sesuai urutan ditulis saat dict dibuat'
+        c: Karena dict selalu acak tetapi kebetulan sama
+        d: Karena `print` mengurutkan kunci
+      key: b
+      points: 2
+      feedback: Dict mempertahankan urutan sisipan (pelajaran 4).
+point_check: K1 5×10 + 5 + 5 = 60; K2 6 + 7 + 7 = 20; K3 5 + 5 = 10; K4 5×2 = 10; total 100
+solution_analysis:
+  program: Solusi acuan menghasilkan lima keluaran test (CPython desktop 3.10–3.13); setiap test memvariasikan spasi,
+    jumlah hobi, tahun bukan angka, dan hobi ganda
+  float_display: Tinggi dikali 100 lalu ditampilkan `:.0f`; 1.553 × 100 = 155.29999999999998 tampil 155 (diverifikasi
+    CPython); fixture menghindari bagian desimal tepat .5; bentuk setara `tinggi * 100` dan `100 * tinggi` diperiksa
+    memberi tampilan sama
+  reference_strict:
+    F2: '07'
+    F3: '3.14'
+reviewer_examples:
+- id: E01
+  case: Isian acuan
+  K1: 60
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 100
+- id: E02
+  case: Bagian tidak di-strip
+  K1: 50
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 90
+- id: E03
+  case: Bulan dengan [4:6]
+  K1: 10
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 50
+- id: E04
+  case: Lupa append hobi baru
+  K1: 10
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 50
+- id: E05
+  case: Tinggi tanpa :.0f
+  K1: 10
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 50
+- id: E06
+  case: Bentuk setara 100 * tinggi
+  K1: 60
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 100
+- id: E07
+  case: F2 = `"07"` (bertanda kutip)
+  K1: 60
+  K2: 20
+  K3: 5
+  K4: 10
+  total: 95
+- id: E08
+  case: F2 = `7`
+  K1: 55
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 95
+- id: E09
+  case: F3 = `3,14` (koma)
+  K1: 60
+  K2: 20
+  K3: 5
+  K4: 10
+  total: 95
+- id: E10
+  case: F3 = `3.1416`
+  K1: 55
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 95
+- id: E11
+  case: Program memakai prompt di input()
+  K1: 10
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 50
+- id: E12
+  case: Program kosong, isian lain benar
+  K1: 10
+  K2: 14
+  K3: 10
+  K4: 10
+  total: 44
+- id: E13
+  case: Semua isian kosong
+  K1: 0
+  K2: 0
+  K3: 0
+  K4: 0
+  total: 0
+- id: E14
+  case: K4 dua jawaban salah
+  K1: 60
+  K2: 20
+  K3: 10
+  K4: 6
+  total: 96

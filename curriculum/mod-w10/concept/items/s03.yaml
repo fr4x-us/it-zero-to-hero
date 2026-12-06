@@ -1,0 +1,84 @@
+# W10 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.concept.s03
+competency: comp-w10-string-01
+required_concepts:
+- indeks teks dimulai dari 0
+- slicing [a:b] berhenti sebelum indeks b
+format: CE-S5
+max_points: 4
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w10-c-s03-a
+  variant_id: mod-w10.concept.s03.vA
+  item_version: '1.0'
+  stem: Catatan siswa tentang teks Python berikut. **Satu** baris salah. Temukan barisnya dan pilih perbaikannya.
+  lines:
+  - id: '1'
+    text: '`"MALANG"[0]` menghasilkan `"M"`'
+  - id: '2'
+    text: '`len("MALANG")` menghasilkan `6`'
+  - id: '3'
+    text: '`"MALANG"[1:4]` menghasilkan `"MALA"`'
+  - id: '4'
+    text: '`"MALANG"[-1]` menghasilkan `"G"`'
+  - id: '5'
+    text: '`"MALANG"[2:]` menghasilkan `"LANG"`'
+  error_line: '3'
+  correction_options:
+  - id: a
+    text: '`"MALANG"[1:4]` menghasilkan `"ALAN"`, karena huruf pada indeks 4 ikut diambil'
+  - id: b
+    text: '`"MALANG"[1:4]` menghasilkan `"MAL"`, karena huruf pertama berindeks 1'
+  - id: c
+    text: '`"MALANG"[1:4]` menghasilkan `"ALA"`: indeks dimulai dari 0 dan huruf pada indeks 4 tidak ikut'
+  - id: d
+    text: '`"MALANG"[1:4]` menghasilkan `[''A'', ''L'', ''A'']`, karena slicing teks menghasilkan list'
+  correction_key: c
+  distractor_rationale:
+    a: Batas akhir slicing tidak ikut diambil
+    b: Indeks dimulai dari 0
+    d: Slicing teks menghasilkan teks
+  credit_rule: 'P = 4: baris salah dan perbaikan benar = 4; hanya baris salah benar = 2; selain itu 0 (CE-S5)'
+  feedback: '`[1:4]` mengambil indeks 1, 2, 3: A, L, A. Baris 3 salah karena menghitung huruf pertama sebagai indeks
+    1 dan ikut mengambil batas akhir.'
+- item_id: item-w10-c-s03-b
+  variant_id: mod-w10.concept.s03.vB
+  item_version: '1.0'
+  stem: Catatan siswa tentang teks Python berikut. **Satu** baris salah. Temukan barisnya dan pilih perbaikannya.
+  lines:
+  - id: '1'
+    text: '`"SEMARANG"[0]` menghasilkan `"S"`'
+  - id: '2'
+    text: '`len("SEMARANG")` menghasilkan `8`'
+  - id: '3'
+    text: '`"SEMARANG"[2:5]` menghasilkan `"EMAR"`'
+  - id: '4'
+    text: '`"SEMARANG"[-1]` menghasilkan `"G"`'
+  - id: '5'
+    text: '`"SEMARANG"[3:]` menghasilkan `"ARANG"`'
+  error_line: '3'
+  correction_options:
+  - id: a
+    text: '`"SEMARANG"[2:5]` menghasilkan `"MARA"`, karena huruf pada indeks 5 ikut diambil'
+  - id: b
+    text: '`"SEMARANG"[2:5]` menghasilkan `"EMA"`, karena huruf pertama berindeks 1'
+  - id: c
+    text: '`"SEMARANG"[2:5]` menghasilkan `[''M'', ''A'', ''R'']`, karena slicing teks menghasilkan list'
+  - id: d
+    text: '`"SEMARANG"[2:5]` menghasilkan `"MAR"`: indeks dimulai dari 0 dan huruf pada indeks 5 tidak ikut'
+  correction_key: d
+  distractor_rationale:
+    a: Batas akhir slicing tidak ikut diambil
+    b: Indeks dimulai dari 0
+    c: Slicing teks menghasilkan teks
+  credit_rule: 'P = 4: baris salah dan perbaikan benar = 4; hanya baris salah benar = 2; selain itu 0 (CE-S5)'
+  feedback: '`[2:5]` mengambil indeks 2, 3, 4: M, A, R. Baris 3 salah karena menghitung huruf pertama sebagai indeks
+    1 dan ikut mengambil batas akhir.'

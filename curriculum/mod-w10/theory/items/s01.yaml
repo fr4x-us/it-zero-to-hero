@@ -1,0 +1,50 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s01
+competency: comp-w10-type-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s01-a
+  variant_id: mod-w10.theory.s01.vA
+  item_version: '1.0'
+  stem: Nilai `"25"` (ditulis dengan tanda kutip) bertipe apa?
+  options:
+  - id: a
+    text: '`str`'
+  - id: b
+    text: '`int`'
+  - id: c
+    text: '`float`'
+  - id: d
+    text: '`bool`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Tanda kutip membuat nilai menjadi teks, bukan bilangan bulat
+    c: Tidak ada titik desimal dan nilainya teks
+    d: '`bool` hanya `True` dan `False`'
+  explanation: Apa pun di antara tanda kutip adalah teks (`str`), walaupun isinya angka.
+- item_id: item-w10-t-s01-b
+  variant_id: mod-w10.theory.s01.vB
+  item_version: '1.0'
+  stem: Nilai `25.0` (tanpa tanda kutip) bertipe apa?
+  options:
+  - id: a
+    text: '`int`'
+  - id: b
+    text: '`str`'
+  - id: c
+    text: '`float`'
+  - id: d
+    text: '`bool`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Titik desimal membuat nilai bertipe float walaupun bagian desimalnya nol
+    b: Tidak ada tanda kutip
+    d: '`bool` hanya `True` dan `False`'
+  explanation: Bilangan dengan titik desimal bertipe `float`, walaupun bagian desimalnya nol.

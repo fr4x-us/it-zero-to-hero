@@ -1,0 +1,36 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s07
+competency: comp-w10-string-01
+format: TF-3
+difficulty: D1
+max_points: 2
+estimated_seconds: 60
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s07-a
+  variant_id: mod-w10.theory.s07.vA
+  item_version: '1.0'
+  stem: Tulis output program berikut persis seperti yang tampil.
+  code: |
+    kata = "PYTHON"
+    print(kata[2], kata[-1])
+  accepted_answers:
+  - T N
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, dan tanda baca dibedakan; tanda kutip pembuka/penutup teks tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: 'Indeks dimulai dari 0: `kata[2]` adalah huruf ketiga (`T`); indeks `-1` adalah huruf terakhir (`N`).'
+- item_id: item-w10-t-s07-b
+  variant_id: mod-w10.theory.s07.vB
+  item_version: '1.0'
+  stem: Tulis output program berikut persis seperti yang tampil.
+  code: |
+    kota = "MEDAN"
+    print(kota[2], kota[-1])
+  accepted_answers:
+  - D N
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, dan tanda baca dibedakan; tanda kutip pembuka/penutup teks tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: 'Indeks dimulai dari 0: `kota[2]` adalah huruf ketiga (`D`); indeks `-1` adalah huruf terakhir (`N`).'

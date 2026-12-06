@@ -1,0 +1,64 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s09
+competency: comp-w10-string-01
+format: TF-4
+difficulty: D3
+max_points: 4
+estimated_seconds: 150
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s09-a
+  variant_id: mod-w10.theory.s09.vA
+  item_version: '1.0'
+  stem: Telusuri program berikut. Apa tiga baris outputnya (dipisah ` / `)?
+  code: |
+    data = "  kopi susu  "
+    bersih = data.strip()
+    print(len(bersih))
+    print(bersih.upper())
+    print(bersih.split())
+  options:
+  - id: a
+    text: '`9 / KOPI SUSU / [''kopi'', ''susu'']`'
+  - id: b
+    text: '`13 / KOPI SUSU / [''kopi'', ''susu'']`'
+  - id: c
+    text: '`9 / KOPI SUSU / [''kopi susu'']`'
+  - id: d
+    text: '`9 / kopi susu / [''kopi'', ''susu'']`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: '`len` dihitung dari `bersih`, yang sudah tanpa spasi awal/akhir'
+    c: '`split()` tanpa argumen memecah di setiap spasi'
+    d: '`upper()` menghasilkan teks huruf besar'
+  explanation: '`strip()` membuang spasi awal/akhir (9 karakter tersisa); `upper()` mengubah ke huruf besar; `split()`
+    tanpa argumen memecah di spasi menjadi list dua teks.'
+- item_id: item-w10-t-s09-b
+  variant_id: mod-w10.theory.s09.vB
+  item_version: '1.0'
+  stem: Telusuri program berikut. Apa tiga baris outputnya (dipisah ` / `)?
+  code: |
+    data = " teh manis   "
+    bersih = data.strip()
+    print(len(bersih))
+    print(bersih.upper())
+    print(bersih.split())
+  options:
+  - id: a
+    text: '`13 / TEH MANIS / [''teh'', ''manis'']`'
+  - id: b
+    text: '`9 / TEH MANIS / [''teh manis'']`'
+  - id: c
+    text: '`9 / teh manis / [''teh'', ''manis'']`'
+  - id: d
+    text: '`9 / TEH MANIS / [''teh'', ''manis'']`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`len` dihitung dari `bersih`, yang sudah tanpa spasi awal/akhir'
+    b: '`split()` tanpa argumen memecah di setiap spasi'
+    c: '`upper()` menghasilkan teks huruf besar'
+  explanation: '`strip()` membuang spasi awal/akhir (9 karakter tersisa); `upper()` mengubah ke huruf besar; `split()`
+    tanpa argumen memecah di spasi menjadi list dua teks.'

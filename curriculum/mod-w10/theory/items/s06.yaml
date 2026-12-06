@@ -1,0 +1,51 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s06
+competency: comp-w10-convert-01
+format: TF-1
+difficulty: D3
+max_points: 4
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s06-a
+  variant_id: mod-w10.theory.s06.vA
+  item_version: '1.0'
+  stem: Manakah yang menghentikan program dengan **ValueError**?
+  options:
+  - id: a
+    text: '`int(" 42 ")`'
+  - id: b
+    text: '`float("7")`'
+  - id: c
+    text: '`int("4.5")`'
+  - id: d
+    text: '`str(4.5)`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Spasi di awal dan akhir diabaikan; hasilnya 42
+    b: Teks bilangan bulat sah untuk float; hasilnya 7.0
+    d: '`str()` dapat mengubah bilangan apa pun menjadi teks'
+  explanation: '`int()` dari teks hanya menerima bilangan bulat; `"4.5"` memuat titik desimal. Spasi di awal/akhir
+    diizinkan.'
+- item_id: item-w10-t-s06-b
+  variant_id: mod-w10.theory.s06.vB
+  item_version: '1.0'
+  stem: Manakah yang menghentikan program dengan **ValueError**?
+  options:
+  - id: a
+    text: '`float("1.25")`'
+  - id: b
+    text: '`int("12a")`'
+  - id: c
+    text: '`int("-8")`'
+  - id: d
+    text: '`bool("")`'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Teks desimal sah untuk float
+    c: Tanda minus diizinkan; hasilnya -8
+    d: '`bool()` tidak pernah gagal; hasilnya False'
+  explanation: '`int()` dari teks hanya menerima digit (boleh diawali tanda minus); `"12a"` memuat huruf.'

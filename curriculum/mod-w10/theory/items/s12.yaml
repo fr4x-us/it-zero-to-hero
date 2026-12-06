@@ -1,0 +1,52 @@
+# W10 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w10.theory.s12
+competency: comp-w10-fstring-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w10-t-s12-a
+  variant_id: mod-w10.theory.s12.vA
+  item_version: '1.0'
+  stem: 'Diketahui `nama = "Sinta"` dan `nilai = 87.456`. Baris mana yang mencetak `Sinta: 87.46`?'
+  options:
+  - id: a
+    text: '`print(f"{nama}: {nilai:.2f}")`'
+  - id: b
+    text: '`print("{nama}: {nilai:.2f}")`'
+  - id: c
+    text: '`print(f"{nama}: {nilai}")`'
+  - id: d
+    text: '`print(f"nama: nilai:.2f")`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Tanpa awalan f, kurung kurawal dicetak apa adanya
+    c: Tanpa penentu format, nilai tampil 87.456
+    d: Tanpa kurung kurawal, teks dicetak apa adanya
+  explanation: Awalan `f` membuat isi kurung kurawal dihitung; `:.2f` menampilkan 2 angka desimal (87.456 dibulatkan
+    untuk tampilan menjadi 87.46).
+- item_id: item-w10-t-s12-b
+  variant_id: mod-w10.theory.s12.vB
+  item_version: '1.0'
+  stem: Diketahui `kota = "Bogor"` dan `suhu = 26.73`. Baris mana yang mencetak `Bogor 26.7`?
+  options:
+  - id: a
+    text: '`print("{kota} {suhu:.1f}")`'
+  - id: b
+    text: '`print(f"{kota} {suhu}")`'
+  - id: c
+    text: '`print(f"{kota} {suhu:.1f}")`'
+  - id: d
+    text: '`print(f"kota suhu:.1f")`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Tanpa awalan f, kurung kurawal dicetak apa adanya
+    b: Tanpa penentu format, nilai tampil 26.73
+    d: Tanpa kurung kurawal, teks dicetak apa adanya
+  explanation: Awalan `f` membuat isi kurung kurawal dihitung; `:.1f` menampilkan 1 angka desimal (26.73 dibulatkan
+    untuk tampilan menjadi 26.7).
