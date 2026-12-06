@@ -22,22 +22,22 @@ variants:
     yang benar.
   options:
   - id: a
-    text: Aktifkan flex hanya pada setiap artikel untuk menata artikel bersaudara.
-  - id: b
-    text: 'Display: flex pada .deret membuat kedua artikel menjadi item langsung.'
-  - id: c
-    text: Wrap menetapkan bahwa selalu tepat dua baris.
-  - id: d
     text: 'Flex-wrap: wrap pada .deret mengizinkan baris baru bila perlu.'
-  - id: e
+  - id: b
+    text: Aktifkan flex hanya pada setiap artikel untuk menata artikel bersaudara.
+  - id: c
+    text: 'Display: flex pada .deret membuat kedua artikel menjadi item langsung.'
+  - id: d
     text: Gap pada .deret memberi jarak antarartikel.
+  - id: e
+    text: Wrap menetapkan bahwa selalu tepat dua baris.
   key:
-  - b
+  - a
+  - c
   - d
-  - e
   distractor_rationale:
-    a: Wadah artikel yang perlu flex.
-    c: Jumlah baris bergantung pada ukuran.
+    b: Wadah artikel yang perlu flex.
+    e: Jumlah baris bergantung pada ukuran.
   option_order: urutan tetap
   feedback: Tentukan wadah dahulu, kemudian pembungkusan dan jarak antaritem.
   credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
@@ -48,22 +48,22 @@ variants:
     yang benar.
   options:
   - id: a
-    text: Mengaktifkan flex pada judul panel cukup.
+    text: 'Display: flex pada .pita membuat tiga panel menjadi item langsung.'
   - id: b
     text: 'Flex-wrap: wrap pada .pita membolehkan pembungkusan saat ruang menyempit.'
   - id: c
-    text: 'Display: flex pada .pita membuat tiga panel menjadi item langsung.'
-  - id: d
     text: Padding pada panel mengatur jarak antaritem flex secara langsung.
-  - id: e
+  - id: d
     text: Gap pada .pita memberi jarak antar panel.
+  - id: e
+    text: Mengaktifkan flex pada judul panel cukup.
   key:
+  - a
   - b
-  - c
-  - e
+  - d
   distractor_rationale:
-    a: Judul tidak membungkus panel.
-    d: Padding mengatur ruang di dalam panel.
+    e: Judul tidak membungkus panel.
+    c: Padding mengatur ruang di dalam panel.
   option_order: urutan tetap
   feedback: Anak langsung, pembungkusan, dan jarak memiliki bukti terpisah.
   credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).

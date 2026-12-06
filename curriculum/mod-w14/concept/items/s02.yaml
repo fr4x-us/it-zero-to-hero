@@ -4,7 +4,7 @@ required_concepts:
 - Tautan navigasi bersarang di nav
 - Fragmen href harus cocok dengan ID tujuan
 - Pilihan ol atau ul mengikuti makna urutan
-- Tautan internal memiliki atribut href
+- Atribut href terisi pada tautan navigasi
 format: CE-S2
 max_points: 3
 content_version: '1.0'
@@ -23,22 +23,22 @@ variants:
     punya tiga langkah berurutan. Pilih yang benar.
   options:
   - id: a
-    text: Jumlah tautan di nav adalah empat.
-  - id: b
     text: Tiga tautan di nav adalah bagian kelompok navigasi.
-  - id: c
+  - id: b
     text: href="#waktu" menuju ID jam.
-  - id: d
+  - id: c
     text: href="#jam" menuju ID jam.
-  - id: e
+  - id: d
     text: Prosedur dapat disusun sebagai ol berisi li.
+  - id: e
+    text: Jumlah tautan di nav adalah empat.
   key:
-  - b
+  - a
+  - c
   - d
-  - e
   distractor_rationale:
-    a: Tautan footer di luar nav.
-    c: Fragmen jam dan waktu tidak sama.
+    e: Tautan footer di luar nav.
+    b: Fragmen jam dan waktu tidak sama.
   option_order: urutan tetap
   feedback: Hitung lokasi tautan, cocokkan fragmen, lalu pilih jenis daftar.
   credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
@@ -49,22 +49,22 @@ variants:
     berurutan melalui tiga titik. Pilih yang benar.
   options:
   - id: a
-    text: Nav memiliki tiga tautan.
-  - id: b
-    text: Tautan di main menjadikan nav punya empat tautan.
-  - id: c
-    text: href="#ruang" menuju ID ruang.
-  - id: d
-    text: href="#lokasi" sudah cukup untuk ID ruang.
-  - id: e
     text: Rute dapat disusun sebagai ol dengan li untuk tiap titik.
+  - id: b
+    text: Nav memiliki tiga tautan.
+  - id: c
+    text: href="#lokasi" sudah cukup untuk ID ruang.
+  - id: d
+    text: Tautan di main menjadikan nav punya empat tautan.
+  - id: e
+    text: href="#ruang" menuju ID ruang.
   key:
   - a
-  - c
+  - b
   - e
   distractor_rationale:
-    b: Tautan itu berada di luar nav.
-    d: Fragmen lokasi berbeda dari ID ruang.
+    d: Tautan itu berada di luar nav.
+    c: Fragmen lokasi berbeda dari ID ruang.
   option_order: urutan tetap
   feedback: Nesting, pasangan fragmen/ID, serta makna daftar diuji terpisah.
   credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).

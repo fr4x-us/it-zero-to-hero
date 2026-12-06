@@ -22,22 +22,22 @@ variants:
     Pilih yang benar.
   options:
   - id: a
-    text: Alt “Pintu masuk berada di sisi timur” menyampaikan informasi yang berguna.
-  - id: b
-    text: Alt “peta.png” sudah memberi arah pintu.
-  - id: c
     text: Tandai Hari dan Ruang dengan th, nilai tiap kunjungan dengan td.
-  - id: d
-    text: Ganti th dengan td yang dicetak tebal agar sama secara struktur.
-  - id: e
+  - id: b
     text: Label Nama memakai for="nama".
+  - id: c
+    text: Ganti th dengan td yang dicetak tebal agar sama secara struktur.
+  - id: d
+    text: Alt “Pintu masuk berada di sisi timur” menyampaikan informasi yang berguna.
+  - id: e
+    text: Alt “peta.png” sudah memberi arah pintu.
   key:
   - a
-  - c
-  - e
+  - b
+  - d
   distractor_rationale:
-    b: Nama berkas tidak menjelaskan arah.
-    d: Cetak tebal tidak mengubah peran elemen.
+    e: Nama berkas tidak menjelaskan arah.
+    c: Cetak tebal tidak mengubah peran elemen.
   option_order: urutan tetap
   feedback: Uji makna alternatif, hubungan tabel, serta pasangan for dan id.
   credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
@@ -48,21 +48,21 @@ variants:
     name="pilihan". Pilih yang benar.
   options:
   - id: a
-    text: Hilangkan informasi jalur dari alt karena src sudah ada.
+    text: Tandai Jam dan Kegiatan sebagai th, dan data jadwal sebagai td.
   - id: b
-    text: Alt “Jalur pendek berada di sisi utara” memberi informasi penting.
+    text: Hilangkan informasi jalur dari alt karena src sudah ada.
   - id: c
     text: Teks placeholder cukup untuk menautkan label.
   - id: d
-    text: Tandai Jam dan Kegiatan sebagai th, dan data jadwal sebagai td.
-  - id: e
     text: Label Hari memakai for="hari".
+  - id: e
+    text: Alt “Jalur pendek berada di sisi utara” memberi informasi penting.
   key:
-  - b
+  - a
   - d
   - e
   distractor_rationale:
-    a: Src hanya lokasi aset.
+    b: Src hanya lokasi aset.
     c: Hubungan eksplisit memerlukan for dan ID.
   option_order: urutan tetap
   feedback: Bukti tabel, label, serta alternatif gambar memiliki fungsi yang berbeda.

@@ -22,22 +22,22 @@ variants:
   stem: Halaman jadwal kebun ditulis dalam bahasa Indonesia. Pilih pernyataan kerangka yang benar.
   options:
   - id: a
-    text: Deklarasi doctype ditulis sebelum html.
-  - id: b
-    text: Atribut bahasa cukup ditulis pada p pertama.
-  - id: c
-    text: Lang pada html menyatakan bahasa utama.
-  - id: d
-    text: Isi utama ditempatkan di head.
-  - id: e
     text: Title pada head menamai tab, h1 pada body menamai isi.
+  - id: b
+    text: Deklarasi doctype ditulis sebelum html.
+  - id: c
+    text: Atribut bahasa cukup ditulis pada p pertama.
+  - id: d
+    text: Lang pada html menyatakan bahasa utama.
+  - id: e
+    text: Isi utama ditempatkan di head.
   key:
   - a
-  - c
-  - e
+  - b
+  - d
   distractor_rationale:
-    b: Penanda bahasa utama diletakkan pada akar.
-    d: Konten utama ditulis di body.
+    c: Penanda bahasa utama diletakkan pada akar.
+    e: Konten utama ditulis di body.
   option_order: urutan tetap
   feedback: Pisahkan deklarasi, akar dan kepala dokumen dari isi.
   credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).
@@ -49,20 +49,20 @@ variants:
   - id: a
     text: Judul utama h1 seharusnya berada di head.
   - id: b
-    text: Deklarasi doctype mendahului elemen html.
-  - id: c
     text: Isi lang pada html dengan kode bahasa yang sesuai.
-  - id: d
+  - id: c
     text: Setiap ruangan membutuhkan satu body sendiri.
-  - id: e
+  - id: d
     text: Title di head menamai tab, h1 di body memberi judul utama di halaman.
+  - id: e
+    text: Deklarasi doctype mendahului elemen html.
   key:
   - b
-  - c
+  - d
   - e
   distractor_rationale:
     a: h1 berada di isi.
-    d: Gunakan satu body untuk topik yang berbeda.
+    c: Gunakan satu body untuk topik yang berbeda.
   option_order: urutan tetap
   feedback: Nama tab, judul isi, dan bahasa dokumen mempunyai fungsi terpisah.
   credit_rule: Skor max(0, benar dipilih − salah dipilih). Skor penuh hanya pada himpunan tepat (D-23).

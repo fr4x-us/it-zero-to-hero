@@ -1,8 +1,8 @@
 # IT ZERO → HERO — Matriks Cakupan Kompetensi W13–W16 (D-39, QC-13)
 
-Status: **W13 diproduksi** (CB-4.1, Issue #57). Data W13 memuat bukti jalur
-dan anotasi semantik penulis. W14–W16 belum diproduksi; tidak ada klaim
-cakupan untuk ketiga modul tersebut.
+Status: **W13 dan W14 diproduksi** (CB-4.1, Issue #57 dan CB-4.2,
+Issue #62). Data dua modul memuat bukti jalur dan anotasi semantik
+penulis. W15–W16 belum diproduksi.
 
 Pemilik eksklusif: **Codex** (CB-4a dan CB-4b; keputusan owner I54:K-5). Dokumen ini
 dipegang berurutan oleh subtugas CB-4.1–CB-4.4 (W13 → W16) dan tidak pernah diubah agen lain
@@ -515,6 +515,300 @@ W13:
 W14: {concepts: [], equivalence: []}
 W15: {concepts: [], equivalence: []}
 W16: {concepts: [], equivalence: []}
+W14:
+  concepts:
+  - slot: s01
+    concept: Deklarasi doctype mendahului akar HTML
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - b
+      B:
+      - e
+    alternatives: []
+    note: Kedua opsi menempatkan deklarasi sebelum elemen akar.
+  - slot: s01
+    concept: Atribut lang menandai bahasa utama di html
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - d
+      B:
+      - b
+    alternatives: []
+    note: Opsi memilih atribut bahasa pada elemen yang tepat.
+  - slot: s01
+    concept: Title menamai dokumen dan h1 menamai isi
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - a
+      B:
+      - d
+    alternatives: []
+    note: Keduanya membedakan nama tab di head dari judul utama di body.
+  - slot: s01
+    concept: Tepat satu h1 untuk judul utama
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-01.c03
+      variants: AB
+      semantic: kuat
+    note: Pemeriksaan menolak bila jumlah h1 nol atau lebih dari satu.
+  - slot: s02
+    concept: Tautan navigasi bersarang di nav
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - a
+      B:
+      - b
+    alternatives: []
+    note: Tautan luar tidak masuk hitungan navigasi.
+  - slot: s02
+    concept: Fragmen href harus cocok dengan ID tujuan
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - c
+      B:
+      - e
+    alternatives: []
+    note: Kedua kasus membandingkan nilai fragmen dan ID.
+  - slot: s02
+    concept: Pilihan ol atau ul mengikuti makna urutan
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - d
+      B:
+      - a
+    alternatives: []
+    note: Kedua opsi menguji pilihan daftar berdasarkan skenario yang berurutan.
+  - slot: s02
+    concept: Atribut href terisi pada tautan navigasi
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: lab
+      location: act-01.c04
+      variants: AB
+      semantic: kuat
+    note: Tautan di dalam nav dan href terisi diuji bersama, cocok ID diuji pada s02.
+  - slot: s03
+    concept: Alternatif teks menjelaskan fungsi gambar informatif
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - d
+      B:
+      - e
+    alternatives: []
+    note: Pernyataan bernilai memilih deskripsi yang mempertahankan isi ketika gambar hilang.
+  - slot: s03
+    concept: Kepala th menjelaskan kolom data td
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - a
+      B:
+      - a
+    alternatives: []
+    note: Kedua opsi membedakan kepala dari isi menurut perannya.
+  - slot: s03
+    concept: Label for menunjuk ID kontrol yang sesuai
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - b
+      B:
+      - d
+    alternatives: []
+    note: Kedua opsi memilih ID yang tidak sama dengan name.
+  - slot: s04
+    concept: Selektor kelas mencocokkan atribut class
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l1
+      B:
+      - l3
+    alternatives: []
+    note: Keduanya memilih token kelas yang sama dengan teks HTML.
+  - slot: s04
+    concept: Padding mengatur jarak di dalam batas
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l2
+      B:
+      - l1
+    alternatives: []
+    note: Pasangan memilih padding untuk ruang antara isi dan tepi.
+  - slot: s04
+    concept: Border membentuk garis batas kotak
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l3
+      B:
+      - l4
+    alternatives: []
+    note: Tugas garis tepi dipasangkan dengan properti border.
+  - slot: s04
+    concept: Margin menambah ruang di luar batas
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - l4
+      B:
+      - l2
+    alternatives: []
+    note: Pasangan margin diperlukan untuk jarak di luar tepi.
+  - slot: s04
+    concept: Lebar content-box tidak termasuk padding dan border
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: theory
+      location: s10
+      variants: AB
+      semantic: kuat
+    note: Kedua perhitungan harus menambahkan padding dan border tanpa margin.
+  - slot: s05
+    concept: Flex diaktifkan pada wadah dan menata anak langsung
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - c
+      B:
+      - a
+    alternatives: []
+    note: Bukti mengaitkan deklarasi wadah dengan item langsung.
+  - slot: s05
+    concept: Flex-wrap mengizinkan pindah jalur ketika ruang kurang
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - a
+      B:
+      - b
+    alternatives: []
+    note: Opsi menilai izin pembungkusan saat ruang kurang.
+  - slot: s05
+    concept: Gap memberi jarak antaritem flex
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    concept_elements:
+      A:
+      - d
+      B:
+      - d
+    alternatives: []
+    note: Kedua opsi membedakan jarak antaritem dari jarak isi kartu.
+  - slot: s06
+    concept: Bukti nesting berbeda dari jumlah elemen global
+    class: inti
+    concept_variants: AB
+    concept_semantic: kuat
+    alternatives: []
+    note: Keduanya mengoreksi satu klaim lulus palsu yang disebabkan tautan berada di luar nav.
+  - slot: s06
+    concept: Deklarasi CSS diuji tanpa menyimpulkan tampilan akhir
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: project
+      location: K4.q5
+      variants: '*'
+      semantic: kuat
+    note: K4.q5 meminta bukti terukur properti CSS dan membedakannya dari hasil pratinjau.
+  - slot: s06
+    concept: Uji ulang setelah memperbaiki penyebab pada sumber
+    class: pendukung
+    concept_variants: ''
+    alternatives:
+    - component: theory
+      location: s19
+      variants: AB
+      semantic: kuat
+    note: Urutan bernilai harus menempatkan uji ulang setelah koreksi.
+  equivalence:
+  - slot: s01
+    competency_core: Kerangka, bahasa, dan hierarki judul
+    vA: Susun kerangka pengumuman kebun
+    vB: Susun kerangka panduan museum
+    comparison: Keduanya menilai doctype, bahasa, dan pemisahan title/h1 dengan tiga pilihan benar dari lima.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s02
+    competency_core: Navigasi, fragmen, dan daftar
+    vA: Audit navigasi orientasi
+    vB: Audit navigasi pameran
+    comparison: Keduanya melacak keturunan nav, memasangkan fragmen/ID, dan memilih daftar langkah.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s03
+    competency_core: Akses informasi gambar, tabel, dan kontrol
+    vA: Audit panel kunjungan
+    vB: Audit panel kebun
+    comparison: Keduanya menguji alternatif informatif, kepala kolom, dan target ID dengan atribut name berbeda.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s04
+    competency_core: Target selektor dan lapisan kotak
+    vA: Pasangkan kebutuhan buletin dengan CSS
+    vB: Pasangkan kebutuhan jadwal dengan CSS
+    comparison: Empat pasangan yang setara, termasuk selektor kelas dan tiga lapisan kotak.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s05
+    competency_core: Wadah, item, pembungkusan, dan jarak
+    vA: Tentukan flex untuk artikel deret
+    vB: Tentukan flex untuk panel pita
+    comparison: Tiga pilihan benar dari lima, dengan tuntutan yang sama pada konteks berbeda.
+    status: PASS
+    independent_review: NOT_RUN
+  - slot: s06
+    competency_core: Diagnosis selisih bukti struktur
+    vA: Lacak satu tautan yang berada di footer
+    vB: Lacak satu tautan yang berada di main
+    comparison: Keduanya menelusuri satu elemen luar nav, memilih satu baris yang salah, dan memakai skema 0/2/4.
+    status: PASS
+    independent_review: NOT_RUN
 ```
 <!-- DATA-CAKUPAN:SELESAI -->
 
@@ -524,7 +818,7 @@ W16: {concepts: [], equivalence: []}
 | Modul | Tugas | Status validator | Konsep wajib (data) | PASS | OPEN | GAP | Kesetaraan PASS/OPEN | Klaim cakupan |
 |---|---|---|---|---|---|---|---|---|
 | W13 | CB-4.1 | PASS | 35 | 35 | 0 | 0 | 6/0 | Lolos pemeriksaan dokumentasi penulis; belum review independen/penerimaan owner |
-| W14 | CB-4.2 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
+| W14 | CB-4.2 | PASS | 22 | 22 | 0 | 0 | 6/0 | Lolos pemeriksaan dokumentasi penulis; belum review independen/penerimaan owner |
 | W15 | CB-4.3 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
 | W16 | CB-4.4 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
 <!-- RINGKASAN-OTOMATIS:SELESAI -->
