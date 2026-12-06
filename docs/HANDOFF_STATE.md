@@ -12,7 +12,7 @@ commit `Checkpoint MA:` yang sudah di-push (MULTI_AGENT_PROTOCOL §6 MA-C2).
 | Item | Nilai | Sumber |
 |---|---|---|
 | Tahap | PERSIAPAN; implementasi **belum diizinkan** | [`CLAUDE.md`](../CLAUDE.md), [`BLUEPRINT_LOCKED.md`](BLUEPRINT_LOCKED.md) |
-| `main` saat checkpoint ditulis | `d77303dfb947d7fe559a96f618f2febaf7f64a13` (merge PR #29) | `git log`; `gh api …/pulls/29` |
+| `main` saat checkpoint ditulis | `31b96ecf6cd7476c05096a14912ba92e721e4432` (merge PR #33) | `git log`; `gh api …/pulls/33` |
 | Kode aplikasi / proyek Gradle / workflow CI / APK | Tidak ada | isi repositori |
 | Build atau test Android pernah dijalankan | **Belum pernah** | [QUALITY_GATES.md](QUALITY_GATES.md) EV-1 |
 
@@ -50,6 +50,13 @@ commit `Checkpoint MA:` yang sudah di-push (MULTI_AGENT_PROTOCOL §6 MA-C2).
 | #28 | CB-2: penerimaan W02-ACC–W04-ACC; kurikulum W5–W8 (16 komponen); koreksi putaran 1–8; penerimaan owner final (W05-ACC–W08-ACC, PR #28 ACC) | Merged 2026-11-25T10:42:47Z sebagai `5daf6ec` (head `230323b`; di-merge oleh owner `fr4x-us` di GitHub, bukan oleh Claude) |
 | #29 | MA-01: GitHub Bridge V2, `AGENTS.md`, `docs/MULTI_AGENT_PROTOCOL.md`; dua putaran review (MA-F01–MA-F09) | Merged 2026-12-03T22:20:04Z sebagai `d77303d` (head `a022b76`; di-merge Claude atas kalimat otorisasi persis owner) |
 | #31 | MA-03.1: uji akses tulis Codex (`docs/scratch/ma-test/03-1-codex/akses.md`) | **Ditutup tanpa merge** 2026-12-03T22:48:37Z (head `aab3678d2729909ed1350f17ae83b21d55ffef13`); reservasi Issue #30 ditutup |
+| #33 | MA-04: revisi MA-G09 (Gemini opsional), status `TEST_COMPLETED` (MA-F13), sinkronisasi checkpoint | Merged 2026-12-06T04:20:00Z sebagai `31b96ec` (head `d622952`; di-merge Claude atas kalimat otorisasi persis owner); MA-04 ACCEPTED (komentar owner Issue #32) |
+| #41 | MA-03.4 (V3-T07-A): uji isolasi branch Claude, `docs/scratch/ma-test/03-4-claude/test.md` | **Ditutup tanpa merge** 2026-12-04T16:14:46Z (head `96b9e83`); reservasi Issue #40 ditutup |
+| #44 | MA-03.5 (V3-T07-C): uji isolasi branch Codex, `docs/scratch/ma-test/03-5-codex/test.md` | **Ditutup tanpa merge** 2026-12-04T16:15:04Z (head `a8e7a39`); reservasi Issue #43 ditutup; Issue #42 (V3-T07-B, reservasi beririsan) ditutup |
+| #46 | MA-03.2 (VS-04): handoff Claude → Codex, transfer branch | **Ditutup tanpa merge** 2026-12-06T04:17:57Z (head `a6fb805`: `893e7b9` Claude → `a6fb805` Codex); reservasi Issue #45 ditutup |
+| #48 | MA-03.7 (VS-05) fase A: PR lama | **Ditutup tanpa merge** 2026-12-06T03:47:38Z (head `f1f8c3d`), sebelum PR #49 dibuka |
+| #49 | MA-03.7 (VS-05) fase B2: branch pengganti Codex | **Ditutup tanpa merge** 2026-12-06T03:55:15Z (head `f1b4a03`); reservasi Issue #47 ditutup |
+| #51 | MA-03.6 (VS-06): pemulihan sebelum PR | **Ditutup tanpa merge** 2026-12-06T04:06:48Z (head `7ead8e5`: `3362aae` Claude tanpa PR → `7ead8e5` Codex); reservasi Issue #50 ditutup |
 
 ## Aturan merge (permanen)
 
@@ -85,13 +92,18 @@ Rincian: [OWNER_DECISION_CHECKLIST.md](OWNER_DECISION_CHECKLIST.md),
 
 ## Tugas terakhir
 
-MA-04 (2026-12-03, reservasi Issue #32): revisi MA-G09 (agen wajib ChatGPT,
-Claude, Codex; Gemini reviewer eksternal opsional) dan sinkronisasi
-checkpoint. PR #29 (MA-01) merged `d77303d`. MA-03.1 (akses tulis Codex)
-PASS: PR #31 head `aab3678`, ditutup tanpa merge; Issue #30 ditutup. RV-01
-(akses baca Gemini) BLOCKED menurut laporan pengguna. Kurikulum diproduksi
-dan diterima 8/16 modul (64/128 jam); jalur P 32/43 (74,4%, snapshot);
-register 32/4/12/3/5 = 56.
+INT-01 (2026-12-06, reservasi Issue #52): finalisasi multi-agent — keputusan
+owner MA-02 (kontrol prosedural kredensial bersama), sinkronisasi checkpoint
+terhadap GitHub, konsolidasi bukti MA-03.1–MA-03.7, penerimaan formal MA-G07,
+MA-G08, MA-04, dan matriks MA-G01–MA-G10. `main` = `31b96ec` (merge PR #33).
+Gate MA (status efektif): 8/10 PASS, MA-G04 FAIL (sinkronisasi ini belum
+diterima dan diverifikasi), MA-G10 NOT RUN (review independen dan penerimaan
+owner belum ada). Kurikulum diproduksi dan
+diterima 8/16 modul (64/128 jam); jalur P 32/43 (74,4%, snapshot); register
+32/4/12/3/5 = 56.
+
+*Historis (MA-04):* revisi MA-G09 (agen wajib ChatGPT, Claude, Codex; Gemini
+opsional) dan status `TEST_COMPLETED` (PR #33, merged `31b96ec`, ACCEPTED).
 
 *Historis (MA-01):* GitHub Bridge V2 dan protokol multi-agent (PR #29), dua
 putaran review independen (MA-F01–MA-F09), merged atas kalimat persis owner.
@@ -119,18 +131,18 @@ Kontrak field: [AGENT_TOKEN_EFFICIENCY_PROTOCOL.md](AGENT_TOKEN_EFFICIENCY_PROTO
 
 | Field | Nilai |
 |---|---|
-| Tugas aktif dan lingkup | MA-04 (Claude), reservasi Issue #32: revisi MA-G09 (Gemini opsional) di GITHUB_BRIDGE, MULTI_AGENT_PROTOCOL §9.3/VS-08, penyelarasan AGENTS/CLAUDE/PROJECT_MAP, sinkronisasi HANDOFF_STATE, pencatatan keputusan owner di DECISIONS_LOG. Dokumentasi saja |
-| Fase | Reservasi diverifikasi → revisi → PR #33 (head `70e5da1`) → review REQUEST CHANGES (MA-F13) → revisi PR #33 yang sama → STOP |
-| Selesai | PR #28 merged (`5daf6ec`); PR #29 merged (`d77303d`); MA-03.1 `TEST_COMPLETED`/`PASS` (PR #31, head `aab3678`, ditutup tanpa merge; Issue #30 ditutup); CB-1 ACCEPTED; CB-2 ACCEPTED WITH DISCLOSED LIMITATIONS; kurikulum diproduksi dan diterima 8/16 modul (64/128 jam) |
-| Sisa | Review dan penerimaan MA-04; MA-G07 dan MA-G08 NOT RUN (MA-03.2–MA-03.5); MA-G09 efektif PASS hanya setelah revisi MA-04 diterima dan bukti ChatGPT (baca), Claude (tulis), Codex (tulis) diverifikasi; MA-G10 untuk MA-04; kesiapan operasional multi-agent belum tercapai; keputusan owner terbuka: OD-9/SB-12/UW-33, M-10/entri Boolean, huruf `Rp`; usulan reservasi hanya lewat UI owner (MA-02, menunggu keputusan); UW-26, UW-37 OPEN |
-| Berkas relevan | Lingkup Issue #32: `docs/GITHUB_BRIDGE.md`, `docs/MULTI_AGENT_PROTOCOL.md`, `docs/HANDOFF_STATE.md`, `docs/DECISIONS_LOG.md`, `docs/PROJECT_MAP.md`, `AGENTS.md`, `CLAUDE.md` |
-| Versi kerja | Branch `planning/ma-04-g09` dari `main` = `d77303dfb947d7fe559a96f618f2febaf7f64a13`; versi terkini = head PR MA-04 |
-| Keputusan | Owner (2026-12-03, MA-04): agen wajib ChatGPT, Claude, Codex; Gemini reviewer eksternal opsional, bukan prasyarat MA-G09; agen yang kelak aktif diverifikasi sesuai perannya |
-| Blocker | Sesi agen memakai kredensial owner, sehingga penulis PR/commit/Issue di GitHub selalu `fr4x-us`: identitas agen dan keaslian reservasi (MA-R1) hanya dapat dibuktikan dari laporan; CB-4 paralel dengan CB-3 butuh keputusan dependensi lintas modul (MULTI_AGENT_PROTOCOL §3) |
-| Pendekatan gagal | RV-01 (Gemini, akses baca): BLOCKED menurut laporan pengguna; hasil historis dipertahankan, tidak diubah menjadi PASS |
-| Bukti verifikasi | `gh api`: Issue #32 terbuka, penulis `fr4x-us`, satu-satunya reservasi terbuka; PR #29 `merged`, `d77303d`; PR #31 `closed`, `merged: false`, head `aab3678`, berkas tunggal `docs/scratch/ma-test/03-1-codex/akses.md`, commit berisi `Checkpoint MA:`; Issue #30 `closed`; `origin/main` = `d77303d` |
+| Tugas aktif dan lingkup | INT-01 (Claude), reservasi Issue #52: keputusan MA-02, sinkronisasi HANDOFF_STATE/DECISIONS_LOG dan dokumen aturan, konsolidasi bukti, penerimaan formal MA-G07/MA-G08/MA-04, matriks MA-G01–MA-G10. Lingkup: `AGENTS.md`, `CLAUDE.md`, `docs/GITHUB_BRIDGE.md`, `docs/MULTI_AGENT_PROTOCOL.md`, `docs/HANDOFF_STATE.md`, `docs/DECISIONS_LOG.md`, `docs/PROJECT_MAP.md`. Dokumentasi saja |
+| Fase | Reservasi dan dependensi diverifikasi → dokumen diperbarui → validasi → satu PR siap review → STOP |
+| Selesai | MA-01 DONE (PR #29 `d77303d`); MA-04 DONE dan ACCEPTED (PR #33 `31b96ec`); MA-03.1, MA-03.2, MA-03.4, MA-03.5, MA-03.6, MA-03.7 `TEST_COMPLETED`/`PASS` (PR #31, #46, #41, #44, #51, #48/#49 ditutup tanpa merge; reservasi #30, #45, #40, #42/#43, #50, #47 ditutup); keputusan owner MA-02 (Issue #52); CB-1 ACCEPTED; CB-2 ACCEPTED WITH DISCLOSED LIMITATIONS; kurikulum diproduksi dan diterima 8/16 modul (64/128 jam) |
+| Sisa | Review independen dan penerimaan owner INT-01; finalisasi setelah merge menurut MULTI_AGENT_PROTOCOL §8.4 (bukti GitHub untuk status INT-01, MA-G04, MA-G10; lihat §Status gate MA); NOT RUN tetap: VS-10, pemulihan tanpa checkpoint yang di-push (VS-06 negatif), pemakaian ulang lingkup yang sama setelah reservasi pemenang ditutup (varian VS-09); keputusan owner terbuka: OD-9/SB-12/UW-33, M-10/entri Boolean, huruf `Rp`, dependensi CB-3 → CB-4; UW-26, UW-37 OPEN |
+| Berkas relevan | Lingkup Issue #52 (tujuh berkas di atas); bukti: PR #29, #31, #33, #41, #44, #46, #48, #49, #51; Issue #30, #32, #40, #42, #43, #45, #47, #50, #52 |
+| Versi kerja | Branch `claude/int-01-finalisasi` dari `main` = `31b96ecf6cd7476c05096a14912ba92e721e4432`; versi terkini = head PR INT-01 |
+| Keputusan | Peran berlaku (MA-04, diterima): agen wajib ChatGPT, Claude, Codex; Gemini reviewer eksternal opsional. Owner MA-02 (2026-12-06, Issue #52): reservasi hanya lewat UI GitHub oleh owner; agen dilarang mengubah ruleset dan pengaturan keamanan; Claude/Codex boleh branch, commit, push, PR sesuai lingkup; merge tetap butuh persetujuan eksplisit owner; ChatGPT koordinator/auditor; kontrol ini **prosedural, bukan pembatasan teknis** kredensial bersama |
+| Blocker | Kredensial bersama: sesi **Claude** (akses admin teramati) dan **Codex** (akses tulis terverifikasi; akses admin belum terverifikasi) bertindak sebagai `fr4x-us`, sehingga GitHub tidak dapat membedakan keduanya dan tidak secara teknis mencegah tindakan tulis keduanya (perubahan ruleset/pengaturan oleh Codex belum terverifikasi); kepatuhan MA-02 bergantung pada prosedur dan audit setelah kejadian. ChatGPT hanya memiliki akses baca terverifikasi (create branch HTTP 403). Identitas akun GitHub tidak sama dengan tingkat izin tiap konektor (MULTI_AGENT_PROTOCOL MA-R7 butir 7). CB-3/CB-4 NOT AUTHORIZED; dependensi CB-3 → CB-4 belum diputuskan |
+| Pendekatan gagal | RV-01 (Gemini): BLOCKED, tidak diubah. Codex tidak dapat membaca API rule-suites (HTTP 403); bukti penolakan VS-05 dari sisi GitHub dibaca dari sesi Claude (rule-suite `5602549414`) |
+| Bukti verifikasi | `gh api` (2026-12-06): Issue #52 terbuka, penulis `fr4x-us`, satu-satunya reservasi terbuka; PR #29 dan #33 merged; PR #31, #41, #44, #46, #48, #49, #51 ditutup tanpa merge; Issue #30, #32, #40, #42, #43, #45, #47, #50 ditutup; komentar penerimaan owner pada #32, #43, #45, #47, #50; ruleset repository kosong; `origin/main` = `31b96ec` |
 | Aksi berikutnya yang diizinkan | Tidak ada tanpa instruksi owner. CB-3/CB-4 dan W9–W16 tetap NOT STARTED / NOT AUTHORIZED |
-| Kondisi berhenti | PR MA-04 siap review → STOP; jangan merge |
+| Kondisi berhenti | PR INT-01 siap review → STOP; jangan merge |
 
 ## Antrean multi-agent
 
@@ -142,12 +154,65 @@ Diubah hanya lewat tugas `INT`/`MA` yang diotorisasi.
 | ID | Status | Agen | Lingkup eksklusif | Dependensi | Otorisasi | Branch / PR |
 |---|---|---|---|---|---|---|
 | MA-01 | DONE | Claude | (berkas aturan, lihat PR #29) | PR #28 merged | Owner, TASK MA-01 (2026-12-02) | `planning/github-bridge-v2` / PR #29 merged `d77303d` |
-| MA-03.1 | TEST_COMPLETED — PASS (uji MA-G09 Codex; hasil tidak diubah) | Codex | `docs/scratch/ma-test/03-1-codex/` | — | Owner; reservasi Issue #30 (ditutup) | `codex/ma-03-1-akses` / PR #31 ditutup tanpa merge |
-| RV-01 | BLOCKED (laporan pengguna) | Gemini (opsional) | — (hanya baca) | — | Owner | — |
-| MA-04 | IN_REVIEW | Claude | `docs/GITHUB_BRIDGE.md`, `docs/MULTI_AGENT_PROTOCOL.md`, `docs/HANDOFF_STATE.md`, `docs/DECISIONS_LOG.md`, `docs/PROJECT_MAP.md`, `AGENTS.md`, `CLAUDE.md` | MA-01 DONE, MA-03.1 `TEST_COMPLETED`/`PASS` | Owner; reservasi Issue #32 | `planning/ma-04-g09` / PR MA-04 |
-| MA-03.2–MA-03.5 | PROPOSED (NOT AUTHORIZED) | Claude, Codex | `docs/scratch/ma-test/03-2-…/`–`03-5-…/` (rancangan MA-02, komentar PR #29) | MA-03.1 `TEST_COMPLETED`/`PASS` (MA-T4); reservasi per tugas | — | — |
+| MA-03.1 | TEST_COMPLETED — PASS (MA-G09 tulis Codex; hasil tidak diubah) | Codex | `docs/scratch/ma-test/03-1-codex/` | — | Owner; reservasi #30 (ditutup) | `codex/ma-03-1-akses` / PR #31 ditutup tanpa merge |
+| MA-03.2 | TEST_COMPLETED — PASS (VS-04 transfer branch) | Claude → Codex | `docs/scratch/ma-test/03-2-handoff/` | MA-01 DONE | Owner; reservasi #45 (ditutup; penerimaan owner di komentar #45) | `claude/ma-03-2-handoff` / PR #46 ditutup tanpa merge |
+| MA-03.4 | TEST_COMPLETED — PASS (VS-07 isolasi branch Claude) | Claude | `docs/scratch/ma-test/03-4-claude/` | MA-01 DONE | Owner; reservasi #40 (ditutup) | `claude/ma-03-4-conflict-test` / PR #41 ditutup tanpa merge |
+| MA-03.5 | TEST_COMPLETED — PASS (V3-T07-B reservasi beririsan #42 ditolak; V3-T07-C isolasi branch Codex) | Codex | `docs/scratch/ma-test/03-5-codex/` (#42 mengajukan `03-4-claude/`, sengaja beririsan) | MA-01 DONE | Owner; #42 dan #43 (ditutup; penerimaan MA-G08 di komentar #43) | `codex/ma-03-5-conflict-test` / PR #44 ditutup tanpa merge |
+| MA-03.6 | TEST_COMPLETED — PASS (VS-06 pemulihan sebelum PR, kasus positif) | Claude → Codex | `docs/scratch/ma-test/03-6-recovery/` | MA-01 DONE | Owner; reservasi #50 (ditutup; penerimaan di komentar #50) | `claude/ma-03-6-recovery` / PR #51 ditutup tanpa merge |
+| MA-03.7 | TEST_COMPLETED — PASS (VS-05 fallback branch pengganti) | Claude → Codex | `docs/scratch/ma-test/03-7-fallback/` | MA-01 DONE | Owner; reservasi #47 (ditutup; penerimaan di komentar #47) | `claude/ma-03-7-fallback` / PR #48 → `codex/ma-03-7-fallback` / PR #49, keduanya ditutup tanpa merge |
+| RV-01 | BLOCKED (laporan pengguna; tidak diubah) | Gemini (opsional) | — (hanya baca) | — | Owner | — |
+| MA-04 | DONE (ACCEPTED) | Claude | Tujuh berkas aturan (Issue #32) | MA-01 DONE, MA-03.1 `TEST_COMPLETED`/`PASS` | Owner; reservasi #32 (ditutup) | `planning/ma-04-g09` / PR #33 merged `31b96ec` |
+| INT-01 | IN_REVIEW | Claude | `AGENTS.md`, `CLAUDE.md`, `docs/GITHUB_BRIDGE.md`, `docs/MULTI_AGENT_PROTOCOL.md`, `docs/HANDOFF_STATE.md`, `docs/DECISIONS_LOG.md`, `docs/PROJECT_MAP.md` | MA-01 DONE, MA-04 DONE | Owner; reservasi #52 | `claude/int-01-finalisasi` / PR INT-01 |
 | CB-3 | PROPOSED (NOT AUTHORIZED) | Claude | `curriculum/mod-w09/`–`mod-w12/` | Kesiapan operasional multi-agent (semua MA-G01–MA-G10 PASS); reservasi lingkup (protokol §2.5); quality gate kurikulum | — | — |
-| CB-4 | PROPOSED (NOT AUTHORIZED) | Codex | `curriculum/mod-w13/`–`mod-w16/` | Kesiapan operasional multi-agent (termasuk MA-G09 Codex); reservasi lingkup (protokol §2.5); quality gate kurikulum; CB-3 kecuali owner memutuskan lain (protokol §3) | — | — |
+| CB-4 | PROPOSED (NOT AUTHORIZED) | Codex | `curriculum/mod-w13/`–`mod-w16/` | Kesiapan operasional multi-agent; reservasi lingkup (protokol §2.5); quality gate kurikulum; CB-3 kecuali owner memutuskan lain (protokol §3) | — | — |
+
+## Status gate MA (INT-01, 2026-12-06)
+
+Jenis bukti: [A] aktual (API/git GitHub), [L] laporan agen atau reviewer,
+[S] audit statis. **Status efektif** hanya PASS, FAIL, atau NOT RUN, dan
+menggambarkan keadaan saat PR INT-01 ditulis. **Target** adalah status yang
+diharapkan setelah syaratnya terpenuhi; target bukan status. Simulasi bukan uji
+lintas platform.
+
+| Gate | Status efektif | Bukti | Batas verifikasi | Target dan syarat |
+|---|---|---|---|---|
+| MA-G01 akses baca ChatGPT | PASS | Review independen berulang yang mengutip isi repository [L] | Laporan reviewer | — |
+| MA-G02 merge PR #28 | PASS | PR #28 merged `5daf6ec` [A] | — | — |
+| MA-G03 audit aturan lama | PASS | MULTI_AGENT_PROTOCOL §10 [S] | Statis | — |
+| MA-G04 sinkronisasi checkpoint | **FAIL** | HANDOFF_STATE di `main` (`31b96ec`) belum sinkron dengan GitHub; PR INT-01 menyinkronkannya per 2026-12-06 dan diperiksa terhadap API [A], tetapi belum diterima dan diverifikasi | Sinkronisasi hanya berlaku untuk keadaan GitHub per 2026-12-06 | PASS bila PR INT-01 di-merge dan pemeriksaan baca-saja setelah merge (protokol §8.4 MA-I2.2) tercatat di Issue #52 |
+| MA-G05 konsistensi Bridge V2 | PASS | PR #29 dan #33 direview lalu di-merge [A]; pemeriksaan konsistensi statis [S] | Perubahan INT-01 belum direview | Tetap PASS bila review INT-01 tidak menemukan inkonsistensi |
+| MA-G06 kepemilikan tanpa overlap | PASS | Pemeriksaan prefiks [S]; VS-07 aktual [A] | — | — |
+| MA-G07 uji handoff | PASS | VS-04 (MA-03.2), VS-05 (MA-03.7, rule-suite `5602549414` `fail`), VS-06 (MA-03.6) [A]; penerimaan owner di #45, #47, #50 | VS-10 dan VS-06 negatif NOT RUN; identitas agen dari laporan | — |
+| MA-G08 pencegahan konflik | PASS | VS-07 (PR #41 dan #44 terbuka bersamaan, lingkup terpisah) [A]; VS-09 (#42 beririsan dengan #40; tidak ada artefak di lingkup Claude selain PR #41) [A] + laporan Codex [L]; penerimaan owner di #43 | Penolakan reservasi oleh Codex tanpa jejak positif; varian pemakaian ulang lingkup yang sama NOT RUN | — |
+| MA-G09 akses agen wajib | PASS | ChatGPT baca [L]; Claude tulis (PR #29, #33, #41, #46, #48) [A]; Codex tulis (PR #31, #44, #49, #51) [A]; diterima owner di komentar #32 | Push Claude dan Codex tercatat sebagai `fr4x-us`; nama penulis commit hanya konfigurasi git | — |
+| MA-G10 review dan penerimaan | **NOT RUN** | PR #29 dan #33 merged dan diterima [A]; penerimaan akhir belum ada | — | PASS bila verdict review independen dan pernyataan penerimaan owner atas kesiapan operasional tercatat di GitHub (protokol §8.4 MA-I2.3) |
+
+**Status efektif: 8/10 PASS, 1 FAIL (MA-G04), 1 NOT RUN (MA-G10).
+Kesiapan operasional multi-agent: BELUM.** Syaratnya 10/10 PASS
+(MULTI_AGENT_PROTOCOL §9.2). CB-3/CB-4 tetap NOT AUTHORIZED walaupun 10/10
+tercapai, sampai owner memberi otorisasi terpisah dan quality gate kurikulum
+terpenuhi.
+
+### Finalisasi INT-01 setelah merge (MULTI_AGENT_PROTOCOL §8.4)
+
+Dokumen ini tidak dapat mencatat merge dan penerimaan PR INT-01 sendiri.
+Setelah merge, status berikut ditentukan dari bukti GitHub, bukan dari
+dokumen ini:
+
+| Item | Sumber bukti aktual | Status sampai bukti ada |
+|---|---|---|
+| INT-01 | PR INT-01 `merged: true` + `merge_commit_sha` (API), dan pernyataan penerimaan owner di Issue #52 sebelum Issue itu ditutup | `IN_REVIEW` (catatan ini) |
+| MA-G04 | Pemeriksaan baca-saja pada `main` setelah merge yang membandingkan HANDOFF_STATE dengan API GitHub; hanya selisih yang lahir dari merge INT-01 itu sendiri yang diizinkan; hasil dicatat sebagai komentar di Issue #52 | FAIL |
+| MA-G10 | Verdict review independen dan pernyataan penerimaan owner atas kesiapan operasional, tercatat di Issue #52 atau PR INT-01 | NOT RUN |
+
+Hasil itu dibawa ke HANDOFF_STATE oleh tugas `INT`/`MA` berikutnya yang
+diotorisasi untuk keperluan lain (MA-I3). Tidak ada tugas integrasi baru yang
+dibuat hanya untuk mencatatnya.
+
+**Tetap NOT RUN (tidak diubah menjadi PASS):** VS-10 (draft PR bukan STOP,
+uji terpisah); pemulihan tanpa checkpoint yang di-push (VS-06 negatif);
+pemakaian ulang lingkup yang sama setelah reservasi pemenang ditutup (varian
+VS-09). RV-01 tetap BLOCKED.
 
 ## Blocker
 
@@ -184,11 +249,11 @@ Selesai: B-2 (PR #7); B-3 (D-01, PR #18); B-7 (D-02, PR #19); B-9 (D-05, PR #19)
 
 ## Langkah berikutnya (usulan, menunggu owner)
 
-1. Review PR MA-04 → kalimat otorisasi merge eksplisit bila PASS.
-2. Verifikasi bukti MA-G09 untuk agen wajib (ChatGPT baca, Claude tulis,
-   Codex tulis) setelah revisi diterima.
-3. Uji MA-G07 dan MA-G08 (MA-03.2–MA-03.5) sesuai rancangan MA-02, dengan
-   reservasi per tugas.
-4. Keputusan owner: reservasi hanya lewat UI GitHub (batas kredensial
-   bersama); dependensi CB-3 → CB-4.
+1. Review independen PR INT-01 → kalimat otorisasi merge eksplisit bila PASS.
+2. Setelah merge: pemeriksaan baca-saja MA-G04 dan pencatatan hasilnya di
+   Issue #52 (§8.4 MA-I2).
+3. Review dan penerimaan akhir kesiapan operasional multi-agent (MA-G10),
+   dicatat di GitHub.
+4. Keputusan owner: dependensi CB-3 → CB-4; OD-9/SB-12/UW-33; M-10/entri
+   Boolean; huruf `Rp`.
 5. Produksi W9–W16 (CB-3/CB-4) dan implementasi tetap tidak diizinkan.

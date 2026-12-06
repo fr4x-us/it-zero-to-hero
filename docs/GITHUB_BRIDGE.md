@@ -19,7 +19,7 @@ semua agen: [`AGENTS.md`](../AGENTS.md).
 
 | Pihak | Peran | Tidak boleh |
 |---|---|---|
-| **Owner (pengguna)** | Otorisasi dan keputusan final: mengaktifkan tugas, memutuskan keputusan OPEN, menerima konten, mengirim kalimat otorisasi merge (§5). | — |
+| **Owner (pengguna)** | Otorisasi dan keputusan final: mengaktifkan tugas, memutuskan keputusan OPEN, menerima konten, mengirim kalimat otorisasi merge (§5). Satu-satunya pihak yang membuat, mengubah, dan menutup Issue reservasi (lewat UI GitHub) serta mengubah ruleset dan pengaturan keamanan (MA-02). | — |
 | **ChatGPT** | Koordinator dan auditor: menyusun prompt dan task ID, mengusulkan tugas dan lingkup berkas, me-review PR, memeriksa konsistensi lintas PR. Peran ini hanya membutuhkan akses **baca** (MULTI_AGENT_PROTOCOL §9.3); akses baca PASS menurut review independen, create branch HTTP 403 (akses tulis tidak ada dan tidak dipersyaratkan). | Mengotorisasi atau mengaktifkan tugas; menganggap draf sebagai keputusan tanpa owner; merge tanpa §5. |
 | **Claude (Contributor A)** | Pelaksana tugas yang diotorisasi; calon penanggung jawab **CB-3** (W9–W12, belum diotorisasi). Satu tugas aktif; satu branch, paling banyak satu PR terbuka per tugas; checkpoint persisten; verifikasi dan laporan Bahasa Indonesia. Wajib membuktikan akses tulis (MA-G09). | Merge tanpa §5, mengubah blueprint, implementasi tanpa izin, mengklaim build/test tanpa log, menyentuh path di luar lingkup tugas. |
 | **Codex (Contributor B)** | Pelaksana tugas yang diotorisasi; calon penanggung jawab **CB-4** (W13–W16, belum diotorisasi). Aturan sama dengan Contributor A. | Sama dengan Contributor A. |
@@ -100,6 +100,17 @@ tetap boleh dipakai.
   mengalahkan `CLAUDE.md` atau blueprint.
 - Klaim build/test/APK mengikuti gate bukti EV-1–EV-6 di
   [QUALITY_GATES.md](QUALITY_GATES.md).
+- **Kredensial bersama (keputusan owner MA-02, 2026-12-06):** Issue reservasi
+  hanya dibuat, diubah, dan ditutup owner lewat UI GitHub; agen dilarang
+  mengubah ruleset dan pengaturan keamanan; Claude dan Codex boleh membuat
+  branch, commit, push, dan PR sesuai lingkup otorisasi; merge tetap butuh
+  persetujuan eksplisit owner (§5); ChatGPT tetap koordinator dan auditor.
+  Kontrol ini **prosedural, bukan pembatasan teknis**: sesi Claude (akses
+  admin teramati) dan Codex (akses tulis terverifikasi; akses admin belum
+  terverifikasi) bertindak sebagai akun owner, sehingga GitHub tidak membedakan
+  atau mencegah tindakan tulis keduanya. ChatGPT hanya memiliki akses baca
+  terverifikasi. Identitas akun GitHub tidak sama dengan tingkat izin tiap
+  konektor ([MULTI_AGENT_PROTOCOL.md](MULTI_AGENT_PROTOCOL.md) MA-R7).
 
 ## 5. NO AUTO-MERGE dan otorisasi merge (aturan permanen)
 

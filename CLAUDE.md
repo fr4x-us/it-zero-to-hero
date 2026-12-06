@@ -55,6 +55,16 @@ project owner explicitly approves a revision.
   possible, and checkpoint at each phase (MULTI_AGENT_PROTOCOL §6). A draft
   PR is a checkpoint, not a STOP trigger; STOP when the deliverable is done
   and the PR is ready for review.
+- Owner decision MA-02 (MULTI_AGENT_PROTOCOL MA-R7): only the owner creates,
+  edits, or closes reservation Issues (GitHub UI) and changes rulesets or
+  security settings; agents never do. This control is procedural, not a
+  technical restriction: Claude has observed admin access; Codex has verified
+  write access (admin not verified); ChatGPT has verified read access. Account
+  identity is not the same as each connector's permission level.
+- After an integration PR is merged, its status, MA-G04, and MA-G10 come from
+  GitHub evidence until the next authorized INT/MA task records them; no
+  integration task exists only to record the previous one
+  (MULTI_AGENT_PROTOCOL §8.4).
 - CB-3/CB-4 activation requires all MA-G01–MA-G10 PASS, separate owner
   authorization, and curriculum quality gates (MULTI_AGENT_PROTOCOL §9.2).
 - docs/HANDOFF_STATE.md and other shared files change only through
