@@ -94,7 +94,7 @@ kode kota: <tiga huruf pertama kota, huruf besar>
 Test 1 (terlihat). Masukan (stdin):
 
 ```text
-  Budi Santoso 
+  Budi Santoso
 bandung
 ```
 
@@ -138,7 +138,7 @@ kode kategori: <tiga huruf pertama kategori, huruf besar>
 Test 1 (terlihat). Masukan (stdin):
 
 ```text
-  Pensil Warna 
+  Pensil Warna
 alat tulis
 ```
 

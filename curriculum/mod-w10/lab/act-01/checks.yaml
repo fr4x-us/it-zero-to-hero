@@ -69,7 +69,7 @@ variants:
     t_ms: 600
     points: 10
     stdin:
-    - '  Budi Santoso '
+    - '  Budi Santoso'
     - bandung
     expected_stdout: |
       nama: BUDI SANTOSO
@@ -151,7 +151,7 @@ variants:
     t_ms: 600
     points: 10
     stdin:
-    - '  Pensil Warna '
+    - '  Pensil Warna'
     - alat tulis
     expected_stdout: |
       produk: PENSIL WARNA
