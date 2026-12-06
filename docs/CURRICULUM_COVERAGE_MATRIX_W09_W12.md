@@ -1,7 +1,9 @@
 # IT ZERO → HERO — Matriks Cakupan Kompetensi W9–W12 (D-39, QC-13)
 
-Status: **KERANGKA** (INT-02, Issue #54, 2026-12-06). Belum ada modul W9–W12
-yang diproduksi; dokumen ini **tidak** mengklaim cakupan apa pun.
+Status: kerangka dibuat INT-02 (Issue #54, 2026-12-06). **W9 diisi CB-3.1**
+(Issue #56, 2026-12-06; anotasi penulis, belum review independen atau
+penerimaan owner). W10–W12 belum diproduksi; dokumen ini **tidak**
+mengklaim cakupan untuk modul itu.
 
 Pemilik eksklusif: **Claude** (CB-3; keputusan owner I54:K-5). Dokumen ini
 dipegang berurutan oleh subtugas CB-3.1–CB-3.4 (W9 → W12) dan tidak pernah diubah agen lain
@@ -283,7 +285,7 @@ W12: {concepts: [], equivalence: []}
 <!-- RINGKASAN-OTOMATIS:MULAI -->
 | Modul | Tugas | Status validator | Konsep wajib (data) | PASS | OPEN | GAP | Kesetaraan PASS/OPEN | Klaim cakupan |
 |---|---|---|---|---|---|---|---|---|
-| W9 | CB-3.1 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
+| W9 | CB-3.1 | PASS | 18 | 18 | 0 | 0 | 6/0 | Lolos pemeriksaan dokumentasi penulis; belum review independen/penerimaan owner |
 | W10 | CB-3.2 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
 | W11 | CB-3.3 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
 | W12 | CB-3.4 | NOT_PRODUCED | — | — | — | — | — | Tidak ada (modul belum diproduksi) |
