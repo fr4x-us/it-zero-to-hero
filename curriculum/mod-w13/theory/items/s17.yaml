@@ -1,0 +1,50 @@
+slot_id: mod-w13.theory.s17
+competency: comp-w13-state-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s17-a
+  variant_id: mod-w13.theory.s17.vA
+  item_version: '1.0'
+  stem: Apa arti `CREATE TABLE g (id INTEGER PRIMARY KEY, nama TEXT NOT NULL)`?
+  options:
+  - id: a
+    text: Mengisi satu nama otomatis
+  - id: b
+    text: Mendefinisikan g dan menuntut nama tidak NULL
+  - id: c
+    text: Menetapkan bahwa nama harus unik
+  - id: d
+    text: Menyalin tabel g yang sudah ada
+  key: b
+  distractor_rationale:
+    a: DDL tidak mengisi baris.
+    c: NOT NULL hanya mewajibkan keberadaan nilai.
+    d: CREATE TABLE sederhana tidak menyalin data.
+  explanation: Definisi membatasi skema, belum ada baris.
+  option_order: urutan tetap
+- item_id: item-w13-t-s17-b
+  variant_id: mod-w13.theory.s17.vB
+  item_version: '1.0'
+  stem: Apa arti `CREATE TABLE t (id INTEGER PRIMARY KEY, berat INTEGER NOT NULL)`?
+  options:
+  - id: a
+    text: Berat otomatis unik
+  - id: b
+    text: Tabel baru langsung berisi sebuah barang
+  - id: c
+    text: ID boleh berulang
+  - id: d
+    text: Mendefinisikan t kosong dan mewajibkan berat bernilai
+  key: d
+  distractor_rationale:
+    a: NOT NULL bukan UNIQUE.
+    b: CREATE TABLE tidak melakukan INSERT.
+    c: Kunci primer mencegah ID ganda.
+  explanation: CREATE TABLE menyiapkan struktur dan batasan.
+  option_order: urutan tetap

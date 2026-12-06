@@ -1,0 +1,29 @@
+slot_id: mod-w13.theory.s03
+competency: comp-w13-schema-01
+format: TF-3
+difficulty: D1
+max_points: 2
+estimated_seconds: 60
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s03-a
+  variant_id: mod-w13.theory.s03.vA
+  item_version: '1.0'
+  stem: Pada tabel kode, warna, ukuran, berapa kolom hasil `SELECT ukuran AS u, kode FROM contoh`? Tulis
+    angka.
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
+    digit desimal tanpa pemisah.
+  explanation: AS memberi label pada kolom yang sudah diproyeksikan.
+- item_id: item-w13-t-s03-b
+  variant_id: mod-w13.theory.s03.vB
+  item_version: '1.0'
+  stem: Ada tabel jam, suhu, kode. Berapa kolom hasil `SELECT kode, suhu AS t FROM catat`? Tulis angka.
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
+    digit desimal tanpa pemisah.
+  explanation: Dua ekspresi dalam SELECT berarti dua kolom, meski ada alias.

@@ -1,0 +1,50 @@
+slot_id: mod-w13.theory.s01
+competency: comp-w13-schema-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s01-a
+  variant_id: mod-w13.theory.s01.vA
+  item_version: '1.0'
+  stem: Tabel batuan punya dua sampel bernama Basalt. Kolom apa yang paling tepat sebagai kunci primer?
+  options:
+  - id: a
+    text: ID sampel yang unik
+  - id: b
+    text: Nama jenis
+  - id: c
+    text: Lokasi temuan
+  - id: d
+    text: Warna
+  key: a
+  distractor_rationale:
+    b: Basalt berulang.
+    c: Beberapa sampel satu lokasi.
+    d: Warna bukan identitas.
+  explanation: Kunci primer membedakan tiap sampel, termasuk sampel dengan nama sama.
+  option_order: urutan tetap
+- item_id: item-w13-t-s01-b
+  variant_id: mod-w13.theory.s01.vB
+  item_version: '1.0'
+  stem: Tabel hasil cetak memuat dua salinan dokumen yang sama. Pilih kunci primer satu salinan fisik.
+  options:
+  - id: a
+    text: Judul dokumen
+  - id: b
+    text: Jumlah halaman
+  - id: c
+    text: Nomor salinan yang unik
+  - id: d
+    text: Tipe kertas
+  key: c
+  distractor_rationale:
+    a: Judul boleh sama.
+    b: Panjang boleh sama.
+    d: Tipe boleh sama.
+  explanation: Nomor unik mengidentifikasi satu salinan, tidak sekadar atributnya.
+  option_order: urutan tetap

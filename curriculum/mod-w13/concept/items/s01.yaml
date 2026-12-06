@@ -1,0 +1,69 @@
+slot_id: mod-w13.concept.s01
+competency: comp-w13-schema-01
+required_concepts:
+- Kunci primer dan identitas baris
+- Kunci asing dan relasi satu-ke-banyak
+- Arti satu baris dan duplikasi yang sah
+- SELECT, FROM, dan urutan proyeksi
+- Struktur tabel sederhana dan keberadaan tabel baru
+format: CE-S2
+max_points: 3
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID jawaban mentah, earned, max_soal, penanda validasi, dan versi soal pada attempt.'
+- 'CE-V7: kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w13-c-s01-a
+  variant_id: mod-w13.concept.s01.vA
+  item_version: '1.0'
+  stem: Koleksi poster memiliki banyak pemasangan pada acara. Pilih semua pernyataan yang benar.
+  options:
+  - id: a
+    text: ID pemasangan yang unik dapat menjadi kunci primer pemasangan.
+  - id: b
+    text: Judul poster wajib unik pada semua acara.
+  - id: c
+    text: FK id_poster boleh sama pada dua pemasangan.
+  - id: d
+    text: FK harus memuat nama acara saja.
+  - id: e
+    text: Dua pemasangan poster yang sama pada tanggal berbeda adalah dua fakta.
+  key:
+  - a
+  - c
+  - e
+  distractor_rationale:
+    b: Judul dapat sama.
+    d: FK menunjuk ID poster dalam model.
+  option_order: urutan tetap
+  feedback: Identitas pemasangan, referensi yang bisa diulang, dan arti baris berbeda.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih); penuh hanya himpunan tepat (D-23).
+- item_id: item-w13-c-s01-b
+  variant_id: mod-w13.concept.s01.vB
+  item_version: '1.0'
+  stem: Satu kapal dapat memiliki banyak inspeksi. Pilih semua prinsip yang benar.
+  options:
+  - id: a
+    text: Nama kapal adalah satu-satunya identitas inspeksi.
+  - id: b
+    text: Dua inspeksi pada kapal yang sama dapat menjadi dua baris yang sah.
+  - id: c
+    text: ID inspeksi unik dapat menjadi kunci primer.
+  - id: d
+    text: Berat kapal wajib dipakai sebagai kunci relasi.
+  - id: e
+    text: FK id_kapal boleh berulang pada tabel inspeksi.
+  key:
+  - b
+  - c
+  - e
+  distractor_rationale:
+    a: Inspeksi adalah kejadian tersendiri, bukan kapal.
+    d: Berat bisa sama dan bukan referensi.
+  option_order: urutan tetap
+  feedback: Kunci pemeriksaan berbeda dari identitas kapal; FK tetap merujuk kapal.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih); penuh hanya himpunan tepat (D-23).

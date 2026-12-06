@@ -1,0 +1,75 @@
+slot_id: mod-w13.concept.s02
+competency: comp-w13-filter-01
+required_concepts:
+- Proyeksi kolom dan alias hanya mengubah keluaran
+- Batas filter dengan AND, OR, NOT
+- IS NULL / IS NOT NULL dan nilai unknown
+- Perbandingan = dan <> serta OR dan batas <
+- Batas >=, <= dan > digabung dengan AND
+- IS NOT NULL dengan negasi NOT
+- DISTINCT termasuk satu representasi NULL
+format: CE-S2
+max_points: 3
+content_version: '3.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID jawaban mentah, earned, max_soal, penanda validasi, dan versi soal pada attempt.'
+- 'CE-V7: kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w13-c-s02-a
+  variant_id: mod-w13.concept.s02.vA
+  item_version: '2.0'
+  stem: Kueri `SELECT id, nilai AS ukuran FROM ukur WHERE (nilai >= 12 OR mode = 'prioritas') AND NOT (mode = 'uji')`.
+    Pilih semua yang benar.
+  options:
+  - id: a
+    text: Baris dengan mode uji dan nilai 13 lolos karena sudah melewati batas.
+  - id: b
+    text: Hasil memiliki dua kolom; alias ukuran tidak menamai ulang tabel.
+  - id: c
+    text: IS NOT NULL bernilai benar ketika nilai NULL.
+  - id: d
+    text: Nilai 11 lolos dalam mode prioritas, tetapi tersaring dalam mode normal. Nilai 12 lolos dalam mode normal.
+  - id: e
+    text: Jika nilai NULL, perbandingan >= 12 menghasilkan UNKNOWN. Gunakan IS NULL untuk menguji apakah nilai tersebut NULL.
+  key:
+  - b
+  - d
+  - e
+  distractor_rationale:
+    a: NOT mengecualikan mode uji walaupun syarat di dalam tanda kurung terpenuhi.
+    c: Untuk nilai NULL, IS NOT NULL bernilai salah.
+  option_order: urutan tetap
+  feedback: OR mengizinkan mode prioritas di luar batas. AND tetap mewajibkan kondisi NOT. UNKNOWN pada perbandingan
+    hanyalah hasil satu predikat; cabang OR dapat membuat kondisi di dalam tanda kurung benar.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih); penuh hanya himpunan tepat (D-23).
+- item_id: item-w13-c-s02-b
+  variant_id: mod-w13.concept.s02.vB
+  item_version: '3.0'
+  stem: Kueri `SELECT kode, jarak AS panjang FROM rute WHERE (jarak <= 8 OR status = 'prioritas') AND NOT (status = 'tutup')`.
+    Pilih semua yang benar.
+  options:
+  - id: a
+    text: Rute tutup dengan jarak 7 muncul karena sudah memenuhi batas.
+  - id: b
+    text: Jarak 9 lolos dengan status prioritas, tetapi tersaring dengan status buka. Jarak 8 lolos dengan status buka.
+  - id: c
+    text: Jika jarak NULL, perbandingan <= 8 menghasilkan UNKNOWN. Dalam kasus itu, IS NULL benar dan IS NOT NULL salah.
+  - id: d
+    text: Alias mengubah nama kolom di tabel rute.
+  - id: e
+    text: 'Hasil memiliki dua kolom: kode dan panjang. Alias panjang hanya berlaku untuk jarak pada hasil kueri.'
+  key:
+  - b
+  - c
+  - e
+  distractor_rationale:
+    a: NOT mengecualikan rute tutup walaupun syarat di dalam tanda kurung terpenuhi.
+    d: Alias memengaruhi keluaran saja.
+  option_order: urutan tetap
+  feedback: OR mengizinkan rute prioritas di luar batas. AND tetap mewajibkan kondisi NOT. UNKNOWN pada perbandingan
+    hanyalah hasil satu predikat; cabang OR dapat membuat kondisi di dalam tanda kurung benar.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih); penuh hanya himpunan tepat (D-23).

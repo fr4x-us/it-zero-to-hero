@@ -1,0 +1,71 @@
+slot_id: mod-w13.concept.s04
+competency: comp-w13-join-01
+required_concepts:
+- INNER JOIN membatasi hasil ke pasangan nyata
+- LEFT JOIN menjaga sisi kiri dan melipatgandakan induk berpasangan
+- Anti-join menguji IS NULL pada kunci kanan
+- Pasangan INNER JOIN dan duplikat proyeksi
+- Baris pelengkap LEFT JOIN memberi hitungan anak nol
+format: CE-S2
+max_points: 3
+content_version: '1.1'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID jawaban mentah, earned, max_soal, penanda validasi, dan versi soal pada attempt.'
+- 'CE-V7: kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w13-c-s04-a
+  variant_id: mod-w13.concept.s04.vA
+  item_version: '1.1'
+  stem: Kompartemen 1 memiliki dua pemeriksaan. Kompartemen 2 belum memiliki pemeriksaan. Pada tabel pemeriksaan,
+    ID tidak boleh NULL, sedangkan catatan boleh NULL. Pilih semua yang benar.
+  options:
+  - id: a
+    text: 'LEFT JOIN dari kompartemen memberi tiga baris: dua pasangan dan satu pelengkap.'
+  - id: b
+    text: INNER JOIN memberi tiga baris, termasuk pelengkap.
+  - id: c
+    text: Pemeriksaan NULL pada catatan pasti hanya memilih kompartemen tanpa pemeriksaan.
+  - id: d
+    text: INNER JOIN memberi dua baris pasangan.
+  - id: e
+    text: Setelah LEFT JOIN, IS NULL pada ID pemeriksaan memilih kompartemen 2.
+  key:
+  - a
+  - d
+  - e
+  distractor_rationale:
+    b: INNER tidak membuat pelengkap.
+    c: Catatan pada pasangan nyata juga bisa NULL.
+  option_order: urutan tetap
+  feedback: Kardinalitas pasangan dan kunci kanan menentukan populasi yang benar.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih); penuh hanya himpunan tepat (D-23).
+- item_id: item-w13-c-s04-b
+  variant_id: mod-w13.concept.s04.vB
+  item_version: '1.1'
+  stem: Wadah 3 tidak memiliki pembacaan, wadah 7 punya dua. Pada tabel pembacaan, ID tidak boleh NULL,
+    sedangkan suhu boleh NULL. Pilih semua yang benar.
+  options:
+  - id: a
+    text: Pembacaan sah tidak dapat mempunyai suhu NULL.
+  - id: b
+    text: INNER JOIN memberi dua baris milik wadah 7.
+  - id: c
+    text: Setelah LEFT JOIN, IS NULL pada ID pembacaan memilih wadah 3.
+  - id: d
+    text: INNER JOIN dari wadah selalu mempertahankan wadah 3.
+  - id: e
+    text: LEFT JOIN dari wadah memberi tiga baris, termasuk pelengkap untuk wadah 3.
+  key:
+  - b
+  - c
+  - e
+  distractor_rationale:
+    a: Suhu nullable.
+    d: INNER membuang wadah tanpa pasangan.
+  option_order: urutan tetap
+  feedback: Pasangan nyata berbeda dari satu pelengkap berkolom kanan NULL.
+  credit_rule: Skor max(0, benar dipilih − salah dipilih); penuh hanya himpunan tepat (D-23).

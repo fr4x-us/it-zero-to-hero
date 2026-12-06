@@ -1,0 +1,75 @@
+slot_id: mod-w13.concept.s06
+competency: comp-w13-verify-01
+required_concepts:
+- Multiset mempertahankan jumlah salinan
+- Integer berbeda dari teks yang tampak sama
+- Bukti perubahan pada keadaan akhir termasuk non-sasaran
+- Hasil kueri bebas urutan tetap menghitung duplikat
+- Urutan keluaran dan nama kolom bila diminta
+format: CE-S5
+max_points: 4
+content_version: '1.0'
+validation:
+- 'CE-V1: kosong → 0.'
+- 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
+- 'CE-V5: bagian valid dinilai per format.'
+- 'CE-V6: simpan ID jawaban mentah, earned, max_soal, penanda validasi, dan versi soal pada attempt.'
+- 'CE-V7: kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0.'
+feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
+variants:
+- item_id: item-w13-c-s06-a
+  variant_id: mod-w13.concept.s06.vA
+  item_version: '1.0'
+  stem: 'Audit hasil tanpa urutan wajib. Target satu kolom: burung, burung, rusa. Temukan satu baris analisis
+    yang salah dan pilih koreksi.'
+  lines:
+  - id: '1'
+    text: Urutan baris bebas.
+  - id: '2'
+    text: Keluaran dengan dua baris burung dan satu rusa memiliki multiset yang tepat.
+  - id: '3'
+    text: Keluaran dengan satu burung dan satu rusa juga cocok.
+  - id: '4'
+    text: Ketiga nilai yang diminta bertipe teks.
+  correction_options:
+  - id: a
+    text: 'Tidak cocok: satu salinan burung hilang.'
+  - id: b
+    text: Benar bila kolom diberi alias.
+  - id: c
+    text: Tipe semua sel harus integer.
+  - id: d
+    text: Urutan bebas berarti sebanyak apa pun salinan boleh.
+  error_line: '3'
+  correction_key: a
+  feedback: Frekuensi dibandingkan walau urutan bebas.
+  credit_rule: 4 jika lokasi dan koreksi benar; 2 jika lokasi benar tetapi koreksi salah/kosong; 0 jika lokasi
+    salah/kosong (D-23).
+- item_id: item-w13-c-s06-b
+  variant_id: mod-w13.concept.s06.vB
+  item_version: '1.0'
+  stem: 'Audit hasil tanpa urutan wajib. Target satu kolom: pasir, kerikil, pasir. Temukan satu baris analisis
+    yang salah dan pilih koreksi.'
+  lines:
+  - id: '1'
+    text: Satu pasir dan satu kerikil sudah cocok setelah DISTINCT.
+  - id: '2'
+    text: Panjang baris keluaran adalah satu kolom.
+  - id: '3'
+    text: Dua pasir dan satu kerikil boleh dikembalikan dalam urutan berbeda.
+  - id: '4'
+    text: Semua sel keluaran bertipe teks.
+  correction_options:
+  - id: a
+    text: Kerikil harus dikeluarkan.
+  - id: b
+    text: DISTINCT tidak mengubah jumlah baris.
+  - id: c
+    text: Dua salinan pasir diperlukan, sehingga hasil DISTINCT itu gagal.
+  - id: d
+    text: Urutan yang sama adalah satu-satunya cara lulus.
+  error_line: '1'
+  correction_key: c
+  feedback: Multiset memelihara dua kontribusi dari tampilan nilai yang sama.
+  credit_rule: 4 jika lokasi dan koreksi benar; 2 jika lokasi benar tetapi koreksi salah/kosong; 0 jika lokasi
+    salah/kosong (D-23).

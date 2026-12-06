@@ -1,0 +1,30 @@
+slot_id: mod-w13.theory.s16
+competency: comp-w13-state-01
+format: TF-3
+difficulty: D2
+max_points: 3
+estimated_seconds: 90
+content_version: '1.0'
+credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
+feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
+variants:
+- item_id: item-w13-t-s16-a
+  variant_id: mod-w13.theory.s16.vA
+  item_version: '1.0'
+  stem: 'Tabel tiket berisi tiga baris: status baru, batal, baru. Setelah `DELETE FROM tiket WHERE status
+    = ''batal''`, berapa baris tersisa? Tulis angka.'
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
+    digit desimal tanpa pemisah.
+  explanation: DELETE hanya memilih satu baris yang memenuhi syarat.
+- item_id: item-w13-t-s16-b
+  variant_id: mod-w13.theory.s16.vB
+  item_version: '1.0'
+  stem: Tabel buku berisi status arsip, aktif, aktif. Setelah `DELETE FROM buku WHERE status = 'arsip'`,
+    berapa baris tersisa? Tulis angka.
+  accepted_answers:
+  - '2'
+  normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
+    digit desimal tanpa pemisah.
+  explanation: Satu baris dihapus, dua baris bukan sasaran tetap ada.
