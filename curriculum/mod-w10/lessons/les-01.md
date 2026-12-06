@@ -2,7 +2,7 @@
 lesson_id: mod-w10.les-01
 practice_id: mod-w10.prac-01
 module_id: mod-w10
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: batas domain digit ASCII untuk isdigit() → int(); pemeriksaan manual vs validasi otomatis (review W10-F01)
 title: "Tipe Data, type(), Nilai Boolean, dan Konversi Lengkap"
 language: id
 duration_minutes: 40        # materi 28 + latihan terbimbing 12
@@ -26,9 +26,11 @@ accessibility:
         " 15 ". Panah berlabel strip() ke kotak kedua "15". Panah
         berlabel isdigit() bernilai True ke kotak ketiga bilangan 15
         hasil int(). Cabang samping: teks "1,5" dengan isdigit() bernilai
-        False diberi tanda: jangan dikonversi dengan int().
-  tables_with_core_data: ["Tabel empat tipe dasar", "Tabel tipe hasil operasi", "Tabel jembatan Boolean W6", "Tabel konversi", "Tabel isdigit", "Tabel miskonsepsi"]
-  english_terms: [data type, integer, floating-point number, string, Boolean value, type conversion, truthiness, ValueError, TypeError]
+        False diberi tanda: jangan dikonversi dengan int(). Catatan di
+        bawah alur: jaminan ini berlaku untuk masukan berkarakter keyboard
+        biasa (digit ASCII 0–9).
+  tables_with_core_data: ["Tabel empat tipe dasar", "Tabel tipe hasil operasi", "Tabel jembatan Boolean W6", "Tabel konversi", "Tabel isdigit", "Tabel batas domain isdigit", "Tabel pemeriksaan manual dan validasi otomatis", "Tabel miskonsepsi"]
+  english_terms: [data type, integer, floating-point number, string, Boolean value, type conversion, truthiness, ValueError, TypeError, ASCII character, input validation]
 ---
 
 # Pelajaran 1 — Tipe Data, type(), Nilai Boolean, dan Konversi Lengkap
@@ -46,7 +48,8 @@ Setelah pelajaran ini kamu dapat:
 4. Mengonversi antartipe dengan `int()`, `float()`, `str()`, dan `bool()`,
    serta menjelaskan kapan konversi gagal (`ValueError`).
 5. Memeriksa teks dengan `strip()` dan `isdigit()` **sebelum** mengubahnya
-   dengan `int()`.
+   dengan `int()`, dan menjelaskan batasnya: jaminan berlaku untuk masukan
+   ASCII (digit 0–9), dan di W10 hasil pemeriksaan hanya ditampilkan.
 
 ## Mengapa ini penting?
 
@@ -244,13 +247,16 @@ dibuang).
 
 *Deskripsi diagram dg-w10-02:* teks `" 15 "` → `strip()` → `"15"` →
 `isdigit()` bernilai `True` → `int()` menghasilkan 15; teks `"1,5"` →
-`isdigit()` bernilai `False` → jangan dikonversi dengan `int()`.
+`isdigit()` bernilai `False` → jangan dikonversi dengan `int()`. Alur ini
+berlaku untuk masukan berkarakter keyboard biasa (digit ASCII 0–9).
 
 `isdigit()` adalah **metode** teks (perintah yang ditulis setelah titik,
 `teks.isdigit()`). Hasilnya `True` bila teks tidak kosong **dan setiap**
-karakternya digit 0–9; selain itu `False`.
+karakternya dianggap **digit oleh Python**; selain itu `False`. Untuk
+karakter yang dapat diketik di keyboard biasa (karakter **ASCII**: huruf
+Latin, angka, spasi, tanda baca), satu-satunya digit adalah `0`–`9`.
 
-| Teks | `.isdigit()` | Aman untuk `int()`? |
+| Teks (karakter ASCII) | `.isdigit()` | Aman untuk `int()`? |
 |---|---|---|
 | `"15"` | `True` | Ya |
 | `"0050"` | `True` | Ya, hasilnya `50` (nol di depan dibuang) |
@@ -259,17 +265,51 @@ karakternya digit 0–9; selain itu `False`.
 | `"-4"` | `False` | `int("-4")` sebenarnya sah, tetapi `isdigit()` menolak tanda minus |
 | `""` | `False` | Tidak |
 
-Jadi `isdigit()` adalah pemeriksaan untuk **bilangan bulat tidak negatif**.
-Itu cocok untuk data seperti umur, jumlah barang, atau menit: semuanya
-tidak pernah negatif. Pola aman yang akan dipakai sampai capstone:
+Jadi, untuk teks ASCII, `isdigit()` adalah pemeriksaan **bilangan bulat
+tidak negatif** yang ditulis dengan digit 0–9. Itu cocok untuk data seperti
+umur, jumlah barang, atau menit: semuanya tidak pernah negatif.
+
+### Batas domain: digit menurut Python tidak hanya 0–9
+
+Python juga menganggap sebagian karakter **non-ASCII** sebagai digit,
+misalnya angka pangkat `²` (seperti pada "m²"). Sebagian karakter itu
+**tidak** dapat diubah oleh `int()`:
+
+| Teks | `.isdigit()` | `int(teks)` |
+|---|---|---|
+| `"²"` | `True` | `ValueError` |
+| `"15²"` | `True` | `ValueError` |
+
+Jadi `isdigit()` bernilai `True` **tidak selalu** berarti `int()` berhasil.
+Jaminan "`strip()` → `isdigit()` bernilai `True` → `int()` berhasil" hanya
+berlaku bila masukan dibatasi pada karakter ASCII. Kursus ini menetapkan
+batas itu: semua masukan lab, mini-project, dan soal hanya memuat karakter
+yang dapat diketik di keyboard biasa, dan batas itu ditulis di setiap
+spesifikasi. Bila suatu hari kamu menulis program untuk masukan bebas
+(misalnya teks salinan dari dokumen lain), batas domain ini harus diperiksa
+ulang.
+
+Pola yang akan dipakai sampai capstone, untuk masukan ASCII:
 
 1. `strip()` untuk membuang spasi di awal dan akhir (detail di pelajaran 2);
 2. `isdigit()` untuk memeriksa;
 3. `int()` hanya bila pemeriksaan bernilai `True`.
 
-Di W10 belum ada cara memilih langkah berdasarkan hasil pemeriksaan (itu
-`if`, W11), jadi di W10 kita **menampilkan** hasil pemeriksaan dan
-mengonversi hanya data yang domainnya menjamin digit.
+### Pemeriksaan manual dan validasi otomatis
+
+Ada dua cara memakai hasil `isdigit()`:
+
+| | Pemeriksaan manual (W10) | Validasi otomatis (mulai W11) |
+|---|---|---|
+| Yang terjadi | Program **menampilkan** hasil `isdigit()`; orang yang membaca keluaran menilai hasilnya | Program **sendiri** memilih: `int()` hanya dijalankan bila `isdigit()` bernilai `True` |
+| Yang dibutuhkan | `print()` atau f-string | Percabangan `if` (W11) |
+| Bila masukan bukan angka lalu `int()` tetap dipanggil | Program berhenti dengan `ValueError` | `int()` tidak dijalankan |
+
+Di W10 belum ada `if`, jadi semua pemeriksaan di W10 adalah pemeriksaan
+manual: program menampilkan hasilnya, dan `int()` hanya dipakai pada data
+yang **domainnya menjamin** bilangan bulat dengan digit 0–9. Validasi
+otomatis dengan `if` dipelajari di W11 dan dipakai di capstone; batas
+domain ASCII di atas tetap berlaku untuk keduanya.
 
 ```python
 teks = input()
@@ -290,7 +330,11 @@ pemeriksaan angka, dan jumlah halaman setelah ditambah 10 halaman lampiran.
 
 1. `input()` menghasilkan teks; tampilkan tipenya dengan `type()`.
 2. Buang spasi tepi dengan `strip()`, lalu periksa dengan `isdigit()`.
-3. Domain soal menjamin bilangan bulat, jadi `int()` aman setelah strip.
+   Hasilnya hanya **ditampilkan** (pemeriksaan manual).
+3. Domain soal menjamin bilangan bulat yang ditulis dengan digit 0–9, jadi
+   `int()` aman setelah strip. Program ini tidak memilih langkah: bila
+   masukan di luar domain, `int()` tetap dijalankan dan menghasilkan
+   `ValueError`.
 
 ```python
 mentah = input()
@@ -321,6 +365,8 @@ total halaman: 240
 | "`"Kelas " + 9` menghasilkan `"Kelas 9"`" | `TypeError`; pakai `str(9)` atau f-string |
 | "`isdigit()` mengubah teks menjadi bilangan" | `isdigit()` hanya memeriksa dan menghasilkan `True`/`False` |
 | "`" 15 ".isdigit()` bernilai True" | Spasi bukan digit: `False`. Strip dulu |
+| "Bila `isdigit()` bernilai `True`, `int()` pasti berhasil" | Hanya untuk teks ASCII (digit 0–9). `"²".isdigit()` bernilai `True`, tetapi `int("²")` → `ValueError` |
+| "Mencetak hasil `isdigit()` mencegah `ValueError`" | Mencetak hanya menampilkan hasil (pemeriksaan manual); program tetap menjalankan `int()` |
 
 ## 9. Latihan terbimbing (`mod-w10.prac-01`, tidak dinilai)
 
@@ -339,6 +385,9 @@ total halaman: 240
 - Mengapa `isdigit()` sebaiknya dipanggil **setelah** `strip()`?
 - Data "suhu udara" boleh negatif. Apakah `isdigit()` pemeriksaan yang
   cukup untuk data itu? Mengapa?
+- Program W10 mencetak `berupa angka: False`, lalu baris berikutnya
+  memanggil `int()` pada teks yang sama. Apa yang terjadi, dan mengapa
+  pemeriksaan itu disebut pemeriksaan manual?
 
 ## Pembahasan latihan (ditampilkan setelah pelajar mencoba)
 
@@ -354,7 +403,10 @@ total halaman: 240
 Cek pemahaman: (1) spasi bukan digit, sehingga teks bersih saja yang dapat
 lolos pemeriksaan. (2) Tidak. `isdigit()` menolak tanda minus, sehingga
 suhu `-3` akan dinilai bukan angka padahal sah. Pemeriksaan harus sesuai
-domain data.
+domain data. (3) Program berhenti dengan `ValueError` pada baris `int()`.
+Hasil pemeriksaan hanya ditampilkan untuk dibaca orang; program W10 belum
+dapat memilih langkah berdasarkan hasil itu (validasi otomatis memakai
+`if`, W11).
 
 ## Ringkasan
 
@@ -365,7 +417,10 @@ domain data.
 - Konversi: `int()`, `float()`, `str()`, `bool()`. `bool()` bernilai
   `False` hanya untuk nol dan teks kosong.
 - Teks bukan bilangan sah → `ValueError`. Periksa dulu: `strip()` lalu
-  `isdigit()`, baru `int()`.
+  `isdigit()`, baru `int()`. Jaminan ini hanya untuk masukan ASCII (digit
+  0–9): `"²".isdigit()` bernilai `True`, tetapi `int("²")` → `ValueError`.
+- W10: hasil pemeriksaan ditampilkan (pemeriksaan manual). Validasi
+  otomatis, yaitu program sendiri yang memilih, memakai `if` (W11).
 
 ## Glosarium
 
@@ -378,4 +433,7 @@ domain data.
 | Nilai Boolean | Boolean value (`bool`) | `True` atau `False`; di W6 ditulis 1/0 atau BENAR/SALAH |
 | Konversi tipe | type conversion | Mengubah nilai ke tipe lain dengan `int()`, `float()`, `str()`, `bool()` |
 | Metode | method | Perintah yang ditulis setelah titik pada sebuah nilai, mis. `teks.isdigit()` |
+| Karakter ASCII | ASCII character | Karakter yang dapat diketik di keyboard biasa: huruf Latin, digit 0–9, spasi, tanda baca |
+| Pemeriksaan manual | manual check | Program menampilkan hasil pemeriksaan; orang yang membaca keluaran yang menilainya |
+| Validasi otomatis | input validation | Program sendiri memilih langkah berdasarkan hasil pemeriksaan (memakai `if`, W11) |
 | Galat (error) | error | Kesalahan yang menghentikan program; di sini `ValueError` dan `TypeError` |

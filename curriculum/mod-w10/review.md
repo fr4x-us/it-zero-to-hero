@@ -1,6 +1,6 @@
 ---
 module_id: mod-w10
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: tindak lanjut review W10-F01 (§17)
 template: TPL-19, TPL-20
 review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-06, CB-3.2 (Issue #66). Belum direview independen; belum diterima owner"
 ---
@@ -13,14 +13,14 @@ review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-06, CB-3.2 (Iss
 |---|---|
 | Dokumentasi diproduksi | **YA** (CB-3.2) |
 | Review mandiri penyusun | **YA** (dokumen ini) |
-| Review independen (ChatGPT) | **BELUM** |
+| Review independen (ChatGPT) | **Berjalan**: review PR #67 HEAD `4c3f06d` menghasilkan W10-F01 (ditindaklanjuti, §17); review atas revisi **belum** |
 | Diterima owner | **BELUM** (penerimaan dicatat tugas INT jangkar, MULTI_AGENT_PROTOCOL MA-P8) |
 | Runtime Python aplikasi (O-04, LB-2) | **NOT VERIFIED**. Kunci, fixture, dan contoh hanya diverifikasi di **CPython desktop** 3.10.20, 3.11.18, 3.12.3, 3.13.18 (I54:K-4), bukan runtime Android |
 | Durasi diuji dengan pelajar | **TIDAK** |
 
 Acuan struktur: W1–W9 (W01-ACC–W09-ACC), kontrak antarmodul KA-01–KA-10
 ([CURRICULUM_INTERMODULE_CONTRACT.md](../../docs/CURRICULUM_INTERMODULE_CONTRACT.md)),
-dan temuan review W09-F01–F04 (§15). Isi W10 tidak menyalin isi modul lain.
+dan temuan review W09-F01–F04 (§15) serta W10-F01 (§17). Isi W10 tidak menyalin isi modul lain.
 
 ## 2. Inventaris (dihitung dari berkas)
 
@@ -90,8 +90,8 @@ CPython 3.10.20, 3.11.18, 3.12.3, 3.13.18:
 | Teori berkode: 16 varian dengan `code` (TF-3 ∈ `accepted_answers`; lainnya hasil identik antarversi), 8 opsi kode s12, 2 urutan kunci s13 | 26 | 104/104 |
 | Stem program concept s04 (hasil identik antarversi) | 2 | 8/8 |
 | `negative_examples` (6 varian lab × 3, proyek × 5) gagal ≥ 1 test | 23 pasangan | 92/92 |
-| Semua blok `python` pelajaran (30 blok; error `SENGAJA-SALAH`: jenis + baris) dan klaim tabel pelajaran (tipe, konversi, `isdigit`, slicing, metode, format, list, dict) | 67 | 268/268 |
-| Contoh remedial, contoh format spec lab, klaim spec proyek | 15 | 60/60 |
+| Semua blok `python` pelajaran (30 blok; error `SENGAJA-SALAH`: jenis + baris) dan klaim tabel pelajaran (tipe, konversi, `isdigit` termasuk batas domain W10-F01, slicing, metode, format, list, dict) | 72 | 288/288 |
+| Contoh remedial, contoh format spec lab, klaim spec proyek (termasuk batas domain W10-F01) | 17 | 68/68 |
 | Klaim les-03: tanda kutip sama di dalam f-string | 1 | `SyntaxError` di 3.10 dan 3.11; sah di 3.12 dan 3.13 (sesuai teks) |
 
 Semua kode bernilai dan solusi acuan memakai **tanda kutip berbeda** di
@@ -174,7 +174,7 @@ penulis). Ringkasan teori:
 | Model W10 | Kenyataan | Tempat disebut |
 |---|---|---|
 | `<class 'int'>` dibaca "tipe int" | `class` adalah konsep pemrograman berorientasi objek | les-01 §2 |
-| `isdigit()` = pemeriksaan bilangan bulat tidak negatif | `isdigit()` juga menerima digit Unicode lain; kursus hanya memakai 0–9 | les-01 §6 |
+| `isdigit()` bernilai `True` → `int()` berhasil (untuk teks ASCII: bilangan bulat tidak negatif dengan digit 0–9) | `isdigit()` juga menerima karakter digit non-ASCII; sebagian ditolak `int()` (`"²"` → `ValueError`). Kursus membatasi domain masukan pada ASCII (W10-F01) | les-01 §6 (subbagian "Batas domain"); spec lab dan proyek; remedial R-CONVERT |
 | `strip()` membuang spasi | Juga membuang tab dan baris baru | les-02 §4 (disebut) |
 | `:.Nf` membulatkan ke terdekat | Pembulatan mengikuti nilai biner tersimpan (mis. 2.675 → 2.67) | les-03 §3 |
 | Dict mempertahankan urutan sisipan | Dijamin sejak Python 3.7; kursus memakai ≥ 3.10 | les-04 §2 |
@@ -184,7 +184,7 @@ penulis). Ringkasan teori:
 
 Pemindai tumpang-tindih (`qc06_w10.py`, di luar repo) membandingkan setiap
 baris kode dan span kode pelajaran + remedial dengan **semua** YAML
-bernilai. Hasil akhir: 8 hit, semuanya pola umum yang wajib diajarkan
+bernilai. Hasil akhir (sebelum W10-F01): 8 hit, semuanya pola umum yang wajib diajarkan
 (`<class 'int'>`, `<class 'float'>`, `<class 'str'>`,
 `bagian = baris.split(";")`, `split(";")`, `isdigit()`, `bool("")`,
 `print(nilai)`). Tinjauan semantik manual menemukan dan memperbaiki:
@@ -278,7 +278,7 @@ dengan keluaran model miskonsepsi itu.
 | KA-04, KA-05 | Tidak | SQL/HTML/Git W13–W15 |
 | KA-06 | Ya | les-02 dan les-04 `bridges: [KA-06]`; tabel `A[1]` ↔ `a[0]`, `A[k]` ↔ `a[k - 1]`, `A[n]` ↔ `a[-1]` dengan contoh berdampingan (KA-06.2); butir bernilai tidak memakai notasi W8 (KA-06.3) |
 | KA-07 | Ya | les-01 `bridges: [KA-07]`; tabel 1/BENAR → `True`, 0/SALAH → `False` (KA-07.1); jawaban Boolean memakai format TF/CE yang ada atau test kode (KA-07.3) |
-| KA-08 | Ya | Tanpa `try`; `ValueError`/`TypeError`/`IndexError`/`KeyError` dibaca dari jenis + baris; validasi sebelum konversi dengan `strip` + `isdigit` (KA-08.4); konten benar di 3.10–3.13 |
+| KA-08 | Ya | Tanpa `try`; `ValueError`/`TypeError`/`IndexError`/`KeyError` dibaca dari jenis + baris; pemeriksaan sebelum konversi dengan `strip` + `isdigit` (KA-08.4) dalam domain masukan ASCII; di W10 hasilnya ditampilkan (pemeriksaan manual), validasi otomatis dengan `if` di W11 (W10-F01, §17); konten benar di 3.10–3.13 |
 | KA-09 | Ya | Glosarium keempat pelajaran memakai istilah kanonik (validator) |
 | KA-10 | Ya (pemasok) | §16: kesembilan topik KA-10.8 W10 dinilai dengan bukti kuat |
 
@@ -290,9 +290,9 @@ dengan keluaran model miskonsepsi itu.
 | F-07–F-08 | Bukti per butir dan visibilitas | Berlaku | §9; pemindai QC-06 + tinjauan semantik | 3 tumpang-tindih diperbaiki |
 | F-09–F-23 | Maksimum, normalisasi, kesetaraan, input rusak | Berlaku | Validator; KA-02.3; fixture spasi; program kosong → `FAIL_ERROR` | 56/100/100/20 |
 | F-24–F-27 | Keamanan skill, bukti aktivasi | Berlaku (proses) | Tidak diubah | — |
-| F-28–F-48 | Asumsi eksplisit, akurasi, kredit independen | Berlaku | Domain per varian; `isdigit` dijelaskan sebagai bilangan bulat tidak negatif; float pendekatan | — |
+| F-28–F-48 | Asumsi eksplisit, akurasi, kredit independen | Berlaku | Domain per varian, termasuk domain karakter ASCII (W10-F01); `isdigit` dijelaskan sebagai bilangan bulat tidak negatif untuk teks ASCII; float pendekatan | — |
 | F-49–F-59 | Temuan asli yang dipulihkan | Berlaku | Semua bentuk setara diterima (test I/O, bukan struktur kode) | `100 * tinggi` = 100 (E06) |
-| F-60–F-70 | Akurasi pelajaran, remedial, konsistensi | Berlaku | Semua contoh dijalankan di 4 versi | 268 + 60 pemeriksaan lulus |
+| F-60–F-70 | Akurasi pelajaran, remedial, konsistensi | Berlaku | Semua contoh dijalankan di 4 versi | 288 + 68 pemeriksaan lulus |
 | F-71–F-72 | Dependensi validitas, koleksi rusak | Berlaku | Isian kosong → hanya pemeriksaan terkait 0; formulir kosong (MR-6) | E12, E13 |
 
 ## 13. Batas penilaian objektif dan bukti reviewer
@@ -319,11 +319,11 @@ ditulis ulang hanya dengan `build_matrix_w09_w16.py --write --matrix W09_W12
 
 | Temuan W9 | Penerapan di W10 |
 |---|---|
-| F01 definisi teknis tepat | `isdigit` didefinisikan tepat (tidak kosong **dan** semua karakter digit; menolak `-`, titik, spasi); `strip` hanya tepi; `:.Nf` = tepat N angka di belakang titik, bukan angka penting; `int()` memotong ke arah nol; slicing "sampai sebelum b" dengan model garis potong |
+| F01 definisi teknis tepat | `isdigit` didefinisikan tidak kosong **dan** semua karakter digit, menolak `-`, titik, spasi. Penerapan ini **belum lengkap** pada HEAD `4c3f06d`: definisi menyebut "digit 0–9" tanpa batas domain, sehingga keliru untuk karakter non-ASCII. Diperbaiki oleh W10-F01 (§17); `strip` hanya tepi; `:.Nf` = tepat N angka di belakang titik, bukan angka penting; `int()` memotong ke arah nol; slicing "sampai sebelum b" dengan model garis potong |
 | F02/F03 kedua varian setara | Setiap varian concept menilai **semua** konsep wajib slotnya: CE-S4 s01 empat tipe di kedua varian; CE-S5 s03 baris salah menggabungkan dua miskonsepsi di kedua varian; CE-S1 s04 kunci memuat ketiga konsep; CE-S2 s05/s06 tiga pernyataan benar satu per konsep. Posisi kunci TF-2/CE-S2/CE-S4 diacak berbeda antarvarian |
 | F04 keluaran benar ≠ bukti semantik | Setiap lokasi lab/proyek diaudit: adakah jalan lain di subset W10 menuju keluaran benar tanpa konsep itu? Bila ada, anotasinya `lemah`: `append` (list literal), slicing `[:3]`/`[5:7]` (gabungan indeks), `in` pada dict di lab (in pada list), `len` lab act-02 (selalu 5), urutan CE-S3 untuk "input() menghasilkan teks". Proyek test 5 ditambahkan agar `:.0f` dapat dibedakan dari `int()` |
 | Anotasi mencerminkan bukti aktual | Setiap catatan `note` di matriks menyebut alasan `kuat`/`lemah` |
-| TPL-17 | Semua butir baru `1.0`; perubahan selama produksi terjadi sebelum PR dibuka untuk review |
+| TPL-17 | Semua butir baru `1.0`; perubahan selama produksi terjadi sebelum PR dibuka untuk review. Revisi review W10-F01 memakai `1.1` (§17) |
 
 ## 16. Bukti pemasok capstone (KA-10.8)
 
@@ -336,7 +336,7 @@ sekadar keluaran benar); kolom "Produktif" dapat berisi lokasi `lemah`.
 |---|---|---|
 | `split` | concept s05 AB (elemen a/d); teori s09 AB, s16 AB | lab act-02 (kuat: panjang bagian bervariasi), act-03; proyek (kuat) |
 | `strip` | concept s02 AB (B sebelum C); teori s09 AB, s10 vA | lab act-01 (kuat), act-02 c02/c04 (kuat), act-03 (kunci berspasi); proyek |
-| `isdigit` | concept s02 AB (C sebelum D); teori s10 vB | lab act-02 (kuat: True/False bergantung masukan); proyek K1.c04 (kuat: tahun berhuruf, tanpa `int()`) |
+| `isdigit` | concept s02 AB (C sebelum D); teori s10 vB | Pemakaian `isdigit`: lab act-02 (kuat: True/False bergantung masukan); proyek K1.c04 (kuat: tahun berhuruf, tanpa `int()`). Pemeriksaan **sebelum** `int()`: keduanya `lemah` (W10-F01: hanya pemeriksaan manual, tanpa `if`) |
 | `len` | concept s05 AB (elemen c/e); teori s09 AB, s15 AB, s17 AB | lab act-01 (kuat), act-03 (kuat: 2 vs 3 kunci); proyek (kuat: 2–4 hobi) |
 | indeks/slicing teks | concept s03 AB (kedua konsep di baris salah); teori s07 AB, s08 AB | lab act-01 (indeks kuat, slicing lemah); proyek (indeks kuat, slicing lemah); K4.q2 |
 | dict | concept s06 AB (akses, ubah/tambah, `in`); teori s18 AB, s19 AB, s20 AB | lab act-03 (kuat untuk ubah/tambah dan urutan sisipan); proyek (urutan kunci); K4.q5 |
@@ -347,6 +347,86 @@ sekadar keluaran benar); kolom "Produktif" dapat berisi lokasi `lemah`.
 Pola capstone yang **diajarkan dan dinilai** di W10 (tanpa memakai
 konstruksi W11/W12): memecah baris dengan `split(";")` → `strip` setiap
 bagian → slicing tanggal `YYYY-MM-DD` (`[:4]`, `[5:7]`, indeks 4 = `-`) →
-`isdigit` sebelum konversi → dict dengan urutan sisipan → f-string. Fungsi,
-kondisi, dan perulangan yang melengkapi capstone tetap tugas W11–W12
-(KA-10.8).
+`isdigit` sebelum konversi (di W10 sebagai pemeriksaan manual, dalam domain
+masukan ASCII) → dict dengan urutan sisipan → f-string. Fungsi, kondisi,
+dan perulangan yang melengkapi capstone tetap tugas W11–W12 (KA-10.8);
+validasi otomatis dengan `if` diajarkan di W11.
+
+## 17. Tindak lanjut review independen ChatGPT PR #67 (HEAD `4c3f06d`): W10-F01
+
+**Temuan.** `isdigit()` bernilai `True` tidak selalu menjamin `int()`
+berhasil: `"²".isdigit()` bernilai `True`, tetapi `int("²")` menghasilkan
+`ValueError`.
+
+**Verifikasi sebelum bertindak (dijalankan, bukan diasumsikan).** CPython
+3.10.20, 3.11.18, 3.12.3, 3.13.18:
+
+| Teks | `isdigit()` | `int()` |
+|---|---|---|
+| `"²"` (U+00B2) | `True` | `ValueError` |
+| `"15²"` | `True` | `ValueError` |
+| `"①"` (U+2460) | `True` | `ValueError` |
+| `"٣"` (U+0663), `"３"` (U+FF13) | `True` | `3` |
+| Semua karakter ASCII (0–127) | `True` hanya untuk `0`–`9` | berhasil untuk teks tidak kosong berisi `0`–`9` |
+
+Di keempat versi, 128 karakter Unicode bernilai `True` untuk `isdigit()`
+tetapi bukan digit desimal yang diterima `int()`. **Temuan DITERIMA.**
+Definisi les-01 §6 ("setiap karakternya digit 0–9") dan klaim tanpa syarat
+"periksa dengan isdigit sebelum int() agar konversi tidak gagal" keliru
+untuk masukan non-ASCII. Penerapan W09-F01 (definisi tepat) di §15 belum
+lengkap untuk `isdigit`.
+
+**Kontrak yang dipertahankan.** KA-08.4 (pemeriksaan sebelum konversi
+dengan `isdigit` agar konversi tidak gagal) tetap. Batas domain ASCII
+adalah syarat yang membuat KA-08.4 benar, bukan perubahan aturannya.
+D-32 (tanpa percabangan, perulangan, atau exception di W10), D-33 (brief
+dan MR-A), D-39 (10) (`required_concepts` concept s02 **tidak** diubah),
+dan KA-01: tidak ada metode atau sintaks baru (`isdecimal`, `isascii`,
+`try`, `if` tidak dipakai). `"²"` hanya muncul sebagai literal teks di
+penjelasan.
+
+### 17.1 Audit dan tindakan per lokasi
+
+| Lokasi | Sebelum | Tindakan | Versi (TPL-17) |
+|---|---|---|---|
+| les-01 §6 | "setiap karakternya digit 0–9" (tanpa batas) | Definisi "digit menurut Python; untuk ASCII hanya 0–9". Subbagian baru **Batas domain** (tabel `"²"`, `"15²"` → `True` / `ValueError`) dan **Pemeriksaan manual dan validasi otomatis** (tabel: W10 menampilkan hasil, W11 `if` memilih langkah; `int()` tetap dijalankan bila dipanggil). Contoh terbimbing langkah 2–3, tujuan 5, dua miskonsepsi baru, cek pemahaman (3), ringkasan, glosarium (karakter ASCII, pemeriksaan manual, validasi otomatis), deskripsi diagram dg-w10-02 | 1.1 |
+| les-02 tabel metode | "semua karakternya digit" | Ditambah "(untuk ASCII hanya 0–9; batas di pelajaran 1 §6)" | 1.1 |
+| concept s02 vA/vB | Umpan balik: "agar konversi tidak gagal (KA-08.4)" tanpa syarat | Kalimat domain yang **identik** di kedua varian ditambahkan. Stem, item, kunci, poin, dan `required_concepts` **tidak** berubah. Item C ("`"42"`/`"007"` … aman dikonversi") benar karena teksnya ASCII | butir 1.1, berkas 1.1 |
+| teori s10 vB | `"kopi".isdigit()` → `False` | Benar, tidak diubah | 1.0 |
+| lab act-01..03 `checks.yaml` | `io_contract` tanpa domain karakter | Ditambah domain karakter ASCII; test, fixture, poin tidak berubah | 1.1 |
+| lab act-01..03 `spec.md` (dibangkitkan) | Tanpa domain karakter | Paragraf domain ASCII + contoh `²`; act-02 "Ingat": baris `kode berupa angka` adalah pemeriksaan manual, `int()` hanya pada nilai yang dijamin domain | 1.1 |
+| proyek `spec.md` | Tahun "mungkin bukan angka" | Domain karakter ASCII; tahun salah ketik berupa huruf (`20O4`); keluaran "digit 0–9"; instruksi 2: pemeriksaan manual, tanpa `int()` pada tahun | 1.1 |
+| proyek `rubric.yaml` | Fixture ASCII | Tidak diubah (generator memastikan semua stdin ASCII) | 1.0 |
+| remedial R-CONVERT | "Urutan aman" tanpa syarat | Syarat ASCII, contoh `²`, pemeriksaan manual vs validasi otomatis, kesalahan umum baru | 1.1 |
+| `module.yaml` | LO2 dan `io_contract` tanpa domain | LO2 "… sebelum konversi untuk masukan dalam domain ASCII (digit 0–9)"; `io_contract` menyatakan domain, contoh `²`, dan pemeriksaan manual vs validasi otomatis | 1.1 |
+| Matriks W09_W12, concept "isdigit() diperiksa sebelum int() …" | lab act-02, proyek K1.c04 `kuat` | Diturunkan ke **`lemah`**: keduanya hanya menampilkan hasil `isdigit` (pemeriksaan manual). Tanpa `if`, lulus test tidak membuktikan pemeriksaan sebelum konversi. Konsep tetap PASS (a) lewat concept s02 AB (C sebelum D) | — |
+| Matriks, kesetaraan s02 | `competency_core` tanpa domain | Ditambah "(domain masukan ASCII, digit 0–9)"; perbandingan mencatat kalimat domain identik di kedua varian | — |
+| review.md §7, §11 KA-08, §12, §15, §16 | Klaim tanpa batas domain | Dikoreksi; §15 mencatat penerapan W09-F01 belum lengkap | 1.1 |
+
+**Kesetaraan varian.** Perubahan concept s02 identik di vA dan vB (satu
+kalimat domain yang sama). Struktur, poin, dan kunci tidak berubah, sehingga
+kesetaraan D-39 (1)–(2) tetap.
+
+**QC-06.** Pemindai kini memberi 10 hit (sebelumnya 8). Dua hit baru,
+`"²".isdigit()` dan `int("²")`, berasal dari pelajaran/remedial dan
+**umpan balik** concept s02. Umpan balik hanya tampil setelah dinilai dan
+tidak ada soal bernilai yang menanyakan `²`, jadi tidak ada jawaban yang
+bocor.
+
+**Bukti.** Generator penyusun menambah 6 asersi W10-F01 (324 lulus,
+deterministik):
+
+- fakta `"²"` dan `"15²"`;
+- digit ASCII menurut `isdigit()` hanya `0`–`9`;
+- semua 54 baris stdin lab dan proyek hanya karakter ASCII;
+- 46 token fixture yang lolos `strip` + `isdigit` berhasil `int()`.
+
+Lintas versi: pelajaran 288/288 dan remedial/spec 68/68 lulus. Hasil
+pengujian bernilai (solusi acuan, kunci, negative example) tidak berubah.
+
+**Risiko lintas modul (rekomendasi, bukan perubahan).** Capstone W16
+(KA-10.2) memakai "`menit` angka menurut `isdigit` dan nilainya > 0", lalu
+mengonversi. Bila W16 kelak menerima masukan non-ASCII, `int()` dapat gagal
+walau `isdigit()` bernilai `True`. W16 di luar lingkup reservasi #66, jadi
+yang dicatat di sini hanya rekomendasi kepada owner: domain masukan W16
+dinyatakan ASCII. KA-10 dan berkas Codex tidak diubah.

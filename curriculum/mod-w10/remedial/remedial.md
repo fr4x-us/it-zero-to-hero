@@ -1,6 +1,6 @@
 ---
 module_id: mod-w10
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: batas domain digit ASCII; pemeriksaan manual vs validasi otomatis (review W10-F01)
 template: TPL-14
 purpose: "Penjelasan ulang dan latihan tambahan per kompetensi untuk persiapan remedial (tidak dinilai)"
 ---
@@ -53,10 +53,18 @@ bandingkan dengan dugaanmu sebelum menjalankan.
 - `bool()` bernilai `False` hanya untuk nol dan teks kosong; `bool("0")`
   bernilai `True`.
 - Teks yang bukan bilangan sah → `ValueError` (dibaca, tidak ditangani).
-- Urutan aman: `strip()` → `isdigit()` → `int()`.
+- Urutan aman untuk masukan ASCII (karakter keyboard biasa):
+  `strip()` → `isdigit()` → `int()`. Untuk karakter ASCII, digit hanya
+  `0`–`9`, sehingga `isdigit()` bernilai `True` menjamin `int()` berhasil.
+- Di luar ASCII jaminan itu tidak berlaku: `"²".isdigit()` bernilai `True`,
+  tetapi `int("²")` → `ValueError`. Semua masukan kursus dibatasi ASCII.
+- W10 hanya **menampilkan** hasil `isdigit()` (pemeriksaan manual); program
+  belum dapat memilih langkah sendiri. Validasi otomatis memakai `if` (W11).
 
 **Kesalahan yang paling sering:** memanggil `isdigit()` sebelum `strip()`;
-mengira `isdigit()` mengubah teks menjadi bilangan; `int("12.0")`.
+mengira `isdigit()` mengubah teks menjadi bilangan; `int("12.0")`;
+mengira mencetak hasil `isdigit()` mencegah `ValueError` pada baris `int()`
+berikutnya.
 
 **Latihan tambahan:**
 
@@ -78,7 +86,8 @@ print("tambah satu:", int(jumlah) + 1)
 ```
 
 **Cara memeriksa diri:** untuk setiap teks, tulis dulu karakter-karakternya
-satu per satu; `isdigit()` bernilai `True` hanya bila setiap karakter digit.
+satu per satu; `isdigit()` bernilai `True` hanya bila setiap karakter digit
+(untuk karakter keyboard biasa: `0`–`9`).
 
 ## R-STRING — Teks: len, indeks, slicing, metode (LO3)
 

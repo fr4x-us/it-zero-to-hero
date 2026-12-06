@@ -2,7 +2,7 @@
 lesson_id: mod-w10.les-02
 practice_id: mod-w10.prac-02
 module_id: mod-w10
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: definisi isdigit() dengan batas domain ASCII (review W10-F01)
 title: "Mengolah Teks: len, Indeks, Slicing, dan Metode String"
 language: id
 duration_minutes: 40        # materi 28 + latihan terbimbing 12
@@ -196,7 +196,7 @@ berhitung, konversi dengan `int()`.
 | `strip()` | Teks baru tanpa spasi (dan tab/baris baru) di **awal dan akhir** | `"  Mawar  ".strip()` | `"Mawar"` |
 | `split(pemisah)` | **List** potongan teks yang dipisah oleh `pemisah` | `"a-b-c".split("-")` | `['a', 'b', 'c']` |
 | `split()` tanpa argumen | List kata, dipisah oleh spasi (berapa pun banyaknya) | `" a  b ".split()` | `['a', 'b']` |
-| `isdigit()` | `True` bila tidak kosong dan semua karakternya digit | `"2026".isdigit()` | `True` |
+| `isdigit()` | `True` bila tidak kosong dan semua karakternya dianggap digit oleh Python (untuk karakter ASCII: hanya `0`–`9`; batas lengkapnya di pelajaran 1 §6) | `"2026".isdigit()` | `True` |
 
 Catatan penting tentang `strip()`: hanya membuang spasi di **tepi**. Spasi
 di tengah tetap ada: `"  Jl.  Mawar ".strip()` menghasilkan

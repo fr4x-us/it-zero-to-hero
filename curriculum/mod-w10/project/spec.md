@@ -1,6 +1,6 @@
 ---
 component: mod-w10.project
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: domain karakter ASCII; pemeriksaan manual isdigit() (review W10-F01)
 competencies: [comp-w10-type-01, comp-w10-convert-01, comp-w10-string-01, comp-w10-fstring-01, comp-w10-list-01, comp-w10-dict-01]
 max_points: 100
 estimated_minutes: 90
@@ -38,8 +38,14 @@ Program membaca **dua baris** dari stdin, berurutan:
 
 | Baris | Isi | Domain |
 |---|---|---|
-| 1 | `nama;tanggal_daftar;kota;tinggi_m;hobi1,hobi2,...` | Tepat 5 bagian dipisah `;`. Boleh ada spasi di sekitar setiap bagian. Nama minimal satu huruf. Tanggal 10 karakter berbentuk `YYYY-MM-DD` (empat karakter tahun mungkin bukan angka, mis. salah ketik). Kota minimal satu huruf. Tinggi dalam meter, bilangan desimal positif dengan titik. Hobi minimal satu, dipisah koma **tanpa** spasi, tanpa `;` |
+| 1 | `nama;tanggal_daftar;kota;tinggi_m;hobi1,hobi2,...` | Tepat 5 bagian dipisah `;`. Boleh ada spasi di sekitar setiap bagian. Nama minimal satu huruf. Tanggal 10 karakter berbentuk `YYYY-MM-DD` (empat karakter tahun mungkin memuat huruf karena salah ketik, mis. `20O4` dengan huruf O). Kota minimal satu huruf. Tinggi dalam meter, bilangan desimal positif dengan titik. Hobi minimal satu, dipisah koma **tanpa** spasi, tanpa `;` |
 | 2 | satu hobi tambahan | Teks tanpa koma; boleh ada spasi di awal/akhir; boleh sama dengan hobi yang sudah ada |
+
+Semua masukan hanya memuat karakter yang dapat diketik di keyboard biasa
+(**ASCII**): huruf Latin, digit `0`–`9`, spasi, dan tanda baca. Dalam
+domain ini, digit menurut `isdigit()` hanya `0`–`9`. Di luar domain ini,
+Python juga menganggap karakter seperti `²` sebagai digit, padahal
+`int("²")` menghasilkan `ValueError` (pelajaran 1 §6).
 
 Panggil `input()` **tanpa** teks petunjuk (KA-02).
 
@@ -52,7 +58,7 @@ nama: <nama tanpa spasi tepi>
 inisial: <huruf pertama nama, huruf besar>
 tahun daftar: <4 karakter pertama tanggal>
 bulan daftar: <karakter ke-6 dan ke-7 tanggal (indeks 5 dan 6)>
-tahun berupa angka: <True atau False: apakah 4 karakter tahun seluruhnya digit>
+tahun berupa angka: <True atau False: apakah 4 karakter tahun seluruhnya digit 0–9>
 tinggi: <tinggi dalam sentimeter tanpa angka di belakang titik> cm
 hobi: <list hobi awal ditambah hobi tambahan di akhir, seperti dicetak Python>
 hobi terakhir: <elemen terakhir list hobi>
@@ -123,8 +129,11 @@ setelah evaluasi kamu melihat kode hasil dan deskripsi singkat setiap kasus.
 1. Pecah baris 1 dengan `split(";")`, lalu `strip()` setiap bagian yang
    dipakai (pelajaran 2).
 2. Ambil tahun dan bulan dari tanggal dengan slicing; periksa tahun dengan
-   `isdigit()` (pelajaran 1–2). Jangan mengonversi tahun dengan `int()`:
-   tahun mungkin bukan angka.
+   `isdigit()` (pelajaran 1–2). Baris `tahun berupa angka` adalah
+   **pemeriksaan manual**: programmu menampilkan hasilnya, tetapi belum
+   dapat memilih langkah berdasarkan hasil itu (validasi otomatis memakai
+   `if`, W11). Karena itu jangan mengonversi tahun dengan `int()`: tahun
+   mungkin bukan angka.
 3. Ubah tinggi dengan `float()`; tampilkan sentimeter dengan `:.0f`
    (pelajaran 3).
 4. Pecah hobi dengan `split(",")` menjadi list; tambahkan hobi baru dengan
