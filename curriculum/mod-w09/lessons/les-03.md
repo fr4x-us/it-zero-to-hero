@@ -78,16 +78,16 @@ penting:
    nilai, **nilai lama diganti** dan hilang.
 
 ```python
-harga = 4500
-jumlah = 3
-total = harga * jumlah
-print("total:", total)
+harga_tiket = 4500
+penonton = 3
+pendapatan = harga_tiket * penonton
+print("pendapatan:", pendapatan)
 ```
 
 Keluaran:
 
 ```text
-total: 13500
+pendapatan: 13500
 ```
 
 Pemberian nilai sendiri **tidak menampilkan apa pun**. Baris 1–3 tidak
@@ -100,10 +100,10 @@ tanda `=` untuk **perintah yang sama**.
 
 | Notasi langkah W8 | Python W9 | Arti |
 |---|---|---|
-| `luas ← p × l` | `luas = p * l` | Hitung `p * l`, simpan ke `luas` |
+| `volume ← p × l × t` | `volume = p * l * t` | Hitung `p * l * t`, simpan ke `volume` |
 | `n ← n + 1` | `n = n + 1` | Ambil nilai `n` sekarang, tambah 1, simpan lagi ke `n` |
-| `total ← 0` | `total = 0` | Beri `total` nilai awal 0 |
-| `Output: luas` | `print(luas)` | Tampilkan nilai `luas` |
+| `jumlah ← 0` | `jumlah = 0` | Beri `jumlah` nilai awal 0 |
+| `Output: volume` | `print(volume)` | Tampilkan nilai `volume` |
 
 **`=` di Python bukan tanda "sama dengan" matematika dan bukan
 perbandingan.** Ia selalu berarti "simpan nilai ruas kanan ke nama di ruas
@@ -310,7 +310,7 @@ tidak, program berhenti dengan **`ValueError`**.
 | `int("-8")` | `-8` | Tanda minus boleh |
 | `int(" 31 ")` | `31` | Spasi di awal/akhir diabaikan |
 | `int("4.0")` | `ValueError` | `int()` dari **teks** tidak menerima titik desimal |
-| `int("tiga")` | `ValueError` | Bukan angka |
+| `int("sepuluh")` | `ValueError` | Bukan angka |
 | `int("")` | `ValueError` | Teks kosong (pengguna langsung menekan Enter) |
 | `float("6")` | `6.0` | Bilangan bulat boleh; hasilnya `float` |
 | `float("-0.25")` | `-0.25` | |
@@ -410,11 +410,11 @@ input dikonversi dengan `float()`.
 1. Buat tabel penelusuran dan tentukan keluarannya:
 
    ```python
-   p = 6
-   q = p + 2
-   p = p * q
-   q = q - 1
-   print(p, q)
+   u = 6
+   v = u + 2
+   u = u * v
+   v = v - 1
+   print(u, v)
    ```
 
 2. Tulis padanan Python untuk langkah W8 berikut:
@@ -447,7 +447,7 @@ input dikonversi dengan `float()`.
 
 ## Pembahasan latihan (ditampilkan setelah pelajar mencoba)
 
-1. | Baris | `p` | `q` |
+1. | Baris | `u` | `v` |
    |---|---|---|
    | 1 | 6 | belum ada |
    | 2 | 6 | 8 |

@@ -341,7 +341,7 @@ kutip sehingga tidak dihitung.
 | "Komputer menjalankan baris yang paling penting dulu" | Interpreter menjalankan baris **berurutan dari atas** |
 | "Bila baris 5 error, tidak ada keluaran sama sekali" | Baris 1–4 sudah dijalankan; keluarannya sudah muncul (kecuali `SyntaxError`, yang menghentikan program sebelum baris mana pun dijalankan) |
 | "Tanda kutip ikut tercetak" | Tanda kutip hanya menandai awal dan akhir string |
-| "`print("2 + 3")` menampilkan 5" | Di dalam kutip berarti teks apa adanya: `2 + 3` |
+| "`print("6 + 1")` menampilkan 7" | Di dalam kutip berarti teks apa adanya: `6 + 1` |
 | "Koma di `print("A", "B")` ikut tercetak" | Koma memisah argumen; keluarannya `A B` |
 | "Komentar dijalankan tetapi tidak ditampilkan" | Komentar **diabaikan** seluruhnya oleh interpreter |
 | "`Print` sama dengan `print`" | Python membedakan huruf besar dan kecil; `Print` menimbulkan `NameError` |
@@ -364,10 +364,10 @@ kutip sehingga tidak dihitung.
    seluruh keluaran yang **sudah muncul** sebelum pesan error.
 
    ```python
-   # SENGAJA-SALAH: nama kota belum pernah dibuat
-   print("Mulai")
-   print(kota)
-   print("Selesai")
+   # SENGAJA-SALAH: nama menu belum pernah dibuat
+   print("Pesanan diterima")
+   print(menu)
+   print("Terima kasih")
    ```
 
 4. Tulis program yang menampilkan persis dua baris berikut (perhatikan
@@ -405,8 +405,8 @@ kutip sehingga tidak dihitung.
    argumen dengan satu spasi; `print()` menghasilkan baris kosong.
 2. `print(10 - 4)` menampilkan `6` karena `10 - 4` ekspresi yang dihitung.
    `print("10 - 4")` menampilkan `10 - 4` karena argumennya string literal.
-3. Hanya `Mulai`. Baris 1 komentar, baris 2 menampilkan `Mulai`, baris 3
-   error, baris 4 tidak pernah dijalankan.
+3. Hanya `Pesanan diterima`. Baris 1 komentar, baris 2 menampilkan
+   `Pesanan diterima`, baris 3 error, baris 4 tidak pernah dijalankan.
 4. Salah satu jawaban benar:
 
    ```python

@@ -49,13 +49,14 @@ sudah dijalankan padahal ada `SyntaxError`.
 
 2. Program yang sama, tetapi baris 3 diganti `print("dua"`. Apa yang
    tercetak?
-3. Urutkan baris berikut agar program mencetak `luas: 20`:
-   `print("luas:", luas)` · `lebar = 4` · `panjang = 5` ·
-   `luas = panjang * lebar`.
+3. Urutkan baris berikut agar program mencetak `luas segitiga: 12.0`:
+   `print("luas segitiga:", luas_segitiga)` · `tinggi = 4` · `alas = 6` ·
+   `luas_segitiga = alas * tinggi / 2`.
 
 *Jawaban:* (1) `satu` dan `dua`, lalu `NameError` di baris 4. (2) Tidak
-ada keluaran; hanya `SyntaxError`. (3) `panjang = 5`, `lebar = 4` (dua
-baris ini boleh tertukar), `luas = panjang * lebar`, lalu `print`.
+ada keluaran; hanya `SyntaxError`. (3) `alas = 6`, `tinggi = 4` (dua
+baris ini boleh tertukar), `luas_segitiga = alas * tinggi / 2`, lalu
+`print`. Hasilnya `12.0` karena `/` selalu menghasilkan `float`.
 
 **Cara memeriksa diri:** beri nomor setiap baris (komentar juga dihitung)
 dan centang baris yang sudah dijalankan.
@@ -140,7 +141,7 @@ semula; untuk `//` dan `%`, periksa dengan `hasil * pembagi + sisa`.
 
 - `nama = ekspresi`: ruas kanan dihitung dulu dengan nilai **saat ini**,
   lalu disimpan; nilai lama diganti.
-- W8 `x ← x + 1` = Python `x = x + 1`; `=` **bukan** perbandingan.
+- W8 `k ← k + 1` = Python `k = k + 1`; `=` **bukan** perbandingan.
 - Variabel menyimpan **hasil**, bukan rumus.
 
 **Kesalahan yang paling sering:** membaca `=` sebagai persamaan,

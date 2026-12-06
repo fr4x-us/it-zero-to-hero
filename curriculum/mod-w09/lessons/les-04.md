@@ -18,7 +18,7 @@ accessibility:
         "line 3" yang dilingkari dengan label nomor baris. Baris ketiga
         berisi salinan kode yang error dengan label baris kode. Baris
         keempat berisi tanda ^ dengan label penunjuk, ditandai "tidak
-        selalu ada". Baris terakhir "NameError: name 'totl' is not
+        selalu ada". Baris terakhir "NameError: name 'rerta' is not
         defined" dengan bagian NameError dilingkari dan diberi label jenis
         error, dibaca pertama.
     - id: dg-w09-08
@@ -84,16 +84,16 @@ Ketika program berhenti karena error saat dijalankan, Python menampilkan
 ```text
 Traceback (most recent call last):
   File "program.py", line 3, in <module>
-    print(totl)
-          ^^^^
-NameError: name 'totl' is not defined
+    print(rerta)
+          ^^^^^
+NameError: name 'rerta' is not defined
 ```
 
 Baca dengan urutan ini:
 
 1. **Baris terakhir dulu.** Sebelum titik dua: **jenis error**
-   (`NameError`). Sesudahnya: keterangan (`name 'totl' is not defined`,
-   artinya nama `totl` tidak dikenal).
+   (`NameError`). Sesudahnya: keterangan (`name 'rerta' is not defined`,
+   artinya nama `rerta` tidak dikenal).
 2. **Nomor baris**: `line 3`. Masalahnya ditemukan di baris 3 berkasmu.
    Hitung baris dari 1, **termasuk** baris komentar dan baris kosong.
 3. **Baris kode** di bawahnya adalah salinan baris 3, membantumu
@@ -117,7 +117,7 @@ setelah kamu belajar fungsi buatan sendiri.
 
 ```text
   File "program.py", line 2
-    print("halo)
+    print("pagi)
           ^
 SyntaxError: unterminated string literal (detected at line 2)
 ```
@@ -129,10 +129,10 @@ Cara membacanya sama: jenis error di baris terakhir, nomor baris di baris
 
 | Penyebab | Contoh kode | Perbaikan |
 |---|---|---|
-| Tanda kurung tidak ditutup | `print("ok"` | `print("ok")` |
-| Tanda kurung tutup berlebih | `print("ok"))` | `print("ok")` |
-| Tanda kutip tidak ditutup | `print("halo)` | `print("halo")` |
-| Operator tanpa operand | `y = x +` | `y = x + 1` |
+| Tanda kurung tidak ditutup | `print("siap"` | `print("siap")` |
+| Tanda kurung tutup berlebih | `print("siap"))` | `print("siap")` |
+| Tanda kutip tidak ditutup | `print("pagi)` | `print("pagi")` |
+| Operator tanpa operand | `y = x +` | `y = x + 2` |
 | Dua argumen tanpa koma | `print("nilai" x)` | `print("nilai", x)` |
 | Bilangan di ruas kiri | `10 = x` | `x = 10` |
 | Spasi di awal baris | baris diawali spasi, misalnya `  y = 4` | Hapus spasi di awal baris |
@@ -158,9 +158,9 @@ yang aman:
 
 | Penyebab | Contoh | Penjelasan |
 |---|---|---|
-| Salah eja | `harga = 9000` lalu `print(hraga)` | `hraga` dan `harga` nama berbeda |
+| Salah eja | `diskon = 9000` lalu `print(dikson)` | `dikson` dan `diskon` nama berbeda |
 | Huruf besar/kecil berbeda | `nilai = 5` lalu `print(Nilai)` | Python membedakan `N` dan `n` |
-| Dipakai sebelum diberi nilai | `print(skor)` di atas `skor = 10` | Baris dijalankan berurutan |
+| Dipakai sebelum diberi nilai | `print(poin)` di atas `poin = 10` | Baris dijalankan berurutan |
 | Lupa tanda kutip pada teks | `print(halo)` | Tanpa kutip, `halo` dianggap nama variabel |
 | Nama fungsi salah tulis | `Print("x")` atau `prnt("x")` | Fungsi juga dikenali lewat namanya |
 
@@ -214,7 +214,7 @@ yang diminta. Contoh dari pelajaran sebelumnya:
 |---|---|---|
 | `print(a + b)` dengan `a`, `b` hasil `input()` | Lupa konversi | `12` dan `5` menghasilkan `125` |
 | `rata = a + b / 2` | Kurang tanda kurung | Hasil terlalu besar |
-| `kotak = telur / 6` padahal yang diminta kotak penuh | Salah operator | Hasil `float` dan tidak bulat |
+| `rak = buku / 25` padahal yang diminta rak penuh | Salah operator | Hasil `float` dan tidak bulat |
 
 Satu-satunya cara menemukan kesalahan logika adalah **membandingkan
 keluaran dengan hasil yang kamu hitung sendiri** untuk beberapa
@@ -365,7 +365,7 @@ print("saldo akhir:", saldo_akhir)
    print("n:", n)
    print("kuadrat:", n ** 2)
    print("kubik:", n ** 3, satuan)
-   print("selesai")
+   print("tamat")
    ```
 
 3. Program yang sama dengan nomor 2, tetapi baris 5 diganti menjadi

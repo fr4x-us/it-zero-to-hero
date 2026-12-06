@@ -11,12 +11,12 @@ prerequisites: [mod-w09.les-01]
 accessibility:
   diagrams:
     - id: dg-w09-03
-      alt: "Pembagian bersusun 23 dibagi 4 dengan hasil bagi bulat dan sisa."
+      alt: "Pembagian bersusun 31 dibagi 4 dengan hasil bagi bulat dan sisa."
       long_description: >
-        Pembagian bersusun: 23 dibagi 4. Di atas tertulis hasil bagi 5,
-        diberi label 23 // 4. Di bawah, 4 kali 5 sama dengan 20, lalu
-        23 dikurangi 20 menyisakan 3, diberi label 23 % 4. Di samping
-        tertulis 23 = 5 × 4 + 3.
+        Pembagian bersusun: 31 dibagi 4. Di atas tertulis hasil bagi 7,
+        diberi label 31 // 4. Di bawah, 4 kali 7 sama dengan 28, lalu
+        31 dikurangi 28 menyisakan 3, diberi label 31 % 4. Di samping
+        tertulis 31 = 7 × 4 + 3.
     - id: dg-w09-04
       alt: "Pohon perhitungan ekspresi 4 + 18 // 4 * 2 - 1."
       long_description: >
@@ -55,42 +55,42 @@ memberi peringatan apa pun.
 
 ## 1. Operator aritmetika
 
-Dalam ekspresi `17 + 5`, tanda `+` disebut **operator** dan `17`, `5`
+Dalam ekspresi `19 + 4`, tanda `+` disebut **operator** dan `19`, `4`
 disebut **operand**.
 
 | Operator | Nama | Contoh | Hasil | Catatan |
 |---|---|---|---|---|
-| `+` | penjumlahan | `17 + 5` | `22` | |
-| `-` | pengurangan | `17 - 5` | `12` | |
-| `*` | perkalian | `17 * 5` | `85` | Bukan `×` dan bukan `x` |
-| `/` | pembagian | `17 / 5` | `3.4` | Hasil **selalu** `float` |
-| `//` | pembagian bulat | `17 // 5` | `3` | Hasil bagi dibulatkan **ke bawah** |
-| `%` | sisa bagi (modulo) | `17 % 5` | `2` | Sisa setelah pembagian bulat |
+| `+` | penjumlahan | `19 + 4` | `23` | |
+| `-` | pengurangan | `19 - 4` | `15` | |
+| `*` | perkalian | `19 * 4` | `76` | Bukan `×` dan bukan `x` |
+| `/` | pembagian | `19 / 4` | `4.75` | Hasil **selalu** `float` |
+| `//` | pembagian bulat | `19 // 4` | `4` | Hasil bagi dibulatkan **ke bawah** |
+| `%` | sisa bagi (modulo) | `19 % 4` | `3` | Sisa setelah pembagian bulat |
 | `**` | pangkat | `2 ** 5` | `32` | Bukan `^` |
 | `-` di depan | negatif | `-5` | `-5` | Minus satu operand (unary) |
 
-Python memakai **titik** untuk bilangan desimal: `3.4`, bukan `3,4`.
+Python memakai **titik** untuk bilangan desimal: `4.75`, bukan `4,75`.
 Penulisan dengan koma yang kamu pakai di W5 untuk bilangan desimal tidak
 berlaku di dalam kode Python (koma di Python memisahkan argumen).
 
-Spasi di sekitar operator tidak mengubah hasil: `17+5` dan `17 + 5` sama.
+Spasi di sekitar operator tidak mengubah hasil: `19+4` dan `19 + 4` sama.
 Menulis dengan spasi lebih mudah dibaca. Satu hal yang **tidak boleh**:
 memisahkan operator dua karakter, misalnya `/ /` atau `* *`; itu menjadi
 operator yang berbeda atau error.
 
 ## 2. Pembagian bulat `//` dan sisa bagi `%`
 
-*Deskripsi diagram dg-w09-03:* pembagian bersusun 23 dibagi 4: hasil bagi
-5 (`23 // 4`), sisa 3 (`23 % 4`), dan `23 = 5 × 4 + 3`.
+*Deskripsi diagram dg-w09-03:* pembagian bersusun 31 dibagi 4: hasil bagi
+7 (`31 // 4`), sisa 3 (`31 % 4`), dan `31 = 7 × 4 + 3`.
 
-Ingat pembagian bersusun di sekolah dasar. 23 dibagi 4 adalah 5 **sisa**
-3, karena `5 × 4 = 20` dan `23 − 20 = 3`.
+Ingat pembagian bersusun di sekolah dasar. 31 dibagi 4 adalah 7 **sisa**
+3, karena `7 × 4 = 28` dan `31 − 28 = 3`.
 
 | Pertanyaan | Ekspresi Python | Hasil |
 |---|---|---|
-| Berapa kali 4 masuk utuh ke 23? | `23 // 4` | `5` |
-| Berapa sisanya? | `23 % 4` | `3` |
-| Pembagian biasa | `23 / 4` | `5.75` |
+| Berapa kali 4 masuk utuh ke 31? | `31 // 4` | `7` |
+| Berapa sisanya? | `31 % 4` | `3` |
+| Pembagian biasa | `31 / 4` | `7.75` |
 
 Untuk bilangan bulat positif `a` dan `b`, selalu berlaku:
 
@@ -98,7 +98,7 @@ Untuk bilangan bulat positif `a` dan `b`, selalu berlaku:
 a == (a // b) * b + (a % b)        dan        0 ≤ a % b < b
 ```
 
-Contoh: `23 == 5 * 4 + 3`. Hubungan ini berguna untuk **memeriksa
+Contoh: `31 == 7 * 4 + 3`. Hubungan ini berguna untuk **memeriksa
 jawabanmu sendiri**.
 
 ### Kegunaan `//` dan `%`
@@ -236,7 +236,7 @@ Hal-hal yang sering mengejutkan:
 | `2 ** 3 ** 2` | `512` | `**` kanan ke kiri: `2 ** (3 ** 2)` = `2 ** 9` |
 | `-3 ** 2` | `-9` | `**` lebih dulu daripada minus: `-(3 ** 2)` |
 | `(-3) ** 2` | `9` | Tanda kurung membuat minus lebih dulu |
-| `17 % 5 * 2` | `4` | `%` dan `*` setingkat: `(17 % 5) * 2` = `2 * 2` |
+| `19 % 4 * 2` | `6` | `%` dan `*` setingkat: `(19 % 4) * 2` = `3 * 2` |
 
 ### Menghitung langkah demi langkah
 
