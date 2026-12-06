@@ -4,8 +4,9 @@ Modul uji dibangkitkan SEMENTARA di direktori temp dengan teks bertanda SINTETIS
 ke repositori. Setiap mutasi negatif harus menghasilkan status yang tepat (FAIL atau PARTIAL), tidak pernah PASS.
 
   python3 docs/validation/test_w09_w16.py"""
-import copy, re, shutil, sys, tempfile
+import contextlib, copy, io, re, shutil, sys, tempfile
 from pathlib import Path
+from unittest.mock import patch
 import yaml
 sys.path.insert(0, str(Path(__file__).parent))
 from lib import ROOT, CUR, Report
@@ -238,17 +239,62 @@ def coverage_rows(m):
             'equivalence': [{'slot': f's{i:02d}', 'competency_core': 'SINTETIS', 'vA': 'S', 'vB': 'S', 'comparison': 'S', 'status': 'PASS'} for i in range(1, 7)]}
 
 def make_docroot(tmp, filled):
-    """Salin dokumen matriks ke akar dokumen sementara dan isi data cakupan modul `filled`."""
-    for key, meta in REG['matrices'].items():
-        src = (ROOT / meta['file']).read_text(encoding='utf-8'); data = {f'W{m}': {'concepts': [], 'equivalence': []} for m in meta['modules']}
-        for m in filled:
-            if m in meta['modules']: data[f'W{m}'] = filled[m]
-        new = re.sub(r'(<!-- DATA-CAKUPAN:MULAI -->\s*```yaml\n).*?(```)', lambda mm: mm.group(1) + yaml.safe_dump(data, sort_keys=False, allow_unicode=True) + mm.group(2), src, flags=re.S)
-        p = tmp / meta['file']; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(new, encoding='utf-8')
+    """Bangun matriks sintetis dengan ringkasan awal yang sengaja belum dihasilkan."""
+    for meta in REG['matrices'].values():
+        data = {
+            f'W{m}': filled.get(m, {'concepts': [], 'equivalence': []})
+            for m in meta['modules']
+        }
+        p = tmp / meta['file']
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(
+            f'# Matriks SINTETIS\n\nPemilik eksklusif: **{meta["owner"]}**\n\n'
+            '<!-- DATA-CAKUPAN:MULAI -->\n```yaml\n'
+            + yaml.safe_dump(data, sort_keys=False, allow_unicode=True)
+            + '```\n<!-- DATA-CAKUPAN:SELESAI -->\n\n'
+            + f'{BM.BEGIN}\nSINTETIS: ringkasan belum dihasilkan\n{BM.END}\n',
+            encoding='utf-8',
+        )
     return tmp
 
 def status(root, docroot, m, anchors=None):
     return C.check_module(m, root, docroot, anchors=anchors or {}, decision_log='', git=None)
+
+def check_production_layouts(rep, tmp):
+    """Uji tahap awal kedua aliran tanpa memakai modul atau matriks produksi."""
+    for modules in ((), ('09',), ('13',), ('09', '13')):
+        label = '+'.join(f'W{m}' for m in modules) or 'kosong'
+        root = tmp / label / 'curriculum'
+        root.mkdir(parents=True)
+        for m in modules:
+            make_module(root, m)
+        docroot = make_docroot(root.parent, {m: coverage_rows(m) for m in modules})
+        found, unknown = C.discover(root)
+        rep.check(found == list(modules) and not unknown,
+                  f'fixture {label}: discovery {found}, folder asing {unknown}')
+        results, unknown = C.run(root, docroot, quiet=True)
+        actual = {m: result.status for m, result in results.items()}
+        expected = {m: 'PASS' if m in modules else 'NOT_PRODUCED' for m in REG['modules']}
+        rep.check(actual == expected, f'fixture {label}: status {actual}')
+        counts, ok = C.summary(results, unknown)
+        rep.check(ok and counts['PASS'] == list(modules),
+                  f'fixture {label}: gate global menerima tahap ini; PASS hanya untuk modul yang ada')
+
+        for key, meta in REG['matrices'].items():
+            with contextlib.redirect_stdout(io.StringIO()):
+                written = BM.main(['--write', '--matrix', key, '--agent', meta['owner']], root, docroot)
+            rep.check(written is True, f'fixture {label}: matriks {key} dapat dihasilkan oleh pemilik')
+        with contextlib.redirect_stdout(io.StringIO()):
+            fresh = BM.main([], root, docroot)
+        rep.check(fresh is True, f'fixture {label}: kedua matriks cocok setelah dihasilkan')
+
+        if not modules:
+            # Modul tidak ada, sehingga CLI berhenti sebelum membaca matriks mana pun.
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                require_w09 = C.main(['--root', str(root), '--require', '09'])
+            rep.check(require_w09 is False and '--require W09: NOT_PRODUCED' in output.getvalue(),
+                      'fixture kosong: --require W09 menolak modul NOT_PRODUCED')
 
 def mutate(root, m, rel, fn):
     p = root / f'mod-w{m}' / rel
@@ -347,14 +393,19 @@ def main():
     rep.check(ok3, 'GT-2: perintah di luar subset ditolak')
     # ---- 3. penemuan modul dan status (tanpa PASS palsu) ----
     found, unknown = C.discover(CUR)
-    rep.check(found == [] and unknown == [], f'penemuan: repositori saat ini tanpa modul W9–W16 {found} {unknown}')
-    real = {m: C.check_module(m).status for m in REG['modules']}
-    rep.check(set(real.values()) == {'NOT_PRODUCED'}, f'status: semua W9–W16 NOT_PRODUCED, bukan PASS {real}')
-    import io, contextlib
-    with contextlib.redirect_stdout(io.StringIO()): req = C.main(['--require', '09'])
-    rep.check(req is False, '--require W09 pada modul yang belum ada → bukan PASS (exit 1)')
-    with tempfile.TemporaryDirectory() as td:
-        tmp = Path(td); root = tmp / 'curriculum'; root.mkdir()
+    present = {m for m in REG['modules'] if (CUR / f'mod-w{m}').is_dir()}
+    rep.check(found == sorted(present), f'checkout aktual: discovery {found} sesuai direktori {sorted(present)}')
+    rep.check(not unknown, f'checkout aktual: tidak ada path modul tak dikenal {unknown}')
+    real, _ = C.run(CUR, ROOT, quiet=True)
+    reported_present = {m for m, result in real.items() if result.status != 'NOT_PRODUCED'}
+    rep.check(set(real) == set(REG['modules']) and reported_present == present,
+              f'checkout aktual: status NOT_PRODUCED hanya untuk modul absen; modul hadir {sorted(reported_present)}')
+    # Jangkar checkout aktif hanya berlaku pada modul aktual, bukan fixture
+    # yang sengaja belum diterima. Uji W16 di bawah memasok jangkarnya sendiri.
+    with tempfile.TemporaryDirectory() as td, patch('check_acceptance.load_anchors', return_value={}):
+        tmp = Path(td)
+        check_production_layouts(rep, tmp / 'layouts')
+        root = tmp / 'curriculum'; root.mkdir()
         for m in ('09', '10', '11', '13', '14', '15', '16'): make_module(root, m)
         (root / 'mod-w17').mkdir(); (root / 'mod-w9').mkdir()
         found, unknown = C.discover(root)
@@ -520,8 +571,14 @@ def main():
         W1, W2 = 'docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md', 'docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md'
         q = lambda: contextlib.redirect_stdout(io.StringIO())
         cv = {'12': coverage_rows('12')}; d3 = make_docroot(tmp / 'd3', cv)
-        with q(): BM.main(['--write', '--matrix', 'W09_W12', '--agent', 'Claude'], root, d3); ok_claim = BM.main([], root, d3)
-        rep.check(ok_claim is False, 'matriks: data cakupan untuk W12 yang belum diproduksi ditolak (klaim palsu)')
+        for key, meta in REG['matrices'].items():
+            with q():
+                BM.main(['--write', '--matrix', key, '--agent', meta['owner']], root, d3)
+        claim_output = io.StringIO()
+        with contextlib.redirect_stdout(claim_output):
+            ok_claim = BM.main([], root, d3)
+        rep.check(ok_claim is False and 'W12 belum diproduksi tetapi data cakupan diisi' in claim_output.getvalue(),
+                  'matriks: data cakupan untuk W12 yang belum diproduksi ditolak meski kedua ringkasan mutakhir')
         d4 = make_docroot(tmp / 'd4', filled)
         with q(): stale = BM.main([], root, d4)
         rep.check(stale is False, 'matriks: ringkasan yang belum ditulis ulang ditolak (basi)')
