@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import yaml
 from lib import ROOT
 import check_docs, check_nb5, check_formats, check_keys, check_acceptance, build_matrix
+import check_w09_w16, build_matrix_w09_w16, test_w09_w16
 
 SNAPSHOT_PATHS = ['curriculum', 'docs', 'CLAUDE.md']
 
@@ -51,7 +52,17 @@ def main(official=False):
     same = out == exp
     print('KELUARAN = expected/run_all.txt' if same else 'KELUARAN BERBEDA dari expected/run_all.txt')
     print('Catatan: penilaian SEMANTIK penulis (coverage_data.py, equivalence_notes.py) tidak diverifikasi otomatis.')
-    return 0 if ok and same else 1
+    # INT-02: W9–W16 dinilai dari exit status (bukan snapshot), agar penambahan modul tidak mengubah berkas bersama.
+    print('--- W9–W16 (INT-02; dinilai dari hasil pemeriksaan, tidak dibandingkan dengan expected/run_all.txt) ---')
+    ok9 = check_w09_w16.main([])
+    ok9 &= build_matrix_w09_w16.main([])
+    ok9 &= test_w09_w16.main()
+    res, unknown = check_w09_w16.run(quiet=True)
+    c, _ = check_w09_w16.summary(res, unknown)
+    print(f'HASIL W1–W8: {"PASS" if ok and same else "FAIL"} | PEMERIKSA W9–W16: {"PASS" if ok9 else "FAIL"} | '
+          f'MODUL W9–W16: PASS {len(c["PASS"])}, PARTIAL {len(c["PARTIAL"])}, FAIL {len(c["FAIL"])}, NOT_PRODUCED {len(c["NOT_PRODUCED"])} '
+          f'(NOT_PRODUCED bukan PASS; cakupan QC-13 W9–W16 terbukti {len(c["PASS"])}/8)')
+    return 0 if ok and same and ok9 else 1
 
 if __name__ == '__main__':
     sys.exit(main('--official' in sys.argv))

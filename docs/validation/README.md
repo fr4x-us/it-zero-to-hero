@@ -45,7 +45,12 @@ penerimaan.
 | `check_keys.py` + `expected/key_positions.yaml` | W8 F4, W8 latihan 3, W7 K4.q2, kunci butir D-39/putaran 4, posisi kunci (snapshot = baseline `4ddc993`) |
 | `check_acceptance.py` | R4-02: setiap varian dibandingkan dengan isinya pada `acceptance.historical.baseline_commit` (git; R6-01 baseline dari jangkar tepercaya; R6-02 lokasi varian); R5-05: field slot bersama tingkat berkas juga dibandingkan, perubahan bersama menandai semua varian berkas; 33 uji validator (27 mutasi) + 8 uji jangkar; penerimaan final: varian revisi `ACCEPTED`/`TARGETED_LIMITED` hanya sah bila `revision_acceptance` cocok dengan jangkar (PR #28 ACC, HEAD review `b54f930`) dan isi/versi sama dengan HEAD review; W5–W8 berbasis HEAD review yang diterima (bukan merge commit) |
 | `coverage_data.py`, `coverage_elements.py`, `equivalence_notes.py`, `matrix_header.md`, `build_matrix.py` | Cakupan D-39 (bukti jalur QC-13 a/b, validasi referensi lokasi, simulasi VA-2; R5-01 elemen bernilai tepat per varian divalidasi keberadaan dan kelayakan dinilai, 11 uji positif/negatif; R6-03 integritas kunci 28 uji; simulasi VA-2 di bawah kontrak atomik VA-4a: 5 skenario sah + 2 riwayat tidak sah ditolak, pemeriksaan induksi dan asumsi vA/vB) dan register kesetaraan 48 slot |
-| `run_all.py`, `expected/run_all.txt` | Menjalankan semua pemeriksaan; mode resmi |
+| `run_all.py`, `expected/run_all.txt` | Menjalankan semua pemeriksaan; mode resmi. Bagian W1–W8 dibandingkan dengan `expected/run_all.txt`; bagian W9–W16 (INT-02) dinilai dari exit status agar penambahan modul tidak mengubah berkas bersama |
+| `modules_w09_w16.yaml`, `topic_contract.yaml` | INT-02: registri W9–W16 (urutan, fase, HA-A, batch, agen, lingkup, matriks) dan berkas mesin kontrak KA-01–KA-10 ([CURRICULUM_INTERMODULE_CONTRACT.md](../CURRICULUM_INTERMODULE_CONTRACT.md)) |
+| `w916_lib.py` | INT-02: pemeriksa AST subset Python per minggu (KA-01/KA-08), normalisasi stdout dan aturan float R-A (KA-02), eksekusi solusi acuan di **CPython desktop** (K-4), evaluator SQL di **SQLite desktop** (SQ-4–SQ-9, deteksi tie-break), model HTML/CSS HV-A, model Git GS-A |
+| `check_w09_w16.py` | INT-02: penemuan modul W9–W16 dan status `NOT_PRODUCED`/`PARTIAL`/`FAIL`/`PASS` (kontrak §13; tanpa PASS palsu); `--require NN` untuk PR modul |
+| `build_matrix_w09_w16.py` | INT-02 (K-5): ringkasan otomatis matriks cakupan W9–W12 (milik Claude) dan W13–W16 (milik Codex) dari blok DATA-CAKUPAN; menolak klaim cakupan modul yang belum diproduksi |
+| `test_w09_w16.py` | INT-02: uji konsistensi kontrak, isolasi lingkup, unit pemeriksa, dan modul **sintetis sementara** (dibangkitkan di direktori temp, tidak di-commit) untuk uji positif/negatif |
 | `test_provenance.py` | R4-08: uji mode resmi pada klon sementara |
 
 ## Arti hasil NB-5/BN-6/B01
@@ -89,6 +94,21 @@ dan baris `OWNER ACCEPTED` di `docs/DECISIONS_LOG.md`. Ini validasi lokal
 repositori, **bukan** bukti kriptografis otorisasi owner: jangkar, log, dan
 commit dapat diubah oleh siapa pun yang dapat menulis ke repositori, sehingga
 perubahan jangkar harus terlihat di diff PR dan direview.
+
+## W9–W16 (INT-02) — batas
+
+- CPython dan SQLite yang dipakai adalah versi **desktop** di lingkungan
+  penulis (izin owner K-4) untuk memvalidasi kunci, fixture, dan solusi acuan.
+  Itu **bukan** verifikasi runtime Android: O-04, LB-2, PY:F-01–F-15 tetap
+  NOT VERIFIED.
+- Eksekusi kode dari berkas kurikulum memakai subproses `python -I` di
+  direktori sementara dengan batas waktu; itu **bukan** sandbox keamanan.
+- Deteksi tie-break SQL bersifat empiris (urutan penyimpanan dibalik); tie
+  yang tidak terlihat pada fixture tidak terdeteksi.
+- Model HTML (HV-A) dan Git (GS-A) adalah model dokumentasi; mekanisme di
+  aplikasi diputuskan saat implementasi (D-31, NOT VERIFIED).
+- Status `PASS` modul = lolos pemeriksaan dokumentasi penulis; bukan review
+  independen dan bukan penerimaan owner.
 
 ## Batasan
 

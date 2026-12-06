@@ -372,7 +372,8 @@ def va2_assumptions():
     """Asumsi induksi: setiap slot teori/concept W1–W8 punya tepat dua varian, berurutan vA lalu vB."""
     import glob as _g
     bad = []
-    for f in sorted(_g.glob(str(ROOT / 'curriculum/mod-w0*/*/items/*.yaml'))):
+    # INT-02: daftar eksplisit W1–W8 (glob lama 'mod-w0*' juga menangkap mod-w09); W9–W16 diperiksa check_w09_w16.py
+    for f in sorted(f for m in ('01', '02', '03', '04', '05', '06', '07', '08') for f in _g.glob(str(ROOT / f'curriculum/mod-w{m}/*/items/*.yaml'))):
         ids = [v['variant_id'][-2:] for v in load(str(Path(f).relative_to(ROOT / 'curriculum')))['variants']]
         if ids != ['vA', 'vB']: bad.append((f, ids))
     return bad

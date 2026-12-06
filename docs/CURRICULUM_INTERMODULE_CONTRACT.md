@@ -75,10 +75,10 @@ boleh **menyebut** konsep berikutnya sebagai pratinjau tanpa menilainya.
 
 | Minggu | Sintaks yang sah (baru) | Builtin baru | Metode baru | Dasar |
 |---|---|---|---|---|
-| W9 | Pernyataan ekspresi, penugasan `=`, nama variabel, literal `int`/`float`/`str`, operator `+ - * / // % **` dan unary `-`/`+`, komentar `#` | `print`, `input`, `int`, `float` | — | PB-A W9 topik 1–7 |
+| W9 | Pernyataan ekspresi, pemberian nilai `=`, nama variabel, literal `int`/`float`/`str`, operator `+ - * / // % **` dan unary `-`/`+`, komentar `#` | `print`, `input`, `int`, `float` | — | PB-A W9 topik 1–7 |
 | W10 | Indeks dan slicing `[ ]`, literal list `[...]` dan dict `{k: v}`, f-string (termasuk penentu format `:.Nf` sebagai bagian f-string), operator keanggotaan `in` | `type`, `str`, `bool`, `len` | `upper`, `strip`, `split`, `isdigit`, `append`, `keys`, `values` | PB-A W10 topik 1–7 |
 | W11 | `if`, `if`–`else`, `if`–`elif`–`else`, kondisi bersarang; perbandingan `== != < <= > >=`; logika `and`, `or`, `not`; `not in` | — | — | Kerangka W11 "Kondisi" (D-01 M-02); rincian kontrak (K-3) |
-| W12 | `while`, `for` (atas list, string, `range`), penugasan gabungan `+=`/`-=`, fungsi `def` tingkat modul dengan parameter posisi dan `return`; debugging (membaca traceback, penelusuran dengan `print`, kasus uji) | `range` | — | Kerangka W12 "Loop, fungsi, debugging" (D-01 M-02); brief W12 (D-33); rincian kontrak (K-3) |
+| W12 | `while`, `for` (atas list, string, `range`), pemberian nilai gabungan `+=`/`-=`, fungsi `def` tingkat modul dengan parameter posisi dan `return`; debugging (membaca traceback, penelusuran dengan `print`, kasus uji) | `range` | — | Kerangka W12 "Loop, fungsi, debugging" (D-01 M-02); brief W12 (D-33); rincian kontrak (K-3) |
 | W13–W15 | Tidak ada Python baru (SQL, HTML/CSS, Git) | — | — | Kerangka fase 4 |
 | W16 | Gabungan W9–W12; **tanpa** topik Python baru | — | — | D-33 CD-1; CP-5 |
 
@@ -122,7 +122,7 @@ Format: Lampiran A.1.
 | ID | Aturan |
 |---|---|
 | KA-03.1 | Lab/proyek berbasis fungsi menetapkan **tanda tangan tetap** (`nama(param1, param2)`) di instruksi pelajar. Kode pelajar hanya berisi definisi fungsi (dan komentar); tanpa `input()`/`print` di tingkat modul |
-| KA-03.2 | Test memanggil fungsi dengan argumen literal (`args`: daftar nilai YAML: bilangan bulat, desimal, teks, boolean, list, dict) dan membandingkan **nilai kembali** dengan `expected_return` memakai kesamaan nilai **dan** tipe (bilangan bulat ≠ desimal ≠ boolean; `True` ≠ `1`) |
+| KA-03.2 | Test memanggil fungsi dengan argumen literal (`args`: daftar nilai YAML: bilangan bulat, desimal, teks, boolean, list, dict) dan membandingkan **nilai kembali** dengan `expected_return` memakai kesamaan nilai **dan** tipe (bilangan bulat ≠ desimal ≠ boolean; `True` ≠ `1`); list dibandingkan berurutan dan dict dibandingkan **beserta urutan kunci** (urutan sisipan, KA-10.3) |
 | KA-03.3 | Keluaran `print` di dalam fungsi diabaikan untuk test fungsi; fungsi yang tidak mengembalikan nilai (mengembalikan `None`) gagal bila `expected_return` bukan `null` |
 | KA-03.4 | Setiap test fungsi juga tunduk pada KA-02.4, KA-02.5, KA-02.8, KA-02.9 |
 | KA-03.5 | Test fungsi membuktikan **perilaku**, bukan pemakaian konstruksi tertentu (CB-0 §4; CR-2) |
@@ -168,13 +168,13 @@ Format: Lampiran A.4.
 
 ## 7. KA-06 — Jembatan notasi W8 → Python
 
-W8 memakai notasi kertas `A[i]` **mulai 1** dan `←` untuk penugasan
+W8 memakai notasi kertas `A[i]` **mulai 1** dan `←` untuk pemberian nilai
 (`curriculum/mod-w08/module.yaml`, field `notation`). Python memakai indeks
 **mulai 0** dan `=`. Wajib:
 
 | ID | Aturan |
 |---|---|
-| KA-06.1 | Pelajaran W9 yang memperkenalkan penugasan menjelaskan `←` (W8) = `=` (Python) dan bahwa `=` bukan perbandingan |
+| KA-06.1 | Pelajaran W9 yang memperkenalkan pemberian nilai menjelaskan `←` (W8) = `=` (Python) dan bahwa `=` bukan perbandingan |
 | KA-06.2 | Pelajaran W10 yang memperkenalkan indeks list/string menjelaskan perbedaan `A[1]` (W8, elemen pertama) dan `a[0]` (Python, elemen pertama) dengan contoh berdampingan |
 | KA-06.3 | Butir bernilai W10–W12 tidak memakai notasi W8 tanpa menyebut konversinya |
 | KA-06.4 | Front matter pelajaran yang memuat jembatan mencantumkan `bridges: [KA-06]` agar dapat diperiksa |
@@ -208,12 +208,12 @@ istilah di bawah tidak boleh diterjemahkan berbeda.
 | program | program |
 | penerjemah (interpreter) | interpreter |
 | variabel | variable |
-| penugasan | assignment |
+| pemberian nilai | assignment |
 | tipe data | data type |
 | bilangan bulat | integer (`int`) |
 | bilangan desimal | floating-point number (`float`) |
 | teks (string) | string (`str`) |
-| nilai Boolean | Boolean (`bool`) |
+| nilai Boolean | Boolean value (`bool`) |
 | konversi tipe | type conversion |
 | daftar (list) | list |
 | kamus (dict) | dictionary (`dict`) |
@@ -243,11 +243,17 @@ istilah di bawah tidak boleh diterjemahkan berbeda.
 | repositori | repository |
 | area staging | staging area |
 | commit | commit |
-| cabang (branch) | branch |
+| cabang Git (branch) | branch (Git) |
 | penggabungan cabang (merge) | merge |
 | konflik | conflict |
 
-Glosarium pelajaran (TPL-04) memakai pasangan di atas bila istilahnya muncul.
+Glosarium pelajaran (TPL-04, tabel `| Istilah | Bahasa Inggris | Arti |`) memakai
+pasangan di atas bila istilahnya muncul. Istilah yang sudah dipakai W1–W8
+dipertahankan: "pemberian nilai" (W8), "nilai Boolean" (W6), "perulangan"
+(W7/W8), "kasus uji" (W7), "variabel" (W5). "Cabang" pada flowchart W8 berarti
+cabang keputusan; cabang Git selalu ditulis "cabang Git (branch)". Validator
+memeriksa: bila baris glosarium memakai istilah Inggris kanonik, istilah
+Indonesianya harus kanonik (dan sebaliknya).
 
 ## 11. KA-10 — Antarmuka capstone W16
 
@@ -261,7 +267,7 @@ dibutuhkan dan W16 tidak memakai topik baru.
 | KA-10.2 | `validasi(record)` → `bool`. `True` hanya bila record tidak kosong; `tanggal` berbentuk `YYYY-MM-DD` (panjang 10, karakter ke-5 dan ke-8 `-`, bagian lain angka menurut `isdigit`); `modul` berbentuk `W01`–`W16`; `menit` angka menurut `isdigit` dan nilainya > 0. **Hanya format**; validitas kalender (mis. 30 Februari) **tidak** diperiksa |
 | KA-10.3 | `total_per_modul(records)` → `dict` modul → total menit (`int`) dari record yang valid saja, dengan urutan kunci = **urutan kemunculan pertama** (urutan sisipan dict, diajarkan W10). Tidak memakai `sorted` |
 | KA-10.4 | `buat_laporan(records)` → `list` berisi `str`, satu baris per modul dalam urutan KA-10.3; isi baris dibentuk dengan f-string atau penggabungan teks (W10). Bila tidak ada record valid → list kosong `[]`. Bentuk teks baris ditetapkan W16 dan wajib sama di instruksi dan test |
-| KA-10.5 | Pengecekan dan akumulasi memakai `if k in d` / penugasan (W10–W11) dan perulangan `for` (W12); tanpa `get`, `items`, `sum`, `max`, `sorted` (KA-01) |
+| KA-10.5 | Pengecekan dan akumulasi memakai `if k in d` / pemberian nilai (W10–W11) dan perulangan `for` (W12); tanpa `get`, `items`, `sum`, `max`, `sorted` (KA-01) |
 | KA-10.6 | Kasus CR-3 (baris kosong, kolom kurang, menit bukan angka, tanggal salah format, data kosong) diuji lewat KA-10.1–KA-10.4 tanpa exception |
 | KA-10.7 | SQL CD-2 (Q1–Q3) memakai skema B.1a dan fitur KA-04; Git CD-4/CR-5 memakai KA-05 |
 | KA-10.8 | Topik yang dibutuhkan capstone dan modul yang wajib menilainya: `split`, `strip`, `isdigit`, `len`, indeks/slicing teks, dict, list, `append`, f-string (W10); kondisi dan `and`/`or`/`not` (W11); `for`, `def`/`return` (W12); `SUM`/`GROUP BY`/`LEFT JOIN`/`IS NULL`/`ORDER BY`/`LIMIT` (W13); GS-A (W15). W16 diproduksi hanya setelah modul pemasok ini `DONE` (merged) dan diterima (K-1) |
@@ -325,7 +331,9 @@ lab_kind: sql
 variants:
   - variant_id: ...
     schema_sql: |                # CREATE TABLE ...
-    fixtures: {visible: "INSERT ...;", hidden: "INSERT ...;"}
+    fixtures:                    # daftar pernyataan INSERT, satu per entri
+      visible: ["INSERT INTO ... VALUES (...)", "..."]
+      hidden: ["INSERT INTO ... VALUES (...)", "..."]
     checks:
       - check_id: ...
         kind: sql_query
@@ -333,9 +341,10 @@ variants:
         reference_query: "SELECT ..."
         order_required: true
         column_names: null       # atau daftar alias bila soal meminta alias (SQ-4)
+        round_decimals: null     # n bila hasil real lewat ROUND(…, n) (SQ-6)
         expected_rows: {visible: [[...]], hidden: [[...]]}
         negative_examples: ["SELECT ..."]
-      # sql_state: reference_query (DML) + check_table + expected_rows
+      # sql_state: reference_query (DML, boleh beberapa pernyataan) + check_table + expected_rows
 ```
 
 ### A.3 HTML/CSS (`kind: html_rules`, W14; HV-A)

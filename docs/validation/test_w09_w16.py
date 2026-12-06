@@ -1,0 +1,437 @@
+"""Uji positif/negatif pemeriksa W9–W16 dan konsistensi kontrak (INT-02, Issue #54).
+
+Modul uji dibangkitkan SEMENTARA di direktori temp dengan teks bertanda SINTETIS; tidak ada materi W9–W16 yang ditulis
+ke repositori. Setiap mutasi negatif harus menghasilkan status yang tepat (FAIL atau PARTIAL), tidak pernah PASS.
+
+  python3 docs/validation/test_w09_w16.py"""
+import copy, re, shutil, sys, tempfile
+from pathlib import Path
+import yaml
+sys.path.insert(0, str(Path(__file__).parent))
+from lib import ROOT, CUR, Report
+import w916_lib as W
+import check_w09_w16 as C
+import build_matrix_w09_w16 as BM
+
+REG, TOPIC = W.REG, W.TOPIC
+STD = [('TF-1', 'D1')] * 5 + [('TF-1', 'D2')] * 4 + [('TF-1', 'D3'), ('TF-2', 'D1'), ('TF-2', 'D2'), ('TF-2', 'D3'),
+       ('TF-3', 'D1'), ('TF-3', 'D1'), ('TF-3', 'D2'), ('TF-3', 'D3'), ('TF-4', 'D2'), ('TF-4', 'D3'), ('TF-5', 'D2')]
+CAP = [('TF-1', 'D1')] * 3 + [('TF-1', 'D2')] * 2 + [('TF-2', 'D3'), ('TF-3', 'D1'), ('TF-3', 'D2'), ('TF-4', 'D2'), ('TF-4', 'D3')]
+
+def dump(p, d):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(yaml.safe_dump(d, sort_keys=False, allow_unicode=True), encoding='utf-8')
+
+class Keys:
+    def __init__(self): self.i = 0
+    def next(self):
+        k = 'abcd'[self.i % 4]; self.i += 1; return k
+
+def theory_item(m, s, fmt, dif, keys):
+    vs = []
+    for x in 'AB':
+        v = {'item_id': f'item-w{m}-t-{s}-{x.lower()}', 'variant_id': f'mod-w{m}.theory.{s}.v{x}', 'item_version': '1.0',
+             'stem': f'SINTETIS soal {s} v{x}', 'explanation': 'SINTETIS'}
+        if fmt in ('TF-1', 'TF-4'):
+            k = keys.next(); v['options'] = [{'id': o, 'text': f'opsi {o}'} for o in 'abcd']; v['key'] = k
+            v['distractor_rationale'] = {o: 'SINTETIS' for o in 'abcd' if o != k}
+        elif fmt == 'TF-2':
+            v['options'] = [{'id': o, 'text': f'opsi {o}'} for o in 'abcde']; v['key'] = ['a', 'c']; v['distractor_rationale'] = {'b': 'S', 'd': 'S', 'e': 'S'}
+        elif fmt == 'TF-3':
+            v['accepted_answers'] = ['7']; v['normalization'] = 'SINTETIS'
+        else:
+            v['items'] = [{'id': i, 'text': f'langkah {i}'} for i in 'ABCD']; v['accepted_sequences'] = [list('ABCD')]; v['display_order'] = list('DCBA')
+        vs.append(v)
+    return {'slot_id': f'mod-w{m}.theory.{s}', 'competency': f'comp-w{m}-x{(int(s[1:]) - 1) % 6 + 1}-01', 'format': fmt, 'difficulty': dif,
+            'max_points': {'D1': 2, 'D2': 3, 'D3': 4}[dif], 'estimated_seconds': C.BASE_S[fmt] + C.EXTRA[dif], 'content_version': '1.0', 'variants': vs}
+
+def py_unit(m, label, base):
+    """Satu varian/unit Python I/O sintetis: membaca angka, mencetak hasil perkalian."""
+    ref = f'a = float(input())\nprint(a * {base})\n'
+    return ref, [
+        {'kind': 'python_io', 'test_index': 1, 'visibility': 'visible', 't_ms': 500, 'stdin': ['1.5'], 'expected_stdout': f'{1.5 * base}\n'},
+        {'kind': 'python_io', 'test_index': 2, 'visibility': 'hidden', 't_ms': 500, 'stdin': ['2'], 'expected_stdout': f'{2.0 * base}\n',
+         'case_description': 'SINTETIS: bilangan bulat sebagai input'}], [{'name': 'faktor salah', 'code': 'a = float(input())\nprint(a * 3)\n'}]
+
+SQL_SCHEMA = ('CREATE TABLE pelanggan (id INTEGER PRIMARY KEY, nama TEXT, kota TEXT);\nCREATE TABLE produk (id INTEGER PRIMARY KEY, nama TEXT, harga INTEGER);\n'
+              'CREATE TABLE pesanan (id INTEGER PRIMARY KEY, pelanggan_id INTEGER);\nCREATE TABLE item_pesanan (id INTEGER PRIMARY KEY, pesanan_id INTEGER, produk_id INTEGER, jumlah INTEGER);\n')
+
+def sql_fixture(names):
+    return [f"INSERT INTO pelanggan VALUES ({i + 1}, '{n}', {'NULL' if i % 2 else repr('Kobe')})" for i, n in enumerate(names)]
+
+HTML_REF = ('<!DOCTYPE html><html lang="id"><head><title>S</title><style>.kartu { padding: 8px; }</style></head>'
+            '<body><h1>SINTETIS</h1><nav><a href="#a">a</a><a href="#b">b</a><a href="#c">c</a></nav><img src="x.png" alt="sintetis"></body></html>')
+GIT_REF = ['git init', {'edit': {'file': 'README.txt', 'content': 'satu\n'}}, 'git add README.txt', 'git commit -m "awal"',
+           'git branch fitur', 'git switch fitur', {'edit': {'file': 'README.txt', 'content': 'dua\n'}}, 'git add .', 'git commit -m "fitur"',
+           'git switch main', 'git merge fitur']
+GIT_RULES = [{'type': 'commit_count', 'branch': 'main', 'op': '>=', 'value': 2}, {'type': 'branch_exists', 'branch': 'fitur'},
+             {'type': 'merged', 'source': 'fitur', 'into': 'main'}, {'type': 'no_conflict_markers', 'branch': 'main'}]
+
+CAP_REF = '''def parse_line(baris):
+    bagian = baris.strip().split(";")
+    if len(bagian) == 3:
+        return {"tanggal": bagian[0].strip(), "modul": bagian[1].strip(), "menit": bagian[2].strip()}
+    return {}
+
+def validasi(record):
+    if len(record) == 0:
+        return False
+    t = record["tanggal"]
+    if len(t) != 10 or t[4] != "-" or t[7] != "-":
+        return False
+    if not (t[0:4].isdigit() and t[5:7].isdigit() and t[8:10].isdigit()):
+        return False
+    k = record["modul"]
+    if len(k) != 3 or k[0] != "W" or not k[1:3].isdigit():
+        return False
+    if int(k[1:3]) < 1 or int(k[1:3]) > 16:
+        return False
+    return record["menit"].isdigit() and int(record["menit"]) > 0
+
+def total_per_modul(records):
+    total = {}
+    for r in records:
+        if validasi(r):
+            if r["modul"] in total:
+                total[r["modul"]] += int(r["menit"])
+            else:
+                total[r["modul"]] = int(r["menit"])
+    return total
+
+def buat_laporan(records):
+    hasil = []
+    t = total_per_modul(records)
+    for k in t.keys():
+        hasil.append(f"{k}: {t[k]} menit")
+    return hasil
+'''
+
+def make_module(root, m):
+    meta = REG['modules'][m]; d = root / f'mod-w{m}'; ha = REG['ha_a_minutes'][meta['hours']]; T = REG['theory'][meta['theory']]
+    keys = Keys(); kind = meta['lab_kinds'][0]
+    mins = [40, 35, 40, 35] if ha['material_and_practice'] == 150 else [12, 11, 11, 11]
+    comp = [{'id': f'mod-w{m}.theory', 'weight_percent': 30, 'max_points': T['max_points']},
+            {'id': f'mod-w{m}.lab', 'weight_percent': 40, 'max_points': 100, 'activity_max_points': [30, 40, 30]},
+            {'id': f'mod-w{m}.project', 'weight_percent': 20, 'max_points': 100},
+            {'id': f'mod-w{m}.concept', 'weight_percent': 10, 'max_points': 12, 'slot_max_points': {f's{i:02d}': 2 for i in range(1, 7)}}]
+    dump(d / 'module.yaml', {'module_id': f'mod-w{m}', 'phase': meta['phase'], 'week': int(m), 'title': f'SINTETIS {meta["title"]}',
+         'status': {'documentation': 'PRODUCED', 'reviewed': 'CLAUDE_SELF_REVIEW', 'owner_accepted': 'NO', 'runtime_verified': 'NOT_VERIFIED', 'learner_tested': 'NO'},
+         'prerequisites': [meta['prerequisite']], 'nominal_minutes': 480,
+         'learning_objectives': [{'id': f'LO{i}', 'competency': f'comp-w{m}-x{i}-01', 'text': 'SINTETIS'} for i in range(1, 7)],
+         'lessons': [{'id': f'mod-w{m}.les-{i:02d}', 'file': f'lessons/les-{i:02d}.md', 'minutes': mins[i - 1]} for i in range(1, 5)],
+         'components': comp, 'schedule': {'allocation_minutes': dict(ha), 'total_minutes': 480}})
+    comp_slots = STD if T['slot_count'] == 20 else CAP
+    S = sum(C.BASE_S[f] + C.EXTRA[x] for f, x in comp_slots); import math
+    std = max(10, math.ceil(math.ceil(S * 11 / 10) / 60) + 2)
+    slots = []
+    for i, (f, x) in enumerate(comp_slots, 1):
+        s = f's{i:02d}'; it = theory_item(m, s, f, x, keys); dump(d / f'theory/items/{s}.yaml', it)
+        slots.append({'slot': s, 'competency': it['competency'], 'format': f, 'difficulty': x, 'points': it['max_points'], 'estimated_seconds': it['estimated_seconds']})
+    dump(d / 'theory/blueprint.yaml', {'module_id': f'mod-w{m}', 'slot_count': T['slot_count'], 'difficulty_counts': T['difficulty_counts'], 'max_points': T['max_points'],
+         'duration': {'S_seconds': S, 'standard_minutes': std, 'accessibility_TA_B_minutes': math.ceil(std * 3 / 2)}, 'slots': slots})
+    for i in range(1, 7):
+        s = f's{i:02d}'; vs = []
+        for x in 'AB':
+            k = keys.next()
+            vs.append({'item_id': f'item-w{m}-c-{s}-{x.lower()}', 'variant_id': f'mod-w{m}.concept.{s}.v{x}', 'item_version': '1.0', 'stem': 'SINTETIS',
+                       'options': [{'id': o, 'text': f'alasan {o}'} for o in 'abcd'], 'key': k, 'feedback': 'SINTETIS'})
+        dump(d / f'concept/items/{s}.yaml', {'slot_id': f'mod-w{m}.concept.{s}', 'competency': f'comp-w{m}-x{i}-01', 'required_concepts': [f'konsep sintetis {s}'],
+             'format': 'CE-S1', 'max_points': 2, 'variants': vs})
+    kinds = ['python', 'python', 'python'] if m == '16' else [kind] * 3
+    for a, (mx, k) in enumerate(zip((30, 40, 30), kinds), 1):
+        aid = f'mod-w{m}.lab.act-{a:02d}'; vs = []
+        for x, base in zip('AB', (100, 10)):
+            v = {'variant_id': f'{aid}.v{x}'}
+            if k == 'python':
+                ref, checks, negs = py_unit(m, aid, base); v.update(reference_solution=ref, negative_examples=negs)
+            elif k == 'sql':
+                names = ['Aiko', 'Budi', 'Citra', 'Dewi'] if x == 'A' else ['Eko', 'Fajar', 'Gita', 'Hana']
+                v.update(schema_sql=SQL_SCHEMA, fixtures={'visible': sql_fixture(names), 'hidden': sql_fixture(names[::-1] + ['Indra'])})
+                q = 'SELECT nama FROM pelanggan WHERE kota IS NULL ORDER BY nama ASC'
+                run = lambda fx: [list(r) for r in __import__('sqlite3').connect(':memory:').executescript(SQL_SCHEMA + ';'.join(fx) + ';').execute(q).fetchall()]
+                checks = [{'kind': 'sql_query', 'reference_query': q, 'order_required': True, 'column_names': None,
+                           'expected_rows': {'visible': run(v['fixtures']['visible']), 'hidden': run(v['fixtures']['hidden'])},
+                           'negative_examples': ['SELECT nama FROM pelanggan ORDER BY nama ASC']},
+                          {'kind': 'sql_query', 'reference_query': 'SELECT COUNT(*) FROM pelanggan', 'order_required': False,
+                           'expected_rows': {'visible': [[4]], 'hidden': [[5]]}, 'negative_examples': ['SELECT COUNT(kota) FROM pelanggan']}]
+            elif k == 'html':
+                v.update(reference_solution=HTML_REF, negative_examples=[{'name': 'tanpa alt', 'code': HTML_REF.replace(' alt="sintetis"', '')}])
+                checks = [{'kind': 'html_rules', 'rules': [{'type': 'doctype'}, {'type': 'html_lang'}, {'type': 'element_count', 'tag': 'h1', 'op': '==', 'value': 1}]},
+                          {'kind': 'html_rules', 'rules': [{'type': 'attribute_nonempty', 'tag': 'img', 'attribute': 'alt'}, {'type': 'descendant_count', 'parent': 'nav', 'tag': 'a', 'op': '>=', 'value': 3},
+                                                           {'type': 'css_declaration', 'selector': '.kartu', 'property': 'padding'}]}]
+            else:
+                v.update(reference_steps=GIT_REF, negative_steps=[GIT_REF[:4]])
+                checks = [{'kind': 'git_state', 'rule': GIT_RULES[0]}, {'kind': 'git_state', 'rule': GIT_RULES[2]}]
+            for j, c in enumerate(checks, 1):
+                c['check_id'] = f'{aid}.v{x}.c{j:02d}'; c['points'] = mx // 2
+            v['checks'] = checks; vs.append(v)
+        dump(d / f'lab/act-{a:02d}/checks.yaml', {'activity_id': aid, 'lab_kind': k, 'max_points': mx, 'variants': vs})
+        (d / f'lab/act-{a:02d}/spec.md').write_text('# SINTETIS\n', encoding='utf-8')
+    if m == '16':
+        rb = {'component': f'mod-w{m}.project', 'max_points': 100, 'functions': TOPIC['capstone']['functions'],
+              'mandatory_criteria': {f'MC-{i}': 'SINTETIS' for i in range(1, 5)},
+              'criteria': {k: {'points': p} for k, p in TOPIC['capstone']['rubric_points'].items()}}
+        rb['criteria']['CR-4']['checks'] = [{'id': 'mod-w16.project.CR-4.c01', 'rule': 'SINTETIS', 'points': 10, 'criterion': 'CR-4'}]
+        rb['criteria']['CR-6']['items'] = [{'id': 'mod-w16.project.CR-6.q1', 'points': 10, 'criterion': 'CR-6'}]
+        call = lambda j, f, a, e, p, cr, vis='visible': {'check_id': f'mod-w16.project.py.c{j:02d}', 'kind': 'python_call', 'test_index': j, 'visibility': vis,
+                                                         't_ms': 300, 'function': f, 'args': a, 'expected_return': e, 'points': p, 'criterion': cr,
+                                                         **({'case_description': 'SINTETIS: kasus data campuran'} if vis == 'hidden' else {})}
+        recs = [{'tanggal': '2026-01-05', 'modul': 'W09', 'menit': '30'}, {'tanggal': '2026-01-06', 'modul': 'W10', 'menit': '20'},
+                {'tanggal': '2026-01-07', 'modul': 'W09', 'menit': '15'}, {'tanggal': '2026-13-07', 'modul': 'W99', 'menit': 'x'}]
+        pchecks = [call(1, 'buat_laporan', [recs], ['W09: 45 menit', 'W10: 20 menit'], 35, 'CR-1', 'hidden'),
+                   call(2, 'parse_line', ['2026-01-05;W09;30'], recs[0], 15, 'CR-2'),
+                   call(3, 'validasi', [{}], False, 5, 'CR-3'), call(4, 'total_per_modul', [[]], {}, 5, 'CR-3')]
+        sch = TOPIC['sql']['capstone_schema']
+        fx = {'visible': ["INSERT INTO modul VALUES ('W09', 'Python')", "INSERT INTO modul VALUES ('W10', 'Tipe')", "INSERT INTO sesi VALUES (1, '2026-01-05', 'W09', 30)"],
+              'hidden': ["INSERT INTO modul VALUES ('W11', 'Kondisi')", "INSERT INTO modul VALUES ('W12', 'Loop')", "INSERT INTO sesi VALUES (1, '2026-01-05', 'W12', 25)"]}
+        q2 = 'SELECT modul.kode, modul.nama FROM modul LEFT JOIN sesi ON sesi.kode_modul = modul.kode WHERE sesi.id IS NULL ORDER BY modul.kode ASC'
+        rb['python'] = {'reference_solution': CAP_REF, 'negative_examples': [{'name': 'tanpa validasi', 'code': CAP_REF.replace('        if validasi(r):\n', '        if True:\n')}], 'checks': pchecks}
+        rb['sql'] = {'schema_sql': sch, 'fixtures': fx, 'checks': [{'check_id': 'mod-w16.project.sql.c01', 'kind': 'sql_query', 'reference_query': q2, 'order_required': True,
+                     'expected_rows': {'visible': [['W10', 'Tipe']], 'hidden': [['W11', 'Kondisi']]}, 'negative_examples': ['SELECT kode, nama FROM modul ORDER BY kode'], 'points': 10, 'criterion': 'CR-3'}]}
+        rb['git'] = {'reference_steps': GIT_REF, 'negative_steps': [GIT_REF[:4]], 'checks': [{'check_id': 'mod-w16.project.git.c01', 'kind': 'git_state', 'rule': GIT_RULES[2], 'points': 10, 'criterion': 'CR-5'}]}
+        dump(d / 'project/rubric.yaml', rb)
+    else:
+        if kind == 'python':
+            ref, ch, negs = py_unit(m, 'proyek', 100); extra = {'reference_solution': ref, 'negative_examples': negs}
+            k1 = [dict(c, id=f'mod-w{m}.project.K1.c{j:02d}', points=30) for j, c in enumerate(ch, 1)]
+        elif kind == 'html':
+            extra = {'reference_solution': HTML_REF, 'negative_examples': [{'name': 'tanpa h1', 'code': HTML_REF.replace('<h1>SINTETIS</h1>', '')}]}
+            k1 = [{'id': f'mod-w{m}.project.K1.c01', 'kind': 'html_rules', 'rules': [{'type': 'element_count', 'tag': 'h1', 'op': '==', 'value': 1}], 'points': 60}]
+        elif kind == 'git':
+            extra = {'reference_steps': GIT_REF, 'negative_steps': [GIT_REF[:4]]}
+            k1 = [{'id': f'mod-w{m}.project.K1.c01', 'kind': 'git_state', 'rule': GIT_RULES[2], 'points': 60}]
+        else:
+            lab = yaml.safe_load(open(d / 'lab/act-01/checks.yaml', encoding='utf-8'))['variants'][0]
+            extra = {'schema_sql': lab['schema_sql'], 'fixtures': lab['fixtures']}
+            k1 = [dict(lab['checks'][0], id=f'mod-w{m}.project.K1.c01', points=60)]; k1[0].pop('check_id')
+        rb = {'component': f'mod-w{m}.project', 'max_points': 100, 'project_kind': kind, **extra,
+              'criteria': {'K1': {'points': 60, 'checks': k1},
+                           'K2': {'points': 20, 'checks': [{'id': f'mod-w{m}.project.K2.c01', 'rule': 'SINTETIS', 'points': 20}]},
+                           'K3': {'points': 10, 'checks': [{'id': f'mod-w{m}.project.K3.c01', 'rule': 'SINTETIS', 'points': 10}]},
+                           'K4': {'points': 10, 'items': [{'id': f'mod-w{m}.project.K4.q{i}', 'options': {o: 'x' for o in 'abcd'}, 'key': keys.next(), 'points': 2} for i in range(1, 6)]}}}
+        dump(d / 'project/rubric.yaml', rb)
+    (d / 'project/spec.md').write_text('# SINTETIS\n', encoding='utf-8')
+    (d / 'remedial/remedial.md').parent.mkdir(parents=True, exist_ok=True); (d / 'remedial/remedial.md').write_text('# SINTETIS\n', encoding='utf-8')
+    (d / 'review.md').write_text('# SINTETIS\n' + ' '.join(f'QC-{i:02d}' for i in range(1, 14)) + '\n', encoding='utf-8')
+    br = [k for k, ms in TOPIC['bridges'].items() if m in ms]
+    for i in range(1, 5):
+        fm = {'lesson_id': f'mod-w{m}.les-{i:02d}', 'content_version': '1.0', 'duration_minutes': mins[i - 1], 'competencies': [f'comp-w{m}-x{i}-01'],
+              'accessibility': {'diagrams': []}, **({'bridges': br} if i == 1 and br else {})}
+        (d / f'lessons/les-{i:02d}.md').parent.mkdir(parents=True, exist_ok=True)
+        (d / f'lessons/les-{i:02d}.md').write_text('---\n' + yaml.safe_dump(fm, allow_unicode=True) + '---\n\n# SINTETIS\n\n```python\nx = 1\nprint(x)\n```\n\n## Glosarium\n\n| Istilah | Bahasa Inggris | Arti |\n|---|---|---|\n| variabel | variable | SINTETIS |\n', encoding='utf-8')
+
+def coverage_rows(m):
+    return {'concepts': [{'slot': f's{i:02d}', 'concept': f'konsep sintetis s{i:02d}', 'class': 'inti', 'concept_variants': 'AB', 'alternatives': []} for i in range(1, 7)],
+            'equivalence': [{'slot': f's{i:02d}', 'competency_core': 'SINTETIS', 'vA': 'S', 'vB': 'S', 'comparison': 'S', 'status': 'PASS'} for i in range(1, 7)]}
+
+def make_docroot(tmp, filled):
+    """Salin dokumen matriks ke akar dokumen sementara dan isi data cakupan modul `filled`."""
+    for key, meta in REG['matrices'].items():
+        src = (ROOT / meta['file']).read_text(encoding='utf-8'); data = {f'W{m}': {'concepts': [], 'equivalence': []} for m in meta['modules']}
+        for m in filled:
+            if m in meta['modules']: data[f'W{m}'] = filled[m]
+        new = re.sub(r'(<!-- DATA-CAKUPAN:MULAI -->\s*```yaml\n).*?(```)', lambda mm: mm.group(1) + yaml.safe_dump(data, sort_keys=False, allow_unicode=True) + mm.group(2), src, flags=re.S)
+        p = tmp / meta['file']; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(new, encoding='utf-8')
+    return tmp
+
+def status(root, docroot, m, anchors=None):
+    return C.check_module(m, root, docroot, anchors=anchors or {}, decision_log='', git=None)
+
+def mutate(root, m, rel, fn):
+    p = root / f'mod-w{m}' / rel
+    if rel.endswith('.yaml'):
+        d = yaml.safe_load(open(p, encoding='utf-8')); fn(d); dump(p, d)
+    else:
+        p.write_text(fn(p.read_text(encoding='utf-8')), encoding='utf-8')
+
+def main():
+    rep = Report('uji W9–W16')
+    from check_acceptance import Git
+    G = Git()
+    # ---- 1. konsistensi kontrak (STRUKTUR) ----
+    doc = (ROOT / 'docs/CURRICULUM_INTERMODULE_CONTRACT.md').read_text(encoding='utf-8')
+    for k in TOPIC['ka_ids']: rep.check(f'| {k} |' in doc and f'## ' in doc, f'kontrak: baris matriks {k}')
+    rep.check(TOPIC['ka_ids'] == [f'KA-{i:02d}' for i in range(1, 11)], 'kontrak: tepat KA-01–KA-10')
+    for idn, en in TOPIC['glossary'].items(): rep.check(f'| {idn} | {en} |' in doc, f'kontrak: glosarium {idn} = {en} di dokumen')
+    rows = re.findall(r'^\| ([^|]+?) \| ([^|]+?) \|$', doc.split('## 10. KA-09')[1].split('## 11.')[0], re.M)
+    rep.check({a: b for a, b in rows if a not in ('Indonesia', '---')} == TOPIC['glossary'], 'kontrak: tabel glosarium dokumen = YAML (tanpa tambahan)')
+    for w in ('09', '10', '11', '12'):
+        for b in TOPIC['python']['weeks'][w]['builtins'] + TOPIC['python']['weeks'][w]['methods']:
+            rep.check(f'`{b}`' in doc.split('## 2. KA-01')[1].split('## 3.')[0], f'kontrak: W{w} {b} tertulis di tabel KA-01')
+    for b in ('round', 'sum', 'max', 'min', 'sorted', 'get', 'items', 'join', 'lower'): rep.check(f'`{b}`' in doc, f'kontrak: larangan {b} tertulis')
+    rep.check('**R-A**' in doc and 'paling banyak 3 angka di belakang titik' in doc and TOPIC['python']['float_max_decimals'] == 3, 'kontrak: R-A float ≤ 3 desimal (dokumen = YAML)')
+    rep.check('D-32/D-33 tidak berubah' in doc, 'kontrak: R-A mempertahankan D-32/D-33')
+    for k, ha in REG['ha_a_minutes'].items(): rep.check(sum(ha.values()) == 480, f'registri: HA-A {k} = 480 menit')
+    rep.check(REG['ha_a_minutes']['phase-3'] == {'material_and_practice': 150, 'theory_exam_and_review': 45, 'laboratory': 150, 'mini_project': 90,
+              'concept_explanation': 30, 'scheduled_review_and_remedial_preparation': 15}, 'registri: HA-A W9–W15 = 2,5/0,75/2,5/1,5/0,5/0,25 jam (D-32)')
+    rep.check(REG['ha_a_minutes']['capstone']['mini_project'] == 300 and REG['ha_a_minutes']['capstone']['laboratory'] == 60, 'registri: HA-A W16 P 5 jam, L 1 jam (D-32)')
+    titles = {'09': 'Dasar Python', '10': 'Variabel dan Tipe Data', '11': 'Kondisi', '12': 'Loop, Fungsi, dan Debugging', '13': 'Database dan SQL', '14': 'HTML dan CSS', '15': 'Git dan GitHub', '16': 'Capstone'}
+    rep.check({m: x['title'] for m, x in REG['modules'].items()} == titles, 'registri: urutan dan judul terkunci W9–W16 (BL:15–24)')
+    rep.check(all(REG['modules'][m]['agent'] == 'Claude' for m in ('09', '10', '11', '12')) and all(REG['modules'][m]['agent'] == 'Codex' for m in ('13', '14', '15', '16')), 'registri: CB-3 Claude, CB-4 Codex')
+    rep.check(REG['modules']['16']['production_depends_on'] == ['mod-w09', 'mod-w10', 'mod-w11', 'mod-w12', 'mod-w13', 'mod-w15'], 'registri: CB-4b bergantung W9–W12, W13, W15 (K-1)')
+    for t in ('W9–W12', 'W13', 'W15'): rep.check(t in doc.split('## 12.')[1].split('## 13.')[0], f'kontrak §12: dependensi CB-4b memuat {t}')
+    # isolasi lingkup: prefiks tanpa irisan, tidak menyentuh W1–W8 atau berkas bersama
+    sc = [(t, p) for t, ps in REG['scopes'].items() for p in ps]
+    rep.check(all(not (a != b and (pa.startswith(pb) or pb.startswith(pa))) for a, pa in sc for b, pb in sc), 'isolasi: lingkup subtugas CB tanpa irisan prefiks (MA-G06)')
+    rep.check(all(not p.startswith(f'curriculum/mod-w0{i}/') for _, p in sc for i in range(1, 9)), 'isolasi: lingkup CB tidak menyentuh W1–W8')
+    shared = ['docs/validation/', 'docs/HANDOFF_STATE.md', 'docs/DECISIONS_LOG.md', 'docs/CURRICULUM_INTERMODULE_CONTRACT.md', 'docs/BLUEPRINT_LOCKED.md']
+    rep.check(all(not p.startswith(s) and not s.startswith(p) for _, p in sc for s in shared), 'isolasi: lingkup CB tidak memuat berkas bersama')
+    rep.check(set(REG['shared_by_batch']['docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md']) == {'CB-3.1', 'CB-3.2', 'CB-3.3', 'CB-3.4'}
+              and set(REG['shared_by_batch']['docs/CURRICULUM_COVERAGE_MATRIX_W13_W16.md']) == {'CB-4.1', 'CB-4.2', 'CB-4.3', 'CB-4.4'}, 'isolasi: matriks dipegang satu batch/agen (K-5)')
+    # ---- 2. unit pemeriksa ----
+    rep.check(W.normalize_stdout('a  \r\nb\t\n\n') == 'a\nb' and W.normalize_stdout(' a') == ' a', 'KA-02.3: normalisasi stdout (akhir baris/akhir keluaran saja)', 'HITUNG')
+    rep.check(not W.float_token_errors('150.0\n2.5\n0.125') and W.float_token_errors('98.60000000000001') and W.float_token_errors('1e3'), 'KA-02.6 R-A: float sederhana diterima; artefak/eksponen ditolak', 'HITUNG')
+    rep.check(W.run_python_io('print(0.1 + 0.2)\n', [])[1].strip() == '0.30000000000000004' and W.float_token_errors('0.30000000000000004'), 'R-A: artefak float nyata CPython terdeteksi', 'HITUNG')
+    rep.check(not W.python_topic_errors('a = float(input())\nprint(a / 4)\n', '09'), 'KA-01: W9 sah (float, /)')
+    for code, w, why in [('if 1 < 2:\n    print(1)\n', '10', 'if sebelum W11'), ('x = f"{1}"\n', '09', 'f-string sebelum W10'), ('print(round(2.5))\n', '12', 'round dilarang'),
+                         ('try:\n    x = 1\nexcept ValueError:\n    x = 2\n', '16', 'try/except'), ('import os\n', '12', 'import'), ('x = [i for i in range(3)]\n', '12', 'comprehension'),
+                         ('def f():\n    def g():\n        return 1\n    return g()\n', '12', 'fungsi bersarang'), ('print(1, end="")\n', '12', 'argumen kata kunci'),
+                         ('x = None\n', '12', 'None'), ('d = {}\nprint(d.get(1))\n', '12', '.get'), ('for i in range(3):\n    break\n', '12', 'break'), ('x = 1 if True else 2\n', '12', 'IfExp')]:
+        rep.check(bool(W.python_topic_errors(code, w)), f'KA-01 negatif: {why} ditolak')
+    rep.check(not W.python_topic_errors(CAP_REF, '16'), 'KA-10: solusi capstone acuan hanya memakai W9–W12')
+    rep.check(bool(W.input_prompt_errors('x = input("Nama: ")\n')) and not W.input_prompt_errors('x = input()\n'), 'KA-02.2: input() dengan prompt ditolak')
+    rep.check(W.run_python_call(CAP_REF, 'parse_line', ['2026-01-05;W09;30'])[1] == W.enc_expected({'tanggal': '2026-01-05', 'modul': 'W09', 'menit': '30'}), 'KA-03/KA-10.1: parse_line', 'HITUNG')
+    rep.check(W.run_python_call(CAP_REF, 'parse_line', ['a;b'])[1] == W.enc_expected({}), 'KA-10.1: kolom kurang → {}', 'HITUNG')
+    rep.check(W.run_python_call('def f():\n    return 1\n', 'f', [])[1] != W.enc_expected(True), 'KA-03.2: True ≠ 1 (tipe dibandingkan)', 'HITUNG')
+    rep.check(W.run_python_call('def f():\n    return {"b": 1, "a": 2}\n', 'f', [])[1] != W.enc_expected({'a': 2, 'b': 1}), 'KA-03.2: urutan kunci dict dibandingkan', 'HITUNG')
+    rep.check(W.run_python_io('while True:\n    x = 1\n', [], 2)[0] == 'FAIL_TIMEOUT', 'CU-6: loop tak berujung → FAIL_TIMEOUT', 'HITUNG')
+    rep.check(W.run_python_io('print(1/0)\n', [])[0] == 'FAIL_ERROR', 'CU-6: error runtime → FAIL_ERROR', 'HITUNG')
+    rep.check(bool(W.version_phrase_errors("NameError: name 'x' is not defined. Did you mean: 'y'?")), 'KA-08.2: frasa spesifik versi terdeteksi')
+    rep.check(bool(W.sql_forbidden('SELECT * FROM a RIGHT JOIN b')) and bool(W.sql_forbidden('SELECT * FROM (SELECT 1)')) and not W.sql_forbidden('SELECT a FROM t WHERE b IS NULL'), 'KA-04.1: fitur SQL terlarang terdeteksi')
+    tie = {'schema_sql': 'CREATE TABLE t (id INTEGER PRIMARY KEY, n TEXT, s INTEGER);', 'fixtures': {'visible': ["INSERT INTO t VALUES (1,'a',5)", "INSERT INTO t VALUES (2,'b',5)", "INSERT INTO t VALUES (3,'c',1)"]}}
+    ck = {'kind': 'sql_query', 'reference_query': 'SELECT n FROM t ORDER BY s DESC', 'order_required': True, 'expected_rows': {'visible': [['a'], ['b'], ['c']]}}
+    rep.check(any('tie-break' in e for e in W.sql_check_errors(tie, ck, 'visible')), 'KA-04.5/SQ-5: tie tanpa tie-break terdeteksi (SQLite desktop)', 'HITUNG')
+    ck2 = dict(ck, reference_query='SELECT n FROM t ORDER BY s DESC, n ASC')
+    rep.check(not W.sql_check_errors(tie, ck2, 'visible'), 'KA-04.5: urutan penuh dengan tie-break diterima', 'HITUNG')
+    ck3 = {'kind': 'sql_query', 'reference_query': 'SELECT AVG(s) FROM t', 'order_required': False, 'expected_rows': {'visible': [[11 / 3]]}}
+    rep.check(any('SQ-6' in e for e in W.sql_check_errors(tie, ck3, 'visible')), 'SQ-6: hasil real tanpa ROUND ditolak', 'HITUNG')
+    ck4 = {'kind': 'sql_query', 'reference_query': 'SELECT ROUND(AVG(s), 2) FROM t', 'order_required': False, 'round_decimals': 2, 'expected_rows': {'visible': [[3.67]]}}
+    rep.check(not W.sql_check_errors(tie, ck4, 'visible'), 'SQ-6: ROUND(…, 2) dibandingkan sebagai teks 2 desimal', 'HITUNG')
+    st = {'kind': 'sql_state', 'reference_query': "UPDATE t SET s = 0 WHERE n = 'c';", 'check_table': 't', 'order_required': False,
+          'expected_rows': {'visible': [[1, 'a', 5], [2, 'b', 5], [3, 'c', 0]]}}
+    rep.check(not W.sql_check_errors(tie, st, 'visible') and not W.sql_result(tie, st, "UPDATE t SET s = 0;", 'visible'), 'SQ-8: DML dinilai dari keadaan tabel', 'HITUNG')
+    bad_html = HTML_REF.replace('<!DOCTYPE html>', '').replace(' lang="id"', '')
+    rep.check(not W.html_rule_ok(bad_html, {'type': 'doctype'}) and not W.html_rule_ok(bad_html, {'type': 'html_lang'}), 'HV-A: tanpa doctype/lang terdeteksi')
+    rep.check(W.html_rule_ok(HTML_REF, {'type': 'css_declaration', 'selector': '.kartu', 'property': 'padding', 'value': '8px'}) and
+              not W.html_rule_ok(HTML_REF, {'type': 'css_declaration', 'selector': '.kartu', 'property': 'margin'}), 'HT-3: deklarasi CSS per selector')
+    g = W.git_play(GIT_REF)
+    rep.check(all(W.git_rule_ok(g, r) for r in GIT_RULES) and W.git_rule_ok(g, {'type': 'branch_own_commits', 'branch': 'fitur', 'op': '>=', 'value': 1}), 'GS-A: fast-forward + aturan keadaan', 'HITUNG')
+    conf = ['git init', {'edit': {'file': 'README.txt', 'content': 'a\n'}}, 'git add .', 'git commit -m "1"', 'git branch fitur', 'git switch fitur',
+            {'edit': {'file': 'README.txt', 'content': 'b\n'}}, 'git add .', 'git commit -m "2"', 'git switch main', {'edit': {'file': 'README.txt', 'content': 'c\n'}},
+            'git add .', 'git commit -m "3"', 'git merge fitur']
+    gc = W.git_play(conf)
+    rep.check(gc.merging is not None and gc.tree['README.txt'].startswith('<<<<<<< HEAD'), 'GS-A: konflik tiga arah menghasilkan penanda', 'HITUNG')
+    try: W.git_play(conf + ['git commit -m "x"']); ok_ = False
+    except W.GitError: ok_ = True
+    rep.check(ok_, 'GS-A: commit sebelum konflik di-add ditolak')
+    try: W.git_play(conf + ['git add .', 'git commit -m "x"']); ok2 = False
+    except W.GitError: ok2 = True
+    rep.check(ok2, 'GS-A: commit dengan penanda konflik ditolak')
+    gr = W.git_play(conf + [{'edit': {'file': 'README.txt', 'content': 'bc\n'}}, 'git add .', 'git commit -m "selesai"'])
+    rep.check(len(gr.commits[gr.tip('main')]['parents']) == 2 and W.git_rule_ok(gr, {'type': 'no_conflict_markers', 'branch': 'main'}), 'GS-A: penyelesaian konflik → commit merge berinduk dua', 'HITUNG')
+    try: W.git_play(['git init', 'git push origin main']); ok3 = False
+    except W.GitError: ok3 = True
+    rep.check(ok3, 'GT-2: perintah di luar subset ditolak')
+    # ---- 3. penemuan modul dan status (tanpa PASS palsu) ----
+    found, unknown = C.discover(CUR)
+    rep.check(found == [] and unknown == [], f'penemuan: repositori saat ini tanpa modul W9–W16 {found} {unknown}')
+    real = {m: C.check_module(m).status for m in REG['modules']}
+    rep.check(set(real.values()) == {'NOT_PRODUCED'}, f'status: semua W9–W16 NOT_PRODUCED, bukan PASS {real}')
+    import io, contextlib
+    with contextlib.redirect_stdout(io.StringIO()): req = C.main(['--require', '09'])
+    rep.check(req is False, '--require W09 pada modul yang belum ada → bukan PASS (exit 1)')
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td); root = tmp / 'curriculum'; root.mkdir()
+        for m in ('09', '10', '11', '13', '14', '15', '16'): make_module(root, m)
+        (root / 'mod-w17').mkdir(); (root / 'mod-w9').mkdir()
+        found, unknown = C.discover(root)
+        rep.check(found == ['09', '10', '11', '13', '14', '15', '16'] and sorted(unknown) == ['mod-w17', 'mod-w9'], f'penemuan modul sintetis {found}; folder tak dikenal {unknown}')
+        shutil.rmtree(root / 'mod-w17'); shutil.rmtree(root / 'mod-w9')
+        dr_empty = make_docroot(tmp / 'd0', {})
+        r = status(root, dr_empty, '09'); rep.check(r.status == 'PARTIAL' and any('cakupan' in x for x in r.missing), f'W9 lengkap tanpa data cakupan → PARTIAL ({r.status}) {r.errors[:3]}')
+        filled = {m: coverage_rows(m) for m in ('09', '10', '11', '13', '14', '15', '16')}
+        dr = make_docroot(tmp / 'd1', filled)
+        for m in ('09', '10', '11', '13', '14', '15'):
+            r = status(root, dr, m); rep.check(r.status == 'PASS', f'positif: modul sintetis W{m} ({REG["modules"][m]["lab_kinds"][0]}) → PASS ({r.status}) {r.errors[:3]} {r.missing[:2]}')
+        anc_ok = {d[-2:]: {} for d in REG['modules']['16']['production_depends_on']}
+        r = status(root, dr, '16', anchors=anc_ok); rep.check(r.status == 'PASS', f'positif: capstone sintetis W16 dengan dependensi diterima → PASS ({r.status}) {r.errors[:3]} {r.missing[:2]}')
+        r = status(root, dr, '16', anchors={}); rep.check(r.status == 'FAIL' and any('K-1' in e for e in r.errors), 'negatif: W16 sebelum dependensi diterima → FAIL (K-1)')
+        r = status(root, dr, '12'); rep.check(r.status == 'NOT_PRODUCED', 'W12 tanpa folder → NOT_PRODUCED meski modul lain ada')
+        # mutasi negatif: (label, modul, berkas, fungsi, status yang diharapkan)
+        def drop(k): return lambda d: d.pop(k)
+        def lab0(f): return lambda d: f(d['variants'][0])
+        muts = [
+            ('berkas wajib hilang', '09', None, 'PARTIAL'),
+            ('reference_solution hilang', '09', ('lab/act-01/checks.yaml', lab0(lambda v: v.pop('reference_solution'))), 'PARTIAL'),
+            ('negative_examples hilang', '09', ('lab/act-01/checks.yaml', lab0(lambda v: v.pop('negative_examples'))), 'PARTIAL'),
+            ('documentation belum PRODUCED', '09', ('module.yaml', lambda d: d['status'].update(documentation='IN_PROGRESS')), 'PARTIAL'),
+            ('solusi acuan W9 memakai if (KA-01)', '09', ('lab/act-01/checks.yaml', lab0(lambda v: v.update(reference_solution='a = float(input())\nif a > 0:\n    print(a * 100)\n'))), 'FAIL'),
+            ('try/except (KA-08)', '11', ('lab/act-01/checks.yaml', lab0(lambda v: v.update(reference_solution='try:\n    a = float(input())\nexcept ValueError:\n    a = 0\nprint(a * 100)\n'))), 'FAIL'),
+            ('input() dengan prompt (KA-02.2)', '09', ('lab/act-01/checks.yaml', lab0(lambda v: v.update(reference_solution='a = float(input("x"))\nprint(a * 100)\n'))), 'FAIL'),
+            ('float artefak (R-A)', '09', ('lab/act-01/checks.yaml', lab0(lambda v: (v.update(reference_solution='a = float(input())\nprint(a * 0.1 + 0.2)\n'), [c.update(expected_stdout=f'{float(c["stdin"][0]) * 0.1 + 0.2}\n') for c in v['checks']]))), 'FAIL'),
+            ('test tersembunyi tanpa case_description (D-36)', '09', ('lab/act-01/checks.yaml', lab0(lambda v: v['checks'][1].pop('case_description'))), 'FAIL'),
+            ('case_description bocor (D-36)', '09', ('lab/act-01/checks.yaml', lab0(lambda v: v['checks'][1].update(case_description='input 2 menghasilkan 200.0'))), 'FAIL'),
+            ('Σ t_ms > 3.000', '09', ('lab/act-01/checks.yaml', lab0(lambda v: v['checks'][0].update(t_ms=2900))), 'FAIL'),
+            ('expected_stdout salah', '09', ('lab/act-01/checks.yaml', lab0(lambda v: v['checks'][0].update(expected_stdout='151.0\n'))), 'FAIL'),
+            ('contoh negatif lulus semua test', '09', ('lab/act-01/checks.yaml', lab0(lambda v: v.update(negative_examples=[{'name': 'sama', 'code': v['reference_solution']}]))), 'FAIL'),
+            ('test_index tidak berurutan', '09', ('lab/act-01/checks.yaml', lab0(lambda v: v['checks'][1].update(test_index=3))), 'FAIL'),
+            ('penerimaan tanpa jangkar (TPL-01a)', '09', ('module.yaml', lambda d: d['status'].update(owner_accepted='YES')), 'FAIL'),
+            ('runtime diklaim terverifikasi', '09', ('module.yaml', lambda d: d['status'].update(runtime_verified='YES')), 'FAIL'),
+            ('HA-A salah', '09', ('module.yaml', lambda d: d['schedule']['allocation_minutes'].update(laboratory=120)), 'FAIL'),
+            ('prasyarat tidak linear', '10', ('module.yaml', lambda d: d.update(prerequisites=['mod-w08'])), 'FAIL'),
+            ('durasi teori salah (A.4)', '09', ('theory/blueprint.yaml', lambda d: d['duration'].update(standard_minutes=30)), 'FAIL'),
+            ('distribusi kesulitan salah', '09', ('theory/blueprint.yaml', lambda d: d.update(difficulty_counts={'D1': 9, 'D2': 7, 'D3': 4})), 'FAIL'),
+            ('ID varian salah', '09', ('theory/items/s01.yaml', lambda d: d['variants'][1].update(variant_id='mod-w09.theory.s01.vC')), 'FAIL'),
+            ('kunci bukan opsi', '09', ('theory/items/s01.yaml', lambda d: d['variants'][0].update(key='z')), 'FAIL'),
+            ('struktur varian berbeda (VA-1)', '09', ('theory/items/s11.yaml', lambda d: d['variants'][1]['options'].pop()), 'FAIL'),
+            ('code butir memakai topik W11 di W9', '09', ('theory/items/s19.yaml', lambda d: d['variants'][0].update(code='if 1 < 2:\n    print(1)\n')), 'FAIL'),
+            ('concept max_points ≠ module', '09', ('concept/items/s01.yaml', lambda d: d.update(max_points=3)), 'FAIL'),
+            ('poin lab vA ≠ vB (VA-1)', '09', ('lab/act-01/checks.yaml', lambda d: (d['variants'][1]['checks'][0].update(points=10), d['variants'][1]['checks'][1].update(points=20))), 'FAIL'),
+            ('rubrik MR-A salah', '09', ('project/rubric.yaml', lambda d: d['criteria']['K2'].update(points=25)), 'FAIL'),
+            ('glosarium tidak kanonik (KA-09)', '09', ('lessons/les-02.md', lambda t: t.replace('| variabel | variable |', '| peubah | variable |')), 'FAIL'),
+            ('jembatan KA-06 hilang', '09', ('lessons/les-01.md', lambda t: t.replace('bridges:\n- KA-06\n', '')), 'FAIL'),
+            ('blok python pelajaran memakai topik terlarang', '09', ('lessons/les-03.md', lambda t: t.replace('x = 1\nprint(x)', 'import os')), 'FAIL'),
+            ('HTML mentah di pelajaran', '09', ('lessons/les-03.md', lambda t: t + '\n<div>x</div>\n'), 'FAIL'),
+            ('review tanpa QC-13', '09', ('review.md', lambda t: t.replace('QC-13', '')), 'FAIL'),
+            ('SQL tie-break kurang (SQ-5)', '13', ('lab/act-01/checks.yaml', lab0(lambda v: v['checks'][0].update(reference_query='SELECT nama FROM pelanggan WHERE kota IS NULL ORDER BY kota ASC'))), 'FAIL'),
+            ('SQL RIGHT JOIN (SQ-1)', '13', ('lab/act-01/checks.yaml', lab0(lambda v: v['checks'][1].update(reference_query='SELECT COUNT(*) FROM pelanggan RIGHT JOIN pesanan ON 1 = 1'))), 'FAIL'),
+            ('SQL fixture terlihat = tersembunyi (SQ-3)', '13', ('lab/act-01/checks.yaml', lab0(lambda v: v['fixtures'].update(hidden=v['fixtures']['visible']))), 'FAIL'),
+            ('SQL query negatif lolos', '13', ('lab/act-01/checks.yaml', lab0(lambda v: v['checks'][0].update(negative_examples=[v['checks'][0]['reference_query']]))), 'FAIL'),
+            ('HTML acuan gagal aturan', '14', ('lab/act-01/checks.yaml', lab0(lambda v: v.update(reference_solution=HTML_REF.replace('<h1>SINTETIS</h1>', '')))), 'FAIL'),
+            ('HTML aturan tak dikenal', '14', ('lab/act-01/checks.yaml', lab0(lambda v: v['checks'][0]['rules'].append({'type': 'render_screenshot'}))), 'FAIL'),
+            ('Git perintah di luar GT-2', '15', ('lab/act-01/checks.yaml', lab0(lambda v: v.update(reference_steps=GIT_REF + ['git push origin main']))), 'FAIL'),
+            ('Git acuan gagal aturan', '15', ('lab/act-01/checks.yaml', lab0(lambda v: v.update(reference_steps=GIT_REF[:4]))), 'FAIL'),
+            ('capstone poin CR salah', '16', ('project/rubric.yaml', lambda d: d['criteria']['CR-1'].update(points=30)), 'FAIL'),
+            ('capstone fungsi CD-1 tidak lengkap', '16', ('project/rubric.yaml', lambda d: d.update(functions=['parse_line'])), 'FAIL'),
+            ('capstone skema SQL ≠ B.1a', '16', ('project/rubric.yaml', lambda d: d['sql'].update(schema_sql=d['sql']['schema_sql'].replace('menit INTEGER', 'menit REAL'))), 'FAIL'),
+            ('capstone solusi memakai sorted (KA-10.5)', '16', ('project/rubric.yaml', lambda d: d['python'].update(reference_solution=d['python']['reference_solution'].replace('for k in t.keys():', 'for k in sorted(t.keys()):'))), 'FAIL'),
+            ('capstone test tipe salah (True vs 1)', '16', ('project/rubric.yaml', lambda d: d['python']['checks'][2].update(expected_return=0)), 'FAIL'),
+        ]
+        for label, m, change, want in muts:
+            mt = tmp / 'mut'; shutil.rmtree(mt, ignore_errors=True); shutil.copytree(root, mt)
+            if change is None: (mt / f'mod-w{m}/remedial/remedial.md').unlink()
+            else: mutate(mt, m, change[0], change[1])
+            rr = status(mt, dr, m, anchors=anc_ok if m == '16' else {})
+            rep.check(rr.status == want, f'negatif: {label} → {want} (didapat {rr.status}; {(rr.errors or rr.missing)[:2]})')
+        # cakupan: GAP → FAIL, OPEN → PARTIAL, konsep tidak cocok → FAIL
+        for label, fn, want in [('cakupan GAP', lambda c: c['concepts'][0].update(concept_variants='A'), 'FAIL'),
+                                ('cakupan OPEN (semantik lemah)', lambda c: c['concepts'][0].update(concept_variants='', alternatives=[{'component': 'theory', 'location': 's01', 'variants': 'AB', 'semantic': 'lemah'}]), 'PARTIAL'),
+                                ('cakupan bukti (b) berkorelasi', lambda c: c['concepts'][0].update(concept_variants='', alternatives=[{'component': 'theory', 'location': 's01', 'variants': 'A'}, {'component': 'theory', 'location': 's02', 'variants': 'B'}]), 'PASS'),
+                                ('cakupan lokasi tidak ada', lambda c: c['concepts'][0]['alternatives'].append({'component': 'lab', 'location': 'act-01.c09', 'variants': 'AB'}), 'FAIL'),
+                                ('cakupan konsep ≠ required_concepts', lambda c: c['concepts'][0].update(concept='lain'), 'FAIL'),
+                                ('register kesetaraan hilang', lambda c: c['equivalence'].pop(), 'PARTIAL')]:
+            cv = copy.deepcopy(filled); fn(cv['09']); d2 = make_docroot(tmp / 'dx', cv)
+            rr = status(root, d2, '09'); rep.check(rr.status == want, f'QC-13: {label} → {want} (didapat {rr.status}; {(rr.errors or rr.missing)[:1]})')
+        # matriks: klaim data untuk modul belum diproduksi ditolak; ringkasan basi ditolak
+        cv = {'12': coverage_rows('12')}; d3 = make_docroot(tmp / 'd3', cv)
+        with contextlib.redirect_stdout(io.StringIO()): BM.main(['--write'], root, d3); ok_claim = BM.main([], root, d3)
+        rep.check(ok_claim is False, 'matriks: data cakupan untuk W12 yang belum diproduksi ditolak (klaim palsu)')
+        d4 = make_docroot(tmp / 'd4', filled)
+        with contextlib.redirect_stdout(io.StringIO()): stale = BM.main([], root, d4)
+        rep.check(stale is False, 'matriks: ringkasan yang belum ditulis ulang ditolak (basi)')
+        with contextlib.redirect_stdout(io.StringIO()): BM.main(['--write'], root, d4); fresh = BM.main([], root, d4)
+        rep.check(fresh is True, 'matriks: ringkasan setelah --write diterima')
+    return rep.done()
+
+if __name__ == '__main__':
+    sys.exit(0 if main() else 1)

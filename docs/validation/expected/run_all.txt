@@ -1,4 +1,4 @@
-  dokumen wajib: 43; uji negatif 3, positif 1
+  dokumen wajib: 46; uji negatif 3, positif 1
 [dokumen] pemeriksaan 5 (STRUKTUR 5): ALL OK
   fixture NB-5: 67
   kombinasi konten cacat: 112

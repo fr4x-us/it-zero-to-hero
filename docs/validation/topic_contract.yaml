@@ -1,0 +1,106 @@
+# Berkas mesin kontrak antarmodul (docs/CURRICULUM_INTERMODULE_CONTRACT.md, versi 1.0; INT-02, Issue #54).
+# Konsistensi dengan dokumen kontrak diperiksa oleh test_w09_w16.py. Diubah hanya lewat tugas INT/MA.
+contract_version: '1.0'
+ka_ids: [KA-01, KA-02, KA-03, KA-04, KA-05, KA-06, KA-07, KA-08, KA-09, KA-10]
+python:
+  # KA-01: kumulatif. 'nodes' = nama kelas ast Python; 'builtins' = nama yang boleh dipanggil; 'methods' = atribut yang boleh dipanggil.
+  weeks:
+    '09':
+      nodes: [Module, Expr, Assign, Name, Load, Store, Constant, BinOp, Add, Sub, Mult, Div, FloorDiv, Mod, Pow, UnaryOp, USub, UAdd, Call]
+      builtins: [print, input, int, float]
+      methods: []
+    '10':
+      nodes: [Subscript, Slice, List, Dict, JoinedStr, FormattedValue, Attribute, Compare, In]
+      builtins: [type, str, bool, len]
+      methods: [upper, strip, split, isdigit, append, keys, values]
+    '11':
+      nodes: [If, Eq, NotEq, Lt, LtE, Gt, GtE, NotIn, BoolOp, And, Or, Not]
+      builtins: []
+      methods: []
+    '12':
+      nodes: [While, For, AugAssign, FunctionDef, arguments, arg, Return]
+      builtins: [range]
+      methods: []
+    '16':
+      nodes: []
+      builtins: []
+      methods: []
+  python_weeks: ['09', '10', '11', '12', '16']
+  forbidden_nodes: [Try, TryStar, ExceptHandler, Raise, Import, ImportFrom, Lambda, ListComp, DictComp, SetComp, GeneratorExp,
+                    ClassDef, With, AsyncWith, AsyncFunctionDef, AsyncFor, Await, Global, Nonlocal, Assert, Break, Continue, Pass,
+                    IfExp, Delete, Is, IsNot, Starred, NamedExpr, Set, Tuple, Yield, YieldFrom, Match]
+  forbidden_builtins_note: Semua builtin di luar daftar mingguan ditolak, termasuk round, sum, max, min, sorted, abs, enumerate, zip, open, eval, exec
+  float_max_decimals: 3        # KA-02.6 (R-A)
+  error_types_assessable: [SyntaxError, NameError, ValueError, TypeError, IndexError, KeyError, ZeroDivisionError]   # KA-08.2
+  version_specific_error_phrases: ['Did you mean', 'Perhaps you forgot', 'invalid syntax. Maybe']                   # KA-08.2: tidak dinilai
+  stdout_normalization: [crlf_to_lf, strip_trailing_whitespace_per_line, drop_trailing_empty_lines]                 # KA-02.3
+  t_ms_budget_per_variant: 3000   # D-24/D-35
+  output_limit_bytes: 65536       # CU-6 §5
+sql:                               # KA-04 (SQ-1–SQ-9)
+  required_w13_features: [SELECT, FROM, AS, WHERE, AND, OR, NOT, IS NULL, IS NOT NULL, ORDER BY, ASC, DESC, LIMIT, DISTINCT,
+                          COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING, INNER JOIN, LEFT JOIN, ROUND, INSERT, UPDATE, DELETE, CREATE TABLE]
+  capstone_features: [SUM, GROUP BY, AS, LEFT JOIN, IS NULL, ORDER BY, DESC, ASC, LIMIT]
+  forbidden_patterns: ['\bRIGHT\s+JOIN\b', '\bFULL\s+(OUTER\s+)?JOIN\b', '\bOVER\s*\(', '\bWINDOW\b', '^\s*WITH\b', '\bUNION\b',
+                       '\bATTACH\b', '\bDETACH\b', '\bPRAGMA\b', '\bVACUUM\b', 'load_extension', '\bCREATE\s+(TRIGGER|VIEW|INDEX)\b']
+  w13_tables: [pelanggan, produk, pesanan, item_pesanan]
+  w13_max_rows_per_table: 50
+  capstone_schema: |
+    CREATE TABLE modul (kode TEXT PRIMARY KEY, nama TEXT NOT NULL);
+    CREATE TABLE sesi (id INTEGER PRIMARY KEY, tanggal TEXT NOT NULL, kode_modul TEXT NOT NULL REFERENCES modul(kode), menit INTEGER NOT NULL CHECK (menit > 0));
+git:                               # KA-05 (GT-1–GT-4)
+  commands: [init, status, add, commit, log, branch, switch, merge]
+  main_branch: main
+  feature_branch: fitur
+  rule_types: [commit_count, branch_exists, branch_own_commits, merged, no_conflict_markers, file_equals]
+html:                              # Lampiran A.3 (HV-A, HT-1–HT-5)
+  rule_types: [doctype, html_lang, element_count, attribute_nonempty, descendant_count, css_declaration]
+capstone:                          # KA-10
+  functions: [parse_line, validasi, total_per_modul, buat_laporan]
+  record_keys: [tanggal, modul, menit]
+  rubric_points: {CR-1: 35, CR-2: 15, CR-3: 20, CR-4: 10, CR-5: 10, CR-6: 10}
+  mandatory_criteria: [MC-1, MC-2, MC-3, MC-4]
+bridges:                           # KA-06, KA-07: modul tempat jembatan wajib muncul (front matter `bridges`)
+  KA-06: ['09', '10']
+  KA-07: ['10', '11']
+glossary:                          # KA-09: istilah kanonik Indonesia -> Inggris
+  program: program
+  penerjemah (interpreter): interpreter
+  variabel: variable
+  pemberian nilai: assignment
+  tipe data: data type
+  bilangan bulat: integer (`int`)
+  bilangan desimal: floating-point number (`float`)
+  teks (string): string (`str`)
+  nilai Boolean: Boolean value (`bool`)
+  konversi tipe: type conversion
+  daftar (list): list
+  kamus (dict): dictionary (`dict`)
+  kunci: key
+  indeks: index
+  kondisi: condition
+  percabangan: branching
+  perulangan: loop
+  fungsi: function
+  parameter: parameter
+  argumen: argument
+  nilai kembali: return value
+  galat (error): error
+  penelusuran balik: traceback
+  awakutu (debugging): debugging
+  kasus uji: test case
+  kueri: query
+  tabel: table
+  baris: row
+  kolom: column
+  kunci primer: primary key
+  penggabungan tabel: join
+  elemen: element
+  atribut: attribute
+  selektor: selector
+  deklarasi: declaration
+  repositori: repository
+  area staging: staging area
+  commit: commit
+  cabang Git (branch): branch (Git)
+  penggabungan cabang (merge): merge
+  konflik: conflict

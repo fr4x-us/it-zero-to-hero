@@ -1,5 +1,9 @@
 # Catatan Eksekusi Resmi Paket Validasi (PR #28 penerimaan owner final)
 
+> **Historis.** Catatan ini merekam eksekusi pada commit PR #28 (W1–W8). Sejak
+> INT-02 (Issue #54) paket juga memuat bagian W9–W16 dan jumlah dokumen wajib
+> menjadi 46; bukti eksekusi INT-02 dicatat di deskripsi PR INT-02.
+
 Dicatat dari keluaran nyata (stdout dan stderr digabung, `2>&1`). Eksekusi
 dilakukan pada commit `9dfa5cdac3481ebcfc1ded78c99e6a318bfad314` dengan working tree bersih (`git status
 --porcelain` = 0 baris). Berkas ini ditambahkan pada commit **sesudahnya**
