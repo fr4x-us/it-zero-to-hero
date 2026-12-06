@@ -11,7 +11,7 @@ variants:
 - item_id: item-w11-t-s06-a
   variant_id: mod-w11.theory.s06.vA
   item_version: '1.0'
-  stem: Apa output `print(True or False and False)`?
+  stem: Apa output `print(not True and False or True)`?
   options:
   - id: a
     text: '`False`'
@@ -24,20 +24,21 @@ variants:
   key: d
   scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
   distractor_rationale:
-    a: 'Itu hasil bila dihitung dari kiri: `(True or False) and False`. Padahal `and` dikerjakan sebelum `or`'
+    a: Itu hasil bila `or` dikelompokkan sebelum `and`, `(not True) and (False or True)`, atau bila `not` dianggap
+      mengenai seluruh ekspresi. Padahal `not` → `and` → `or`
     b: Ekspresi sah tanpa kurung; prioritas operator menentukan pengelompokannya
     c: Operator logika boleh dipakai pada nilai `bool`
-  explanation: '`and` dikerjakan sebelum `or`: `False and False` bernilai `False`, lalu `True or False` bernilai
-    `True`. Prioritas Python sama dengan W6: `not` → `and` → `or`.'
+  explanation: 'Pengelompokan mengikuti prioritas `not` → `and` → `or` (sama dengan W6): `((not True) and False)
+    or True` = `(False and False) or True` = `False or True` = `True`.'
 - item_id: item-w11-t-s06-b
   variant_id: mod-w11.theory.s06.vB
   item_version: '1.0'
-  stem: Apa output `print(not False and False)`?
+  stem: Apa output `print(False and not True or True)`?
   options:
   - id: a
-    text: '`True`'
-  - id: b
     text: '`False`'
+  - id: b
+    text: '`True`'
   - id: c
     text: Program berhenti dengan SyntaxError
   - id: d
@@ -45,9 +46,9 @@ variants:
   key: b
   scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
   distractor_rationale:
-    a: Itu hasil `not (False and False)`. Padahal `not` hanya mengenai `False` di sebelahnya dan dikerjakan sebelum
-      `and`
+    a: Itu hasil bila `or` dikelompokkan sebelum `and`, `False and (not True or True)`, atau bila `not` dianggap
+      mengenai `True or True`. Padahal `not` → `and` → `or`
     c: Ekspresi sah tanpa kurung; prioritas operator menentukan pengelompokannya
     d: Operator logika boleh dipakai pada nilai `bool`
-  explanation: '`not` dikerjakan sebelum `and`: `not False` bernilai `True`, lalu `True and False` bernilai `False`.
-    Prioritas Python sama dengan W6: `not` → `and` → `or`.'
+  explanation: 'Pengelompokan mengikuti prioritas `not` → `and` → `or` (sama dengan W6): `(False and (not True))
+    or True` = `(False and False) or True` = `False or True` = `True`.'

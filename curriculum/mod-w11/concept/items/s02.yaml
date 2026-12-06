@@ -20,17 +20,18 @@ variants:
 - item_id: item-w11-c-s02-a
   variant_id: mod-w11.concept.s02.vA
   item_version: '1.0'
-  stem: Python membaca `not x > 5 or y == 2 and z` dengan menambahkan kurung sesuai prioritas operator (yang mengikat
-    paling kuat lebih dulu). Urutkan langkah penambahan kurung itu.
+  stem: Python membaca `not x > 5 or y == 2 and z` dengan mengelompokkan operator menurut prioritasnya, dari yang
+    **paling kuat** mengikat (dikelompokkan lebih dulu) sampai yang paling lemah. Urutkan kelompok operator berikut
+    sesuai urutan itu.
   items:
   - id: A
-    text: 'Kurung pada perbandingan: `(x > 5)` dan `(y == 2)`'
+    text: Perbandingan (`>` dan `==`) beserta kedua operandnya
   - id: B
-    text: 'Kurung pada `not`: `(not (x > 5))`'
+    text: '`not` beserta operand di kanannya'
   - id: C
-    text: 'Kurung pada `and`: `((y == 2) and z)`'
+    text: '`and` beserta operand di kiri dan kanannya'
   - id: D
-    text: Kurung pada `or` yang menggabungkan kedua bagian
+    text: '`or` beserta operand di kiri dan kanannya'
   display_order:
   - C
   - A
@@ -43,25 +44,26 @@ variants:
     - D
   credit_rule: Skor = jumlah pasangan berurutan (x_i, x_{i+1}) yang juga berurutan di SATU urutan diterima; maksimum
     atas urutan diterima; pasangan dari urutan berbeda tidak digabung (CE-S3a–S3c)
-  feedback: 'Prioritas: perbandingan → `not` → `and` → `or`. Hasilnya `(not (x > 5)) or ((y == 2) and z)`. Urutan
-    ini menentukan pengelompokan; Python tetap menghitung dari kiri dan dapat melewati operand kanan (hubung-singkat).'
+  feedback: 'Prioritas (paling kuat ke paling lemah): perbandingan → `not` → `and` → `or`. Hasilnya `(not (x > 5))
+    or ((y == 2) and z)`. Prioritas menentukan pengelompokan; Python tetap menghitung dari kiri dan dapat melewati
+    operand kanan (hubung-singkat).'
 - item_id: item-w11-c-s02-b
   variant_id: mod-w11.concept.s02.vB
   item_version: '1.0'
-  stem: Python membaca `a == 1 or not b < 3 and c` dengan menambahkan kurung sesuai prioritas operator (yang mengikat
-    paling kuat lebih dulu). Urutkan langkah penambahan kurung itu.
+  stem: Python membaca `a == 1 or not b < 3 and c` dengan mengelompokkan operator menurut prioritasnya. Urutkan
+    kelompok operator berikut dari yang **paling lemah** mengikat (dikelompokkan terakhir) sampai yang paling kuat.
   items:
   - id: A
-    text: 'Kurung pada perbandingan: `(a == 1)` dan `(b < 3)`'
+    text: '`or` beserta operand di kiri dan kanannya'
   - id: B
-    text: 'Kurung pada `not`: `(not (b < 3))`'
+    text: '`and` beserta operand di kiri dan kanannya'
   - id: C
-    text: 'Kurung pada `and`: `((not (b < 3)) and c)`'
+    text: '`not` beserta operand di kanannya'
   - id: D
-    text: Kurung pada `or` yang menggabungkan kedua bagian
+    text: Perbandingan (`==` dan `<`) beserta kedua operandnya
   display_order:
-  - B
   - D
+  - B
   - A
   - C
   accepted_sequences:
@@ -71,5 +73,6 @@ variants:
     - D
   credit_rule: Skor = jumlah pasangan berurutan (x_i, x_{i+1}) yang juga berurutan di SATU urutan diterima; maksimum
     atas urutan diterima; pasangan dari urutan berbeda tidak digabung (CE-S3a–S3c)
-  feedback: 'Prioritas: perbandingan → `not` → `and` → `or`. Hasilnya `(a == 1) or ((not (b < 3)) and c)`. Urutan
-    ini menentukan pengelompokan; Python tetap menghitung dari kiri dan dapat melewati operand kanan (hubung-singkat).'
+  feedback: 'Prioritas (paling lemah ke paling kuat): `or` → `and` → `not` → perbandingan. Hasilnya `(a == 1) or
+    ((not (b < 3)) and c)`. Prioritas menentukan pengelompokan; Python tetap menghitung dari kiri dan dapat melewati
+    operand kanan (hubung-singkat).'

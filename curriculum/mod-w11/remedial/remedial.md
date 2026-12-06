@@ -135,29 +135,29 @@ dalam `if`/`else`), lalu coret blok yang tidak dijalankan.
 **Kesalahan yang paling sering:** urutan ambang terbalik; mengira Python
 memilih kondisi yang "paling cocok"; `>` di tempat `>=`.
 
-**Latihan tambahan:** aturan diskon belanja: total 200000 atau lebih →
-diskon 20%; 100000 sampai 199999 → 10%; di bawah 100000 → 0%.
+**Latihan tambahan:** aturan diskon belanja: total 300000 atau lebih →
+diskon 20%; 150000 sampai 299999 → 10%; di bawah 150000 → 0%.
 
 1. Tulis rantai `if`–`elif`–`else` yang mencetak persen diskon.
 2. Sebutkan nilai uji di setiap batas.
 3. Apa yang salah bila urutan dua cabang pertama ditukar, yaitu
-   `if total >= 100000:` (diskon 10%) ditulis sebelum
-   `elif total >= 200000:` (diskon 20%)?
+   `if total >= 150000:` (diskon 10%) ditulis sebelum
+   `elif total >= 300000:` (diskon 20%)?
 
 *Jawaban:* (1) Salah satu jawaban:
 
 ```python
 total = int(input())
-if total >= 200000:
+if total >= 300000:
     print("diskon 20%")
-elif total >= 100000:
+elif total >= 150000:
     print("diskon 10%")
 else:
     print("diskon 0%")
 ```
 
-(2) 99999, 100000, 199999, 200000. (3) Total 250000 sudah memenuhi
-`total >= 100000` (kondisi pertama), jadi mendapat 10%, dan cabang 20%
+(2) 149999, 150000, 299999, 300000. (3) Total 350000 sudah memenuhi
+`total >= 150000` (kondisi pertama), jadi mendapat 10%, dan cabang 20%
 tidak pernah tercapai untuk total berapa pun.
 
 **Cara memeriksa diri:** untuk setiap nilai uji, tulis kondisi mana yang

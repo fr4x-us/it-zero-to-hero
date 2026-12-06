@@ -343,8 +343,8 @@ Cek pemahaman: (1) `and` menghitung dari kiri; untuk teks kosong,
 `teks != ""` sudah `False`, sehingga `teks[0]` tidak dibaca. Bila
 urutannya ditukar, `teks[0]` dibaca lebih dulu dan teks kosong menimbulkan
 `IndexError`. (2) Masukan `18`, `tidak`, `ya` menghasilkan `True` tanpa
-kurung (`(False and False) or True`), padahal umur 18 tidak memenuhi
-syarat.
+kurung (`(13 <= 18 <= 17 and False) or True`), padahal umur 18 tidak
+memenuhi syarat.
 
 ## Ringkasan
 

@@ -322,8 +322,8 @@ perbandingan dan urutannya cocok. `if langganan:` boleh dipakai karena
        print("mendidih")
    ```
 
-4. Aturan: nilai 90 atau lebih "istimewa", 80–89 "baik", di bawah 80
-   "cukup". Tulis rantai `if`–`elif`–`else`-nya, lalu sebutkan empat nilai
+4. Aturan medali: nilai 90 atau lebih "emas", 80–89 "perak", di bawah 80
+   "perunggu". Tulis rantai `if`–`elif`–`else`-nya, lalu sebutkan empat nilai
    batas yang harus diuji.
 5. Mengapa dua `if` terpisah pada bagian 5 mencetak dua baris? Ubah menjadi
    `if`–`elif` lalu tulis outputnya untuk `km = 55`.
@@ -345,11 +345,11 @@ perbandingan dan urutannya cocok. `if langganan:` boleh dipakai karena
    ```python
    n = int(input())
    if n >= 90:
-       print("istimewa")
+       print("emas")
    elif n >= 80:
-       print("baik")
+       print("perak")
    else:
-       print("cukup")
+       print("perunggu")
    ```
 
    Nilai batas: 79, 80, 89, 90.

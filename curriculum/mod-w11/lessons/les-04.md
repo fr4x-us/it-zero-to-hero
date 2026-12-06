@@ -72,14 +72,14 @@ if anggota == "ya":
         print("batas pinjam penuh")
 else:
     print("daftar dulu")
-print("terima kasih")
+print("layanan selesai")
 ```
 
 Dengan masukan `ya` lalu `3`:
 
 ```text
 batas pinjam penuh
-terima kasih
+layanan selesai
 ```
 
 Aturan menelusurinya:
@@ -91,7 +91,7 @@ Aturan menelusurinya:
   `if pinjaman < 3`; `else` yang tidak menjorok milik `if anggota == "ya"`.
 - Blok dalam punya indentasi dua tingkat (8 spasi).
 
-Dengan masukan `tidak` lalu `0`, output `daftar dulu` dan `terima kasih`;
+Dengan masukan `tidak` lalu `0`, output `daftar dulu` dan `layanan selesai`;
 kondisi `pinjaman < 3` tidak diperiksa sama sekali.
 
 ## 2. Bersarang atau `and`?
@@ -256,41 +256,45 @@ diulang untuk banyak baris tanpa menyalin kode.
 
 ## 7. Contoh terbimbing
 
-**Soal:** Satu baris berisi `tim;poin` (karakter ASCII). Program dimulai
-dengan `skor = {"merah": 10, "biru": 7}`. Bila baris sah (tepat dua bagian,
-poin bilangan bulat lebih dari 0), poin ditambahkan ke tim itu. Tim baru
-diberi nilai awal. Bila tidak sah, cetak `ditolak`. Terakhir, cetak
-`skor`.
+**Soal:** Pendaftaran lomba menerima satu baris `nama;umur` (karakter ASCII).
+Program dimulai dengan `peserta = {"Ani": 14}`. Baris sah bila tepat dua
+bagian, dan umur berupa bilangan bulat 13 sampai 17. Peserta baru dicatat
+dengan umurnya. Nama yang sudah terdaftar **tidak** ditimpa; program
+mencetak `sudah terdaftar`. Baris yang tidak sah dijawab `ditolak`.
+Terakhir, cetak `peserta`.
 
 **Penyelesaian:**
 
-1. `split(";")`, lalu periksa `len`, `isdigit()`, dan `> 0` dengan `and`,
-   dalam urutan pengaman.
-2. Strip nama tim agar ` biru ` dan `biru` dianggap sama.
-3. Pola `if k in d` untuk menambah atau memberi nilai awal.
+1. `split(";")`, lalu periksa `len`, `isdigit()`, dan rentang umur dengan
+   `and`, dalam urutan pengaman (bagian 4). Rentang memakai perbandingan
+   berantai (pelajaran 2).
+2. Strip nama agar ` Budi ` dan `Budi` dianggap sama.
+3. Untuk mencegah data ganda, pakai `not in` (pelajaran 1): catat hanya
+   bila nama belum ada.
 
 ```python
-skor = {"merah": 10, "biru": 7}
+peserta = {"Ani": 14}
 bagian = input().split(";")
-if len(bagian) == 2 and bagian[1].strip().isdigit() and int(bagian[1]) > 0:
-    tim = bagian[0].strip()
-    if tim in skor:
-        skor[tim] = skor[tim] + int(bagian[1])
+if len(bagian) == 2 and bagian[1].strip().isdigit() and 13 <= int(bagian[1]) <= 17:
+    nama = bagian[0].strip()
+    if nama not in peserta:
+        peserta[nama] = int(bagian[1])
     else:
-        skor[tim] = int(bagian[1])
+        print("sudah terdaftar")
 else:
     print("ditolak")
-print(skor)
+print(peserta)
 ```
 
-Dengan masukan ` biru ; 5`:
+Dengan masukan ` Budi ; 15`:
 
 ```text
-{'merah': 10, 'biru': 12}
+{'Ani': 14, 'Budi': 15}
 ```
 
-Uji juga `hijau;4` (tim baru), `biru` (tanpa poin), `biru;x` (bukan
-angka), dan `biru;0` (nol). Keempatnya harus berjalan **tanpa error**.
+Uji juga `Ani;16` (sudah terdaftar), `Citra;12` (di luar rentang), `Dodi`
+(tanpa umur), dan `Eka;1x` (bukan angka). Keempatnya harus berjalan
+**tanpa error**.
 
 ## 8. Miskonsepsi umum
 
@@ -315,7 +319,7 @@ angka), dan `biru;0` (nol). Keempatnya harus berjalan **tanpa error**.
 4. Tentukan mana yang aman (tanpa error) untuk semua masukan ASCII:
    (a) `if int(t) > 0 and t.isdigit():` (b) `if t.isdigit() and int(t) > 0:`
    (c) `if t.isdigit() or int(t) > 0:`
-5. Untuk contoh terbimbing, tulis output untuk `hijau;4` dan `biru;0`.
+5. Untuk contoh terbimbing, tulis output untuk `Ani;16` dan `Citra;12`.
 
 ## 10. Cek pemahaman (tidak dinilai)
 
@@ -324,16 +328,16 @@ angka), dan `biru;0` (nol). Keempatnya harus berjalan **tanpa error**.
 
 ## Pembahasan latihan (ditampilkan setelah pelajar mencoba)
 
-1. (a) `boleh pinjam` / `terima kasih` (b) `batas pinjam penuh` /
-   `terima kasih` (c) `daftar dulu` / `terima kasih`.
+1. (a) `boleh pinjam` / `layanan selesai` (b) `batas pinjam penuh` /
+   `layanan selesai` (c) `daftar dulu` / `layanan selesai`.
 2. `if anggota == "ya" and pinjaman < 3: print("boleh pinjam")` (ditulis dua
    baris, dengan `print` menjorok).
 3. (a) `nilai diterima: 100` (b) `di luar rentang 0-100`
    (c) `bukan bilangan bulat` (d) `nilai diterima: 7`.
 4. Hanya (b). (a) menjalankan `int()` lebih dulu; (c) tetap menjalankan
    `int()` bila `isdigit()` False, karena `or` menghitung operand kanan.
-5. `hijau;4` → `{'merah': 10, 'biru': 7, 'hijau': 4}`; `biru;0` → `ditolak`
-   lalu `{'merah': 10, 'biru': 7}`.
+5. `Ani;16` → `sudah terdaftar` lalu `{'Ani': 14}` (umur lama tidak
+   ditimpa); `Citra;12` → `ditolak` lalu `{'Ani': 14}`.
 
 Cek pemahaman: (1) Bila ada `else` yang menangani kegagalan kondisi luar
 dan kegagalan kondisi dalam secara berbeda. (2) Untuk baris tanpa `;`,

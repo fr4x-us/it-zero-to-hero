@@ -2,7 +2,7 @@
 slot_id: mod-w11.concept.s01
 competency: comp-w11-compare-01
 required_concepts:
-- operator perbandingan menghasilkan nilai bool True atau False
+- <= dan >= mencakup nilai yang sama, sedangkan < dan > tidak
 - == membandingkan nilai, sehingga int dan float yang nilainya sama bernilai True
 - teks dibandingkan karakter demi karakter menurut kode karakter
 - membandingkan urutan bilangan dengan teks menghasilkan TypeError
@@ -24,7 +24,7 @@ variants:
   stem: Cocokkan setiap ekspresi dengan hasil dan alasannya.
   left:
   - id: L1
-    text: '`3 > 8`'
+    text: '`8 >= 8`'
   - id: L2
     text: '`5 == 5.0`'
   - id: L3
@@ -39,9 +39,9 @@ variants:
   - id: R3
     text: '`TypeError`: urutan bilangan dan teks tidak dapat dibandingkan'
   - id: R4
-    text: '`False`: hasil perbandingan selalu bernilai `bool`, dan pernyataan ini salah'
+    text: '`True`: `>=` mencakup nilai yang sama'
   - id: R5
-    text: '`8`: perbandingan menghasilkan bilangan yang lebih besar'
+    text: '`False`: `>=` hanya bernilai True bila sisi kiri lebih besar'
   key_mapping:
     L1: R4
     L2: R1
@@ -49,8 +49,8 @@ variants:
     L4: R3
   credit_rule: 1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali
     → INVALID_ANSWER (CE-V3)
-  feedback: 'R5 adalah pengecoh: operator perbandingan selalu menghasilkan `True` atau `False`, kecuali perbandingan
-    urutan yang tidak sah (`TypeError`). `"Z"` berkode 90 dan `"a"` berkode 97.'
+  feedback: 'R5 adalah pengecoh: `>=` berarti lebih besar **atau sama dengan**, jadi `8 >= 8` bernilai True. `"Z"`
+    berkode 90 dan `"a"` berkode 97.'
 - item_id: item-w11-c-s01-b
   variant_id: mod-w11.concept.s01.vB
   item_version: '1.0'
@@ -61,7 +61,7 @@ variants:
   - id: L2
     text: '`"10" < "9"`'
   - id: L3
-    text: '`9 != 9`'
+    text: '`6 < 6`'
   - id: L4
     text: '`2.0 == 2`'
   right:
@@ -72,9 +72,9 @@ variants:
   - id: R3
     text: '`TypeError`: urutan bilangan dan teks tidak dapat dibandingkan'
   - id: R4
-    text: '`False`: hasil perbandingan selalu bernilai `bool`, dan pernyataan ini salah'
+    text: '`False`: `<` tidak mencakup nilai yang sama'
   - id: R5
-    text: '`8`: perbandingan menghasilkan bilangan yang lebih besar'
+    text: '`True`: `<` juga bernilai True bila kedua nilai sama'
   key_mapping:
     L1: R3
     L2: R2
@@ -82,5 +82,5 @@ variants:
     L4: R1
   credit_rule: 1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali
     → INVALID_ANSWER (CE-V3)
-  feedback: 'R5 adalah pengecoh: operator perbandingan selalu menghasilkan `True` atau `False`, kecuali perbandingan
-    urutan yang tidak sah (`TypeError`). `"1"` berkode 49 dan `"9"` berkode 57.'
+  feedback: 'R5 adalah pengecoh: `<` berarti kurang dari dan **tidak** mencakup nilai yang sama, jadi `6 < 6` bernilai
+    False. `"1"` berkode 49 dan `"9"` berkode 57.'
