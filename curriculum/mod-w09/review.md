@@ -2,7 +2,7 @@
 module_id: mod-w09
 content_version: "1.0"
 template: TPL-19, TPL-20
-review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-06, CB-3.1 (Issue #56). Belum direview independen; belum diterima owner"
+review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-06, CB-3.1 (Issue #56); audit ulang setelah integrasi main (INT-04, CB-4.1 W13). Belum direview independen; belum diterima owner"
 ---
 
 # W9 — Review Kualitas, Kesetaraan Varian, dan Bukti
@@ -72,7 +72,7 @@ katalog sama dengan W1–W8).
 Σ `t_ms` per varian lab: act-01 1800, act-02 2400, act-03 1800; proyek 2000
 (semua ≤ 3000, KA-02.5).
 
-Validator (`check_w09_w16.py --require 09`, setelah review ini ditulis):
+Validator (`check_w09_w16.py --require 09`, setelah audit ulang §14):
 status **PASS**; posisi kunci (TF-1/TF-4 tunggal, CE-S1, koreksi CE-S5)
 `{a: 7, b: 7, c: 7, d: 7}`; cakupan QC-13 PASS 18 · OPEN 0 · GAP 0;
 kesetaraan PASS 6 · OPEN 0. Keluaran lengkap tercatat di deskripsi PR.
@@ -266,7 +266,7 @@ berlaku. Ini review mandiri, bukan review independen.
 | QC-10 | PASS | Batas: sisa nol dan yang dibagi < pembagi (act-01), semua nilai sama dan rata-rata < 1 (act-02), desimal < 1 (act-03), jarak/suhu nol dan suhu negatif (proyek) |
 | QC-11 | PASS | §8 visibilitas |
 | QC-12 | NOT APPLICABLE | Tidak ada satuan data (bit/byte) di W9 |
-| QC-13 | PASS (bukti jalur; semantik = anotasi penulis) | Matriks W09_W12: 18 konsep PASS (semua bukti (a): slot concept AB atau lokasi teori/lab/proyek AB beranotasi `kuat`), 0 OPEN, 0 GAP; 6/6 register kesetaraan PASS. Konsep CE-S5 s03 dan CE-S1 s04 yang hanya dinilai satu varian concept dijamin oleh lokasi teori AB (s08, s09, s12). Tidak ada `independent_review` |
+| QC-13 | PASS (bukti jalur; semantik = anotasi penulis) | Matriks W09_W12: 18 konsep PASS (semua bukti (a): slot concept AB atau lokasi teori/lab/proyek AB beranotasi `kuat`), 0 OPEN, 0 GAP; 6/6 register kesetaraan PASS. Konsep yang hanya dinilai satu varian concept (CE-S5 s03 kedua konsep; CE-S1 s04 "ruas kanan dulu" dan, setelah audit ulang A-05, "nilai lama diganti") dijamin lokasi teori AB `kuat` (s08, s09, s12). Tidak ada `independent_review` |
 
 ## 11. Kepatuhan kontrak antarmodul KA-01–KA-10
 
@@ -308,7 +308,7 @@ subjektif atau AI.
 
 | Field | Isi |
 |---|---|
-| Reviewer / tanggal / basis | Claude (penyusun), 2026-12-06, `main` = `7f01f2a` |
+| Reviewer / tanggal / basis | Claude (penyusun), 2026-12-06; produksi di atas `main` = `7f01f2a`; audit ulang di atas `main` = `6313d08` (INT-04 `483ed84`, CB-4.1 W13) |
 | Alat verifikasi | `gen_w09.py`, `xver_w09.py`, `xver_graded.py`, `xver_rem.py`, `qc06_w09.py`, `labspec_w09.py` di scratchpad penyusun, **tidak** di-commit (konsisten dengan W5–W8; validator resmi tetap `docs/validation/`). Reviewer dapat mengulang bukti inti dengan validator resmi, yang menjalankan solusi acuan di CPython desktop |
 | Temuan terbuka | Tidak ada yang diketahui penyusun; butuh review independen dan penerimaan owner |
 | Tetap NOT VERIFIED | O-04 (runtime Python aplikasi), LB-2; durasi dengan pelajar |
@@ -316,4 +316,35 @@ subjektif atau AI.
 Metrik CB-3.1 (perkiraan): checkpoint 4 commit + review; restart worker 1;
 temuan tinjauan mandiri yang benar: 22 tumpang-tindih (QC-06; 10 manual + 12 pemindai) dan 2 bug
 evaluator proyek (K3 nilai vs bentuk; harapan tangan E02/E04/E13) sebelum
-commit. TOKEN USAGE: **NOT MEASURABLE**.
+commit; audit ulang menemukan 6 koreksi (§14). TOKEN USAGE: **NOT MEASURABLE**.
+
+## 14. Integrasi main dan audit ulang (setelah INT-04)
+
+Blocker B-1 (asersi baseline `test_w09_w16.py` yang mengunci keadaan
+"tanpa modul W9–W16") diselesaikan owner lewat INT-04 (PR #61, merge
+`483ed84`, Issue #60). `main` terbaru `6313d08` (CB-4.1 W13, PR #58)
+digabung ke branch dengan merge biasa (`875359e`), tanpa konflik; diff
+terhadap `main` tetap hanya `curriculum/mod-w09/` dan
+`docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md`. Validator dan konten W13 tidak
+diubah.
+
+Audit ulang menyeluruh: seluruh 40 butir teori dan 12 butir concept dibaca
+ulang dari YAML; lab, rubrik, fixture, dan kunci dijalankan ulang di CPython
+3.10–3.13 (§5: 348 + 236 + 60 + 100 pemeriksaan, 0 gagal); pemindai QC-06
+diulang (2 hit generik); anotasi semantik QC-13 ditinjau ulang satu per
+satu. Temuan dan koreksi:
+
+| ID | Lokasi | Temuan | Koreksi |
+|---|---|---|---|
+| A-01 | les-03 §1 dan miskonsepsi | `==` disebut "dipelajari di minggu berikutnya" (= W10); subset KA-01 menempatkan `Eq` di W11 (`topic_contract.yaml` weeks.11) | Diganti "W11" |
+| A-02 | teori s20 vA `explanation` | Tidak menjelaskan opsi kunci e (`print(x y)`) | Penjelasan menyebut b, c, dan e |
+| A-03 | teori s01 vA rasional pengecoh d | "Python di aplikasi berjalan offline" mengklaim perilaku runtime aplikasi (O-04 NOT VERIFIED) | Diganti pernyataan umum tanpa klaim runtime |
+| A-04 | concept s01 vA/vB stem | "dijalankan di aplikasi" mengklaim lingkungan runtime aplikasi | Diganti "dijalankan" |
+| A-05 | matriks, s04 "nilai lama diganti nilai baru" | Kunci concept vB hanya menyiratkan penggantian | `concept_variants: A`; konsep tetap PASS (a) lewat teori s12 AB `kuat` |
+| A-06 | matriks, s05 "konversi gagal dengan ValueError" | Lab act-03 c02–c03 dapat diselesaikan dari domain tanpa memahami `ValueError` | Lokasi lab diturunkan ke `semantic: lemah`; konsep tetap PASS (a) lewat concept AB dan teori s17 AB `kuat` |
+
+A-02–A-04 adalah klarifikasi teks (kunci, poin, dan test tidak berubah);
+`item_version` tetap `1.0` karena konten belum diterima. Generator penyusun
+diperbarui dengan koreksi yang sama, lalu dijalankan ulang: 171 asersi lulus
+dan keluarannya identik dengan berkas yang di-commit. Kunci, fixture, rubrik,
+dan kesetaraan varian lain tidak memerlukan koreksi.

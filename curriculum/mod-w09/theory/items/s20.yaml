@@ -31,7 +31,8 @@ variants:
   distractor_rationale:
     a: Sah
     d: Sah
-  explanation: Tanda kutip/kurung tidak lengkap dan operator tanpa operand melanggar aturan penulisan.
+  explanation: Tanda kutip tidak ditutup (b), operator tanpa operand (c), dan dua nilai tanpa koma pemisah (e) melanggar
+    aturan penulisan.
 - item_id: item-w09-t-s20-b
   variant_id: mod-w09.theory.s20.vB
   item_version: '1.0'

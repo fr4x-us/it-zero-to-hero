@@ -195,11 +195,11 @@ W09:
     - slot: s04
       concept: "nilai lama diganti nilai baru"
       class: inti
-      concept_variants: AB
+      concept_variants: A
       concept_semantic: kuat
       alternatives:
         - {component: theory, location: s12, variants: AB, semantic: kuat}
-      note: "vA: skor 70 diganti 85; vB: hasil disimpan ke x yang sama"
+      note: "Concept vA langsung (skor 70 diganti 85); kunci vB hanya menyiratkan penggantian, maka tidak dihitung (audit ulang A-05); dijamin teori s12 AB"
     # s05 CE-S2 (LO5) — input dan konversi
     - slot: s05
       concept: "input() menghasilkan teks"
@@ -230,9 +230,9 @@ W09:
       concept_elements: {A: [d], B: [c]}
       alternatives:
         - {component: theory, location: s17, variants: AB, semantic: kuat}
-        - {component: lab, location: act-03.c02–c03, variants: AB, semantic: kuat}
+        - {component: lab, location: act-03.c02–c03, variants: AB, semantic: lemah}
         - {component: project, location: K4.q1, variants: '*', semantic: kuat}
-      note: "Lab act-03 c02–c03: masukan desimal membuat int() gagal; harus diganti float()"
+      note: "Lab act-03 c02–c03 dapat diselesaikan dari domain masukan tanpa memahami ValueError, maka lemah (audit ulang A-06)"
     # s06 CE-S2 (LO6) — jenis error
     - slot: s06
       concept: "SyntaxError = penulisan melanggar aturan bahasa"

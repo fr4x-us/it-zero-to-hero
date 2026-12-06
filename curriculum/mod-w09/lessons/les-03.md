@@ -113,7 +113,7 @@ kiri". Karena itu:
 - `5 = n` **tidak sah** (`SyntaxError`), karena ruas kiri harus sebuah
   nama tempat menyimpan, bukan bilangan;
 - untuk **membandingkan** apakah dua nilai sama, Python memakai operator
-  lain (`==`) yang dipelajari di minggu berikutnya saat membahas kondisi.
+  lain (`==`) yang dipelajari di W11 saat membahas kondisi.
 
 Membaca `x = 7` dengan suara keras sebaiknya: "**x diberi nilai 7**",
 bukan "x sama dengan 7".
@@ -396,7 +396,7 @@ input dikonversi dengan `float()`.
 | Miskonsepsi | Yang benar |
 |---|---|
 | "`x = 7` artinya x sama dengan 7, seperti persamaan" | `=` memberi nilai: simpan 7 ke `x` |
-| "`=` dapat dipakai untuk membandingkan" | `=` hanya pemberian nilai; perbandingan memakai operator lain (minggu berikutnya) |
+| "`=` dapat dipakai untuk membandingkan" | `=` hanya pemberian nilai; perbandingan memakai operator lain (W11) |
 | "Setelah `b = a * 3`, `b` ikut berubah bila `a` berubah" | `b` menyimpan **hasil** saat baris itu dijalankan |
 | "Variabel boleh dipakai sebelum diberi nilai asalkan diberi nilai di bawahnya" | Baris dijalankan berurutan; pemakaian lebih dulu menimbulkan `NameError` |
 | "`input()` menghasilkan bilangan bila yang diketik angka" | `input()` selalu menghasilkan teks |

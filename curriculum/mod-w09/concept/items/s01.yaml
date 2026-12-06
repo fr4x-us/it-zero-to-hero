@@ -20,7 +20,7 @@ variants:
 - item_id: item-w09-c-s01-a
   variant_id: mod-w09.concept.s01.vA
   item_version: '1.0'
-  stem: Program dua baris `print("A")` lalu `print("B")` dijalankan di aplikasi. Urutkan apa yang terjadi.
+  stem: Program dua baris `print("A")` lalu `print("B")` dijalankan. Urutkan apa yang terjadi.
   items:
   - id: A
     text: Kode ditulis di editor dan disimpan sebagai program
@@ -46,7 +46,7 @@ variants:
 - item_id: item-w09-c-s01-b
   variant_id: mod-w09.concept.s01.vB
   item_version: '1.0'
-  stem: Program dua baris `x = 2` lalu `print(x)` dijalankan di aplikasi. Urutkan apa yang terjadi.
+  stem: Program dua baris `x = 2` lalu `print(x)` dijalankan. Urutkan apa yang terjadi.
   items:
   - id: A
     text: Kode ditulis di editor dan disimpan sebagai program

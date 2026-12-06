@@ -26,7 +26,7 @@ variants:
   distractor_rationale:
     b: Interpreter tidak membuat flowchart
     c: Kebenaran harus diuji dengan kasus uji (W8); interpreter hanya menjalankan
-    d: Python di aplikasi berjalan offline
+    d: Menjalankan program tidak berarti mengirimnya ke internet; interpreter menjalankannya di perangkat itu sendiri
   explanation: Interpreter membaca dan menjalankan pernyataan satu per satu.
 - item_id: item-w09-t-s01-b
   variant_id: mod-w09.theory.s01.vB
