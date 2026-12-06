@@ -41,4 +41,9 @@ Standar bukti: [`docs/QUALITY_GATES.md`](docs/QUALITY_GATES.md) §1 (EV-1–EV-6
 - Setelah deliverable selesai dan PR siap review: laporkan, lalu STOP. Jangan merge tanpa kalimat otorisasi
   persis dari owner (GITHUB_BRIDGE §5). Jangan mengubah `HANDOFF_STATE.md`
   atau berkas bersama lain kecuali tugas Anda `INT`/`MA` yang diotorisasi.
+- Jangan membuat, mengubah, atau menutup Issue reservasi, dan jangan
+  mengubah ruleset atau pengaturan keamanan repository; itu hanya dilakukan
+  owner (keputusan MA-02, MULTI_AGENT_PROTOCOL MA-R7). Semua agen memakai
+  kredensial akun owner, jadi larangan ini prosedural: GitHub tidak
+  mencegahnya secara teknis.
 - Komunikasi dan laporan memakai Bahasa Indonesia.
