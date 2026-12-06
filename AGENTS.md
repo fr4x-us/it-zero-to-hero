@@ -1,8 +1,8 @@
 # IT ZERO → HERO — AGENTS.md (titik masuk lintas AI)
 
-Berkas ini untuk **semua** agen AI (ChatGPT, Claude, Codex, Gemini, dan
-lainnya). Isinya hanya urutan baca dan rujukan; aturannya tidak diulang di
-sini. Bila ada perbedaan, dokumen yang dirujuk yang berlaku.
+Berkas ini untuk **semua** agen AI. Agen wajib: ChatGPT, Claude, Codex;
+Gemini reviewer eksternal opsional; agen lain hanya bila diotorisasi owner.
+Isinya hanya urutan baca dan rujukan; aturannya tidak diulang di sini. Bila ada perbedaan, dokumen yang dirujuk yang berlaku.
 
 ## Urutan baca
 

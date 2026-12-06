@@ -41,6 +41,8 @@ project owner explicitly approves a revision.
 
 ## Multi-agent (MA-01)
 - Cross-AI entrypoint: AGENTS.md. Roles: docs/GITHUB_BRIDGE.md §1 (V2).
+  Mandatory agents: ChatGPT (read), Claude and Codex (write); Gemini is an
+  optional external reviewer, not an MA-G09 prerequisite (§9.3).
 - Task IDs, queue, exclusive file ownership, branches, handoff, conflicts,
   integration: docs/MULTI_AGENT_PROTOCOL.md.
 - Tasks are authorized only by the owner (task ID, agent, scope,

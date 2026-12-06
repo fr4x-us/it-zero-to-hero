@@ -35,7 +35,7 @@ sumber ada di §2. Path diperiksa terhadap `git ls-files` (CB-0.5, 2026-11-24).
 | [`PLANNING_ROADMAP.md`](PLANNING_ROADMAP.md) | Jalur P/M/G/V, AC per butir, pertanyaan roadmap |
 | [`HANDOFF_STATE.md`](HANDOFF_STATE.md) | Riwayat PR, blocker, checkpoint aktif, antrean multi-agent, langkah berikutnya (diperbarui lewat integrasi) |
 | [`AGENTS.md`](../AGENTS.md) | Titik masuk lintas AI (urutan baca; tanpa aturan sendiri) |
-| [`GITHUB_BRIDGE.md`](GITHUB_BRIDGE.md) | V2: peran owner/ChatGPT/Claude/Codex/Gemini, alur tugas, NO AUTO-MERGE dan kalimat otorisasi untuk semua agen |
+| [`GITHUB_BRIDGE.md`](GITHUB_BRIDGE.md) | V2: peran owner/ChatGPT/Claude/Codex (wajib) dan Gemini (reviewer opsional), alur tugas, NO AUTO-MERGE dan kalimat otorisasi untuk semua agen |
 | [`MULTI_AGENT_PROTOCOL.md`](MULTI_AGENT_PROTOCOL.md) | Otorisasi, reservasi lingkup, dan status tugas, antrean, dependensi, kepemilikan berkas dan branch, checkpoint persisten, handoff dan pemulihan, konflik, integrasi, gate MA-G01–MA-G10 dan gerbang aktivasi CB-3/CB-4, skenario validasi |
 | [`QUALITY_GATES.md`](QUALITY_GATES.md) | Gerbang mutu dan bukti (EV) |
 | [`CROSS_SPEC_CONSISTENCY_REVIEW.md`](CROSS_SPEC_CONSISTENCY_REVIEW.md) | Ketegangan lintas spesifikasi (XS-C*) |
@@ -82,7 +82,7 @@ Riwayat: [`PLANNING_HISTORY.md`](PLANNING_HISTORY.md), [`FINAL_PLANNING_READINES
 
 Reservasi lingkup (Issue owner) → otorisasi tugas (task ID) → satu branch
 (draft PR = checkpoint) → PR siap review → laporan → **STOP** →
-review ChatGPT (Gemini bila owner meminta) → owner mengirim "PR #X telah
+review ChatGPT (Gemini opsional bila owner meminta) → owner mengirim "PR #X telah
 direview ChatGPT dan disetujui untuk merge." → agen yang diminta
 memverifikasi nomor, status, SHA head, `mergeable_state`, checks → merge PR
 itu saja ([`GITHUB_BRIDGE.md`](GITHUB_BRIDGE.md) §5). Templat PR:
