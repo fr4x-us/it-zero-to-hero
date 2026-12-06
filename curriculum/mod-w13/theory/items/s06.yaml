@@ -4,27 +4,27 @@ format: TF-3
 difficulty: D2
 max_points: 3
 estimated_seconds: 90
-content_version: '1.0'
+content_version: '2.0'
 credit_rule: 'Seluruh kunci cocok: poin penuh slot; selain itu 0.'
 feedback_stage: Pembahasan setelah GRADED (FB-A, D-26).
 variants:
 - item_id: item-w13-t-s06-a
   variant_id: mod-w13.theory.s06.vA
-  item_version: '1.0'
-  stem: Kode lokasi adalah Utara, Barat, Utara, Barat, Timur. Berapa baris hasil `SELECT DISTINCT lokasi
+  item_version: '2.0'
+  stem: Kode lokasi adalah Utara, Barat, Utara, NULL, Barat, NULL. Berapa baris hasil `SELECT DISTINCT lokasi
     FROM jadwal`? Tulis angka.
   accepted_answers:
   - '3'
   normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
     digit desimal tanpa pemisah.
-  explanation: Frekuensi lama 2, 2, 1; DISTINCT menjadi satu per lokasi.
+  explanation: DISTINCT menghasilkan tiga baris, yaitu Utara, Barat, dan satu NULL. Tabel sumber tetap memuat enam baris.
 - item_id: item-w13-t-s06-b
   variant_id: mod-w13.theory.s06.vB
-  item_version: '1.0'
-  stem: Kode kelompok adalah R, S, S, R, T. Berapa baris hasil `SELECT DISTINCT kelompok FROM giliran`?
+  item_version: '2.0'
+  stem: Kode kelompok adalah R, NULL, S, S, NULL, R. Berapa baris hasil `SELECT DISTINCT kelompok FROM giliran`?
     Tulis angka.
   accepted_answers:
   - '3'
   normalization: Buang spasi tepi; huruf ASCII besar/kecil setara; selain itu padanan persis. Angka adalah
     digit desimal tanpa pemisah.
-  explanation: Jumlah nilai unik R, S, T adalah 3.
+  explanation: DISTINCT menyisakan R, S, dan satu baris NULL. Menghapus semua NULL atau mempertahankan keduanya memberi jumlah yang salah.

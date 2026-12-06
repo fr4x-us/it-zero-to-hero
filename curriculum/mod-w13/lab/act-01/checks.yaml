@@ -1,5 +1,5 @@
 activity_id: mod-w13.lab.act-01
-content_version: '1.0'
+content_version: '2.0'
 lab_kind: sql
 max_points: 30
 scoring: 'LW-B/LR-A: satu pemeriksaan lulus hanya jika kedua fixture lulus; skor per pemeriksaan independen.'
@@ -112,7 +112,7 @@ variants:
     points: 5
     visibility: hidden
     case_description: Dua alasan memilih produk dan batas ketat
-    reference_query: SELECT id FROM produk WHERE stok = 0 OR (stok <> 0 AND harga < 20)
+    reference_query: SELECT id FROM produk WHERE (stok = 0 AND harga >= 30) OR (stok <> 0 AND harga < 30)
     order_required: false
     column_names: null
     round_decimals: null
@@ -120,14 +120,14 @@ variants:
       visible:
       - - 105
       - - 106
-      - - 103
       hidden:
       - - 205
       - - 206
-      - - 203
     negative_examples:
-    - SELECT id FROM produk WHERE stok = 0 AND (stok <> 0 AND harga < 20)
-    - SELECT id FROM produk WHERE stok = 0
+    - SELECT id FROM produk WHERE (stok = 0 AND harga >= 30) AND (stok <> 0 AND harga < 30)
+    - SELECT id FROM produk WHERE harga >= 30 OR (stok <> 0 AND harga < 30)
+    - SELECT id FROM produk WHERE (stok = 0 AND harga >= 30) OR harga < 30
+    - SELECT id FROM produk WHERE (stok = 0 AND harga >= 30) OR (stok <> 0 AND harga <= 30)
   - check_id: mod-w13.lab.act-01.vA.c03
     kind: sql_query
     points: 5
@@ -318,7 +318,7 @@ variants:
     points: 5
     visibility: hidden
     case_description: Dua alasan memilih produk dan batas ketat
-    reference_query: SELECT id FROM produk WHERE stok = 0 OR (stok <> 0 AND harga < 21)
+    reference_query: SELECT id FROM produk WHERE (stok = 0 AND harga >= 33) OR (stok <> 0 AND harga < 33)
     order_required: false
     column_names: null
     round_decimals: null
@@ -326,14 +326,14 @@ variants:
       visible:
       - - 305
       - - 306
-      - - 303
       hidden:
       - - 405
       - - 406
-      - - 403
     negative_examples:
-    - SELECT id FROM produk WHERE stok = 0 AND (stok <> 0 AND harga < 21)
-    - SELECT id FROM produk WHERE stok = 0
+    - SELECT id FROM produk WHERE (stok = 0 AND harga >= 33) AND (stok <> 0 AND harga < 33)
+    - SELECT id FROM produk WHERE harga >= 33 OR (stok <> 0 AND harga < 33)
+    - SELECT id FROM produk WHERE (stok = 0 AND harga >= 33) OR harga < 33
+    - SELECT id FROM produk WHERE (stok = 0 AND harga >= 33) OR (stok <> 0 AND harga <= 33)
   - check_id: mod-w13.lab.act-01.vB.c03
     kind: sql_query
     points: 5

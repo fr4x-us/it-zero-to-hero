@@ -8,7 +8,7 @@ required_concepts:
 - Baris pelengkap LEFT JOIN memberi hitungan anak nol
 format: CE-S2
 max_points: 3
-content_version: '1.0'
+content_version: '1.1'
 validation:
 - 'CE-V1: kosong → 0.'
 - 'CE-V2/CE-V3/CE-V4: ID asing/ganda atau struktur rusak → INVALID_ANSWER, 0.'
@@ -19,9 +19,9 @@ feedback_stage: Kunci, skor, dan pembahasan setelah dinilai.
 variants:
 - item_id: item-w13-c-s04-a
   variant_id: mod-w13.concept.s04.vA
-  item_version: '1.0'
-  stem: Kompartemen 1 memiliki dua pemeriksaan, kompartemen 2 tidak ada. ID pemeriksaan adalah kunci, catatan
-    boleh NULL. Pilih semua yang benar.
+  item_version: '1.1'
+  stem: Kompartemen 1 memiliki dua pemeriksaan. Kompartemen 2 belum memiliki pemeriksaan. Pada tabel pemeriksaan,
+    ID tidak boleh NULL, sedangkan catatan boleh NULL. Pilih semua yang benar.
   options:
   - id: a
     text: 'LEFT JOIN dari kompartemen memberi tiga baris: dua pasangan dan satu pelengkap.'
@@ -45,9 +45,9 @@ variants:
   credit_rule: Skor max(0, benar dipilih − salah dipilih); penuh hanya himpunan tepat (D-23).
 - item_id: item-w13-c-s04-b
   variant_id: mod-w13.concept.s04.vB
-  item_version: '1.0'
-  stem: Wadah 3 tidak memiliki pembacaan, wadah 7 punya dua. ID pembacaan adalah kunci, suhu boleh NULL. Pilih
-    semua yang benar.
+  item_version: '1.1'
+  stem: Wadah 3 tidak memiliki pembacaan, wadah 7 punya dua. Pada tabel pembacaan, ID tidak boleh NULL,
+    sedangkan suhu boleh NULL. Pilih semua yang benar.
   options:
   - id: a
     text: Pembacaan sah tidak dapat mempunyai suhu NULL.

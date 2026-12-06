@@ -160,11 +160,13 @@ W13:
     concept_semantic: kuat
     concept_elements:
       A:
+      - a
       - d
       B:
+      - a
       - b
     alternatives: []
-    note: Opsi benar menelusuri batas inklusif dengan pengecualian eksplisit.
+    note: A:d dan B:b menilai batas inklusif serta masuk lewat cabang OR atau tersaring di luar batas. A:a dan B:a menilai penolakan mode atau status terlarang oleh AND NOT meski nilai memenuhi batas. Ketiga operator memengaruhi pilihan bernilai di masing-masing varian.
   - slot: s02
     concept: IS NULL / IS NOT NULL dan nilai unknown
     class: inti
@@ -172,11 +174,12 @@ W13:
     concept_semantic: kuat
     concept_elements:
       A:
+      - c
       - e
       B:
       - c
     alternatives: []
-    note: Opsi membedakan perbandingan NULL dan tes keberadaan.
+    note: A:e dan B:c membedakan UNKNOWN saat membandingkan NULL dari hasil tes IS NULL. A:c dan B:c menilai bahwa IS NOT NULL salah untuk nilai NULL.
   - slot: s02
     concept: Perbandingan = dan <> serta OR dan batas <
     class: pendukung
@@ -186,7 +189,7 @@ W13:
       location: act-01.c02
       variants: AB
       semantic: kuat
-    note: Cabang stok nol atau stok non-nol dengan batas harga ketat.
+    note: Dua cabang punya syarat stok dan harga yang berbeda. Contoh salah menghapus masing-masing syarat stok, mengganti OR dengan AND, atau memasukkan harga tepat pada batas ketat.
   - slot: s02
     concept: Batas >=, <= dan > digabung dengan AND
     class: pendukung
@@ -212,11 +215,11 @@ W13:
     class: pendukung
     concept_variants: ''
     alternatives:
-    - component: lab
-      location: act-01.c05
+    - component: theory
+      location: s06
       variants: AB
       semantic: kuat
-    note: Kota berulang dan NULL diuji pada kedua fixture.
+    note: Tiap varian teori memuat dua nilai NULL dan dua nilai non-NULL yang masing-masing berulang. Hasil tiga baris memerlukan tepat satu NULL, yang juga dipraktikkan di lab act-01.c05.
   - slot: s03
     concept: SUM dan GROUP BY menghasilkan satu baris per kelompok
     class: inti
@@ -476,9 +479,9 @@ W13:
     independent_review: NOT_RUN
   - slot: s02
     competency_core: Pemisahan proyeksi, filter batas, dan NULL
-    vA: Telusuri ambang bawah, negasi, alias kolom
-    vB: Telusuri ambang atas, negasi, alias kolom
-    comparison: Sama-sama dua predikat dan dua kolom; batas inklusif, alias, serta unknown harus dijelaskan.
+    vA: Telusuri ambang bawah 12, pengecualian mode uji, dan alias ukuran
+    vB: Telusuri ambang atas 8, pengecualian status tutup, dan alias panjang
+    comparison: Kedua varian memakai tiga predikat dengan susunan OR lalu AND NOT, dua kolom, tiga opsi benar dari lima, dan kredit parsial yang sama. Kasus batas, prioritas, pengecualian, proyeksi, dan NULL sepadan.
     status: PASS
     independent_review: NOT_RUN
   - slot: s03

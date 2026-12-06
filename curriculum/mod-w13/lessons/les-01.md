@@ -1,7 +1,7 @@
 ---
 lesson_id: mod-w13.les-01
 practice_id: mod-w13.prac-01
-content_version: '1.0'
+content_version: '1.1'
 duration_minutes: 35
 competencies:
 - comp-w13-schema-01
@@ -69,8 +69,10 @@ WHERE rak = 'Utara' AND halaman >= 100;
    `Atlas | 120`. `AS panjang` mengubah label keluaran, bukan skema tabel.
 
 `=`, `<>`, `<`, `<=`, `>` dan `>=` membaca nilai secara berpasangan.
-`AND` meminta kedua syarat, `OR` minimal satu, dan `NOT` membalik sebuah
-kondisi. Pakai tanda kurung untuk membedakan `rak = 'Utara' AND
+`AND` meminta kedua syarat dan `OR` menerima minimal satu. `NOT` menukar
+benar dan salah. Jika hasil kondisi tidak diketahui (`UNKNOWN`), `NOT`
+tetap menghasilkan `UNKNOWN`, seperti dijelaskan pada Pelajaran 2.
+Pakai tanda kurung untuk membedakan `rak = 'Utara' AND
 (halaman < 80 OR halaman >= 100)` dari `(rak = 'Utara' AND halaman < 80)
 OR halaman >= 100`. ID 11 lolos bentuk kedua, tetapi tidak yang pertama.
 
@@ -83,7 +85,8 @@ mengubah jumlah baris DISTINCT, walaupun sumbernya tetap sama.
 
 1. Untuk tabel di atas, tulis kueri yang menampilkan `id` dan `judul`
    untuk eksemplar dari Barat dengan 60 sampai 120 halaman, inklusif.
-2. Seorang teman memakai `halaman <= 60 OR halaman >= 120`. Uji ID 5,
+2. Abaikan rak untuk langkah ini dan bandingkan hanya syarat halaman.
+   Seorang teman memakai `halaman <= 60 OR halaman >= 120`. Uji ID 5,
    ID 11, dan ID 2. Jelaskan mengapa itu bukan tes rentang.
 3. Sebutkan data apa yang hilang jika laporan eksemplar mengganti
    `SELECT id, judul` dengan `SELECT DISTINCT judul`.

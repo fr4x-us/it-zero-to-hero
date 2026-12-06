@@ -1,6 +1,6 @@
 # Lab 01 — Penyaringan dan katalog yang dapat direproduksi
 
-ID `mod-w13.lab.act-01` · versi 1.0 · 45 menit nominal (sesi fleksibel).
+ID `mod-w13.lab.act-01` · versi 2.0 · 45 menit nominal (sesi fleksibel).
 
 ## Tujuan dan prasyarat
 
@@ -72,7 +72,7 @@ Di skema lain, tabel `loket(id,nama)` berisi (13, Informasi) dan (17, Tiket). `S
 | ID | Tugas | Poin |
 |---|---|---:|
 | C01 | Tampilkan kolom nama dan harga (alias biaya) untuk produk dengan harga antara 18 dan 35 inklusif serta stok lebih dari 0; tanpa urutan wajib. | 5 |
-| C02 | Tampilkan ID produk dengan stok 0, atau produk berstok bukan 0 yang harganya kurang dari 20; tanpa urutan wajib. | 5 |
+| C02 | Tampilkan ID produk yang memenuhi salah satu cabang: stok 0 dan harga minimal 30, atau stok bukan 0 dan harga kurang dari 30. Urutan bebas. | 5 |
 | C03 | Tampilkan ID dan nama pelanggan dengan kota yang belum tercatat (NULL), dalam urutan kolom tersebut. | 5 |
 | C04 | Tampilkan ID dan catatan pesanan yang tidak berstatus baru dan catatannya tercatat. Pertahankan nama dan urutan kolom ini. | 5 |
 | C05 | Tampilkan satu kolom kota, satu kali per nilai berbeda termasuk NULL; urutan bebas. | 5 |
@@ -129,7 +129,7 @@ Di skema lain, tabel `loket(id,nama)` berisi (13, Informasi) dan (17, Tiket). `S
 | ID | Tugas | Poin |
 |---|---|---:|
 | C01 | Tampilkan kolom nama dan harga (alias biaya) untuk produk dengan harga antara 19 dan 39 inklusif serta stok lebih dari 0; tanpa urutan wajib. | 5 |
-| C02 | Tampilkan ID produk dengan stok 0, atau produk berstok bukan 0 yang harganya kurang dari 21; tanpa urutan wajib. | 5 |
+| C02 | Tampilkan ID produk yang memenuhi salah satu cabang: stok 0 dan harga minimal 33, atau stok bukan 0 dan harga kurang dari 33. Urutan bebas. | 5 |
 | C03 | Tampilkan ID dan nama pelanggan dengan kota yang belum tercatat (NULL), dalam urutan kolom tersebut. | 5 |
 | C04 | Tampilkan ID dan catatan pesanan yang tidak berstatus baru dan catatannya tercatat. Pertahankan nama dan urutan kolom ini. | 5 |
 | C05 | Tampilkan satu kolom kota, satu kali per nilai berbeda termasuk NULL; urutan bebas. | 5 |
