@@ -38,6 +38,11 @@ Pola yang sama dipakai capstone W16 untuk fungsi bertanda tangan tetap
 
 Programmu **hanya** berisi definisi tiga fungsi berikut (boleh dengan
 komentar). Jangan memanggil `input()` atau `print()` di luar fungsi.
+Ini aturan kontrak (KA-03.1). Penilaian program hanya membandingkan nilai
+kembali fungsi: tidak ada pemeriksaan struktur kode dan tidak ada
+pengurangan poin karena aturan ini, tetapi `input()` di luar fungsi
+menghentikan program saat dimuat sehingga setiap test gagal
+(`FAIL_ERROR`).
 Pemeriksa memanggil fungsimu dan membandingkan **nilai kembali** beserta
 **tipenya**.
 
@@ -228,7 +233,7 @@ print(x, langkah)
 |---|---|---|
 | K1 Kebenaran fungsional | 60 | Sepuluh test fungsi × 5 poin (termasuk dua test regresi); F2 benar 5; F3 benar 5 |
 | K2 Kelengkapan deliverable | 20 | P1 berisi kode (6); F2 dapat dibaca (7); F3 dapat dibaca (7) |
-| K3 Struktur dan format | 10 | F2 hanya angka (5); F3 tanpa tanda kutip (5) |
+| K3 Struktur dan format | 10 | F2 hanya angka (5); F3 tanpa tanda kutip (5). Bentuk dinilai terpisah dari kebenaran nilai di K1: nilai salah dengan bentuk benar tetap mendapat poin K3, dan nilai benar dengan bentuk salah tetap mendapat poin K1 |
 | K4 Penjelasan proyek | 10 | 5 soal × 2 poin (komposisi K-A) |
 | **Total** | **100** | |
 

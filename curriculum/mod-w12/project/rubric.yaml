@@ -623,6 +623,16 @@ field_rules:
     0
   value_compare: F2 dan F3 dibandingkan dengan kunci konstanta (bukan dengan program pelajar); program dinilai test
     fungsi (kredit independen MR-2)
+  credit_independence: 'W12-H02: kebenaran NILAI (K1.c11 F2, K1.c12 F3; setelah text_readable) dan BENTUK ketat
+    (K3.c01 F2, K3.c02 F3; text_strict) adalah pemeriksaan terpisah. Bentuk dinilai tanpa melihat benar-salahnya
+    nilai, dan nilai dinilai tanpa melihat bentuk ketat: E10 (F3 benar bertanda kutip) → K1 penuh, K3 −5; E11 (F3
+    salah tanpa kutip) → K1 −5, K3 penuh; E08/E09 sama untuk F2'
+  instruction_vs_grading: 'W12-H01: KA-03.1 adalah instruksi pelajar (dan syarat solusi acuan): kode hanya berisi
+    definisi fungsi, tanpa input() atau print() di tingkat modul. Penilaian K1 berbasis perilaku (KA-03.5, D-33
+    CR-2): test memanggil fungsi dan membandingkan nilai kembali; tidak ada pemeriksaan struktur kode dan tidak
+    ada pengurangan poin karena melanggar instruksi itu (E12). Konsekuensi yang ada hanya perilaku: input() di tingkat
+    modul menghentikan pemuatan program (EOFError) sehingga setiap test FAIL_ERROR. Perilaku pemeriksa aplikasi
+    terhadap keluaran print di tingkat modul belum diverifikasi (O-04); verifikasi penyusun memakai CPython desktop'
   dependency_rule: 'MR-2: pemeriksaan bernilai 0 bila isian yang dibutuhkannya kosong atau tidak terbaca; tanpa
     gerbang nol global. Formulir tanpa isian sama sekali = 0 untuk K1–K3 (MR-6)'
 mr_a_mapping: K1 kebenaran nilai (sepuluh test fungsi termasuk dua test regresi bug + F2 + F3); K2 isian ada dan
@@ -965,35 +975,36 @@ reviewer_examples:
   K4: 10
   total: 100
 - id: E08
-  case: F2 = `baris 5`
+  case: 'F2 = `baris 5` (nilai benar, bentuk tidak ketat: K1 penuh, K3 −5)'
   K1: 60
   K2: 20
   K3: 5
   K4: 10
   total: 95
 - id: E09
-  case: F2 = `4` (baris while)
+  case: 'F2 = `4`, baris while (nilai salah, bentuk ketat: K1 −5, K3 penuh)'
   K1: 55
   K2: 20
   K3: 10
   K4: 10
   total: 95
 - id: E10
-  case: F3 = `"81 4"` (bertanda kutip)
+  case: 'F3 = `"81 4"` bertanda kutip (nilai benar, bentuk tidak ketat: K1 penuh, K3 −5)'
   K1: 60
   K2: 20
   K3: 5
   K4: 10
   total: 95
 - id: E11
-  case: F3 = `27 3`
+  case: 'F3 = `27 3` (nilai salah, bentuk ketat: K1 −5, K3 penuh)'
   K1: 55
   K2: 20
   K3: 10
   K4: 10
   total: 95
 - id: E12
-  case: Program dengan print di tingkat modul (test fungsi tetap lulus)
+  case: 'Program dengan print di tingkat modul: melanggar instruksi KA-03.1, tetapi penilaian berbasis perilaku
+    tanpa penalti struktur (test fungsi lulus)'
   K1: 60
   K2: 20
   K3: 10

@@ -43,6 +43,16 @@ with tempfile.TemporaryDirectory() as d:
     o = subprocess.run([PY, '-I', '-B', '-c', code, os.path.join(d, 'verification', 'xver')], capture_output=True, text=True, env=env).stdout.strip()
     n = subprocess.run([PY, '-I', '-B', '-c', code, HERE], capture_output=True, text=True, env=env).stdout.strip()
     rows.append(('interpreter palsu "python3.12" (mencetak 3.12.9)', o, n, "'3.12'" in o, n == '[]'))
+    # H04: konfigurasi W12_PYTHONS di luar daftar dan ganda (lama: diterima diam-diam; baru: FAIL konfigurasi, exit 1)
+    code2 = 'import sys; sys.path.insert(0, sys.argv[1]); import pyver; pyver.require(); print(sorted(pyver.PYS))'
+    real = f'{sys.version_info[0]}.{sys.version_info[1]}'
+    fake('python39', 'echo 3.9.18')   # 'interpreter' 3.9 menurut probe lama (yang hanya membaca teks versi)
+    for nm, cfg in (('W12_PYTHONS versi di luar daftar 3.9', f'3.9={os.path.join(fk, "python39")}'), ('W12_PYTHONS versi ganda', f'{real}={PY},{real}={PY}')):
+        kosong = os.path.join(d, 'kosong'); os.makedirs(kosong, exist_ok=True)
+        e2 = dict(env, W12_PYTHONS=cfg, PATH=kosong)   # PATH tanpa interpreter palsu: hasil hanya karena konfigurasi
+        ro = subprocess.run([PY, '-I', '-B', '-c', code2, os.path.join(d, 'verification', 'xver')], capture_output=True, text=True, env=e2)
+        rn = subprocess.run([PY, '-I', '-B', '-c', code2, HERE], capture_output=True, text=True, env=e2)
+        rows.append((nm, f'exit {ro.returncode} {ro.stdout.strip().splitlines()[-1] if ro.stdout.strip() else ""}', rn.returncode, ro.returncode == 0, rn.returncode == 1 and 'lain=FAIL' in rn.stdout))
 fails = 0
 for name, o, n, red, green in rows:
     ok = red and green; fails += not ok

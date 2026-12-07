@@ -152,6 +152,14 @@ def build_project():
               'text_strict': 'K3 (bentuk, bukan nilai): F2 ditulis hanya angka (`5`, tanpa awalan); F3 ditulis tanpa tanda kutip, persis seperti keluaran Python',
               'validity': 'Isian kosong/tidak terbaca → INVALID_ANSWER untuk isian itu saja; pemeriksaan yang depends_on isian itu bernilai 0; isian lain tetap dinilai. Kegagalan aplikasi/konten → EVALUATION_ERROR (D-24 IE-2), bukan skor 0',
               'value_compare': 'F2 dan F3 dibandingkan dengan kunci konstanta (bukan dengan program pelajar); program dinilai test fungsi (kredit independen MR-2)',
+              'credit_independence': ('W12-H02: kebenaran NILAI (K1.c11 F2, K1.c12 F3; setelah text_readable) dan BENTUK ketat (K3.c01 F2, K3.c02 F3; text_strict) adalah '
+                                      'pemeriksaan terpisah. Bentuk dinilai tanpa melihat benar-salahnya nilai, dan nilai dinilai tanpa melihat bentuk ketat: E10 (F3 benar '
+                                      'bertanda kutip) → K1 penuh, K3 −5; E11 (F3 salah tanpa kutip) → K1 −5, K3 penuh; E08/E09 sama untuk F2'),
+              'instruction_vs_grading': ('W12-H01: KA-03.1 adalah instruksi pelajar (dan syarat solusi acuan): kode hanya berisi definisi fungsi, tanpa input() atau '
+                                         'print() di tingkat modul. Penilaian K1 berbasis perilaku (KA-03.5, D-33 CR-2): test memanggil fungsi dan membandingkan nilai '
+                                         'kembali; tidak ada pemeriksaan struktur kode dan tidak ada pengurangan poin karena melanggar instruksi itu (E12). Konsekuensi '
+                                         'yang ada hanya perilaku: input() di tingkat modul menghentikan pemuatan program (EOFError) sehingga setiap test FAIL_ERROR. '
+                                         'Perilaku pemeriksa aplikasi terhadap keluaran print di tingkat modul belum diverifikasi (O-04); verifikasi penyusun memakai CPython desktop'),
               'dependency_rule': 'MR-2: pemeriksaan bernilai 0 bila isian yang dibutuhkannya kosong atau tidak terbaca; tanpa gerbang nol global. Formulir tanpa isian sama sekali = 0 untuk K1–K3 (MR-6)'},
           'mr_a_mapping': 'K1 kebenaran nilai (sepuluh test fungsi termasuk dua test regresi bug + F2 + F3); K2 isian ada dan terbaca; K3 bentuk ketat F2/F3; K4 penjelasan proyek (K-A, 5 × CE-S1, P = 2). Test fungsi membandingkan nilai kembali dan tipenya (KA-03.2); pemeriksaan struktur kode tidak dipakai (D-33 CR-2)',
           'criteria': {
@@ -199,6 +207,8 @@ def read_f3(s):
     if len(t) >= 2 and t[0] == t[-1] and t[0] in '"\'': t = t[1:-1].strip()
     return t or None
 
+def crit_checks(rb): return [c for c in rb['criteria']['K1']['checks'] if c.get('kind') == 'python_call']
+
 def evaluate(rb, sub):
     crit = rb['criteria']; K = {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0}
     for c in crit['K1']['checks']:
@@ -225,15 +235,24 @@ def reviewer_examples(rb):
           ('E05', 'rekap_nilai dengan return di dalam perulangan', base(neg['rekap_nilai dengan return di dalam perulangan']), (45, 20, 10, 10)),
           ('E06', 'rekap_nilai memakai > 75', base(neg['rekap_nilai memakai > 75 untuk lulus']), (50, 20, 10, 10)),
           ('E07', 'Bentuk setara (bersarang, while, indeks)', base(PALT), (60, 20, 10, 10)),
-          ('E08', 'F2 = `baris 5`', base(PREF, f2='baris 5'), (60, 20, 5, 10)),
-          ('E09', 'F2 = `4` (baris while)', base(PREF, f2='4'), (55, 20, 10, 10)),
-          ('E10', 'F3 = `"81 4"` (bertanda kutip)', base(PREF, f3='"81 4"'), (60, 20, 5, 10)),
-          ('E11', 'F3 = `27 3`', base(PREF, f3='27 3'), (55, 20, 10, 10)),
-          ('E12', 'Program dengan print di tingkat modul (test fungsi tetap lulus)', base(PREF + 'print(nilai_valid("80"))\n'), (60, 20, 10, 10)),
+          ('E08', 'F2 = `baris 5` (nilai benar, bentuk tidak ketat: K1 penuh, K3 −5)', base(PREF, f2='baris 5'), (60, 20, 5, 10)),
+          ('E09', 'F2 = `4`, baris while (nilai salah, bentuk ketat: K1 −5, K3 penuh)', base(PREF, f2='4'), (55, 20, 10, 10)),
+          ('E10', 'F3 = `"81 4"` bertanda kutip (nilai benar, bentuk tidak ketat: K1 penuh, K3 −5)', base(PREF, f3='"81 4"'), (60, 20, 5, 10)),
+          ('E11', 'F3 = `27 3` (nilai salah, bentuk ketat: K1 −5, K3 penuh)', base(PREF, f3='27 3'), (55, 20, 10, 10)),
+          ('E12', 'Program dengan print di tingkat modul: melanggar instruksi KA-03.1, tetapi penilaian berbasis perilaku tanpa penalti struktur (test fungsi lulus)', base(PREF + 'print(nilai_valid("80"))\n'), (60, 20, 10, 10)),
           ('E13', 'Program kosong, isian lain benar', base(''), (10, 14, 10, 10)),
           ('E14', 'Semua isian kosong', {'P1': '', 'F2': '', 'F3': '', 'K4': {}}, (0, 0, 0, 0)),
           ('E15', 'K4 dua jawaban salah', base(PREF, k4=dict(full, q1='a', q4='d')), (60, 20, 10, 6)),
           ('E16', 'F2 tidak terbaca (`lima`)', base(PREF, f2='lima'), (55, 13, 5, 10))]
+    # H02: independensi K1 (nilai) dan K3 (bentuk), dihitung evaluator: E10/E11 dan E08/E09 saling berkebalikan terhadap E01
+    G = {eid: evaluate(rb, sub) for eid, case, sub, want in EX}
+    for v_ok_form_bad, v_bad_form_ok in (('E08', 'E09'), ('E10', 'E11')):
+        a_, b_, e1 = G[v_ok_form_bad], G[v_bad_form_ok], G['E01']
+        check(a_['K1'] == e1['K1'] and a_['K3'] == e1['K3'] - 5 and b_['K1'] == e1['K1'] - 5 and b_['K3'] == e1['K3'],
+              f'proyek (H02): {v_ok_form_bad} nilai benar/bentuk salah → hanya K3 −5; {v_bad_form_ok} nilai salah/bentuk benar → hanya K1 −5')
+    # H01: input() di tingkat modul → setiap test FAIL_ERROR (konsekuensi perilaku, bukan penalti struktur); print di tingkat modul → lulus (E12)
+    inp = PREF + 'x = input()\n'
+    check(all(W.python_check_result(inp, c) == 'FAIL_ERROR' for c in crit_checks(rb)), 'proyek (H01): input() di tingkat modul → setiap test FAIL_ERROR (EOFError saat modul dimuat)')
     rows = []
     for eid, case, sub, want in EX:
         K = evaluate(rb, sub); got = (K['K1'], K['K2'], K['K3'], K['K4'])

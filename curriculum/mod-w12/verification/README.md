@@ -31,7 +31,7 @@ Setiap skrip lintas versi mencetak status per versi dan satu baris mesin
 | Exit | Arti |
 |---|---|
 | 0 | Keempat versi **PASS** |
-| 1 | Ada **FAIL** di versi mana pun, atau pemeriksaan tanpa versi gagal (FAIL tidak tertutup oleh PASS versi lain) |
+| 1 | Ada **FAIL** di versi mana pun, atau pemeriksaan tanpa versi gagal (FAIL tidak tertutup oleh PASS versi lain), atau **kesalahan konfigurasi interpreter** (W12-H04: entri `W12_PYTHONS` rusak, versi di luar 3.10–3.13, versi ganda, interpreter yang bukan CPython atau `major.minor`-nya tidak sesuai, probe yang keluar ≠ 0 atau keluarannya tidak sah; dicetak `KESALAHAN KONFIGURASI` dan `@@STATUS … lain=FAIL`), atau hitungan status untuk versi yang tidak dijalankan |
 | 2 | Tidak ada interpreter: **NOT RUN** |
 | 3 | Versi yang tersedia PASS, tetapi ≥ 1 versi **NOT RUN** (cakupan tidak lengkap; **bukan** PASS) |
 
@@ -63,7 +63,7 @@ checkout tanpa perubahan lokal.
 
 | Perintah (dari akar repository) | Yang dibuktikan | Keluaran yang diharapkan |
 |---|---|---|
-| `python3 -B curriculum/mod-w12/verification/w12gen/gen_w12.py` | Mode `--check` (bawaan; dijalankan dengan `python3` yang dipanggil, satu versi). Membangkitkan ulang 34 berkas di salinan sementara, menjalankan semua asersi (kunci dan setiap pengecoh dari kode atau model miskonsepsi yang dijalankan, model abjad concept s05, prasyarat list tidak kosong s12, test, contoh negatif beserta test yang harus gagal, isolasi test regresi, contoh evaluasi E01–E16, test tidak dinilai), lalu membandingkan per byte | `ASERSI LULUS: 623`, `PERBANDINGAN DENGAN BERKAS DI REPOSITORY: 34/34 identik`, exit 0 |
+| `python3 -B curriculum/mod-w12/verification/w12gen/gen_w12.py` | Mode `--check` (bawaan; dijalankan dengan `python3` yang dipanggil, satu versi). Membangkitkan ulang 34 berkas di salinan sementara, menjalankan semua asersi (kunci dan setiap pengecoh dari kode atau model miskonsepsi yang dijalankan, model abjad concept s05, prasyarat list tidak kosong s12, test, contoh negatif beserta test yang harus gagal, isolasi test regresi, contoh evaluasi E01–E16, test tidak dinilai), lalu membandingkan per byte | `ASERSI LULUS: 630`, `PERBANDINGAN DENGAN BERKAS DI REPOSITORY: 34/34 identik`, exit 0 |
 | `python3 -B …/xver/xver_length.py` | Batas `int()` (4300 digit); model tanpa batas panjang gagal fixture bernilai lab act-03 c02 dan proyek c03/c08; alternatif benar tetap lulus; test panjang tidak dinilai act-03 | `@@STATUS` keempat versi PASS; 716 pemeriksaan |
 | `python3 -B …/xver/xver_lessons.py` | Semua blok `python` pelajaran, klaim tabel, latihan, pembahasan; **tabel dan teks penelusuran** dicocokkan dengan pemeriksaan kondisi yang dijalankan (W12-F04); banyak bilangan `range` untuk `awal < akhir`, `awal == akhir`, `awal > akhir` (W12-F05); lima keadaan berhenti `while` dan `for` yang diakhiri `return` (N03) | PASS; 364 pemeriksaan |
 | `python3 -B …/xver/xver_remedial_spec.py` | Remedial, contoh spec lab/proyek, contoh terlihat spec proyek = test terlihat rubric, versi rusak di spec = rubric, aturan kutip f-string | PASS; 104 pemeriksaan |
@@ -72,8 +72,8 @@ checkout tanpa perubahan lokal.
 | `python3 -B …/xver/misconceptions.py` | Audit mandiri: model miskonsepsi tambahan, fungsi yang tidak saling bergantung (N02), dan tipe nilai kembali gagal ≥ 1 test bernilai; bentuk benar yang setara lulus | PASS; 184 model |
 | `python3 -B …/xver/before_after.py` | Setiap model yang ditutup revisi lulus semua fixture **lama** (`9e506c3`, dan `d451957` untuk N02, termasuk model auditor) dan gagal fixture **baru**; acuan lulus fixture baru | PASS; 108 pemeriksaan |
 | `python3 -B …/xver/matrix_preservation.py` | Data W09, W10, W11 (18 konsep, 6 kesetaraan masing-masing; tidak kosong) identik dengan baseline main per YAML dan per byte; matriks Codex identik | `HASIL: PASS` |
-| `python3 -B …/xver/test_runner.py` | N01: 30 skenario runner (semua PASS, FAIL tunggal, FAIL + NOT RUN, tanpa/sebagian interpreter, baseline hilang, status mesin rusak, git gagal) dan identitas interpreter (PyPy/versi salah/keluaran lama ditolak) | `0 gagal` |
-| `python3 -B …/xver/runner_redgreen.py` | N01 red-green: runner dan `pyver` lama (`d451957`) vs baru pada masukan palsu yang sama | `4 skenario red-green, 0 gagal` |
+| `python3 -B …/xver/test_runner.py` | N01/H04: 39 skenario: runner (semua PASS, FAIL tunggal, FAIL + NOT RUN, tanpa/sebagian interpreter, baseline hilang, status mesin rusak, git gagal) identitas interpreter (PyPy/versi salah/keluaran lama ditolak), dan konfigurasi tidak sah (H04) | `39 skenario, 0 gagal` |
+| `python3 -B …/xver/runner_redgreen.py` | N01/H04 red-green: runner dan `pyver` lama (`d451957`) vs baru pada masukan palsu yang sama, termasuk konfigurasi di luar daftar dan ganda | `6 skenario red-green, 0 gagal` |
 | `python3 -B …/xver/qc_static.py` | N04: QC-01, 03, 07, 08, 09 (nama field §3a, `reachable_values` dihitung ulang), 10, 11 (VC-1, VC-2), 12 menurut definisi resmi | `66 pemeriksaan QC statis, 0 gagal` |
 | `python3 -B …/xver/qc06_overlap.py` | QC-06: jendela 3 baris kode yang sama persis (GAGAL bila ada); baris tunggal = INFO | `sama: 0` |
 | `python3 -B …/xver/refs_check.py` | W12-R04: semua referensi berkas/skrip dan `review.md §N` menunjuk sesuatu yang ada | `mati: 0` |

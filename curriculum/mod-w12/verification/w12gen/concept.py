@@ -226,6 +226,12 @@ def verify_concept():
         a, cnd, b = [l for l in v['loops'] if _loop(*l, var)[0] == 0][0]
         dw = out(f'{a}\n{b}\nputaran = 1\nwhile {cnd} and putaran < 100:\n    {b}\n    putaran += 1\nprint(putaran)\n')[1]
         check(dw == '1', f'concept s01 {var}: model do-while (badan dulu) → 1 putaran = R5, berbeda dari kunci 0 putaran')
+        # H03/N03: kondisi False sejak awal → 0 putaran WALAUPUN badan menjauhkan variabel dari batas (bila badan dijalankan,
+        # kondisi tetap False); jadi syarat "badan harus mengubah variabel kondisi" hanya berlaku bila kondisi True di awal
+        cond_after_body = out(f'{a}\n{b}\nprint({cnd})\n')[1]
+        check(out(f'{a}\nprint({cnd})\n')[1] == 'False' and cond_after_body == 'False' and _loop(a, cnd, b, var)[2],
+              f'concept s01 {var}: {a}; while {cnd}: {b} — kondisi False sejak awal, badan menjauhi batas, tetap berhenti (0 putaran)')
+        check(CONCEPT['s01']['rc'][1].startswith('bila kondisi while masih True saat pertama diperiksa'), 'concept s01: konsep wajib kedua dibatasi pada kondisi True di awal (N03/H03)')
     # s02: setiap pernyataan dibuktikan
     for v in CONCEPT['s02']['variants']:
         f = v['facts']; p = v['prog']; st, o, e = out(p)

@@ -76,6 +76,34 @@ def unit_identity():
                     r.returncode == 0 and len(lines) == 2 and lines[0] == str(want_ok) and all(v in lines[1] for v in ('3.10', '3.11', '3.12'))))
     return res
 
+def unit_config():
+    """W12-H04: konfigurasi interpreter tidak sah → require() exit 1 dengan '@@STATUS … lain=FAIL' (bukan NOT RUN, bukan PASS);
+    konfigurasi sah → tidak ada kesalahan. Status tidak konsisten di finish() → exit 1."""
+    res = []
+    real = f'{sys.version_info[0]}.{sys.version_info[1]}'
+    with tempfile.TemporaryDirectory() as d:
+        def fake(name, body):
+            p = os.path.join(d, name); open(p, 'w').write('#!/bin/sh\n' + body + '\n'); os.chmod(p, os.stat(p).st_mode | stat.S_IEXEC); return p
+        pypy = fake('pypy', 'echo \'["pypy", [3, 11, 9]]\'')
+        rc3 = fake('rc3', 'echo \'["cpython", [3, 12, 3]]\'; exit 3')
+        junk = fake('junk', 'echo bukan-json')
+        code = 'import sys; sys.path.insert(0, sys.argv[1]); import pyver; pyver.require(); print("TANPA-KESALAHAN")'
+        def run_cfg(cfg):
+            env = {k: v for k, v in os.environ.items() if k not in ('W12_PYTHONS', 'W11_PYTHONS')}; env['PATH'] = d; env['W12_PYTHONS'] = cfg
+            r = subprocess.run([PY, '-I', '-B', '-c', code, HERE], capture_output=True, text=True, env=env)
+            return r.returncode, [l for l in r.stdout.splitlines() if l.startswith('@@STATUS')], r.stdout
+        for name, cfg in [('versi di luar daftar (3.9)', f'3.9={PY}'), ('versi ganda', f'{real}={PY},{real}={PY}'), ('entri rusak', 'abc'),
+                          ('bukan CPython', f'3.11={pypy}'), ('probe exit ≠ 0', f'3.12={rc3}'), ('keluaran probe tidak sah', f'3.10={junk}'),
+                          ('major.minor tidak sesuai', f'3.10={PY}' if real != '3.10' else f'3.11={PY}')]:
+            rc, st, out = run_cfg(cfg)
+            res.append((f'pyver H04: {name} → exit 1, lain=FAIL', rc == 1 and len(st) == 1 and st[0].endswith('lain=FAIL') and 'KESALAHAN KONFIGURASI' in out))
+        rc, st, out = run_cfg(f'{real}={PY}')
+        res.append((f'pyver H04: konfigurasi sah ({real}) → tanpa kesalahan', rc == 0 and 'TANPA-KESALAHAN' in out))
+    code2 = 'import sys; sys.path.insert(0, sys.argv[1]); import pyver; pyver.finish({"3.9": 3}, {})'
+    r = subprocess.run([PY, '-I', '-B', '-c', code2, HERE], capture_output=True, text=True)
+    res.append(('pyver H04: finish() dengan hitungan untuk versi tidak dijalankan → exit 1', r.returncode == 1 and 'STATUS TIDAK KONSISTEN' in r.stdout))
+    return res
+
 if __name__ == '__main__':
     fails = 0
     for name, steps, git, want in CASES:
@@ -83,7 +111,7 @@ if __name__ == '__main__':
         with contextlib.redirect_stdout(buf): got = RA.main([], steps=steps, git=git)
         ok = got == want; fails += not ok
         print(f'  {"OK" if ok else "GAGAL"} runner: {name}: exit {got} (harapan {want})')
-    units = unit_git() + unit_identity()
+    units = unit_git() + unit_identity() + unit_config()
     for name, ok in units:
         fails += not ok; print(f'  {"OK" if ok else "GAGAL"} {name}')
     print(f'TOTAL {len(CASES) + len(units)} skenario, {fails} gagal'); sys.exit(1 if fails else 0)

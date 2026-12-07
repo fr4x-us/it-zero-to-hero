@@ -11,31 +11,50 @@ MOD = os.path.dirname(os.path.dirname(HERE))                      # curriculum/m
 ROOT = os.path.dirname(os.path.dirname(MOD))                      # akar repository
 WANTED = ['3.10', '3.11', '3.12', '3.13']
 
-REJECTED = {}
+REJECTED = {}       # versi → alasan interpreter ditolak
+CONFIG_ERRORS = []  # W12-H04: kesalahan konfigurasi (bukan NOT RUN): membuat setiap skrip lintas versi FAIL
+PROBE = 'import sys, json; print(json.dumps([sys.implementation.name, list(sys.version_info[:3])]))'
+def probe(p):
+    """Baca identitas interpreter dari dalam dirinya. Kembalikan ((impl, versi_lengkap, 'X.Y'), None) atau (None, alasan)."""
+    try:
+        r = subprocess.run([p, '-I', '-c', PROBE], capture_output=True, text=True, timeout=10)
+    except Exception as e:
+        return None, f'{p}: tidak dapat dijalankan ({type(e).__name__})'
+    if r.returncode != 0: return None, f'{p}: probe keluar dengan kode {r.returncode}'
+    try:
+        impl, ver = json.loads(r.stdout.strip().splitlines()[-1])
+        assert isinstance(impl, str) and isinstance(ver, list) and len(ver) == 3 and all(isinstance(x, int) for x in ver)
+    except Exception:
+        return None, f'{p}: keluaran probe tidak sah {r.stdout.strip()[:60]!r}'
+    return (impl, '.'.join(str(x) for x in ver), f'{ver[0]}.{ver[1]}'), None
 def discover():
+    """W12-N01/H04: hanya CPython 3.10–3.13 (WANTED). Konfigurasi W12_PYTHONS yang rusak, di luar daftar, ganda, atau menunjuk
+    interpreter yang identitasnya tidak sesuai dicatat di CONFIG_ERRORS (FAIL), tidak diabaikan diam-diam. Kandidat dari PATH
+    yang identitasnya tidak sesuai juga CONFIG_ERRORS (nama pythonX.Y yang menyesatkan)."""
     found = {}
     env = (os.environ.get('W12_PYTHONS') or os.environ.get('W11_PYTHONS') or '').strip()
     if env:
         for part in env.split(','):
-            if '=' in part:
-                v, p = part.split('=', 1); found[v.strip()] = p.strip()
+            part = part.strip()
+            if not part: continue
+            if part.count('=') != 1 or not all(x.strip() for x in part.split('=')):
+                CONFIG_ERRORS.append(f'entri konfigurasi rusak {part!r}'); continue
+            v, p = (x.strip() for x in part.split('='))
+            if v not in WANTED: CONFIG_ERRORS.append(f'versi di luar daftar {v!r} (diminta {", ".join(WANTED)})'); continue
+            if v in found: CONFIG_ERRORS.append(f'versi {v} dikonfigurasi ganda'); continue
+            found[v] = p
     for v in WANTED:
         if v not in found:
             p = shutil.which(f'python{v}')
             if p: found[v] = p
     ok = {}
-    for v, p in sorted(found.items()):
-        if v not in WANTED: REJECTED[v] = f'{p}: versi {v} tidak diminta'; continue
-        # W12-N01: identitas diperiksa dari dalam interpreter: implementasi harus CPython dan major.minor sama persis
-        try:
-            r = subprocess.run([p, '-I', '-c', 'import sys, json; print(json.dumps([sys.implementation.name, list(sys.version_info[:3])]))'],
-                               capture_output=True, text=True, timeout=10)
-            impl, ver = json.loads(r.stdout.strip().splitlines()[-1])
-            full = '.'.join(str(x) for x in ver)
-            if r.returncode == 0 and impl == 'cpython' and f'{ver[0]}.{ver[1]}' == v: ok[v] = (p, full)
-            else: REJECTED[v] = f'{p}: implementasi {impl} {full} (diminta CPython {v})'
-        except Exception as e:
-            REJECTED[v] = f'{p}: identitas tidak dapat dibaca ({type(e).__name__})'
+    for v in WANTED:
+        if v not in found: continue
+        p = found[v]; ident, err = probe(p)
+        if err: REJECTED[v] = err
+        elif ident[0] != 'cpython' or ident[2] != v: REJECTED[v] = f'{p}: implementasi {ident[0]} {ident[1]} (diminta CPython {v})'
+        else: ok[v] = (p, ident[1]); continue
+        CONFIG_ERRORS.append(f'CPython {v}: {REJECTED[v]}')
     return ok
 
 _FOUND = discover()
@@ -50,6 +69,9 @@ def report_versions():
 def require():
     """Cetak interpreter yang dipakai; keluar dengan kode 2 (NOT RUN, bukan PASS) bila tidak ada satu pun."""
     print('Interpreter:'); report_versions()
+    if CONFIG_ERRORS:   # W12-H04: konfigurasi salah = FAIL (bukan NOT RUN), sebelum pemeriksaan apa pun
+        for e in CONFIG_ERRORS: print(f'  KESALAHAN KONFIGURASI: {e}')
+        print('@@STATUS ' + ' '.join(f'{v}=NOT_RUN' for v in WANTED) + ' lain=FAIL'); sys.exit(1)
     if not PYS:
         print('@@STATUS ' + ' '.join(f'{v}=NOT_RUN' for v in WANTED)); sys.exit(2)
 
@@ -59,6 +81,10 @@ def require():
 EXIT_PARTIAL = 3
 def finish(counts, fails, other_fails=0, label='pemeriksaan'):
     """counts/fails: {versi: banyak pemeriksaan / gagal}. Cetak status per versi dan baris mesin @@STATUS, lalu keluar."""
+    # W12-H04: hitungan untuk versi yang tidak dijalankan atau tidak dikenal = status tidak konsisten → FAIL
+    bad = sorted(set(counts) - set(PYS)) + sorted(set(fails) - set(PYS))
+    if bad: print(f'  STATUS TIDAK KONSISTEN: hitungan untuk versi yang tidak dijalankan {bad}'); other_fails += 1
+    if CONFIG_ERRORS: other_fails += len(CONFIG_ERRORS)
     st = {}
     for v in WANTED:
         if v not in PYS: st[v] = 'NOT_RUN'

@@ -88,7 +88,7 @@ proyek `b, d, a, c, b`.
 ## 5. Verifikasi (CPython desktop, I54:K-4)
 
 Generator penyusun (`verification/w12gen/gen_w12.py`) membangkitkan YAML
-penilaian dan spec lab, lalu menjalankan **623 asersi** (539 produksi, 589 setelah §20). Mode bawaan
+penilaian dan spec lab, lalu menjalankan **630 asersi** (539 produksi, 589 setelah §20, 623 setelah N01–N05, 630 setelah H01–H04). Mode bawaan
 `--check` membangkitkan ulang ke salinan sementara dan membandingkan 34
 berkas per byte dengan repository: **34/34 identik** (hasil pengujian
 aktual). Setiap kunci **dan setiap pengecoh bernilai** diturunkan dengan
@@ -643,3 +643,17 @@ Dicatat di deskripsi PR #75 bersama HEAD final. Perintahnya
 semua skrip `xver/`, validator `--require 12` dan regresi
 09/10/11/13/14/15, matrix check, `test_w09_w16.py`, `run_all.py
 --official`, dan `test_provenance.py`.
+
+## 22. Addendum H01–H04 (batch yang sama dengan §21)
+
+| ID | Temuan | Perubahan | Bukti (hasil pengujian aktual) |
+|---|---|---|---|
+| H01 | KA-03.1, spec proyek, rubric, dan E12 tidak membedakan instruksi pelajar dari mekanisme penilaian | Spec proyek dan spec act-03: KA-03.1 tetap aturan (tanpa `input()`/`print()` di luar fungsi). Penilaian hanya membandingkan nilai kembali, tanpa pemeriksaan struktur dan tanpa pengurangan poin. Konsekuensi perilakunya: `input()` di luar fungsi → setiap test `FAIL_ERROR`. Rubric `field_rules.instruction_vs_grading` menulis hal yang sama dan mencatat bahwa perilaku pemeriksa aplikasi terhadap keluaran `print` tingkat modul belum diverifikasi (O-04). Label E12 diperjelas; nilainya tetap 100. Tidak ada penalti atau pemeriksaan struktur baru, dan tidak ada konflik LOCKED (KA-03.5 dan D-33 CR-2 menetapkan penilaian berbasis perilaku; KA-03.1 tidak menetapkan penalti) | Generator: E12 = 100 dihitung evaluator; `input()` di tingkat modul → 10/10 test `FAIL_ERROR` (dijalankan) |
+| H02 | Independensi kredit K1 (nilai) dan K3 (bentuk) pada E11 belum dijelaskan | Rubric `field_rules.credit_independence`; tabel penilaian spec proyek; label E08–E11 menyebut "nilai benar/salah, bentuk ketat/tidak". Nilai E08–E11 tidak berubah (E11 = 55/20/10/10 = 95) | Generator: E08 dan E10 (nilai benar, bentuk salah) → hanya K3 −5; E09 dan E11 (nilai salah, bentuk benar) → hanya K1 −5, dibandingkan dengan E01 |
+| H03 | Kondisi awal False (digabung dengan N03) | Sudah tercakup N03: les-01 §4 dan §5 (tabel lima keadaan), concept s01 konsep wajib 1 dan umpan balik, matriks, spec act-01, remedial, `module.yaml` | Generator (baru): baris concept s01 dengan kondisi False sejak awal (L1 vA, L3 vB) tetap False setelah badan dijalankan (badan menjauhi batas) dan tetap berhenti dengan 0 putaran; konsep wajib kedua dibatasi pada "kondisi True saat pertama diperiksa". `xver_lessons.py` N03 kasus 1 (4 versi) |
+| H04 | Discovery interpreter (digabung dengan N01) | `pyver.discover()` hanya menerima CPython 3.10–3.13 (WANTED). Entri `W12_PYTHONS` rusak, versi di luar daftar, versi ganda, interpreter bukan CPython, `major.minor` tidak sesuai, probe keluar ≠ 0, dan keluaran probe tidak sah menjadi **kesalahan konfigurasi**, bukan NOT RUN. Hasilnya `require()` exit 1 dengan `@@STATUS … lain=FAIL`, dan runner mencatat FAIL. `finish()` menolak hitungan untuk versi yang tidak dijalankan | `test_runner.py`: 39 skenario termasuk 9 skenario H04. `runner_redgreen.py`: `pyver` lama (`d451957`) menerima versi 3.9 di luar daftar (PYS `['3.9']`) dan konfigurasi ganda (exit 0) → **RED**; baru → exit 1 → **GREEN**. Konfigurasi sah tetap lulus |
+
+KA-10.2 tetap keputusan global yang belum diselesaikan dan tidak diubah di
+PR ini. F06–F08 tetap NOT VERIFIED. Versi: `project/rubric.yaml` tetap 3.0
+(label dan `field_rules` dalam revisi yang sama), `project/spec.md` 3.0,
+lab act-03 2.1 (minor: catatan KA-03.1 di spec).

@@ -107,7 +107,7 @@ def lab_header(aid, act):
 
 NEG_FAILS = {}; NG_RES = {}
 # TPL-17: act-01 1.1/1.2 minor (catatan while di spec, W12-F01/N03); act-03 2.0 mayor (fixture c02 dan contoh negatif, W12-R01/R04)
-VERSION = {'act-01': '1.2', 'act-02': '1.0', 'act-03': '2.0'}
+VERSION = {'act-01': '1.2', 'act-02': '1.0', 'act-03': '2.1'}   # act-03 2.1 minor: aturan KA-03.1 vs penilaian perilaku di spec (H01)
 def build_lab():
     for act_id, act in LAB.items():
         aid = f'mod-w12.lab.{act_id}'; doc = lab_header(aid, act); doc['variants'] = []

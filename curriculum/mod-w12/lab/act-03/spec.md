@@ -1,7 +1,7 @@
 ---
 activity_id: mod-w12.lab.act-03
 component: mod-w12.lab
-content_version: "2.0"
+content_version: "2.1"
 variants: [mod-w12.lab.act-03.vA, mod-w12.lab.act-03.vB]
 competencies: [comp-w12-collection-01, comp-w12-func-01, comp-w12-for-01]
 max_points: 30
@@ -29,7 +29,7 @@ Kontrak test fungsi (KA-03) yang dipakai pemeriksa otomatis:
 | Aturan | Arti untukmu |
 |---|---|
 | Tanda tangan fungsi **tetap** | Nama fungsi dan banyak parameternya harus persis seperti di soal |
-| Kode hanya berisi definisi fungsi (dan komentar) | Jangan memanggil `input()` atau `print()` di luar fungsi; pemeriksa yang memanggil fungsimu |
+| Kode hanya berisi definisi fungsi (dan komentar) | Jangan memanggil `input()` atau `print()` di luar fungsi; pemeriksa yang memanggil fungsimu. Penilaian hanya membandingkan nilai kembali (tanpa pemeriksaan struktur kode atau pengurangan poin karena aturan ini), tetapi `input()` di luar fungsi menghentikan program saat dimuat sehingga setiap test `FAIL_ERROR` |
 | Yang dinilai **nilai kembali** (`return`) | `print` di dalam fungsi diabaikan; fungsi tanpa `return` mengembalikan `None` dan gagal |
 | Nilai dan **tipenya** dibandingkan | `{'a': 1}` ≠ `{'a': '1'}`; dict dibandingkan beserta **urutan kunci** (urutan sisipan) |
 | Setiap test memanggil fungsimu dari awal | Test tidak saling bergantung; batas waktu per test 600 ms |

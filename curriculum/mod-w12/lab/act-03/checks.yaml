@@ -8,7 +8,7 @@ competencies:
 - comp-w12-for-01
 max_points: 30
 estimated_minutes: 50
-content_version: '2.0'
+content_version: '2.1'
 xp: Tidak ada identitas XP per aktivitas; XP pada identitas komponen mod-w12.lab (D-28 XI-2)
 io_contract: 'KA-03: kode pelajar hanya berisi definisi fungsi bertanda tangan tetap (tanpa input()/print di tingkat
   modul); test memanggil fungsi dengan argumen literal dan membandingkan nilai kembali beserta tipenya (int ≠ float
