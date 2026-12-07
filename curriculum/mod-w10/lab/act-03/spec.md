@@ -1,7 +1,7 @@
 ---
 activity_id: mod-w10.lab.act-03
 component: mod-w10.lab
-content_version: "1.1"
+content_version: "2.0"
 variants: [mod-w10.lab.act-03.vA, mod-w10.lab.act-03.vB]
 competencies: [comp-w10-dict-01, comp-w10-list-01, comp-w10-string-01]
 max_points: 30
@@ -36,7 +36,9 @@ Kontrak masukan dan keluaran (KA-02) yang dipakai pemeriksa otomatis:
 
 Domain masukan ditulis di setiap varian. Semua test, termasuk yang tersembunyi, memakai masukan **di dalam domain**. Programmu harus benar untuk **seluruh** domain, bukan hanya untuk contoh terlihat.
 
-Semua masukan hanya memuat karakter yang dapat diketik di keyboard biasa (ASCII): huruf Latin, digit `0`–`9`, spasi, dan tanda baca. Dalam domain ini, teks yang sudah di-`strip()` dan bernilai `True` untuk `isdigit()` selalu dapat diubah dengan `int()`. Di luar domain ini jaminan itu tidak berlaku: Python juga menganggap karakter seperti `²` sebagai digit (`"²".isdigit()` bernilai `True`), tetapi `int("²")` menghasilkan `ValueError` (pelajaran 1).
+Masukan tetap ASCII (huruf Latin, digit `0`–`9`, spasi, dan tanda baca).
+
+**Prasyarat manual untuk setiap token bilangan bulat yang dikonversi:** setelah `strip()`, token memuat **1–6 digit ASCII `0`–`9`**. Nol di depan ikut dihitung. Satu tanda `+` atau `-` yang sah untuk nilai itu tidak dihitung sebagai digit. Spasi di tengah dan karakter non-digit selain tanda tersebut berada di luar domain. Rentang numerik tiap varian tetap berlaku. Prasyarat ini diperiksa sebelum program dijalankan. Kode W10 mengolah masukan yang sudah memenuhi domain.
 
 **Runtime.** Runtime Python aplikasi (O-04, LB-2) belum terverifikasi. Kunci dan seluruh test diverifikasi dengan menjalankan solusi acuan di CPython desktop 3.10–3.13 (I54:K-4), bukan di runtime Android.
 
@@ -69,7 +71,7 @@ Perhatikan: tidak ada teks petunjuk di `input()`, dan label `kata:` diikuti tepa
 
 | Baris masukan | Isi | Domain |
 |---|---|---|
-| 1 | `mapel;nilai` | nilai bilangan bulat; boleh ada spasi di sekitar nama mapel |
+| 1 | `mapel;nilai` | nilai bilangan bulat sesuai prasyarat manual di atas untuk ketiga baris data; boleh ada spasi di sekitar nama mapel |
 | 2 | `mapel;nilai` | mapel berbeda dari baris 1 |
 | 3 | `mapel;nilai` | mapel boleh sama dengan baris 1 atau 2 (mengubah nilainya) atau baru (menambah) |
 | 4 | nama mapel yang dicari | boleh ada spasi di awal/akhir |
@@ -115,7 +117,7 @@ ada kimia: False
 
 | Baris masukan | Isi | Domain |
 |---|---|---|
-| 1 | `barang;jumlah` | jumlah bilangan bulat; boleh ada spasi di sekitar nama barang |
+| 1 | `barang;jumlah` | jumlah bilangan bulat sesuai prasyarat manual di atas untuk ketiga baris data; boleh ada spasi di sekitar nama barang |
 | 2 | `barang;jumlah` | barang berbeda dari baris 1 |
 | 3 | `barang;jumlah` | barang boleh sama dengan baris 1 atau 2 (mengubah jumlahnya) atau baru (menambah) |
 | 4 | nama barang yang dicari | boleh ada spasi di awal/akhir |

@@ -2,7 +2,7 @@
 lesson_id: mod-w10.les-03
 practice_id: mod-w10.prac-03
 module_id: mod-w10
-content_version: "1.1"   # TPL-17 minor: domain masukan contoh terbimbing dijamin valid sebelum float()/int() (W10-F01 lanjutan)
+content_version: "1.2"   # TPL-17 minor: pisahkan bentuk dan panjang pada contoh terbimbing (FIX-01)
 title: "f-string dan Penentu Format :.Nf"
 language: id
 duration_minutes: 35        # materi 25 + latihan terbimbing 10
@@ -177,18 +177,16 @@ ada 'jar': True
 ## 5. Contoh terbimbing
 
 **Soal:** Program membaca nama barang (baris 1), harga satuan (baris 2,
-boleh desimal), dan jumlah (baris 3, bilangan bulat). Cetak satu baris
+boleh desimal), dan jumlah (baris 3, contoh memakai 1–6 digit ASCII setelah spasi tepi dibuang). Cetak satu baris
 `<NAMA> x<jumlah> = Rp<total dengan 2 desimal>`, misalnya
 `BOLPOIN x3 = Rp7500.00`.
 
 **Penyelesaian:**
 
 1. Baca dan bersihkan nama; ubah ke huruf besar.
-2. Konversi harga dengan `float()`, jumlah dengan `int()`. Konversi ini
-   aman karena **domain soal menjamin** bentuk masukan (harga bilangan
-   dengan titik desimal, jumlah bilangan bulat dengan digit 0–9). Program
-   W10 tidak memeriksanya secara otomatis: masukan di luar domain tetap
-   menghasilkan `ValueError`.
+2. Konversi harga dengan `float()` dan jumlah dengan `int()` setelah
+   memeriksa secara manual bentuk dan batas masukan contoh. `isdigit()`
+   tidak menguji panjang. Di luar prasyarat soal, konversi dapat gagal.
 3. Hitung total dengan nilai asli; format **hanya** saat mencetak.
 4. Tidak boleh ada spasi antara `Rp` dan angka, dan tidak ada spasi
    antara `x` dan jumlah: f-string paling tepat.

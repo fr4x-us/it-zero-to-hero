@@ -341,7 +341,7 @@ W10:
         - {component: lab, location: act-01.c01–c03, variants: AB, semantic: kuat}
       note: "Item C menyatakan isdigit pada teks yang sudah di-strip; menempatkan B sebelum C menuntut tahu bahwa spasi membuat isdigit False. Lab act-02 c02/c04: kode angka berspasi harus menghasilkan True; spasi tepi berbeda-beda sehingga hanya strip() yang dapat membuangnya di subset W10. Teori s09: len setelah strip"
     - slot: s02
-      concept: "isdigit() diperiksa sebelum int() agar konversi tidak gagal"
+      concept: "isdigit() memeriksa bentuk digit dan panjang diperiksa manual sebelum int()"
       class: inti
       concept_variants: AB
       concept_semantic: kuat
@@ -349,7 +349,7 @@ W10:
       alternatives:
         - {component: lab, location: act-02.c01–c04, variants: AB, semantic: lemah}
         - {component: project, location: K1.c04, variants: '*', semantic: lemah}
-      note: "Urutan C sebelum D (periksa lalu konversi) adalah inti KA-08.4; umpan balik kedua varian menyatakan batas domain yang sama: jaminan isdigit True → int() berhasil hanya untuk masukan ASCII (digit 0–9), karena \"²\".isdigit() True tetapi int(\"²\") ValueError (review W10-F01; s02 TPL-17 1.1). Lab act-02 dan proyek K1.c04 diturunkan ke lemah (W10-F01): keduanya hanya MENAMPILKAN hasil isdigit (pemeriksaan manual); tanpa if (W11) program tidak memilih int() berdasarkan hasil itu, dan nilai yang dikonversi dijamin domain, sehingga lulus test tidak membuktikan pemeriksaan sebelum konversi. Keduanya tetap bukti pemakaian isdigit (review.md §16). Konsep tetap PASS (a) lewat concept AB"
+      note: "C memeriksa bentuk digit dan banyak digit dari teks sesudah B dalam kedua varian. Pasangan C sebelum D ikut dinilai, sehingga urutan pemeriksaan manual sebelum konversi menjadi bukti kuat untuk AB. Lab act-02 dan proyek K1.c04 tetap lemah untuk urutan tersebut: isdigit hanya menampilkan hasil pada teks yang tidak dikonversi; fixture lab menyediakan token bilangan di dalam domain. isdigit sendiri tidak menjamin konversi untuk teks digit ASCII yang sangat panjang (FIX-01)"
     # s03 CE-S5 (LO3) — indeks dan slicing
     - slot: s03
       concept: "indeks teks dimulai dari 0"
@@ -469,7 +469,7 @@ W10:
       note: "Teori s20 vB (9 in skor → False) dan pernyataan salah '2/80 in dict bernilai True' di concept menguji kunci vs nilai. Lab act-03 dapat memakai in pada list nama, maka lemah"
   equivalence:
     - {slot: s01, competency_core: "Memetakan bentuk penulisan nilai ke tipenya (int, float, str, bool)", vA: "\"42\", False, 42, 4.2; pengecoh list", vB: "\"True\", True, 0.5, -7; pengecoh list", comparison: "Empat nilai, satu per tipe, di kedua varian; masing-masing memuat satu teks yang menyerupai tipe lain (\"42\" / \"True\"); vB menambah tanda minus pada int; urutan kiri kedua varian diacak berbeda; 4 kiri, 5 kanan, 4 poin", status: PASS}
-    - {slot: s02, competency_core: "Mengurutkan langkah input → strip → isdigit → int agar konversi aman (domain masukan ASCII, digit 0–9)", vA: "\" 42 \" → \"42\" → True → 42", vB: "\" 007 \" → \"007\" → True → 7", comparison: "Empat item dengan peran identik; vB menambah nol di depan (int membuangnya) tanpa langkah baru; acak tampilan berbeda; CE-S3 3 poin. W10-F01 (TPL-17 1.1): umpan balik kedua varian menambah kalimat batas domain ASCII yang identik; kunci, item, dan poin tidak berubah", status: PASS}
+    - {slot: s02, competency_core: "Mengurutkan input, strip, pemeriksaan bentuk digit dan panjang secara manual, lalu int", vA: "Teks 42 sesudah strip; True dan 2 digit", vB: "Teks 007 sesudah strip; True dan 3 digit termasuk nol depan; nilai 7", comparison: "Pemeriksaan manual bentuk dan panjang dinyatakan pada item C yang dinilai di kedua varian, dengan prasyarat 1–6 digit dan pasangan C→D yang sama. Empat ID, kunci, CE-S3 dan maks. 3 poin tetap; item version 2.0 (FIX-01)", status: PASS}
     - {slot: s03, competency_core: "Menemukan baris slicing yang salah karena indeks 1-based dan batas ikut, lalu memilih koreksi yang menerapkan indeks 0 dan batas akhir tidak ikut", vA: "MALANG[1:4] diklaim MALA; kunci ALA; pengecoh ALAN (batas ikut), MAL (1-based), list", vB: "SEMARANG[2:5] diklaim EMAR; kunci MAR; pengecoh MARA, EMA, list", comparison: "Struktur identik (5 baris, baris salah 3, tiga pengecoh jenis sama, baris benar: indeks 0, len, -1, slicing ke akhir); panjang potongan 3 di kedua varian; P = 4", status: PASS}
     - {slot: s04, competency_core: "Menjelaskan f-string: ekspresi dihitung, :.Nf menampilkan N angka di belakang titik, nilai variabel tetap", vA: "harga * 2 dengan :.2f (25.00), lalu print(harga) = 12.5", vB: "jarak / 2 dengan :.1f (3.5), lalu print(jarak) = 7", comparison: "Kunci kedua varian memuat ketiga konsep; tiga pengecoh identik (ubah permanen; dicetak apa adanya; angka penting); operasi * vs /, N = 2 vs 1; CE-S1 3 poin", status: PASS}
     - {slot: s05, competency_core: "Menjelaskan efek split, append, dan len pada list", vA: "\"baca,lari\".split(\",\") + append(\"renang\") → 3 renang", vB: "\"4 8 15\".split() + append(\"16\") → 4 4", comparison: "Tiga pernyataan benar (satu per konsep) dan dua salah identik jenisnya (append di awal; len menghitung karakter) di kedua varian; vB split tanpa argumen; posisi opsi diacak; CE-S2 3 poin", status: PASS}

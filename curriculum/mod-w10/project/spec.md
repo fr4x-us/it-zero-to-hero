@@ -1,6 +1,6 @@
 ---
 component: mod-w10.project
-content_version: "1.1"   # TPL-17 minor: domain karakter ASCII; pemeriksaan manual isdigit() (review W10-F01)
+content_version: "1.2"   # TPL-17 minor: pemeriksaan bentuk tahun saja (FIX-01)
 competencies: [comp-w10-type-01, comp-w10-convert-01, comp-w10-string-01, comp-w10-fstring-01, comp-w10-list-01, comp-w10-dict-01]
 max_points: 100
 estimated_minutes: 90
@@ -43,9 +43,10 @@ Program membaca **dua baris** dari stdin, berurutan:
 
 Semua masukan hanya memuat karakter yang dapat diketik di keyboard biasa
 (**ASCII**): huruf Latin, digit `0`–`9`, spasi, dan tanda baca. Dalam
-domain ini, digit menurut `isdigit()` hanya `0`–`9`. Di luar domain ini,
-Python juga menganggap karakter seperti `²` sebagai digit, padahal
-`int("²")` menghasilkan `ValueError` (pelajaran 1 §6).
+domain ini, digit menurut `isdigit()` hanya `0`–`9`. Pemeriksaan tahun
+hanya memeriksa bentuk empat karakter dan tidak mengonversinya ke `int()`.
+Prasyarat panjang token bilangan bulat di Lab 2 dan 3 tidak diterapkan
+pada proyek ini.
 
 Panggil `input()` **tanpa** teks petunjuk (KA-02).
 

@@ -8,13 +8,11 @@ competencies:
 - comp-w10-type-01
 max_points: 30
 estimated_minutes: 50
-content_version: '1.1'
+content_version: "1.2"
 xp: Tidak ada identitas XP per aktivitas; XP pada identitas komponen mod-w10.lab (D-28 XI-2)
 io_contract: 'KA-02: stdin satu nilai per baris; input() tanpa prompt; stdout dinormalisasi (CRLF → LF, spasi/tab
   akhir baris dan baris kosong di akhir dibuang) lalu dibandingkan persis; float sederhana diverifikasi CPython
-  desktop (R-A); domain karakter: semua masukan hanya memuat karakter ASCII yang dapat diketik di keyboard biasa
-  (huruf Latin, digit 0–9, spasi, tanda baca), sehingga teks yang lolos strip() lalu isdigit() selalu dapat diubah
-  int() (KA-08.4; review W10-F01)'
+  desktop (R-A); masukan tetap ASCII.'
 result_codes: PASS / FAIL_OUTPUT / FAIL_ERROR / FAIL_TIMEOUT / FAIL_OUTPUT_LIMIT / NOT_RUN_LEARNER / EVALUATION_ERROR
   (CU-6 §5, D-24)
 answer_validation: Program kosong → setiap test FAIL_ERROR (0 poin); test lain tetap dinilai (kredit per test, LW-B)

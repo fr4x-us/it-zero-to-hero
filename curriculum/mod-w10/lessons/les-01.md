@@ -2,7 +2,7 @@
 lesson_id: mod-w10.les-01
 practice_id: mod-w10.prac-01
 module_id: mod-w10
-content_version: "1.2"   # TPL-17 minor: 1.1 batas domain digit ASCII, pemeriksaan manual vs validasi otomatis (W10-F01); 1.2 aturan bool() lengkap untuk list/dict kosong (W10-F02); tanda + pada int(teks) (audit horizontal)
+content_version: "1.3"   # TPL-17 minor: koreksi bentuk digit, panjang teks dan konversi manual (FIX-01)
 title: "Tipe Data, type(), Nilai Boolean, dan Konversi Lengkap"
 language: id
 duration_minutes: 40        # materi 28 + latihan terbimbing 12
@@ -24,11 +24,10 @@ accessibility:
       long_description: >
         Tiga kotak berpanah. Kotak pertama teks dari input dengan spasi,
         " 15 ". Panah berlabel strip() ke kotak kedua "15". Panah
-        berlabel isdigit() bernilai True ke kotak ketiga bilangan 15
-        hasil int(). Cabang samping: teks "1,5" dengan isdigit() bernilai
-        False diberi tanda: jangan dikonversi dengan int(). Catatan di
-        bawah alur: jaminan ini berlaku untuk masukan berkarakter keyboard
-        biasa (digit ASCII 0–9).
+        berlabel pemeriksaan manual bentuk digit dan panjang menuju kotak
+        ketiga bilangan 15 hasil int(). Teks "1,5" gagal pemeriksaan
+        bentuk. Rangkaian 5.000 digit ASCII dapat lolos pemeriksaan bentuk
+        namun terlalu panjang untuk int() pada konfigurasi CPython standar.
   tables_with_core_data: ["Tabel empat tipe dasar", "Tabel tipe hasil operasi", "Tabel jembatan Boolean W6", "Tabel konversi", "Tabel isdigit", "Tabel batas domain isdigit", "Tabel pemeriksaan manual dan validasi otomatis", "Tabel miskonsepsi"]
   english_terms: [data type, integer, floating-point number, string, Boolean value, type conversion, truthiness, ValueError, TypeError, ASCII character, input validation]
 ---
@@ -48,8 +47,8 @@ Setelah pelajaran ini kamu dapat:
 4. Mengonversi antartipe dengan `int()`, `float()`, `str()`, dan `bool()`,
    serta menjelaskan kapan konversi gagal (`ValueError`).
 5. Memeriksa teks dengan `strip()` dan `isdigit()` **sebelum** mengubahnya
-   dengan `int()`, dan menjelaskan batasnya: jaminan berlaku untuk masukan
-   ASCII (digit 0–9), dan di W10 hasil pemeriksaan hanya ditampilkan.
+   dengan `int()`, serta membedakan bentuk digit, batas panjang teks, dan
+   pemeriksaan manual di W10.
 
 ## Mengapa ini penting?
 
@@ -250,10 +249,11 @@ dibuang).
 
 ## 6. Memeriksa sebelum mengonversi: `strip()` dan `isdigit()`
 
-*Deskripsi diagram dg-w10-02:* teks `" 15 "` → `strip()` → `"15"` →
-`isdigit()` bernilai `True` → `int()` menghasilkan 15; teks `"1,5"` →
-`isdigit()` bernilai `False` → jangan dikonversi dengan `int()`. Alur ini
-berlaku untuk masukan berkarakter keyboard biasa (digit ASCII 0–9).
+*Deskripsi diagram dg-w10-02:* bersihkan teks `" 15 "` menjadi `"15"`
+dengan `strip()`. Bentuknya lolos `isdigit()` dan panjangnya sesuai
+prasyarat contoh. Barulah perubahan ke bilangan 15 dilakukan. Teks
+`"1,5"` gagal pada bentuk, sedangkan rangkaian 5.000 digit dapat gagal
+pada panjang meskipun bentuknya lolos.
 
 `isdigit()` adalah **metode** teks (perintah yang ditulis setelah titik,
 `teks.isdigit()`). Hasilnya `True` bila teks tidak kosong **dan setiap**
@@ -261,44 +261,39 @@ karakternya dianggap **digit oleh Python**; selain itu `False`. Untuk
 karakter yang dapat diketik di keyboard biasa (karakter **ASCII**: huruf
 Latin, angka, spasi, tanda baca), satu-satunya digit adalah `0`–`9`.
 
-| Teks (karakter ASCII) | `.isdigit()` | Aman untuk `int()`? |
+| Teks (karakter ASCII) | `.isdigit()` | Hasil atau catatan untuk `int()` pada contoh |
 |---|---|---|
 | `"15"` | `True` | Ya |
 | `"0050"` | `True` | Ya, hasilnya `50` (nol di depan dibuang) |
-| `" 15 "` | `False` | Spasi bukan digit: **strip dulu** |
+| `" 15 "` | `False` | `int()` menerima spasi tepi dan menghasilkan 15; lakukan `strip()` sebelum pemeriksaan bentuk |
 | `"1,5"` | `False` | Tidak |
 | `"-4"` | `False` | `int("-4")` sebenarnya sah, tetapi `isdigit()` menolak tanda minus |
 | `""` | `False` | Tidak |
 
-Jadi, untuk teks ASCII, `isdigit()` adalah pemeriksaan **bilangan bulat
-tidak negatif** yang ditulis dengan digit 0–9. Itu cocok untuk data seperti
-umur, jumlah barang, atau menit: semuanya tidak pernah negatif.
+Untuk teks ASCII, `isdigit()` hanya mengenali rangkaian digit `0`–`9`
+tanpa tanda, titik, atau spasi. Pemeriksaan ini belum menentukan apakah
+panjang teks dan nilai bilangannya memenuhi syarat soal.
 
-### Batas domain: digit menurut Python tidak hanya 0–9
-
-Python juga menganggap sebagian karakter **non-ASCII** sebagai digit,
-misalnya angka pangkat `²` (seperti pada "m²"). Sebagian karakter itu
-**tidak** dapat diubah oleh `int()`:
+### Batas domain: karakter dan panjang
 
 | Teks | `.isdigit()` | `int(teks)` |
 |---|---|---|
 | `"²"` | `True` | `ValueError` |
 | `"15²"` | `True` | `ValueError` |
+| `"9" * 5000` (5.000 digit ASCII) | `True` | `ValueError` pada konfigurasi CPython desktop yang diuji |
 
-Jadi `isdigit()` bernilai `True` **tidak selalu** berarti `int()` berhasil.
-Jaminan "`strip()` → `isdigit()` bernilai `True` → `int()` berhasil" hanya
-berlaku bila masukan dibatasi pada karakter ASCII. Kursus ini menetapkan
-batas itu: semua masukan lab, mini-project, dan soal hanya memuat karakter
-yang dapat diketik di keyboard biasa, dan batas itu ditulis di setiap
-spesifikasi. Bila suatu hari kamu menulis program untuk masukan bebas
-(misalnya teks salinan dari dokumen lain), batas domain ini harus diperiksa
-ulang.
+Dua contoh pertama menunjukkan bahwa definisi digit Python mencakup
+karakter non-ASCII yang tidak semuanya diterima `int()`. Contoh ketiga
+menunjukkan batas yang berbeda: CPython dapat membatasi banyak digit
+yang dikonversi dari teks. Hasil `True` pada digit ASCII memeriksa **bentuk**,
+sedangkan konversi juga bergantung pada **panjang** teks.
 
-Pola yang akan dipakai sampai capstone, untuk masukan ASCII:
-
-1. `strip()` untuk membuang spasi di awal dan akhir (detail di pelajaran 2);
-2. `isdigit()` untuk memeriksa;
-3. `int()` hanya bila pemeriksaan bernilai `True`.
+Untuk Lab 2 dan Lab 3, hitung secara manual paling banyak **enam digit**
+pada token bilangan bulat setelah `strip()`. Nol di depan ikut dihitung.
+Satu tanda `+` atau `-` yang sah untuk nilai itu tidak dihitung sebagai
+digit. Periksa juga rentang numerik yang tertulis pada aktivitas.
+`"000090"` memiliki enam digit dan bernilai 90. `"0000090"` juga bernilai
+90, tetapi memiliki tujuh digit dan berada di luar domain latihan.
 
 ### Pemeriksaan manual dan validasi otomatis
 
@@ -306,15 +301,13 @@ Ada dua cara memakai hasil `isdigit()`:
 
 | | Pemeriksaan manual (W10) | Validasi otomatis (mulai W11) |
 |---|---|---|
-| Yang terjadi | Program **menampilkan** hasil `isdigit()`; orang yang membaca keluaran menilai hasilnya | Program **sendiri** memilih: `int()` hanya dijalankan bila `isdigit()` bernilai `True` |
+| Yang terjadi | Orang memeriksa bentuk, panjang, dan prasyarat soal. Program dapat **menampilkan** hasil `isdigit()` | Program **sendiri** memilih apakah akan mengonversi setelah semua syarat yang dibutuhkan diperiksa |
 | Yang dibutuhkan | `print()` atau f-string | Percabangan `if` (W11) |
-| Bila masukan bukan angka lalu `int()` tetap dipanggil | Program berhenti dengan `ValueError` | `int()` tidak dijalankan |
+| Bila syarat konversi gagal | Memanggil `int()` tetap dapat menghasilkan `ValueError` | Pemeriksaan yang lengkap dapat mencegah pemanggilan `int()` |
 
-Di W10 belum ada `if`, jadi semua pemeriksaan di W10 adalah pemeriksaan
-manual: program menampilkan hasilnya, dan `int()` hanya dipakai pada data
-yang **domainnya menjamin** bilangan bulat dengan digit 0–9. Validasi
-otomatis dengan `if` dipelajari di W11 dan dipakai di capstone; batas
-domain ASCII di atas tetap berlaku untuk keduanya.
+Di W10, pemeriksaan adalah manual. Program dapat menampilkan hasil
+`isdigit()`, dan soal menyediakan masukan yang memenuhi prasyarat untuk
+bagian yang dikonversi. Validasi otomatis dipelajari di W11.
 
 ```python
 teks = input()
@@ -327,8 +320,8 @@ Dengan masukan ` 15 `, keluarannya `berupa angka: True`. Dengan masukan
 
 ## 7. Contoh terbimbing
 
-**Soal:** Program membaca jumlah halaman buku (bilangan bulat, mungkin
-diketik dengan spasi di tepi). Tampilkan tipe masukan mentah, hasil
+**Soal:** Program membaca jumlah halaman buku. Setelah spasi tepi dibuang,
+contoh ini memakai 1–6 digit ASCII tanpa tanda. Tampilkan tipe masukan mentah, hasil
 pemeriksaan angka, dan jumlah halaman setelah ditambah 10 halaman lampiran.
 
 **Penyelesaian:**
@@ -336,10 +329,10 @@ pemeriksaan angka, dan jumlah halaman setelah ditambah 10 halaman lampiran.
 1. `input()` menghasilkan teks; tampilkan tipenya dengan `type()`.
 2. Buang spasi tepi dengan `strip()`, lalu periksa dengan `isdigit()`.
    Hasilnya hanya **ditampilkan** (pemeriksaan manual).
-3. Domain soal menjamin bilangan bulat yang ditulis dengan digit 0–9, jadi
-   `int()` aman setelah strip. Program ini tidak memilih langkah: bila
-   masukan di luar domain, `int()` tetap dijalankan dan menghasilkan
-   `ValueError`.
+3. Periksa bentuk dan panjang berdasarkan prasyarat contoh sebelum
+   mengonversi. Program W10 tetap menjalankan `int()`. Data di luar domain
+   bisa saja terkonversi (misalnya tujuh digit) atau menghasilkan
+   `ValueError` (misalnya huruf atau deretan digit yang terlalu panjang).
 
 ```python
 mentah = input()
@@ -370,7 +363,7 @@ total halaman: 240
 | "`"Kelas " + 9` menghasilkan `"Kelas 9"`" | `TypeError`; pakai `str(9)` atau f-string |
 | "`isdigit()` mengubah teks menjadi bilangan" | `isdigit()` hanya memeriksa dan menghasilkan `True`/`False` |
 | "`" 15 ".isdigit()` bernilai True" | Spasi bukan digit: `False`. Strip dulu |
-| "Bila `isdigit()` bernilai `True`, `int()` pasti berhasil" | Hanya untuk teks ASCII (digit 0–9). `"²".isdigit()` bernilai `True`, tetapi `int("²")` → `ValueError` |
+| "Bila `isdigit()` bernilai `True`, `int()` pasti berhasil" | Bentuk saja belum cukup. `"²"` dan deretan 5.000 digit ASCII dapat sama-sama menghasilkan `ValueError` pada CPython desktop yang diuji |
 | "Mencetak hasil `isdigit()` mencegah `ValueError`" | Mencetak hanya menampilkan hasil (pemeriksaan manual); program tetap menjalankan `int()` |
 
 ## 9. Latihan terbimbing (`mod-w10.prac-01`, tidak dinilai)
@@ -422,9 +415,9 @@ dapat memilih langkah berdasarkan hasil itu (validasi otomatis memakai
 - Konversi: `int()`, `float()`, `str()`, `bool()`. `bool()` bernilai
   `False` hanya untuk nilai nol atau kosong: `False`, `0`, `0.0`, `""`,
   `[]`, `{}`; selain itu `True`.
-- Teks bukan bilangan sah → `ValueError`. Periksa dulu: `strip()` lalu
-  `isdigit()`, baru `int()`. Jaminan ini hanya untuk masukan ASCII (digit
-  0–9): `"²".isdigit()` bernilai `True`, tetapi `int("²")` → `ValueError`.
+- `strip()` membuang spasi tepi. `isdigit()` memeriksa bentuk. Periksa juga
+  panjang dan prasyarat soal secara manual sebelum `int()`. Deretan digit
+  ASCII yang sangat panjang tetap dapat menimbulkan `ValueError`.
 - W10: hasil pemeriksaan ditampilkan (pemeriksaan manual). Validasi
   otomatis, yaitu program sendiri yang memilih, memakai `if` (W11).
 
