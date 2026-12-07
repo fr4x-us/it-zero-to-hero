@@ -1,7 +1,7 @@
 # W12 — rubrik mini-project (MR-A, D-33). Kunci, solusi acuan, versi rusak, contoh evaluasi hanya untuk reviewer/penilai;
 # tidak ditampilkan kepada pelajar sebelum dinilai.
 component: mod-w12.project
-content_version: '5.0'
+content_version: '6.0'
 max_points: 100
 project_kind: python
 functions:
@@ -1008,8 +1008,8 @@ criteria:
       options:
         a: Karena `and` selalu menghitung semua operand dari kiri ke kanan, jadi urutan operand di sini hanya soal
           gaya penulisan
-        b: Karena `and` berhenti pada operand pertama yang False, sehingga `int(t)` tidak dijalankan untuk teks
-          yang tidak sah
+        b: Karena `and` berhenti pada operand pertama yang False, sehingga `int(t)` dilewati jika cek digit atau
+          panjang gagal
         c: Karena `len(t) <= 3` lebih dulu mengubah teks menjadi bilangan tiga digit, lalu `int(t)` hanya merapikannya
         d: Karena aturan Python mewajibkan `int(t)` ditulis di akhir ekspresi, apa pun operand yang ada sebelumnya
       key: b

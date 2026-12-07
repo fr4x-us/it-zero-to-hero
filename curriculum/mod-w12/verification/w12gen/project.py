@@ -135,7 +135,7 @@ def build_project():
     check(out(F3_CODE)[1] == '81 4' and out(F3_CODE.replace('while x < 40:', 'while x * 3 < 40:'))[1] == '27 3', 'proyek F3 = 81 4; model "berhenti sebelum melewati" = 27 3')
     K4 = [('comp-w12-collection-01', 'Mengapa `nilai_valid` menulis `t.isdigit() and len(t) <= 3 and int(t) <= 100` dengan `int(t)` di operand paling kanan?',
            {'a': 'Karena `and` selalu menghitung semua operand dari kiri ke kanan, jadi urutan operand di sini hanya soal gaya penulisan',
-            'b': 'Karena `and` berhenti pada operand pertama yang False, sehingga `int(t)` tidak dijalankan untuk teks yang tidak sah',
+            'b': 'Karena `and` berhenti pada operand pertama yang False, sehingga `int(t)` dilewati jika cek digit atau panjang gagal',
             'c': 'Karena `len(t) <= 3` lebih dulu mengubah teks menjadi bilangan tiga digit, lalu `int(t)` hanya merapikannya',
             'd': 'Karena aturan Python mewajibkan `int(t)` ditulis di akhir ekspresi, apa pun operand yang ada sebelumnya'}, 'b',
            'Hubung-singkat `and` dan batas panjang sebelum `int()` (W11, pelajaran 3).'),
@@ -169,12 +169,21 @@ def build_project():
         r = {nm: decode(W.run_python_call(code, 'hitung_remedial', args, 10)[1]) for nm, code in (('benar', PREF), ('range', rng_only), ('le', le_only))}
         isolates = r['range'] != r['benar'] and r['le'] == r['benar']
         check(isolates == (oid == q4[3]), f'proyek K4.q4 opsi {oid}: menunjukkan bug elemen pertama tanpa bug <= = {isolates} ({r})')
+    # W12-N14: kebenaran akademik K4.q1 (kunci b) DIJALANKAN: int() pada nilai_valid acuan diinstrumentasi (int bayangan yang
+    # menghitung pemanggilan). Klaim kunci: int(t) dilewati TEPAT bila cek digit atau panjang gagal; bila keduanya lolos,
+    # int(t) dijalankan sekali walaupun hasilnya False (mis. "101", "999"). Redaksi lama ("tidak dijalankan untuk teks yang
+    # tidak sah") salah untuk "101"/"999".
+    calls = int_calls(PREF, list(N14_WANT) + N14_EXTRA)
+    check({t: calls[t] for t in N14_WANT} == N14_WANT, f'proyek (N14) K4.q1: instrumentasi int() {[(t, calls[t]) for t in N14_WANT]} = {list(N14_WANT.items())}')
+    check(all(calls[t][0] == (1 if (t.strip().isdigit() and len(t.strip()) <= 3) else 0) for t in calls), f'proyek (N14) K4.q1: int() dipanggil ⇔ cek digit DAN panjang lolos, untuk {len(calls)} teks {calls}')
+    check(any(calls[t] == (1, False) for t in calls), 'proyek (N14) K4.q1: ada teks tidak sah yang tetap menjalankan int() (redaksi lama terbukti salah)')
+    q1b = K4[0][2]['b']; check('dilewati jika cek digit atau panjang gagal' in q1b and 'tidak sah' not in q1b and K4[0][3] == 'b', f'proyek (N14) K4.q1: redaksi kunci b = klaim yang dijalankan ({q1b})')
     # audit mandiri putaran 4: kunci K4 bukan opsi terpanjang maupun terpendek yang unik (panjang opsi tidak menunjukkan kunci)
     for i, (lo, st_, op, k, fb) in enumerate(K4, 1):
         Ls = sorted(len(t) for t in op.values()); kl = len(op[k])
         check(not (kl == Ls[-1] and Ls.count(kl) == 1) and not (kl == Ls[0] and Ls.count(kl) == 1), f'proyek K4.q{i}: panjang kunci {kl} bukan terpanjang/terpendek unik {Ls}')
     items = [{'id': f'mod-w12.project.K4.q{i}', 'lo': lo, 'stem': st_, 'options': op, 'key': k, 'points': 2, 'feedback': fb} for i, (lo, st_, op, k, fb) in enumerate(K4, 1)]
-    rb = {'component': 'mod-w12.project', 'content_version': '5.0',   # TPL-17 mayor: 2.0 fixture dan contoh negatif (W12-R01/R02); 3.0 fixture dan pembagian test nilai_valid/rekap_nilai/hitung_remedial (N02), K4.q4/q5 (N05); 4.0 fixture c13–c16 dan poin per fixture (putaran 3: N06–N08, L-5); 5.0 aturan nilai F2 tanpa int() dan bentuk ketat F3 (putaran 4: N12, N13)
+    rb = {'component': 'mod-w12.project', 'content_version': '6.0',   # TPL-17 mayor: 2.0 fixture dan contoh negatif (W12-R01/R02); 3.0 fixture dan pembagian test nilai_valid/rekap_nilai/hitung_remedial (N02), K4.q4/q5 (N05); 4.0 fixture c13–c16 dan poin per fixture (putaran 3: N06–N08, L-5); 5.0 aturan nilai F2 tanpa int() dan bentuk ketat F3 (putaran 4: N12, N13); 6.0 redaksi kunci K4.q1 (putaran 5: N14)
            'max_points': 100, 'project_kind': 'python',
           'functions': ['nilai_valid', 'rekap_nilai', 'hitung_remedial'],
           'reference_solution': PREF, 'buggy_program_given': BUGGY, 'equivalent_solution_example': PALT, 'negative_examples': [{'name': nm, 'code': cd} for nm, cd in NEGS],
@@ -230,6 +239,19 @@ def build_project():
     return rb, coded
 
 TIMING = {}; NEGF = {}; NGF_RES = {}
+# W12-N14: harapan instrumentasi int() pada nilai_valid acuan (ditulis tangan): teks → (banyak pemanggilan int, nilai kembali)
+N14_WANT = {'8O': (0, False), '0085': (0, False), '101': (1, False), '999': (1, False), '085': (1, True)}
+N14_EXTRA = ['', '   ', ' 100 ', '000', '+5', '-5', '1234', '9' * 5000, '75', '1 0']
+INSTR = ('_int_asli = int\npanggil = []\ndef int(x):\n    panggil.append(x)\n    return _int_asli(x)\n\n')
+def int_calls(code, texts):
+    """Jalankan nilai_valid dari `code` dengan int() bayangan (global modul) dan kembalikan {teks: (banyak pemanggilan, nilai)}."""
+    nv = code[code.index('def nilai_valid'):code.index('def rekap_nilai')]
+    prog = INSTR + nv + f'for t in {texts!r}:\n    panggil.clear()\n    r = nilai_valid(t)\n    print(len(panggil), r)\n'
+    st, o, e = out(prog); check(st == 'OK', f'instrumentasi int() berjalan ({e[-120:]})')
+    res = {}
+    for t, line in zip(texts, o.split('\n')):
+        n, v = line.split(); res[t] = (int(n), v == 'True')
+    return res
 # Test tambahan hitung_remedial yang TIDAK dinilai (R02): contoh rekan guru dan batas domain 0/100; dicatat di rubric dan diuji generator + xver.
 # Putaran 3: daftar kosong dan batas 0 kini juga fixture BERNILAI (c15, c16); ([], 75) dihapus dari sini karena sama persis dengan c15
 NGF = [('hitung_remedial', ([[80, 60, 70], 75], 2)), ('hitung_remedial', ([[0, 100, 50], 0], 0)), ('hitung_remedial', ([[0, 100, 100], 100], 1)),

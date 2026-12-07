@@ -96,9 +96,9 @@ def unit_config():
         rc3 = fake('rc3', 'echo \'["cpython", [3, 12, 3]]\'; exit 3')
         junk = fake('junk', 'echo bukan-json')
         code = 'import sys; sys.path.insert(0, sys.argv[1]); import pyver; pyver.require(); print("TANPA-KESALAHAN")'
-        def run_cfg(cfg):
+        def run_cfg(cfg, opt=()):
             env = {k: v for k, v in os.environ.items() if k not in ('W12_PYTHONS', 'W11_PYTHONS')}; env['PATH'] = d; env['W12_PYTHONS'] = cfg
-            r = subprocess.run([PY, '-I', '-B', '-c', code, HERE], capture_output=True, text=True, env=env)
+            r = subprocess.run([PY, *opt, '-I', '-B', '-c', code, HERE], capture_output=True, text=True, env=env)
             return r.returncode, [l for l in r.stdout.splitlines() if l.split()[:1] == ['@@STATUS']], r.stdout
         for name, cfg in [('versi di luar daftar (3.9)', f'3.9={PY}'), ('versi ganda', f'{real}={PY},{real}={PY}'), ('entri rusak', 'abc'),
                           ('bukan CPython', f'3.11={pypy}'), ('probe exit ≠ 0', f'3.12={rc3}'), ('keluaran probe tidak sah', f'3.10={junk}'),
@@ -116,6 +116,16 @@ def unit_config():
                           ('N10 probe minor boolean false', f'{real}={pfalse}')]:
             rc, st, out = run_cfg(cfg)
             res.append((f'pyver {name} → exit 1, lain=FAIL (bukan NOT RUN)', rc == 1 and len(st) == 1 and st[0].endswith('lain=FAIL') and 'KESALAHAN KONFIGURASI' in out))
+        # W12-N10-R: penolakan probe sama di mode normal dan `python -O` (validasi eksplisit, bukan assert)
+        ptuple = fake('ptuple', f'echo \'["cpython", [{mm[0]}, {mm[1]}]]\''); pimpl = fake('pimpl', f'echo \'["", [{mm[0]}, {mm[1]}, 0]]\'')
+        pobj = fake('pobj', f'echo \'{{"impl": "cpython"}}\''); pempty = fake('pempty', 'true')
+        for mode, opt in (('normal', ()), ('-O', ('-O',)), ('-OO', ('-OO',))):
+            for name, fk in (('patch boolean true', ptrue), ('patch negatif -1', pneg), ('minor boolean false', pfalse), ('versi dua komponen', ptuple),
+                             ('implementasi kosong', pimpl), ('bukan list', pobj), ('keluaran kosong', pempty)):
+                rc, st, out = run_cfg(f'{real}={fk}', opt)
+                res.append((f'pyver N10-R [{mode}] probe {name} → exit 1, lain=FAIL', rc == 1 and len(st) == 1 and st[0].endswith('lain=FAIL') and 'KESALAHAN KONFIGURASI' in out))
+            rc, st, out = run_cfg(f'{real}={PY}', opt)
+            res.append((f'pyver N10-R [{mode}] interpreter asli {real} tetap diterima', rc == 0 and 'TANPA-KESALAHAN' in out))
         rc, st, out = run_cfg(f'{real}={PY}')
         res.append((f'pyver H04: konfigurasi sah ({real}) → tanpa kesalahan', rc == 0 and 'TANPA-KESALAHAN' in out))
         rc, st, out = run_cfg('   ')

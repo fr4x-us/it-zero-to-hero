@@ -37,14 +37,14 @@ STEPS = [
     ('butir bernilai dan contoh negatif lintas versi', X('xver_graded.py'), True),
     ('bukti klasifikasi semantik kuat/lemah lintas versi', X('semantic.py'), True),
     ('model miskonsepsi tambahan dan fungsi mandiri (audit) lintas versi', X('misconceptions.py'), True),
-    ('bukti sebelum/sesudah revisi (fixture lama dari git 9e506c3, d451957, cb40e2a, dan 6d9a2d9)', X('before_after.py'), True),
-    ('red-green evaluator isian F2/F3 lintas versi (N12/N13; evaluator lama dari git 6d9a2d9)', X('xver_fields.py'), True),
+    ('bukti sebelum/sesudah revisi (dari git 9e506c3, d451957, cb40e2a, 6d9a2d9, dan 23ef701)', X('before_after.py'), True),
+    ('red-green evaluator isian F2/F3 (N12/N13; evaluator lama dari git 6d9a2d9) dan instrumentasi int() K4.q1 (N14) lintas versi', X('xver_fields.py'), True),
     ('QC-06 tumpang-tindih materi ↔ butir bernilai', X('qc06_overlap.py'), False),
     ('referensi berkas, skrip, dan bagian review.md (R04)', X('refs_check.py'), False),
     ('preservasi data matriks W9–W11 dan matriks Codex terhadap baseline main', X('matrix_preservation.py'), False),
     ('QC statis: nama field §3a, reachable_values, spec ↔ YAML, visibilitas VC-1–VC-5', X('qc_static.py'), False),
-    ('uji regresi runner dan propagasi status (N01, N10)', X('test_runner.py'), False),
-    ('red-green runner dan pyver terhadap HEAD review d451957 dan 6d9a2d9 (N01, N10)', X('runner_redgreen.py'), False),
+    ('uji regresi runner, propagasi status, dan probe di python/-O/-OO (N01, N10, N10-R)', X('test_runner.py'), False),
+    ('red-green runner dan pyver terhadap HEAD review d451957, 6d9a2d9, dan 23ef701 (N01, N10, N10-R)', X('runner_redgreen.py'), False),
 ]
 GATES = [
     ('gate: build_matrix_w09_w16.py (cek, tanpa --write)', [PY, '-B', os.path.join(V, 'build_matrix_w09_w16.py')], False),

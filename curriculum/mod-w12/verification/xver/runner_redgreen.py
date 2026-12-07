@@ -4,12 +4,15 @@ RED (harus terlihat pada LAMA):  langkah NOT RUN → runner lama keluar 0; git g
                                  interpreter palsu (bukan CPython / keluaran versi saja) diterima pyver lama.
 GREEN (harus pada BARU):         exit 2 untuk NOT RUN, exit 1 untuk git gagal dan @@STATUS rusak, interpreter palsu ditolak.
 N10 (LAMA 6d9a2d9): @@STATUS_BROKEN diterima; entri kosong W12_PYTHONS diabaikan; patch true/-1 diterima → BARU exit 1.
-Tanpa git atau commit d451957/6d9a2d9: NOT RUN (exit 2)."""
+N10-R (LAMA 23ef701): validasi probe memakai assert → di `python -O` patch true/-1 diterima (RED); BARU menolak di normal dan -O.
+(Untuk N10-R mode normal, 'RED' berarti LAMA sudah menolak: perilaku normal dipertahankan, bukan celah.)
+Tanpa git atau commit d451957/6d9a2d9/23ef701: NOT RUN (exit 2)."""
 import io, os, sys, stat, subprocess, tempfile, contextlib, importlib.util
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); VER = os.path.dirname(HERE); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(VER)))
 OLD = 'd45195752c71144fb757e389b01d5e976cbc7eba'; PY = sys.executable
 OLD3 = '6d9a2d9ae9a9b1f6053f294e906efa62b720f761'   # HEAD review putaran 3 (N10)
+OLD4 = '23ef7010677dab809e6b35f9c89b13e6baa1957b'   # HEAD review putaran 4 (N10-R, mode -O)
 def load(name, path):
     s = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 with tempfile.TemporaryDirectory() as d:
@@ -79,8 +82,23 @@ with tempfile.TemporaryDirectory() as d:
         rn = subprocess.run([PY, '-I', '-B', '-c', code2, HERE], capture_output=True, text=True, env=e3)
         rows.append((nm, f'exit {ro.returncode} {ro.stdout.strip().splitlines()[-1] if ro.stdout.strip() else ""}', f'exit {rn.returncode}',
                      ro.returncode == 0 and f"'{real}'" in ro.stdout, rn.returncode == 1 and 'lain=FAIL' in rn.stdout and 'KESALAHAN KONFIGURASI' in rn.stdout))
+    # W12-N10-R (red-green terhadap HEAD review putaran 4, 23ef701): pyver lama memvalidasi probe dengan assert, yang dinonaktifkan
+    # `python -O`; probe patch true/-1 lalu diterima. BARU: pemeriksaan eksplisit, ditolak di mode normal maupun -O.
+    d4 = os.path.join(d, 'r4'); os.makedirs(os.path.join(d4, 'verification', 'xver'))
+    r = subprocess.run(['git', '-C', ROOT, 'show', f'{OLD4}:curriculum/mod-w12/verification/xver/pyver.py'], capture_output=True, text=True)
+    if r.returncode: print(f'NOT RUN: {OLD4[:7]}:pyver.py tidak tersedia'); sys.exit(2)
+    open(os.path.join(d4, 'verification', 'xver', 'pyver.py'), 'w', encoding='utf-8').write(r.stdout)
+    for nm, fkn in (('patch boolean true', 'ptrue'), ('patch negatif -1', 'pneg')):
+        for mode, opt in (('normal', []), ('-O', ['-O'])):
+            e4 = dict(env, W12_PYTHONS=f'{real}={os.path.join(fk, fkn)}', PATH=kosong)
+            ro = subprocess.run([PY, *opt, '-I', '-B', '-c', code2, os.path.join(d4, 'verification', 'xver')], capture_output=True, text=True, env=e4)
+            rn = subprocess.run([PY, *opt, '-I', '-B', '-c', code2, HERE], capture_output=True, text=True, env=e4)
+            red = (ro.returncode == 0 and f"'{real}'" in ro.stdout) if mode == '-O' else ro.returncode == 1   # mode normal: 23ef701 sudah menolak (N10)
+            rows.append((f'N10-R [{mode}] probe {nm} (LAMA = 23ef701)' + (' [KONTROL: LAMA sudah menolak di mode normal]' if mode == 'normal' else ''), f'exit {ro.returncode}', f'exit {rn.returncode}', red,
+                         rn.returncode == 1 and 'lain=FAIL' in rn.stdout and 'KESALAHAN KONFIGURASI' in rn.stdout))
 fails = 0
 for name, o, n, red, green in rows:
     ok = red and green; fails += not ok
-    print(f'  {"OK" if ok else "GAGAL"} {name}: LAMA {o} ({"RED terbukti" if red else "red TIDAK terlihat"}) → BARU {n} ({"GREEN" if green else "tidak green"})')
+    lab = ('kontrol sesuai' if red else 'kontrol TIDAK sesuai') if 'KONTROL' in name else ('RED terbukti' if red else 'red TIDAK terlihat')
+    print(f'  {"OK" if ok else "GAGAL"} {name}: LAMA {o} ({lab}) → BARU {n} ({"GREEN" if green else "tidak green"})')
 print(f'TOTAL {len(rows)} skenario red-green, {fails} gagal'); sys.exit(1 if fails else 0)

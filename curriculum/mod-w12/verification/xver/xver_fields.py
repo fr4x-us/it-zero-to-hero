@@ -1,4 +1,4 @@
-"""W12-N12/N13: red-green evaluator isian F2/F3 lintas CPython 3.10–3.13.
+"""W12-N12/N13: red-green evaluator isian F2/F3 lintas CPython 3.10–3.13; W12-N14: instrumentasi int() untuk kunci K4.q1.
 
 Fungsi evaluator (read_f2, read_f3, evaluate dan, untuk BARU, f2_value/score_fields) diambil dengan ast dari
 w12gen/project.py di HEAD review putaran 3 (6d9a2d9, LAMA) dan dari checkout (BARU), lalu dijalankan di setiap interpreter
@@ -6,6 +6,10 @@ dengan P1 kosong dan rubric minimal (tanpa test fungsi dan tanpa K4), sehingga s
 K1 (nilai), K2 (keterbacaan), K3 (bentuk ketat). Harapan (K1, K2, K3) = FIELD_CASES yang ditulis tangan di w12gen/project.py.
   RED   (LAMA): 4301 digit (salah maupun benar dengan nol di depan) → ValueError sebelum skor; kutip tidak berpasangan/di tengah → K3 F3 penuh.
   GREEN (BARU): setiap kasus = harapan, tanpa exception.
+N14: nilai_valid acuan (PREF di w12gen/project.py) dijalankan dengan int() bayangan yang menghitung pemanggilan; hasil setiap
+teks = N14_WANT (ditulis tangan) dan, untuk semua teks uji, int() dipanggil tepat sekali bila cek digit DAN panjang lolos, selain
+itu tidak sama sekali (klaim kunci K4.q1 b); "101" dan "999" menjalankan int() lalu False (redaksi lama "tidak dijalankan untuk
+teks yang tidak sah" salah).
 Tanpa git atau commit 6d9a2d9: NOT RUN (exit 2)."""
 import ast, json, os, sys, subprocess, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -30,6 +34,15 @@ r = subprocess.run(['git', '-C', ROOT, 'show', f'{OLD}:curriculum/mod-w12/verifi
 if r.returncode:
     print(f'NOT RUN: git show {OLD[:7]} gagal'); print('@@STATUS ' + ' '.join(f'{v}=NOT_RUN' for v in ('3.10', '3.11', '3.12', '3.13'))); sys.exit(2)
 OLD_SRC, NEW_SRC, CASES = extract(r.stdout), extract(new_src), cases_of(new_src)
+def const_of(src, name):
+    for n in ast.parse(src).body:
+        if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', None) == name:
+            return eval(compile(ast.Expression(n.value), name, 'eval'), {'__builtins__': {}})
+    raise SystemExit(f'{name} tidak ditemukan')
+PREF, N14_WANT, N14_EXTRA, INSTR = (const_of(new_src, x) for x in ('PREF', 'N14_WANT', 'N14_EXTRA', 'INSTR'))
+N14_TEXTS = list(N14_WANT) + N14_EXTRA
+NV = PREF[PREF.index('def nilai_valid'):PREF.index('def rekap_nilai')]
+N14_PROG = INSTR + NV + f'for t in {N14_TEXTS!r}:\n    panggil.clear()\n    r = nilai_valid(t)\n    print(len(panggil), r)\n'
 CHILD = r'''
 import sys, json
 d = json.load(open(sys.argv[1], encoding="utf-8")); out = {}
@@ -70,4 +83,18 @@ if __name__ == '__main__':
                 if not (isinstance(red[nm], list) and red[nm][2] == 10): F(f'RED tidak terlihat: LAMA {nm} = {red[nm]} (harapan K3 F3 penuh)')
             counts[ver] += 1
             if red['F2 4300 digit 9 (salah)'] != [5, 14, 10]: F(f'LAMA 4300 digit seharusnya masih dapat dinilai: {red["F2 4300 digit 9 (salah)"]}')
+        # N14: instrumentasi int() pada nilai_valid acuan, di setiap versi
+        n14 = os.path.join(d, 'n14.py'); open(n14, 'w', encoding='utf-8').write(N14_PROG)
+        for ver, py in PYS.items():
+            rr = subprocess.run([py, '-I', '-B', n14], capture_output=True, text=True, timeout=60)
+            got = {t: (int(a), b == 'True') for t, (a, b) in zip(N14_TEXTS, (l.split() for l in rr.stdout.split('\n') if l.strip()))}
+            first = ver == list(PYS)[0]
+            for t, want in N14_WANT.items():
+                counts[ver] = counts.get(ver, 0) + 1
+                if got.get(t) != want: fails[ver] = fails.get(ver, 0) + 1; print(f'  GAGAL [{ver}] N14 {t!r}: (int dipanggil, nilai) = {got.get(t)} ≠ {want}')
+                elif first: print(f'  OK N14 {t!r}: int() dipanggil {want[0]} kali, nilai_valid → {want[1]}')
+            counts[ver] += 1
+            ok = rr.returncode == 0 and len(got) == len(N14_TEXTS) and all(got[t][0] == (1 if t.strip().isdigit() and len(t.strip()) <= 3 else 0) for t in N14_TEXTS)
+            if not ok: fails[ver] = fails.get(ver, 0) + 1; print(f'  GAGAL [{ver}] N14: int() dipanggil ⇔ cek digit dan panjang lolos ({len(got)}/{len(N14_TEXTS)} teks)')
+            elif first: print(f'  OK N14: untuk {len(N14_TEXTS)} teks, int() dipanggil tepat sekali bila cek digit dan panjang lolos, selain itu 0 kali (kunci K4.q1 b)')
     finish(counts, fails, label='pemeriksaan')

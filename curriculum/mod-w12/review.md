@@ -1,8 +1,8 @@
 ---
 module_id: mod-w12
-content_version: "5.0"   # 5.0 revisi putaran 4 (W12-N10–N13 dan audit mandiri), §24. TPL-17 mayor: 2.0 revisi putaran 1 (W12-F01–F05, R01–R04, audit), §20; 3.0 revisi putaran 2 (W12-N01–N05), §21; 4.0 revisi putaran 3 (W12-N06–N09, L-5), §23
+content_version: "6.0"   # 6.0 revisi putaran 5 (W12-N14, N10-R), §25. 5.0 revisi putaran 4 (W12-N10–N13 dan audit mandiri), §24. TPL-17 mayor: 2.0 revisi putaran 1 (W12-F01–F05, R01–R04, audit), §20; 3.0 revisi putaran 2 (W12-N01–N05), §21; 4.0 revisi putaran 3 (W12-N06–N09, L-5), §23
 template: TPL-19, TPL-20
-review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-07, CB-3.4 (Issue #74); revisi atas review independen ChatGPT putaran 1 (HEAD 9e506c3, NO-GO), §20, putaran 2 (HEAD d451957, NO-GO), §21, putaran 3 (HEAD cb40e2a, NO-GO), §23, dan putaran 4 (HEAD 6d9a2d9, NO-GO; audit teknis independen Codex RV-01, Issue #76), §24. Belum diterima owner"
+review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-07, CB-3.4 (Issue #74); revisi atas review independen ChatGPT putaran 1 (HEAD 9e506c3, NO-GO), §20, putaran 2 (HEAD d451957, NO-GO), §21, putaran 3 (HEAD cb40e2a, NO-GO), §23, putaran 4 (HEAD 6d9a2d9, NO-GO; audit teknis independen Codex RV-01, Issue #76), §24, dan putaran 5 (HEAD 23ef701, NO-GO, revisi terfokus), §25. Belum diterima owner"
 ---
 
 # W12 — Review Kualitas, Kesetaraan Varian, dan Bukti
@@ -13,7 +13,7 @@ review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-07, CB-3.4 (Iss
 |---|---|
 | Dokumentasi diproduksi | **YA** (CB-3.4) |
 | Review mandiri penyusun | **YA** (dokumen ini) |
-| Review independen (ChatGPT) | **Putaran 1 (HEAD `9e506c3`): NO-GO**; koreksi W12-F01–F05 dan W12-R01–R04 dikerjakan dalam satu batch (§20). Register F06–F08 tidak dapat dipulihkan dan **tidak** diklaim selesai (NOT VERIFIED). **Putaran 2 (HEAD `d451957`): NO-GO**; koreksi W12-N01–N05 dan addendum H01–H04 (§21, §22). **Putaran 3 (HEAD `cb40e2a`): NO-GO**; koreksi W12-N06–N09 dan L-5 (opsi A owner: fixture proyek tambahan) (§23). **Putaran 4 (HEAD `6d9a2d9`): NO-GO**; audit teknis independen Codex (RV-01, Issue #76) memverifikasi N06–N09 dan L-5 CLOSED; koreksi W12-N10–N13 (§24). Putaran berikutnya **BELUM** |
+| Review independen (ChatGPT) | **Putaran 1 (HEAD `9e506c3`): NO-GO**; koreksi W12-F01–F05 dan W12-R01–R04 dikerjakan dalam satu batch (§20). Register F06–F08 tidak dapat dipulihkan dan **tidak** diklaim selesai (NOT VERIFIED). **Putaran 2 (HEAD `d451957`): NO-GO**; koreksi W12-N01–N05 dan addendum H01–H04 (§21, §22). **Putaran 3 (HEAD `cb40e2a`): NO-GO**; koreksi W12-N06–N09 dan L-5 (opsi A owner: fixture proyek tambahan) (§23). **Putaran 4 (HEAD `6d9a2d9`): NO-GO**; audit teknis independen Codex (RV-01, Issue #76) memverifikasi N06–N09 dan L-5 CLOSED; koreksi W12-N10–N13 (§24). **Putaran 5 (HEAD `23ef701`): NO-GO, revisi terfokus**; audit Codex memverifikasi N06–N09, L-5, dan N11–N13 CLOSED serta N10 PASS di mode resmi; koreksi N14 dan N10-R (§25). Putaran berikutnya **BELUM** |
 | Diterima owner | **BELUM** (penerimaan dicatat tugas INT jangkar, MULTI_AGENT_PROTOCOL MA-P8) |
 | Runtime Python aplikasi (O-04, LB-2) | **NOT VERIFIED**. Kunci, fixture, dan contoh hanya diverifikasi di **CPython desktop** 3.10.20, 3.11.18, 3.12.3, 3.13.18 (I54:K-4), bukan runtime Android |
 | Durasi diuji dengan pelajar | **TIDAK** |
@@ -88,7 +88,7 @@ proyek `b, d, a, c, b`.
 ## 5. Verifikasi (CPython desktop, I54:K-4)
 
 Generator penyusun (`verification/w12gen/gen_w12.py`) membangkitkan YAML
-penilaian dan spec lab, lalu menjalankan **711 asersi** (539 produksi, 589 setelah §20, 623 setelah N01–N05, 630 setelah H01–H04, 655 setelah putaran 3, 711 setelah putaran 4). Mode bawaan
+penilaian dan spec lab, lalu menjalankan **716 asersi** (539 produksi, 589 setelah §20, 623 setelah N01–N05, 630 setelah H01–H04, 655 setelah putaran 3, 711 setelah putaran 4, 716 setelah putaran 5). Mode bawaan
 `--check` membangkitkan ulang ke salinan sementara dan membandingkan 34
 berkas per byte dengan repository: **34/34 identik** (hasil pengujian
 aktual). Setiap kunci **dan setiap pengecoh bernilai** diturunkan dengan
@@ -111,8 +111,8 @@ Verifikasi **lintas versi** di CPython 3.10.20, 3.11.18, 3.12.3, 3.13.18
 | Batas `int()`, model tanpa batas panjang vs fixture bernilai, alternatif benar, test panjang tidak dinilai, `nilai_valid` pada teks ekstrem (`xver_length.py`) | 199 | 796/796 |
 | Bukti klasifikasi semantik `kuat`/`lemah` (`semantic.py`, termasuk concept s06 model A–D, N11) | 95 | 380/380 |
 | Model miskonsepsi tambahan, fungsi yang tidak saling bergantung, tipe nilai kembali (gagal), dan bentuk benar yang setara (lulus) (`misconceptions.py`) | 57 | 228/228 |
-| Sebelum/sesudah: model yang ditutup lulus fixture lama (`9e506c3`, `d451957`, `cb40e2a`) dan gagal fixture baru; concept s06 `6d9a2d9` vs baru (`before_after.py`) | 45 | 180/180 |
-| Red-green evaluator isian F2/F3: 31 kasus ekstrem, evaluator `6d9a2d9` vs baru (`xver_fields.py`, N12/N13) | 37 | 148/148 |
+| Sebelum/sesudah: model yang ditutup lulus fixture lama (`9e506c3`, `d451957`, `cb40e2a`) dan gagal fixture baru; concept s06 `6d9a2d9` vs baru; redaksi K4.q1 `23ef701` vs baru (`before_after.py`) | 46 | 184/184 |
+| Red-green evaluator isian F2/F3: 31 kasus ekstrem, evaluator `6d9a2d9` vs baru (N12/N13); instrumentasi `int()` untuk kunci K4.q1 (N14) (`xver_fields.py`) | 43 | 172/172 |
 | Aturan kutip sama di dalam f-string | 1 | `SyntaxError` di 3.10 dan 3.11; sah di 3.12 dan 3.13 |
 
 Status setiap skrip dilaporkan per versi (`@@STATUS`); versi yang tidak
@@ -1038,3 +1038,101 @@ cadangan diperlukan.
 
 Dicatat di deskripsi PR #75 bersama HEAD final, dari `run_all_w12.py
 --gates` pada tree bersih.
+
+## 25. Revisi terfokus putaran 5 (HEAD `23ef701` → batch ini)
+
+Keputusan reviewer atas HEAD `23ef701`: **NO-GO MERGE, GO TARGETED
+REVISION**. Audit independen Codex (RV-01, Issue #76) di empat versi
+CPython memverifikasi N06–N09, L-5, dan N11–N13 **CLOSED**, dan N10 PASS di
+mode resmi. Bagian yang sudah diterima tidak dibuka kembali. Batch ini
+hanya memperbaiki N14 dan N10-R.
+
+### 25.1 N14 — kebenaran akademik K4.q1
+
+Redaksi kunci b putaran 4 ("`int(t)` tidak dijalankan untuk teks yang tidak
+sah") **salah**: `"101"` dan `"999"` tidak sah, tetapi lolos cek digit dan
+panjang, sehingga `int(t)` tetap dijalankan sebelum ditolak batas nilai.
+Cacat ini masuk saat penyeimbangan panjang opsi di putaran 4 (§24.7).
+
+Redaksi final kunci b (ID `mod-w12.project.K4.q1`, kunci `b`, 2 poin,
+`comp-w12-collection-01`, tidak berubah):
+
+> Karena `and` berhenti pada operand pertama yang False, sehingga `int(t)`
+> dilewati jika cek digit atau panjang gagal
+
+Bukti instrumentasi (dijalankan; `int` bayangan di tingkat modul menghitung
+pemanggilan dari `nilai_valid` acuan; CPython 3.10.20, 3.11.18, 3.12.3,
+3.13.18, hasil sama):
+
+| Teks | Cek digit | Cek panjang | `int()` dipanggil | `nilai_valid` |
+|---|---|---|---|---|
+| `"8O"` | gagal | — | 0 kali | `False` |
+| `"0085"` | lolos | gagal | 0 kali | `False` |
+| `"101"` | lolos | lolos | **1 kali** | `False` |
+| `"999"` | lolos | lolos | **1 kali** | `False` |
+| `"085"` | lolos | lolos | 1 kali | `True` |
+
+Untuk 15 teks uji (kelima teks di atas ditambah kosong, spasi, `" 100 "`,
+`"000"`, `"+5"`, `"-5"`, `"1234"`, 5000 digit, `"75"`, `"1 0"`), `int()`
+dipanggil tepat sekali bila cek digit **dan** panjang lolos, dan 0 kali bila
+salah satunya gagal. Itu persis klaim kunci b. Asersi: generator (5 asersi
+N14) dan `xver_fields.py` (N14, empat versi). Red-green redaksi:
+`before_after.py` (LAMA `23ef701` salah untuk `["101", "999"]` → BARU sesuai).
+
+Panjang opsi K4.q1 (karakter): a 118, **b 115**, c 107, d 103. Kunci bukan
+terpanjang maupun terpendek, dan asersi keseimbangan putaran 4 tetap
+berlaku untuk K4.q1–q5.
+
+Tinjauan ulang K4.q1–q5 (stem, kunci, pengecoh, feedback; review statis
+penyusun):
+- Kunci q2–q5 benar.
+- Setiap pengecoh salah secara faktual: q1 a/c/d, q2 a/b/c, q3 b/c/d (q3 d salah karena nilai 0 muncul di c08), q4 diturunkan dengan dijalankan (N05), dan q5 a/c/d.
+- Feedback tidak berubah dan tetap sesuai.
+
+Tidak ditemukan regresi redaksi lain.
+
+### 25.2 N10-R — validasi probe di mode optimasi
+
+`probe()` di `pyver.py` (putaran 4) memvalidasi identitas interpreter
+dengan `assert`. Di `python -O`, `assert` dinonaktifkan, sehingga probe
+yang mencetak komponen versi `true` atau `-1` diterima. Kini pemeriksaan
+eksplisit lewat `valid_identity()` mensyaratkan:
+- `[impl, [major, minor, micro]]`;
+- `impl` berupa teks tidak kosong;
+- setiap komponen berupa `int` sebenarnya (bukan `bool`) dan ≥ 0;
+- JSON yang tidak dapat dibaca atau keluaran kosong ditolak.
+
+Runner dan arsitektur pengujian tidak diubah (hanya label langkah).
+
+| Probe | Mode | `23ef701` (aktual) | Batch ini (aktual) |
+|---|---|---|---|
+| patch `true` | normal | exit 1 (kontrol: sudah ditolak) | exit 1, `lain=FAIL` |
+| patch `true` | `-O` | **exit 0, diterima** | exit 1, `lain=FAIL` |
+| patch `-1` | normal | exit 1 (kontrol) | exit 1, `lain=FAIL` |
+| patch `-1` | `-O` | **exit 0, diterima** | exit 1, `lain=FAIL` |
+
+`test_runner.py` (78 skenario) menguji tujuh probe tidak sah: patch `true`,
+patch `-1`, minor `false`, dua komponen, implementasi kosong, bukan list,
+dan keluaran kosong. Setiap probe diuji di mode normal, `-O`, dan `-OO`,
+dan hasilnya exit 1 dengan `lain=FAIL` di ketiga mode. Interpreter asli
+tetap diterima di ketiga mode. `runner_redgreen.py` (14 skenario) memuat
+`pyver` `23ef701` dari git. Keduanya dijalankan terpisah di CPython 3.10,
+3.11, 3.12, dan 3.13 (hasil di PR #75).
+
+### 25.3 Versi dan preservasi
+
+`project/rubric.yaml` 5.0 → **6.0**, dan `module.yaml` serta `review.md` →
+6.0 (mayor TPL-17: isi kunci soal berubah, ID dan kunci tetap). Yang tidak
+berubah:
+- 14 fixture bernilai, distribusi 7/3/4, 50 poin fungsi, dan 2800 ms;
+- K1–K4 60/20/10/10, F2 dan F3 masing-masing 5, dan tiga contoh terlihat;
+- E01–E16, durasi 480/33, XP 305, dan aturan lulus dan remedial;
+- concept s06, matriks, blueprint, dan kontrak global.
+
+L-7–L-12 tetap tercatat sebagai risiko residual (§24.9). F06–F08 tetap
+NOT VERIFIED, dan KA-10.2 global tetap OPEN. O-04, LB-2, runtime Android,
+prototipe, dan durasi pelajar tetap NOT VERIFIED.
+
+### 25.4 Hasil quality gate final
+
+Dicatat di deskripsi PR #75 bersama HEAD final.

@@ -14,6 +14,7 @@ BASE = '9e506c3d06637abae6347b2c2be9886e6236b846'    # HEAD review putaran 1
 BASE2 = 'd45195752c71144fb757e389b01d5e976cbc7eba'   # HEAD review putaran 2 (N02)
 BASE3 = 'cb40e2a5265620a22f5dbcd5fcebbf6d59ec41c1'   # HEAD review putaran 3 (N06–N08, L-5)
 BASE4 = '6d9a2d9ae9a9b1f6053f294e906efa62b720f761'   # HEAD review putaran 4 (N11)
+BASE5 = '23ef7010677dab809e6b35f9c89b13e6baa1957b'   # HEAD review putaran 5 (N14)
 def old(p, base=BASE):
     r = subprocess.run(['git', '-C', ROOT, 'show', f'{base}:curriculum/mod-w12/{p}'], capture_output=True, text=True)
     if r.returncode: print(f'NOT RUN: git show {base[:7]}:{p} gagal ({r.stderr.strip()[:80]})'); print('@@STATUS ' + ' '.join(f'{v}=NOT_RUN' for v in ('3.10', '3.11', '3.12', '3.13'))); sys.exit(2)
@@ -76,6 +77,19 @@ for vo, vn in zip(C_OLD, C_NEW):
     ul = lambda v: [o['id'] for o in v['options'] if 'dijalankan ulang' in o['text'] or 'jalankan ulang' in o['text']]
     N11.append((f'N11 concept s06 {x}: opsi yang menyebut uji ulang → LAMA {ul(vo)} → BARU {ul(vn)} (dua dari empat; kunci di antaranya)',
                 vo['key'] in ul(vo) and len(ul(vn)) == 2 and vn['key'] in ul(vn)))
+
+# W12-N14 (baseline 23ef701): klaim kunci K4.q1 b diuji terhadap nilai_valid acuan. LAMA: "int(t) tidak dijalankan untuk teks yang
+# tidak sah" — salah, karena "101" dan "999" tidak sah tetapi lolos cek digit dan panjang sehingga int(t) dijalankan (RED).
+# BARU: "int(t) dilewati jika cek digit atau panjang gagal" — sesuai (GREEN). Bukti int() dipanggil: xver_fields.py (N14).
+q1 = lambda rb: rb['criteria']['K4']['items'][0]
+Q_OLD, Q_NEW = q1(old('project/rubric.yaml', BASE5)), q1(P_NEW)
+def nv_ok(t):   # nilai_valid acuan, ditulis ulang tanpa int(): cek digit, panjang, lalu nilai sebagai teks digit
+    u = t.strip(); return u.isdigit() and len(u) <= 3 and (len(u.lstrip('0')) < 3 or u.lstrip('0') == '100')
+runs_int = lambda t: t.strip().isdigit() and len(t.strip()) <= 3
+invalid_but_int = [t for t in ('101', '999', '8O', '0085', '085') if runs_int(t) and not nv_ok(t)]
+N11.append((f'N14 K4.q1 kunci b: LAMA "{Q_OLD["options"]["b"][-45:]}" salah untuk {invalid_but_int} (tidak sah, int() tetap dijalankan) → BARU "{Q_NEW["options"]["b"][-45:]}"',
+            Q_OLD['key'] == Q_NEW['key'] == 'b' and 'teks yang tidak sah' in Q_OLD['options']['b'] and invalid_but_int == ['101', '999']
+            and 'dilewati jika cek digit atau panjang gagal' in Q_NEW['options']['b'] and Q_OLD['points'] == Q_NEW['points'] == 2 and Q_OLD['lo'] == Q_NEW['lo']))
 
 if __name__ == '__main__':
     require(); counts, fails = {}, {}

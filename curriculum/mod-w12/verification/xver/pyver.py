@@ -21,13 +21,27 @@ def probe(p):
     except Exception as e:
         return None, f'{p}: tidak dapat dijalankan ({type(e).__name__})'
     if r.returncode != 0: return None, f'{p}: probe keluar dengan kode {r.returncode}'
+    bad = (None, f'{p}: keluaran probe tidak sah {r.stdout.strip()[:60]!r}')
+    lines = r.stdout.strip().splitlines()
+    if not lines: return bad
     try:
-        impl, ver = json.loads(r.stdout.strip().splitlines()[-1])
-        # W12-N10: komponen versi harus int SEBENARNYA (bool adalah subkelas int: True/False ditolak) dan nonnegatif
-        assert type(impl) is str and impl and type(ver) is list and len(ver) == 3 and all(type(x) is int and x >= 0 for x in ver)
-    except Exception:
-        return None, f'{p}: keluaran probe tidak sah {r.stdout.strip()[:60]!r}'
+        data = json.loads(lines[-1])
+    except ValueError:
+        return bad
+    # W12-N10/N10-R: pemeriksaan EKSPLISIT (bukan assert, yang dinonaktifkan `python -O`): [impl, [major, minor, micro]] dengan
+    # impl teks tidak kosong dan setiap komponen versi int SEBENARNYA (bool adalah subkelas int: True/False ditolak) dan ≥ 0
+    if not valid_identity(data): return bad
+    impl, ver = data
     return (impl, '.'.join(str(x) for x in ver), f'{ver[0]}.{ver[1]}'), None
+def valid_identity(data):
+    """True hanya untuk [impl: str tidak kosong, [int ≥ 0, int ≥ 0, int ≥ 0]] (tipe persis; bool ditolak). Tanpa assert."""
+    if type(data) is not list or len(data) != 2: return False
+    impl, ver = data
+    if type(impl) is not str or not impl: return False
+    if type(ver) is not list or len(ver) != 3: return False
+    for x in ver:
+        if type(x) is not int or x < 0: return False
+    return True
 def discover():
     """W12-N01/H04: hanya CPython 3.10–3.13 (WANTED). Konfigurasi W12_PYTHONS yang rusak, di luar daftar, ganda, atau menunjuk
     interpreter yang identitasnya tidak sesuai dicatat di CONFIG_ERRORS (FAIL), tidak diabaikan diam-diam. Kandidat dari PATH
