@@ -17,11 +17,12 @@ PALT = ('nama = input().strip()\nteks = input().strip()\nhadir = int(input())\np
         '        else:\n            print("status: TIDAK LULUS")\n        if not n >= 75 and not hadir >= 80:\n            print("catatan: nilai dan kehadiran kurang")\n'
         '        elif n < 75:\n            print("catatan: nilai kurang")\n        elif hadir < 80:\n            print("catatan: kehadiran kurang")\n        else:\n            print("catatan: -")\n'
         '    else:\n        print("nilai tidak valid")\nelse:\n    print("nilai tidak valid")\n')
-PTESTS = [(['Rina Wijaya', '82', '90'], 'visible', None),
+PTESTS = [(['Rina Wijaya', '84', '90'], 'visible', None),
           (['  Budi Santoso ', '74', '95'], 'hidden', 'nilai satu di bawah batas lulus; nama berspasi di tepi'),
           (['Sri', '75', '80'], 'hidden', 'nilai dan kehadiran tepat pada batas lulus'),
           (['Agus', '85', '79'], 'hidden', 'nilai tepat pada batas kategori tertinggi; kehadiran satu di bawah batas'),
-          (['Nia', '84', '100'], 'hidden', 'nilai satu di bawah batas kategori tertinggi; kehadiran penuh'),
+          # W11-F05 batch 2: batas 84 dipindah ke test terlihat; test ini menguji nol di depan yang melebihi panjang domain (1–3 digit)
+          (['Nia', '0085', '100'], 'hidden', 'nilai berupa digit dengan nol di depan sehingga lebih panjang dari domain nilai'),
           (['Dewi', '60', '70'], 'hidden', 'nilai tepat pada batas kategori ketiga; nilai dan kehadiran sama-sama kurang'),
           (['Tono', '59', '85'], 'hidden', 'nilai satu di bawah batas kategori ketiga'),
           (['Ika', ' 100 ', '80'], 'hidden', 'nilai maksimum dengan spasi di tepi; kehadiran tepat pada batas'),
@@ -41,7 +42,8 @@ NEGS = [('tanpa isdigit sebelum int() (nilai tidak divalidasi)', PREF.replace(CO
             '    if nilai < 75 and hadir < 80:\n        catatan = "nilai dan kehadiran kurang"\n    elif nilai < 75:\n        catatan = "nilai kurang"',
             '    if nilai < 75:\n        catatan = "nilai kurang"\n    elif nilai < 75 and hadir < 80:\n        catatan = "nilai dan kehadiran kurang"')),
         ('nilai tidak di-strip sebelum isdigit()', PREF.replace('nilai_teks = input().strip()', 'nilai_teks = input()')),
-        ('batas kehadiran memakai > 80', PREF.replace('hadir >= 80', 'hadir > 80').replace('hadir < 80', 'hadir <= 80'))]
+        ('batas kehadiran memakai > 80', PREF.replace('hadir >= 80', 'hadir > 80').replace('hadir < 80', 'hadir <= 80')),
+        ('tanpa pemeriksaan panjang sebelum int() (solusi acuan versi 1.0)', PREF.replace(COND, 'nilai_teks.isdigit() and int(nilai_teks) <= 100'))]
 F2_CODE = 'print(not 74 >= 75 and 90 >= 80)\n'
 F3_CODE = 'n = int(input())\nif n > 75:\n    print("B")\nelif n > 60:\n    print("C")\nelse:\n    print("D")\n'
 
@@ -65,6 +67,7 @@ def build_project():
         fails = {c['id'][-3:]: W.python_check_result(cd, c) for c in coded if W.python_check_result(cd, c) != 'PASS'}
         check(cd != PREF and fails, f'proyek: contoh negatif "{nm}" gagal ≥ 1 test {fails}')
         NEGF[nm] = fails
+    check(NEGF['tanpa pemeriksaan panjang sebelum int() (solusi acuan versi 1.0)'] == {'c05': 'FAIL_OUTPUT'}, f'proyek: tanpa batas panjang → c05 FAIL_OUTPUT ({NEGF["tanpa pemeriksaan panjang sebelum int() (solusi acuan versi 1.0)"]})')
     check(NEGF['tanpa isdigit sebelum int() (nilai tidak divalidasi)'] == {'c09': 'FAIL_ERROR'}, 'proyek: tanpa isdigit → c09 FAIL_ERROR (ValueError)')
     check(NEGF['urutan operand and ditukar (int() dihitung sebelum isdigit())'] == {'c09': 'FAIL_ERROR'}, 'proyek: operand and ditukar → c09 FAIL_ERROR (bukti hubung-singkat)')
     check(err_of(PREF.replace(COND, SWAP), PTESTS[8][0]) == 'ValueError', 'proyek: model operand ditukar → ValueError')
@@ -88,7 +91,7 @@ def build_project():
             'c': 'Karena bila `nilai < 75` diperiksa lebih dulu, siswa yang nilai dan kehadirannya sama-sama kurang hanya mendapat catatan `nilai kurang`',
             'd': 'Karena Python memeriksa `elif` dari bawah ke atas'}, 'c', 'Kondisi yang lebih khusus ditulis sebelum kondisi yang lebih umum (pelajaran 3).')]
     items = [{'id': f'mod-w11.project.K4.q{i}', 'lo': lo, 'stem': st, 'options': op, 'key': k, 'points': 2, 'feedback': fb} for i, (lo, st, op, k, fb) in enumerate(K4, 1)]
-    rb = {'component': 'mod-w11.project', 'content_version': '2.0', 'max_points': 100, 'project_kind': 'python',
+    rb = {'component': 'mod-w11.project', 'content_version': '3.0', 'max_points': 100, 'project_kind': 'python',
           'reference_solution': PREF, 'equivalent_solution_example': PALT, 'negative_examples': [{'name': nm, 'code': cd} for nm, cd in NEGS],
           'constants': {'key': {'F2': 'True', 'F3': 'C'}, 'F2_code': F2_CODE, 'F3_code': F3_CODE, 'F3_input': '75', 'program_tests_t_ms_total': sum(c['t_ms'] for c in coded)},
           'field_rules': {
@@ -115,7 +118,7 @@ def build_project():
                      'note': 'Soal tentang tugas proyek ini; terpisah dari komponen Concept explanation W11 (D-33 A.2a). Posisi kunci: c, a, d, b, c', 'items': items}},
           'point_check': 'K1 10×5 + 5 + 5 = 60; K2 6 + 7 + 7 = 20; K3 5 + 5 = 10; K4 5×2 = 10; total 100'}
     rb['solution_analysis'] = {
-        'program': 'Solusi acuan menghasilkan sepuluh keluaran test (CPython desktop 3.10–3.13). Test memvariasikan batas setiap kategori (85/84, 75/74, 60/59), batas kehadiran (80/79), keempat catatan, spasi tepi, dan dua jenis nilai tidak valid (huruf, di atas 100)',
+        'program': 'Solusi acuan menghasilkan sepuluh keluaran test (CPython desktop 3.10–3.13). Test memvariasikan batas setiap kategori (85/84, 75/74, 60/59), batas kehadiran (80/79), keempat catatan, spasi tepi, dan tiga jenis nilai tidak valid (huruf, di atas 100, dan nol di depan yang melebihi panjang domain 1–3 digit). Batas 84 ada di test terlihat; test 5 (`0085`) membedakan solusi tanpa pemeriksaan panjang (W11-F05 batch 2)',
         'validation': ('Validasi otomatis sebelum konversi (KA-08.4): `isdigit()` lalu `len(nilai_teks) <= 3` di kiri `and`, sehingga `int()` tidak dijalankan untuk teks bukan angka '
                        'atau teks digit yang lebih panjang dari domain nilai (hubung-singkat). Pemeriksaan panjang diperlukan karena CPython yang diuji menolak teks digit lebih dari 4300 '
                        'digit dengan ValueError (W11-F05). Kehadiran dijamin domain bilangan bulat 1–3 digit, sehingga dikonversi tanpa pemeriksaan'),
@@ -143,7 +146,8 @@ def verify_length_boundaries():
     nolen = PREF.replace(COND, 'nilai_teks.isdigit() and int(nilai_teks) <= 100')
     check(nolen != PREF, 'proyek: model tanpa pemeriksaan panjang (= solusi acuan 1.0) dibentuk')
     graded = [dict(kind='python_io', stdin=s, expected_stdout=out(PREF, s)[1], t_ms=300) for s, _, _ in PTESTS]
-    check(all(W.python_check_result(nolen, c) == 'PASS' for c in graded), 'proyek: model tanpa pemeriksaan panjang lulus 10 test bernilai (keterbatasan test bernilai, diungkap)')
+    gres = {f'c{i:02d}': W.python_check_result(nolen, c) for i, c in enumerate(graded, 1)}
+    check({k: r for k, r in gres.items() if r != 'PASS'} == {'c05': 'FAIL_OUTPUT'}, f'proyek: model tanpa pemeriksaan panjang gagal test bernilai c05 {gres}')
     tests, res = [], {}
     for i, (nilai, case, exp) in enumerate(PNG, 1):
         tid = f'L{i:02d}'; stdin = ['Uji', expand(nilai), '90']
@@ -157,7 +161,7 @@ def verify_length_boundaries():
     check(err_of(nolen, ['Uji', '9' * 5000, '90']) == 'ValueError', 'proyek: solusi acuan 1.0 → ValueError untuk 5000 digit')
     return {'status': NG_STATUS.replace('bukan bagian checks', 'bukan bagian kriteria K1–K4'), 'stdin_notation': NG_NOTATION, 'tests': tests,
             'without_length_check': {'name': 'tanpa pemeriksaan panjang (len) sebelum int() — solusi acuan versi 1.0', 'code': nolen,
-                                     'graded_result': 'PASS pada sepuluh test bernilai: test bernilai tidak membedakan pemeriksaan panjang (jumlah test dipertahankan sesuai kontrak)',
+                                     'graded_result': 'FAIL_OUTPUT pada test bernilai c05 (`0085` diterima sebagai 85); PASS pada sembilan test lain. Model ini juga tercantum di negative_examples (W11-F05 batch 2)',
                                      'nongraded_result': f'FAIL_ERROR (ValueError) pada {", ".join(errs)}; FAIL_OUTPUT pada {", ".join(outs)} (`0085` diterima sebagai 85)'}}
 
 def read_f2(s):
@@ -195,7 +199,7 @@ def reviewer_examples(rb):
           ('E02', 'Tanpa isdigit sebelum int()', base(neg['tanpa isdigit sebelum int() (nilai tidak divalidasi)']), (55, 20, 10, 10)),
           ('E03', 'Operand and ditukar (int() lebih dulu)', base(neg['urutan operand and ditukar (int() dihitung sebelum isdigit())']), (55, 20, 10, 10)),
           ('E04', 'Tanpa batas atas 100', base(neg['tanpa batas atas 100']), (55, 20, 10, 10)),
-          ('E05', 'Urutan kategori dari ambang terkecil', base(neg['urutan kategori dari ambang terkecil (>= 60 diperiksa lebih dulu)']), (35, 20, 10, 10)),
+          ('E05', 'Urutan kategori dari ambang terkecil', base(neg['urutan kategori dari ambang terkecil (>= 60 diperiksa lebih dulu)']), (40, 20, 10, 10)),
           ('E06', 'Status memakai or', base(neg['status memakai or, bukan and']), (45, 20, 10, 10)),
           ('E07', 'Bentuk setara (bersarang, rentang berantai)', base(PALT), (60, 20, 10, 10)),
           ('E08', 'F2 = `true` (huruf kecil)', base(PREF, f2='true'), (60, 20, 5, 10)),
@@ -205,7 +209,8 @@ def reviewer_examples(rb):
           ('E12', 'Program memakai prompt di input()', base(PREF.replace('nama = input().strip()', 'nama = input("Nama: ").strip()')), (10, 20, 10, 10)),
           ('E13', 'Program kosong, isian lain benar', base(''), (10, 14, 10, 10)),
           ('E14', 'Semua isian kosong', {'P1': '', 'F2': '', 'F3': '', 'K4': {}}, (0, 0, 0, 0)),
-          ('E15', 'K4 dua jawaban salah', base(PREF, k4=dict(full, q1='a', q4='d')), (60, 20, 10, 6))]
+          ('E15', 'K4 dua jawaban salah', base(PREF, k4=dict(full, q1='a', q4='d')), (60, 20, 10, 6)),
+          ('E16', 'Tanpa pemeriksaan panjang (solusi acuan 1.0)', base(neg['tanpa pemeriksaan panjang sebelum int() (solusi acuan versi 1.0)']), (55, 20, 10, 10))]
     rows = []
     for eid, case, sub, want in EX:
         K = evaluate(rb, sub); got = (K['K1'], K['K2'], K['K3'], K['K4'])

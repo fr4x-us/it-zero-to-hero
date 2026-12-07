@@ -58,12 +58,14 @@ R3A = ('# rekap menit belajar per modul\nrekap = {"W09": 60}\ntidak_valid = 0\n'
        'print(f"rekap: {rekap}")\nprint(f"baris tidak valid: {tidak_valid}")\n')
 R3B = ('# rekap belanja per kategori\nrekap = {"buah": 25000}\ntidak_valid = 0\n' + BLK.format(b='b1', k='kategori', L=7) + BLK.format(b='b2', k='kategori', L=7) +
        'print(f"rekap: {rekap}")\nprint(f"baris tidak valid: {tidak_valid}")\n')
-def neg3(ref, k):
+def neg3(ref, k, L):
     return [('tanpa pemeriksaan jumlah bagian (len(b) == 2)', ref.replace('len(b1) == 2 and ', '').replace('len(b2) == 2 and ', '')),
             ('tanpa isdigit sebelum int()', ref.replace(' and b1[1].strip().isdigit()', '').replace(' and b2[1].strip().isdigit()', '')),
             ('nilai lama ditimpa, bukan ditambah', ref.replace(f'rekap[{k}] + int(b1[1])', 'int(b1[1])').replace(f'rekap[{k}] + int(b2[1])', 'int(b2[1])')),
             ('nilai nol dianggap valid (tanpa > 0)', ref.replace(' and int(b1[1]) > 0', '').replace(' and int(b2[1]) > 0', '')),
-            ('kunci tidak di-strip', ref.replace(f'{k} = b1[0].strip()', f'{k} = b1[0]').replace(f'{k} = b2[0].strip()', f'{k} = b2[0]'))]
+            ('kunci tidak di-strip', ref.replace(f'{k} = b1[0].strip()', f'{k} = b1[0]').replace(f'{k} = b2[0].strip()', f'{k} = b2[0]')),
+            # W11-F05 batch 2: model tanpa batas panjang (= solusi acuan 1.0) wajib gagal test bernilai c01 (nol di depan melebihi panjang domain)
+            ('tanpa pemeriksaan panjang (len) sebelum int() — solusi acuan versi 1.0', ref.replace(f' and len(b1[1].strip()) <= {L}', '').replace(f' and len(b2[1].strip()) <= {L}', ''))]
 # W11-F05: test panjang NON-GRADED (0 poin; bukan bagian checks; tidak memakai anggaran t_ms). Keluaran ditulis tangan,
 # lalu dibandingkan dengan keluaran solusi acuan. Unsur stdin dict = prefix + repeat × count + suffix.
 def LONG(prefix, ch, n, suffix=''): return {'prefix': prefix, 'repeat': ch, 'count': n, 'suffix': suffix}
@@ -97,11 +99,11 @@ NG_STATUS = ('NON-GRADED (W11-F05): 0 poin, bukan bagian checks, tidak dijalanka
              'bukan runtime Android). Jumlah test bernilai, bobot, dan anggaran waktu tidak berubah')
 NG_NOTATION = 'Unsur stdin berbentuk {prefix, repeat, count, suffix} berarti prefix + repeat diulang count kali + suffix (agar berkas tidak memuat ribuan digit)'
 LAB['act-03'] = dict(name='Rekap dua baris data dengan validasi dan if k in d', comp=[COMP[6], COMP[5], COMP[2]], maxp=30, minutes=50, variants=[
-  dict(ref=R3A, negs=neg3(R3A, 'modul'), ng=NG3A, L=3,
-       tests=[(['W10;45', 'W09;30'], 'visible', None), ([' W10 ; 20 ', 'W09;3a'], 'hidden', 'baris pertama sah dengan spasi di sekitar bagian; menit baris kedua memuat huruf'),
+  dict(ref=R3A, negs=neg3(R3A, 'modul', 3), ng=NG3A, L=3,
+       tests=[(['W10;0045', 'W09;30'], 'visible', None), ([' W10 ; 20 ', 'W09;3a'], 'hidden', 'baris pertama sah dengan spasi di sekitar bagian; menit baris kedua memuat huruf'),
               (['W11', 'W09;0'], 'hidden', 'baris pertama tanpa pemisah; menit baris kedua nol')]),
-  dict(ref=R3B, negs=neg3(R3B, 'kategori'), ng=NG3B, L=7,
-       tests=[(['sayur;12000', 'buah;8000'], 'visible', None), ([' sayur ; 5000 ', 'buah;8rb'], 'hidden', 'baris pertama sah dengan spasi di sekitar bagian; harga baris kedua memuat huruf'),
+  dict(ref=R3B, negs=neg3(R3B, 'kategori', 7), ng=NG3B, L=7,
+       tests=[(['sayur;00012000', 'buah;8000'], 'visible', None), ([' sayur ; 5000 ', 'buah;8rb'], 'hidden', 'baris pertama sah dengan spasi di sekitar bagian; harga baris kedua memuat huruf'),
               (['susu', 'buah;0'], 'hidden', 'baris pertama tanpa pemisah; harga baris kedua nol')])])
 
 def lab_header(aid, act):
@@ -120,7 +122,8 @@ def nongraded(vid, v, checks):
     L = v['L']; ref = v['ref']
     nolen = ref.replace(f' and len(b1[1].strip()) <= {L}', '').replace(f' and len(b2[1].strip()) <= {L}', '')
     check(nolen != ref and 'len(b1[1]' not in nolen, f'{vid}: model tanpa pemeriksaan panjang dibentuk')
-    check(all(W.python_check_result(nolen, c) == 'PASS' for c in checks), f'{vid}: model tanpa pemeriksaan panjang lulus semua test bernilai (keterbatasan test bernilai, diungkap)')
+    gres = {c['check_id'][-3:]: W.python_check_result(nolen, c) for c in checks}
+    check({k: r for k, r in gres.items() if r != 'PASS'} == {'c01': 'FAIL_OUTPUT'}, f'{vid}: model tanpa pemeriksaan panjang gagal test bernilai c01 (nol di depan melebihi panjang domain) {gres}')
     tests, res = [], {}
     for i, t in enumerate(v['ng'], 1):
         tid = f'L{i:02d}'; stdin = [expand(s) for s in t['stdin']]
@@ -137,10 +140,10 @@ def nongraded(vid, v, checks):
     NG_RES[vid] = res
     return {'status': NG_STATUS, 'stdin_notation': NG_NOTATION, 'tests': tests,
             'without_length_check': {'name': 'tanpa pemeriksaan panjang (len) sebelum int() — solusi acuan versi 1.0', 'code': nolen,
-                                     'graded_result': 'PASS pada ketiga test bernilai: test bernilai tidak membedakan pemeriksaan panjang (jumlah test dipertahankan sesuai kontrak)',
+                                     'graded_result': 'FAIL_OUTPUT pada test bernilai c01 (bagian angka bernol di depan melebihi panjang domain diterima); PASS pada c02–c03. Model ini juga tercantum di negative_examples (W11-F05 batch 2)',
                                      'nongraded_result': f'FAIL_ERROR (ValueError) pada {", ".join(errs)}; FAIL_OUTPUT pada {", ".join(outs)} (teks digit lebih panjang dari batas domain diterima)'}}
 # TPL-17: act-01/02 klarifikasi io_contract dan domain (minor); act-03 solusi acuan dan aturan sah berubah (mayor) — W11-F05
-VERSION = {'act-01': '1.1', 'act-02': '1.1', 'act-03': '2.0'}
+VERSION = {'act-01': '1.1', 'act-02': '1.1', 'act-03': '3.0'}
 
 def build_lab():
     for act_id, act in LAB.items():
@@ -173,6 +176,7 @@ def build_lab():
     for x in 'AB':
         vid = f'mod-w11.lab.act-03.v{x}'
         f = NEG_FAILS[(vid, 'tanpa pemeriksaan jumlah bagian (len(b) == 2)')]; check(f == {'c03': 'FAIL_ERROR'}, f'{vid}: tanpa len → c03 FAIL_ERROR (IndexError) {f}')
+        f = NEG_FAILS[(vid, 'tanpa pemeriksaan panjang (len) sebelum int() — solusi acuan versi 1.0')]; check(f == {'c01': 'FAIL_OUTPUT'}, f'{vid}: tanpa batas panjang → c01 FAIL_OUTPUT {f}')
         f = NEG_FAILS[(vid, 'tanpa isdigit sebelum int()')]; check(f.get('c02') == 'FAIL_ERROR', f'{vid}: tanpa isdigit → c02 FAIL_ERROR (ValueError) {f}')
     for x, ref in (('A', R3A), ('B', R3B)):
         e = err_of(ref.replace('len(b1) == 2 and ', ''), LAB['act-03']['variants']['AB'.index(x)]['tests'][2][0]); check(e == 'IndexError', f'act-03 v{x}: model tanpa len → IndexError')

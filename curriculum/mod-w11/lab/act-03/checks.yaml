@@ -8,7 +8,7 @@ competencies:
 - comp-w11-logic-01
 max_points: 30
 estimated_minutes: 50
-content_version: '2.0'
+content_version: '3.0'
 xp: Tidak ada identitas XP per aktivitas; XP pada identitas komponen mod-w11.lab (D-28 XI-2)
 io_contract: 'KA-02: stdin satu nilai per baris; input() tanpa prompt; stdout dinormalisasi (CRLF → LF, spasi/tab
   akhir baris dan baris kosong di akhir dibuang) lalu dibandingkan persis; domain karakter: semua masukan hanya
@@ -179,6 +179,31 @@ variants:
           tidak_valid = tidak_valid + 1
       print(f"rekap: {rekap}")
       print(f"baris tidak valid: {tidak_valid}")
+  - name: tanpa pemeriksaan panjang (len) sebelum int() — solusi acuan versi 1.0
+    code: |
+      # rekap menit belajar per modul
+      rekap = {"W09": 60}
+      tidak_valid = 0
+      b1 = input().split(";")
+      if len(b1) == 2 and b1[1].strip().isdigit() and int(b1[1]) > 0:
+          modul = b1[0].strip()
+          if modul in rekap:
+              rekap[modul] = rekap[modul] + int(b1[1])
+          else:
+              rekap[modul] = int(b1[1])
+      else:
+          tidak_valid = tidak_valid + 1
+      b2 = input().split(";")
+      if len(b2) == 2 and b2[1].strip().isdigit() and int(b2[1]) > 0:
+          modul = b2[0].strip()
+          if modul in rekap:
+              rekap[modul] = rekap[modul] + int(b2[1])
+          else:
+              rekap[modul] = int(b2[1])
+      else:
+          tidak_valid = tidak_valid + 1
+      print(f"rekap: {rekap}")
+      print(f"baris tidak valid: {tidak_valid}")
   checks:
   - check_id: mod-w11.lab.act-03.vA.c01
     kind: python_io
@@ -187,11 +212,11 @@ variants:
     t_ms: 600
     points: 10
     stdin:
-    - W10;45
+    - W10;0045
     - W09;30
     expected_stdout: |
-      rekap: {'W09': 90, 'W10': 45}
-      baris tidak valid: 0
+      rekap: {'W09': 90}
+      baris tidak valid: 1
   - check_id: mod-w11.lab.act-03.vA.c02
     kind: python_io
     test_index: 2
@@ -345,8 +370,8 @@ variants:
             tidak_valid = tidak_valid + 1
         print(f"rekap: {rekap}")
         print(f"baris tidak valid: {tidak_valid}")
-      graded_result: 'PASS pada ketiga test bernilai: test bernilai tidak membedakan pemeriksaan panjang (jumlah
-        test dipertahankan sesuai kontrak)'
+      graded_result: FAIL_OUTPUT pada test bernilai c01 (bagian angka bernol di depan melebihi panjang domain diterima);
+        PASS pada c02–c03. Model ini juga tercantum di negative_examples (W11-F05 batch 2)
       nongraded_result: FAIL_ERROR (ValueError) pada L05, L06; FAIL_OUTPUT pada L02, L04 (teks digit lebih panjang
         dari batas domain diterima)
 - variant_id: mod-w11.lab.act-03.vB
@@ -500,6 +525,31 @@ variants:
           tidak_valid = tidak_valid + 1
       print(f"rekap: {rekap}")
       print(f"baris tidak valid: {tidak_valid}")
+  - name: tanpa pemeriksaan panjang (len) sebelum int() — solusi acuan versi 1.0
+    code: |
+      # rekap belanja per kategori
+      rekap = {"buah": 25000}
+      tidak_valid = 0
+      b1 = input().split(";")
+      if len(b1) == 2 and b1[1].strip().isdigit() and int(b1[1]) > 0:
+          kategori = b1[0].strip()
+          if kategori in rekap:
+              rekap[kategori] = rekap[kategori] + int(b1[1])
+          else:
+              rekap[kategori] = int(b1[1])
+      else:
+          tidak_valid = tidak_valid + 1
+      b2 = input().split(";")
+      if len(b2) == 2 and b2[1].strip().isdigit() and int(b2[1]) > 0:
+          kategori = b2[0].strip()
+          if kategori in rekap:
+              rekap[kategori] = rekap[kategori] + int(b2[1])
+          else:
+              rekap[kategori] = int(b2[1])
+      else:
+          tidak_valid = tidak_valid + 1
+      print(f"rekap: {rekap}")
+      print(f"baris tidak valid: {tidak_valid}")
   checks:
   - check_id: mod-w11.lab.act-03.vB.c01
     kind: python_io
@@ -508,11 +558,11 @@ variants:
     t_ms: 600
     points: 10
     stdin:
-    - sayur;12000
+    - sayur;00012000
     - buah;8000
     expected_stdout: |
-      rekap: {'buah': 33000, 'sayur': 12000}
-      baris tidak valid: 0
+      rekap: {'buah': 33000}
+      baris tidak valid: 1
   - check_id: mod-w11.lab.act-03.vB.c02
     kind: python_io
     test_index: 2
@@ -666,7 +716,7 @@ variants:
             tidak_valid = tidak_valid + 1
         print(f"rekap: {rekap}")
         print(f"baris tidak valid: {tidak_valid}")
-      graded_result: 'PASS pada ketiga test bernilai: test bernilai tidak membedakan pemeriksaan panjang (jumlah
-        test dipertahankan sesuai kontrak)'
+      graded_result: FAIL_OUTPUT pada test bernilai c01 (bagian angka bernol di depan melebihi panjang domain diterima);
+        PASS pada c02–c03. Model ini juga tercantum di negative_examples (W11-F05 batch 2)
       nongraded_result: FAIL_ERROR (ValueError) pada L05, L06; FAIL_OUTPUT pada L02, L04 (teks digit lebih panjang
         dari batas domain diterima)

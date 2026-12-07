@@ -5,8 +5,11 @@ Yang diuji (hasil pengujian aktual, bukan klaim penyusun):
      nol di depan ikut dihitung, spasi tepi tidak dihitung.
   2. Test panjang NON-GRADED di lab/act-03/checks.yaml dan project/rubric.yaml (dibaca langsung dari berkas):
      solusi acuan (dan bentuk setara proyek) = keluaran yang ditulis tangan, tanpa error.
-  3. Model "tanpa pemeriksaan panjang" (= solusi acuan versi 1.0): lulus SEMUA test bernilai, tetapi ValueError
-     pada masukan digit panjang — bukti bahwa test bernilai tidak membedakan pemeriksaan panjang (keterbatasan diungkap).
+  3. Model "tanpa pemeriksaan panjang" (= solusi acuan versi 1.0): sejak W11-F05 batch 2 GAGAL test bernilai yang memuat
+     nol di depan melebihi panjang domain (lab act-03 c01, proyek c05) dan LULUS test bernilai lain; ValueError pada
+     masukan 5000 digit (test tidak dinilai, dipertahankan).
+  3b. Solusi alternatif yang BENAR (bentuk lain batas panjang: `< 4`, `len` lebih dulu, berantai, bersarang) tetap lulus
+     semua test bernilai — fixture menguji perilaku, bukan struktur kode (D-33 CR-2).
   4. Program stem teori s19 dan concept s06: masukan digit panjang ditolak tanpa error; tanpa len() → ValueError.
 Pelajaran dan remedial diuji oleh xver_lessons.py dan xver_remedial_spec.py (kasus panjang ditambahkan di sana)."""
 import os, sys, yaml
@@ -31,7 +34,18 @@ cases += [('int: batas bawaan', 'import sys\nprint(sys.int_info.default_max_str_
 for v in ld('lab/act-03/checks.yaml')['variants']:
     ng = v['nongraded_length_tests']; nolen = ng['without_length_check']['code']
     for c in v['checks']:
-        cases.append((f'{c["check_id"]} model tanpa len lulus test bernilai', nolen, c['stdin'], O(c['expected_stdout'])))
+        if c['check_id'].endswith('c01'):
+            cases.append((f'{c["check_id"]} model tanpa len GAGAL test bernilai', nolen, c['stdin'], ('neg', norm(c['expected_stdout']))))
+        else:
+            cases.append((f'{c["check_id"]} model tanpa len lulus test bernilai', nolen, c['stdin'], O(c['expected_stdout'])))
+        L = 3 if '<= 3' in v['reference_solution'] else 7; ref = v['reference_solution']
+        alts = {'len < L+1': ref.replace(f'len(b1[1].strip()) <= {L}', f'len(b1[1].strip()) < {L + 1}').replace(f'len(b2[1].strip()) <= {L}', f'len(b2[1].strip()) < {L + 1}'),
+                'len sebelum isdigit': ref.replace(f'b1[1].strip().isdigit() and len(b1[1].strip()) <= {L}', f'len(b1[1].strip()) <= {L} and b1[1].strip().isdigit()')
+                                          .replace(f'b2[1].strip().isdigit() and len(b2[1].strip()) <= {L}', f'len(b2[1].strip()) <= {L} and b2[1].strip().isdigit()'),
+                'berantai 0 < len <= L': ref.replace(f'len(b1[1].strip()) <= {L}', f'0 < len(b1[1].strip()) <= {L}').replace(f'len(b2[1].strip()) <= {L}', f'0 < len(b2[1].strip()) <= {L}')}
+        for nm, code in alts.items():
+            assert code != ref, nm
+            cases.append((f'{c["check_id"]} alternatif benar ({nm}) lulus', code, c['stdin'], O(c['expected_stdout'])))
     for t in ng['tests']:
         s = [expand(x) for x in t['stdin']]
         cases.append((f'{v["variant_id"]} {t["id"]} acuan ({t["case"]})', v['reference_solution'], s, O(t['expected_stdout'])))
@@ -40,7 +54,18 @@ for v in ld('lab/act-03/checks.yaml')['variants']:
 rb = ld('project/rubric.yaml'); ng = rb['nongraded_length_tests']; nolen = ng['without_length_check']['code']
 for c in rb['criteria']['K1']['checks']:
     if c.get('kind') == 'python_io':
-        cases.append((f'proyek {c["id"]} model tanpa len lulus test bernilai', nolen, c['stdin'], O(c['expected_stdout'])))
+        if c['id'].endswith('c05'):
+            cases.append((f'proyek {c["id"]} model tanpa len GAGAL test bernilai', nolen, c['stdin'], ('neg', norm(c['expected_stdout']))))
+        else:
+            cases.append((f'proyek {c["id"]} model tanpa len lulus test bernilai', nolen, c['stdin'], O(c['expected_stdout'])))
+        ref = rb['reference_solution']; cond = 'nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100'
+        alts = {'bentuk setara bersarang': rb['equivalent_solution_example'],
+                'len < 4': ref.replace(cond, 'nilai_teks.isdigit() and len(nilai_teks) < 4 and int(nilai_teks) <= 100'),
+                'len lebih dulu': ref.replace(cond, 'len(nilai_teks) <= 3 and nilai_teks.isdigit() and int(nilai_teks) <= 100'),
+                'berantai 1 <= len <= 3': ref.replace(cond, '1 <= len(nilai_teks) <= 3 and nilai_teks.isdigit() and int(nilai_teks) <= 100')}
+        for nm, code in alts.items():
+            assert code != ref, nm
+            cases.append((f'proyek {c["id"]} alternatif benar ({nm}) lulus', code, c['stdin'], O(c['expected_stdout'])))
 for t in ng['tests']:
     s = [expand(x) for x in t['stdin']]
     for nm, code in (('acuan', rb['reference_solution']), ('bentuk setara', rb['equivalent_solution_example'])):
@@ -89,6 +114,7 @@ def before_cases():
 cases += before_cases()
 
 def ok(res, exp):
+    if exp[0] == 'neg': return not (res['type'] is None and norm(res['out']) == exp[1])
     if exp[0] == 'err' and exp[2] is None: return res['type'] == exp[1]
     if exp[0] == 'tolak': return res['type'] is None and (('baris tidak valid' in res['out']) == exp[1])
     return judge(res, exp)

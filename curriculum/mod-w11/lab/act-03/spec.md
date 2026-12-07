@@ -1,7 +1,7 @@
 ---
 activity_id: mod-w11.lab.act-03
 component: mod-w11.lab
-content_version: "2.0"   # TPL-17 mayor: aturan baris sah memuat batas panjang bagian angka sebelum int() (W11-F05)
+content_version: "3.0"   # TPL-17 mayor: aturan baris sah memuat batas panjang bagian angka sebelum int() (W11-F05); 3.0: test terlihat memuat bagian angka bernol di depan yang melebihi panjang domain (W11-F05 batch 2)
 variants: [mod-w11.lab.act-03.vA, mod-w11.lab.act-03.vB]
 competencies: [comp-w11-validate-01, comp-w11-nested-01, comp-w11-logic-01]
 max_points: 30
@@ -97,15 +97,15 @@ baris tidak valid: <banyak baris yang tidak sah, 0–2>
 Test 1 (terlihat). Masukan (stdin):
 
 ```text
-W10;45
+W10;0045
 W09;30
 ```
 
 Keluaran yang diharapkan:
 
 ```text
-rekap: {'W09': 90, 'W10': 45}
-baris tidak valid: 0
+rekap: {'W09': 90}
+baris tidak valid: 1
 ```
 
 ### Varian B — Rekap belanja per kategori
@@ -137,15 +137,15 @@ baris tidak valid: <banyak baris yang tidak sah, 0–2>
 Test 1 (terlihat). Masukan (stdin):
 
 ```text
-sayur;12000
+sayur;00012000
 buah;8000
 ```
 
 Keluaran yang diharapkan:
 
 ```text
-rekap: {'buah': 33000, 'sayur': 12000}
-baris tidak valid: 0
+rekap: {'buah': 33000}
+baris tidak valid: 1
 ```
 
 ## Yang diserahkan

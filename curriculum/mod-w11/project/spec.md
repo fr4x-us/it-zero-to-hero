@@ -1,6 +1,6 @@
 ---
 component: mod-w11.project
-content_version: "2.0"   # TPL-17 mayor: aturan nilai sah memuat batas 1–3 digit, solusi acuan dan K4 q1 memeriksa panjang sebelum int() (W11-F05)
+content_version: "3.0"   # TPL-17 mayor: 2.0 aturan nilai sah memuat batas 1–3 digit, solusi acuan dan K4 q1 memeriksa panjang sebelum int() (W11-F05); 3.0 contoh terlihat 84 dan test tersembunyi nol di depan melebihi panjang domain (W11-F05 batch 2)
 competencies: [comp-w11-compare-01, comp-w11-logic-01, comp-w11-if-01, comp-w11-elif-01, comp-w11-nested-01, comp-w11-validate-01]
 max_points: 100
 estimated_minutes: 90
@@ -84,7 +84,7 @@ Masukan (stdin):
 
 ```text
 Rina Wijaya
-82
+84
 90
 ```
 
@@ -100,7 +100,8 @@ catatan: -
 Program diuji dengan **sepuluh** test: test 1 di atas dan sembilan test
 tersembunyi di dalam domain yang sama. Test tersembunyi memeriksa setiap
 **nilai batas** kategori dan nilai tepat di bawahnya (termasuk 74/75),
-batas kehadiran, keempat catatan, spasi tepi, dan nilai yang tidak sah.
+batas kehadiran, keempat catatan, spasi tepi, dan nilai yang tidak sah
+(termasuk nilai yang lebih panjang dari 3 karakter).
 Masukan dan keluaran test tersembunyi tidak ditampilkan (D-36); setelah
 evaluasi kamu melihat kode hasil dan deskripsi singkat setiap kasus.
 
@@ -174,16 +175,13 @@ else:
 | `int()` tanpa `isdigit()` lebih dulu | `ValueError` untuk nilai berhuruf → `FAIL_ERROR` |
 | `int(teks) <= 100 and teks.isdigit()` (urutan ditukar) | `int()` dihitung lebih dulu → `FAIL_ERROR` |
 | Lupa batas atas 100 | Nilai 101 diberi kategori → `FAIL_OUTPUT` |
+| Tanpa batas panjang sebelum `int()` | `0085` diterima sebagai 85 → `FAIL_OUTPUT`; teks berisi ribuan digit membuat `int()` berhenti dengan `ValueError` |
 | Rantai kategori dimulai dari `>= 60` | Nilai tinggi ikut menjadi C → `FAIL_OUTPUT` |
 | `> 75` di batas B | Nilai 75 menjadi C → `FAIL_OUTPUT` |
 | Status memakai `or` | Nilai 85 dengan kehadiran 79 ikut LULUS → `FAIL_OUTPUT` |
 | Catatan memeriksa `nilai < 75` sebelum kondisi gabungan | Kasus "keduanya kurang" hanya dicatat `nilai kurang` → `FAIL_OUTPUT` |
 | Teks nilai tidak di-strip sebelum `isdigit()` | Nilai berspasi dianggap tidak valid → `FAIL_OUTPUT` |
 | Teks petunjuk di `input()` | Teks itu ikut tercetak → semua test `FAIL_OUTPUT` |
-
-**Juga salah karena melanggar aturan masukan:** tanpa batas panjang
-sebelum `int()`, teks nilai berisi ribuan digit membuat program berhenti
-dengan `ValueError`, dan `0085` diterima padahal tidak sah.
 
 ## Penilaian (MR-A, rincian di `rubric.yaml`)
 

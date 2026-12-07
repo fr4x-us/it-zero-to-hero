@@ -101,7 +101,7 @@ checks_file: checks.yaml
 OUT_NOTE = '(`<...>` diganti nilainya; tanda `<` `>` tidak ditulis.)'
 CVNOTE = {'act-01': '   # TPL-17 minor: jumlah digit domain dan batas int() pada teks digit panjang (W11-F05)',
           'act-02': '   # TPL-17 minor: jumlah digit domain dan batas int() pada teks digit panjang (W11-F05)',
-          'act-03': '   # TPL-17 mayor: aturan baris sah memuat batas panjang bagian angka sebelum int() (W11-F05)'}
+          'act-03': '   # TPL-17 mayor: aturan baris sah memuat batas panjang bagian angka sebelum int() (W11-F05); 3.0: test terlihat memuat bagian angka bernol di depan yang melebihi panjang domain (W11-F05 batch 2)'}
 
 spec('act-01', 'Tarif dengan if–else dan Perbandingan',
  'Menulis program yang memilih satu dari dua tarif dengan `if`–`else` berdasarkan sebuah ambang, lalu memberi potongan bila kode yang dimasukkan **sama persis** (setelah dinormalisasi) dengan kode yang berlaku.',

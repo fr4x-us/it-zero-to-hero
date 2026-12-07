@@ -34,12 +34,12 @@ Ringkasan akhir mencetak `PASS`, `FAIL`, atau `NOT RUN` per langkah, dan
 
 | Perintah (dari akar repository) | Yang dibuktikan | Keluaran yang diharapkan |
 |---|---|---|
-| `python3 -B curriculum/mod-w11/verification/w11gen/gen_w11.py` | Mode `--check` (bawaan). Membangkitkan ulang 34 berkas (teori, concept, `checks.yaml`, `spec.md` lab, `rubric.yaml`) di salinan sementara, menjalankan semua asersi (kunci, pengecoh, test, contoh negatif, contoh evaluasi E01–E15, test panjang tidak dinilai), lalu membandingkan per byte dengan repository | `ASERSI LULUS: 1712`, `PERBANDINGAN DENGAN BERKAS DI REPOSITORY: 34/34 identik`, exit 0 |
-| `python3 -B …/xver/f05_length.py` | W11-F05: batas `int()` (4300 digit), test panjang tidak dinilai lab act-03 dan proyek, model tanpa `len` (identik dengan solusi acuan 1.0 di `ab9ef42`), program 1.0 s19/s06 dari git | `TOTAL 408 pemeriksaan, 0 gagal` (4 versi) |
+| `python3 -B curriculum/mod-w11/verification/w11gen/gen_w11.py` | Mode `--check` (bawaan). Membangkitkan ulang 34 berkas (teori, concept, `checks.yaml`, `spec.md` lab, `rubric.yaml`) di salinan sementara, menjalankan semua asersi (kunci, pengecoh, test, contoh negatif, contoh evaluasi E01–E15, test panjang tidak dinilai), lalu membandingkan per byte dengan repository | `ASERSI LULUS: 1721`, `PERBANDINGAN DENGAN BERKAS DI REPOSITORY: 34/34 identik`, exit 0 |
+| `python3 -B …/xver/f05_length.py` | W11-F05: batas `int()` (4300 digit), test panjang tidak dinilai lab act-03 dan proyek, model tanpa `len` (identik dengan solusi acuan 1.0 di `ab9ef42`; gagal fixture bernilai act-03 c01 dan proyek c05), alternatif benar tetap diterima, program 1.0 s19/s06 dari git | `TOTAL 640 pemeriksaan, 0 gagal` (4 versi) |
 | `python3 -B …/xver/f02_semantic.py` | W11-F02: program alternatif tanpa konstruksi konsep lulus fixture yang diturunkan ke `lemah`; model miskonsepsi berbeda dari kunci untuk setiap `kuat` teori yang dipertahankan | `TOTAL 192 pemeriksaan, 0 gagal` |
 | `python3 -B …/xver/xver_lessons.py` | Semua blok `python` pelajaran, klaim tabel, latihan, pembahasan, kesetaraan logika, batas panjang | `TOTAL 616 pemeriksaan, 0 gagal` |
 | `python3 -B …/xver/xver_remedial_spec.py` | Remedial, contoh spec lab/proyek, F2/F3, program bernilai teori/concept, aturan kutip f-string per versi | `TOTAL gagal 0` |
-| `python3 -B …/xver/xver_graded.py` | Solusi acuan = `expected_stdout`; setiap contoh negatif gagal ≥ 1 test bernilai | `negative_examples × versi yang gagal ≥1 test: 132/132`, `TOTAL gagal: 0` |
+| `python3 -B …/xver/xver_graded.py` | Solusi acuan = `expected_stdout`; setiap contoh negatif gagal ≥ 1 test bernilai | `negative_examples × versi yang gagal ≥1 test: 144/144`, `TOTAL gagal: 0` |
 | `python3 -B …/xver/qc06_overlap.py` | QC-06: span kode materi tidak dinilai yang sama persis dengan butir bernilai; hanya pola wajib yang diterima | `sama persis …: 10; di luar daftar diterima: 0`, exit 0 |
 
 `--write` pada generator (`gen_w11.py --write`) hanya untuk penyusun:
