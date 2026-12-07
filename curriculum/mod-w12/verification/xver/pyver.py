@@ -1,19 +1,19 @@
-"""Bantuan lintas versi CPython untuk verifikasi W11 (dapat diulang dari checkout repository).
+"""Bantuan lintas versi CPython untuk verifikasi W12 (disalin dari W11) (dapat diulang dari checkout repository).
 
-Interpreter dicari dari variabel lingkungan W11_PYTHONS (mis. "3.10=/opt/py310/bin/python3,3.11=/usr/bin/python3.11"),
+Interpreter dicari dari variabel lingkungan W12_PYTHONS (atau W11_PYTHONS) (mis. "3.10=/opt/py310/bin/python3,3.11=/usr/bin/python3.11"),
 lalu dari PATH (python3.10, python3.11, python3.12, python3.13). Versi yang tidak ditemukan dilaporkan NOT RUN, bukan
 PASS. Program pelajar dijalankan di proses terpisah (`-I`, berkas sementara di luar repository); tidak ada berkas
 repository yang ditulis."""
 import os, sys, json, shutil, subprocess, tempfile
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
-MOD = os.path.dirname(os.path.dirname(HERE))                      # curriculum/mod-w11
+MOD = os.path.dirname(os.path.dirname(HERE))                      # curriculum/mod-w12
 ROOT = os.path.dirname(os.path.dirname(MOD))                      # akar repository
 WANTED = ['3.10', '3.11', '3.12', '3.13']
 
 def discover():
     found = {}
-    env = os.environ.get('W11_PYTHONS', '').strip()
+    env = (os.environ.get('W12_PYTHONS') or os.environ.get('W11_PYTHONS') or '').strip()
     if env:
         for part in env.split(','):
             if '=' in part:

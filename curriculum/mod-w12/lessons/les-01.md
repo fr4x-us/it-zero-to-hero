@@ -182,14 +182,14 @@ dan perulangan berhenti. Karena itu `i` bernilai 8, bukan 6.
 
 ```python
 # SENGAJA-SALAH: perulangan tidak pernah berhenti
-n = 0
-while n < 3:
-    print(n)
+k = 10
+while k > 0:
+    print(k)
 ```
 
-Badan tidak pernah mengubah `n`, jadi `n < 3` selalu `True`: program
-mencetak `0` terus-menerus. Perubahan ke arah yang salah juga tidak
-berhenti, misalnya `n -= 1` untuk kondisi `n < 3`. Di aplikasi, program
+Badan tidak pernah mengubah `k`, jadi `k > 0` selalu `True`: program
+mencetak `10` terus-menerus. Perubahan ke arah yang salah juga tidak
+berhenti, misalnya `k += 1` untuk kondisi `k > 0`. Di aplikasi, program
 seperti ini dihentikan oleh batas waktu dan dinilai `FAIL_TIMEOUT`. Saat
 mencoba sendiri di komputer, hentikan program yang tidak berhenti dengan
 **Ctrl+C**.

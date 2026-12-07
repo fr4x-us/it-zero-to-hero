@@ -106,7 +106,7 @@ print(banyak_a)
 | `range(1, n + 1)` | 1 sampai n | pola untuk "hari 1 sampai hari n" |
 
 ```python
-for i in range(1, 4):
+for i in range(1, 6):
     print("hari", i)
 ```
 
@@ -114,6 +114,8 @@ for i in range(1, 4):
 hari 1
 hari 2
 hari 3
+hari 4
+hari 5
 ```
 
 Banyak bilangan dari `range(awal, akhir)` adalah `akhir - awal`. Kesalahan
@@ -183,11 +185,11 @@ melatih logika perulangan. Bandingkan setiap elemen dengan "juara
 sementara":
 
 ```python
-suhu = [-4, -1, -7]
-terbesar = suhu[0]
-for s in suhu:
-    if s > terbesar:
-        terbesar = s
+selisih = [-4, -1, -7]
+terbesar = selisih[0]
+for x in selisih:
+    if x > terbesar:
+        terbesar = x
 print(terbesar)
 ```
 
@@ -198,7 +200,7 @@ print(terbesar)
 | Nilai awal | Aman bila … | Contoh gagal |
 |---|---|---|
 | Elemen pertama `data[0]` | list **tidak kosong** | `data[0]` pada list kosong → `IndexError` |
-| Angka tetap, mis. `0` | semua data yang mungkin ≥ angka itu (mis. nilai ujian 0–100) | suhu negatif: `terbesar` tetap 0 |
+| Angka tetap, mis. `0` | semua data yang mungkin ≥ angka itu (mis. nilai ujian 0–100) | selisih skor yang semuanya negatif: `terbesar` tetap 0 |
 
 Pilih nilai awal berdasarkan **domain** data, dan tulis aturannya bila
 datanya bisa kosong.
@@ -209,23 +211,23 @@ datanya bisa kosong.
 putaran perulangan luar.
 
 ```python
-for i in range(1, 5):
-    baris = ""
-    for j in range(i):
-        baris += "#"
-    print(baris)
+for i in range(1, 3):
+    for j in range(1, 4):
+        print(i, j)
 ```
 
 ```text
-#
-##
-###
-####
+1 1
+1 2
+1 3
+2 1
+2 2
+2 3
 ```
 
-`baris = ""` ada di dalam perulangan luar, jadi setiap baris mulai kosong.
-Bila baris itu dipindah ke atas perulangan luar, tanda `#` terus menumpuk
-(1, 3, 6, lalu 10 tanda).
+Untuk `i` = 1, perulangan dalam menjalankan `j` = 1, 2, 3 sampai habis;
+baru setelah itu `i` menjadi 2 dan perulangan dalam dimulai lagi dari
+`j` = 1. Banyak baris output = 2 × 3 = 6.
 
 ## 8. Contoh terbimbing: rekap waktu lari
 
@@ -265,7 +267,7 @@ tercepat: 67
 
 | Miskonsepsi | Yang benar |
 |---|---|
-| "`range(3, 8)` menghasilkan 3 sampai 8" | 3 sampai 7; batas akhir tidak ikut |
+| "`range(1, 10)` menghasilkan 1 sampai 10" | 1 sampai 9; batas akhir tidak ikut |
 | "`range(5)` dimulai dari 1" | dimulai dari 0 |
 | "Agar `for` berhenti, tulis `i += 1`" | `for` mengambil nilai berikutnya sendiri; mengubah `i` di badan tidak mengubah putaran berikutnya |
 | "Nilai awal akumulator boleh di dalam perulangan" | Ditulis sekali sebelum perulangan; di dalam perulangan ia dikosongkan setiap putaran |
@@ -277,8 +279,8 @@ tercepat: 67
    (c) `range(0, 11, 5)` (d) `range(9, 2)`.
 2. Untuk `kata = "lalala"`, berapa kali `huruf == "l"` bernilai `True`
    dalam `for huruf in kata`?
-3. Tulis output program bersarang di bagian 7 bila `range(1, 5)` diganti
-   `range(3, 5)`.
+3. Tulis output program bersarang di bagian 7 bila `range(1, 4)` diganti
+   `range(2, 4)`.
 4. `berat = [3, 9, 6]`. Tulis program yang menjumlahkan berat **lebih
    dari** 6 saja. Berapa hasilnya?
 5. Program di bagian 8 dijalankan dengan `waktu = [60, 60]`. Tulis ketiga
@@ -295,7 +297,7 @@ tercepat: 67
 1. (a) 0, 1, 2, 3, 4, 5 (b) 3, 4, 5, 6 (c) 0, 5, 10 (d) tidak
    menghasilkan bilangan.
 2. Tiga kali (l-a-l-a-l-a).
-3. `###`, `####`.
+3. `1 2`, `1 3`, `2 2`, `2 3` (empat baris: 2 × 2).
 4. `total = 0`, lalu `for b in berat:` dengan `if b > 6: total += b`;
    hasilnya 9 (6 tidak ikut karena `>`).
 5. `banyak: 2`, `rata-rata: 60.0 detik`, `tercepat: 60`.

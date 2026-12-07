@@ -104,24 +104,24 @@ awal 0 untuk data yang bisa negatif; menulis `>=` padahal aturannya
 **Latihan tambahan:**
 
 ```python
-nilai = [55, 80, 75, 92]
+jarak = [4, 12, 7, 15]
 total = 0
-lulus = 0
-for n in nilai:
-    if n >= 75:
-        total += n
-        lulus += 1
-print(total, lulus)
+jauh = 0
+for j in jarak:
+    if j >= 10:
+        total += j
+        jauh += 1
+print(total, jauh)
 ```
 
 (a) Tulis outputnya. (b) Bila `total = 0` dipindah ke dalam perulangan
 (baris pertama badan), apa outputnya? (c) Tulis kode yang mencari nilai
-**terendah** di `nilai` tanpa `min`.
+**terpendek** di `jarak` tanpa `min`.
 
-*Jawaban:* (a) `247 3` (80 + 75 + 92). (b) `92 3`: `total` dikosongkan
-setiap putaran dan hanya putaran terakhir yang tersisa; `lulus` tidak
-berubah. (c) `terendah = nilai[0]`, lalu `for n in nilai:` dengan
-`if n < terendah: terendah = n`; hasilnya 55.
+*Jawaban:* (a) `27 2` (12 + 15). (b) `15 2`: `total` dikosongkan setiap
+putaran dan hanya putaran terakhir yang tersisa; `jauh` tidak berubah.
+(c) `terpendek = jarak[0]`, lalu `for j in jarak:` dengan
+`if j < terpendek: terpendek = j`; hasilnya 4.
 
 **Cara memeriksa diri:** tandai baris nilai awal akumulator. Baris itu
 harus berada **di atas** `for`, dengan indentasi yang sama dengan `for`.

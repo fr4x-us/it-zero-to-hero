@@ -621,8 +621,8 @@ criteria:
       feedback: '`return` menghentikan fungsi dan mengirim nilai kembali (pelajaran 3).'
     - id: mod-w12.project.K4.q3
       lo: comp-w12-accum-01
-      stem: 'Mengapa nilai awal `"tertinggi": 0` aman di proyek ini, padahal di soal suhu negatif nilai awal 0 memberi
-        hasil salah?'
+      stem: 'Mengapa nilai awal `"tertinggi": 0` aman di proyek ini, padahal untuk data yang semuanya negatif nilai
+        awal 0 memberi hasil salah?'
       options:
         a: Karena semua nilai yang sah berada di 0–100 (tidak ada yang negatif), dan aturan proyek menetapkan 0
           bila tidak ada nilai sah

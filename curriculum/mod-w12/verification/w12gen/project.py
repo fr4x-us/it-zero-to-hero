@@ -84,7 +84,7 @@ def build_project():
             'c': 'Karena hasilnya sama saja; letak `return` hanya soal kerapian',
             'd': 'Karena `return` langsung menghentikan fungsi; di dalam perulangan, hanya nilai pertama yang sempat dihitung'}, 'd',
            '`return` menghentikan fungsi dan mengirim nilai kembali (pelajaran 3).'),
-          ('comp-w12-accum-01', 'Mengapa nilai awal `"tertinggi": 0` aman di proyek ini, padahal di soal suhu negatif nilai awal 0 memberi hasil salah?',
+          ('comp-w12-accum-01', 'Mengapa nilai awal `"tertinggi": 0` aman di proyek ini, padahal untuk data yang semuanya negatif nilai awal 0 memberi hasil salah?',
            {'a': 'Karena semua nilai yang sah berada di 0–100 (tidak ada yang negatif), dan aturan proyek menetapkan 0 bila tidak ada nilai sah',
             'b': 'Karena Python selalu memulai variabel bilangan dari 0', 'c': 'Karena `for` otomatis mencari nilai terbesar',
             'd': 'Karena nilai 0 tidak pernah muncul di daftar nilai'}, 'a', 'Nilai awal pencarian terbesar harus aman untuk seluruh domain data (pelajaran 2).'),
