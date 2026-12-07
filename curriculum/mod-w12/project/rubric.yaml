@@ -1,7 +1,7 @@
 # W12 — rubrik mini-project (MR-A, D-33). Kunci, solusi acuan, versi rusak, contoh evaluasi hanya untuk reviewer/penilai;
 # tidak ditampilkan kepada pelajar sebelum dinilai.
 component: mod-w12.project
-content_version: '4.0'
+content_version: '5.0'
 max_points: 100
 project_kind: python
 functions:
@@ -725,10 +725,13 @@ field_rules:
   program: P1 = isi program Python (berkas `program.py`) yang hanya berisi definisi tiga fungsi bertanda tangan
     tetap (KA-03.1); dinilai lewat test fungsi (KA-03); kode kosong → setiap test FAIL_ERROR
   text_readable: 'F2: nomor baris; dibaca setelah membuang spasi tepi dan awalan "baris " (huruf besar/kecil tidak
-    dibedakan) bila ada, lalu harus seluruhnya digit (`5`, `baris 5`, `Baris 5` dibaca sebagai 5). F3: teks keluaran;
-    dibaca setelah membuang spasi tepi dan satu pasang tanda kutip pembuka/penutup bila ada'
+    dibedakan) bila ada, lalu harus seluruhnya digit ASCII (`5`, `baris 5`, `Baris 5` dibaca sebagai 5). Nilainya
+    dibandingkan sebagai teks digit setelah nol di depan dibuang (`05` dan `0005` bernilai 5), tanpa konversi ke
+    bilangan bulat dan tanpa batas panjang (W12-N12). F3: teks keluaran; dibaca setelah membuang spasi tepi dan
+    satu pasang tanda kutip pembuka/penutup yang sama (`"…"` atau `''…''`) bila ada'
   text_strict: 'K3 (bentuk, bukan nilai): F2 ditulis hanya angka (`5`, tanpa awalan); F3 ditulis tanpa tanda kutip,
-    persis seperti keluaran Python'
+    persis seperti keluaran Python: teks setelah spasi tepi dibuang tidak memuat `"` maupun `''` di mana pun, termasuk
+    kutip tidak berpasangan atau di tengah (W12-N13)'
   validity: Isian kosong/tidak terbaca → INVALID_ANSWER untuk isian itu saja; pemeriksaan yang depends_on isian
     itu bernilai 0; isian lain tetap dinilai. Kegagalan aplikasi/konten → EVALUATION_ERROR (D-24 IE-2), bukan skor
     0
@@ -988,7 +991,7 @@ criteria:
       - F2
       points: 5
     - id: mod-w12.project.K3.c02
-      rule: F3 terbaca DAN text_strict (tanpa tanda kutip)
+      rule: F3 terbaca DAN text_strict (tanpa tanda kutip di mana pun)
       depends_on:
       - F3
       points: 5
@@ -1003,11 +1006,12 @@ criteria:
       stem: Mengapa `nilai_valid` menulis `t.isdigit() and len(t) <= 3 and int(t) <= 100` dengan `int(t)` di operand
         paling kanan?
       options:
-        a: Karena `and` selalu menghitung semua operand, jadi urutannya hanya soal gaya
+        a: Karena `and` selalu menghitung semua operand dari kiri ke kanan, jadi urutan operand di sini hanya soal
+          gaya penulisan
         b: Karena `and` berhenti pada operand pertama yang False, sehingga `int(t)` tidak dijalankan untuk teks
-          berhuruf, kosong, atau digit yang terlalu panjang (tidak ada ValueError)
-        c: Karena `len(t) <= 3` mengubah teks menjadi bilangan tiga digit
-        d: Karena `int(t)` harus selalu ditulis di akhir baris fungsi
+          yang tidak sah
+        c: Karena `len(t) <= 3` lebih dulu mengubah teks menjadi bilangan tiga digit, lalu `int(t)` hanya merapikannya
+        d: Karena aturan Python mewajibkan `int(t)` ditulis di akhir ekspresi, apa pun operand yang ada sebelumnya
       key: b
       points: 2
       feedback: Hubung-singkat `and` dan batas panjang sebelum `int()` (W11, pelajaran 3).
@@ -1015,10 +1019,11 @@ criteria:
       lo: comp-w12-func-01
       stem: Mengapa `return hasil` di `rekap_nilai` ditulis sejajar `for`, bukan di dalam perulangan?
       options:
-        a: Karena `return` di dalam perulangan menyebabkan SyntaxError
-        b: Karena `return` hanya boleh ditulis di baris terakhir berkas
-        c: Karena hasilnya sama saja; letak `return` hanya soal kerapian
-        d: Karena `return` langsung menghentikan fungsi; di dalam perulangan, hanya nilai pertama yang sempat dihitung
+        a: Karena `return` yang ditulis di dalam perulangan selalu menyebabkan SyntaxError ketika program mulai
+          dibaca
+        b: Karena `return` hanya boleh ditulis di baris terakhir berkas, sesudah semua perulangan selesai
+        c: Karena hasilnya sama saja; letak `return` di dalam atau di luar perulangan hanya soal kerapian
+        d: Karena `return` langsung menghentikan fungsi, sehingga di dalam perulangan hanya teks pertama yang dihitung
       key: d
       points: 2
       feedback: '`return` menghentikan fungsi dan mengirim nilai kembali (pelajaran 3).'
@@ -1027,11 +1032,14 @@ criteria:
       stem: 'Mengapa nilai awal `"tertinggi": 0` aman di proyek ini, padahal untuk data yang semuanya negatif nilai
         awal 0 memberi hasil salah?'
       options:
-        a: Karena semua nilai yang sah berada di 0–100 (tidak ada yang negatif), dan aturan proyek menetapkan 0
-          bila tidak ada nilai sah
-        b: Karena Python selalu memulai variabel bilangan dari 0
-        c: Karena `for` otomatis mencari nilai terbesar
-        d: Karena nilai 0 tidak pernah muncul di daftar nilai
+        a: Karena semua nilai sah berada di 0–100 (tidak ada yang negatif), dan aturan proyek menetapkan 0 bila
+          tidak ada nilai sah
+        b: Karena Python selalu memulai setiap variabel bilangan dari 0, berapa pun nilai yang ditulis sebagai nilai
+          awal
+        c: Karena perulangan `for` otomatis mencari nilai terbesar, sehingga nilai awal yang ditulis tidak pernah
+          dipakai
+        d: Karena nilai 0 tidak pernah muncul di daftar nilai mana pun, sehingga tidak ada nilai sah yang lebih
+          kecil dari nilai awal itu
       key: a
       points: 2
       feedback: Nilai awal pencarian terbesar harus aman untuk seluruh domain data (pelajaran 2).
@@ -1042,8 +1050,7 @@ criteria:
       options:
         a: '`hitung_remedial([80, 60, 70], 75)`'
         b: '`hitung_remedial([], 75)`'
-        c: '`hitung_remedial([50, 90, 80], 75)`: nilai di bawah `batas` ada di posisi pertama dan tidak ada nilai
-          yang tepat sama dengan `batas`'
+        c: '`hitung_remedial([50, 90, 80], 75)`'
         d: '`hitung_remedial([90, 75, 74], 75)`'
       key: c
       points: 2
@@ -1053,11 +1060,11 @@ criteria:
       lo: comp-w12-debug-01
       stem: Mengapa perbaikan `hitung_remedial` memakai `n < batas`, bukan `n <= batas`?
       options:
-        a: Karena `<=` tidak boleh dipakai di dalam perulangan
-        b: Karena nilai yang tepat sama dengan `batas` sudah lulus, jadi tidak termasuk remedial; `<=` ikut menghitung
-          nilai yang tepat sama dengan `batas`, berapa pun nilai `batas` yang diberikan
-        c: Karena `<` dihitung lebih cepat daripada `<=`
-        d: Karena untuk bilangan bulat `n < batas` sama dengan `n <= batas`
+        a: Karena operator `<=` tidak boleh dipakai di dalam perulangan `for` yang membaca list bilangan
+        b: Karena nilai yang tepat sama dengan `batas` sudah lulus, sedangkan `<=` ikut menghitungnya sebagai remedial
+        c: Karena `<` dihitung lebih cepat daripada `<=`, sehingga perulangan selesai lebih awal untuk list yang
+          sangat panjang
+        d: Karena untuk bilangan bulat `n < batas` selalu sama dengan `n <= batas`, jadi pilihan operator bebas
       key: b
       points: 2
       feedback: Uji nilai tepat di batas untuk memastikan operator perbandingan sesuai aturan (pelajaran 4).

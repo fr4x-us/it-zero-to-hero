@@ -1,6 +1,6 @@
 ---
 component: mod-w12.project
-content_version: "4.0"   # TPL-17 mayor: 2.0 contoh terlihat dan kesalahan umum mengikuti fixture baru (W12-R01/R02); 3.0 fixture dan pembagian test proyek N02; 4.0 empat test tambahan dan poin per test (putaran 3: N06–N09, L-5)
+content_version: "4.1"   # 4.1 minor: aturan isian F2/F3 diperjelas (putaran 4: N12, N13). TPL-17 mayor: 2.0 contoh terlihat dan kesalahan umum mengikuti fixture baru (W12-R01/R02); 3.0 fixture dan pembagian test proyek N02; 4.0 empat test tambahan dan poin per test (putaran 3: N06–N09, L-5)
 competencies: [comp-w12-while-01, comp-w12-for-01, comp-w12-accum-01, comp-w12-func-01, comp-w12-collection-01, comp-w12-debug-01]
 max_points: 100
 estimated_minutes: 90
@@ -189,9 +189,13 @@ print(x, langkah)
 
 - **F2:** tulis nomor baris sebagai angka saja, misalnya `3`. Bentuk
   `baris 3` tetap **dibaca** untuk nilai, tetapi kehilangan poin format.
-  Isian yang bukan angka tidak terbaca.
-- **F3:** tulis isi keluarannya **tanpa** tanda kutip. Bentuk dengan tanda
-  kutip tetap **dibaca** untuk nilai, tetapi kehilangan poin format.
+  Isian yang bukan angka tidak terbaca. Nol di depan tidak mengubah nilai
+  (`03` bernilai 3), berapa pun panjangnya.
+- **F3:** tulis isi keluarannya **tanpa** tanda kutip. Bentuk dengan
+  sepasang tanda kutip di awal dan akhir tetap **dibaca** untuk nilai,
+  tetapi kehilangan poin format. Tanda kutip di bagian lain (tidak
+  berpasangan atau di tengah) ikut dibaca sebagai isi dan juga kehilangan
+  poin format.
 - F2 dan F3 dibandingkan dengan **kunci**, bukan dengan programmu. Fungsi
   dinilai lewat test, terpisah dari F2 dan F3.
 

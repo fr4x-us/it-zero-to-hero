@@ -8,7 +8,7 @@ required_concepts:
 - kasus uji dengan hasil yang diketahui membuktikan bug dan dijalankan ulang untuk memastikan perbaikan
 format: CE-S1
 max_points: 3
-content_version: '1.1'
+content_version: '2.0'
 validation:
 - CE-V1 kosong → 0 poin
 - CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
@@ -20,9 +20,10 @@ feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
 variants:
 - item_id: item-w12-c-s06-a
   variant_id: mod-w12.concept.s06.vA
-  item_version: '1.1'
+  item_version: '2.0'
   stem: Fungsi berikut seharusnya menjumlahkan `n` elemen terakhir `data`. Kasus uji `total_akhir([2, 5, 1, 4],
-    2)` seharusnya menghasilkan 5. Pilih langkah debugging yang paling tepat.
+    2)` seharusnya menghasilkan 5, tetapi program berhenti dengan error. Pilih langkah debugging dan kesimpulan
+    yang **semuanya** benar.
   code: |
     def total_akhir(data, n):
         total = 0
@@ -31,33 +32,46 @@ variants:
         return total
   options:
   - id: a
-    text: Penelusuran balik selalu menunjuk baris `for`, jadi error ada di baris 3; setelah `+ 1` dihapus kasus
-      uji tidak perlu dijalankan lagi
+    text: 'Penelusuran balik: `IndexError` di baris 4. Dengan `print(i)` sebelum baris 4 tercetak 2, 3, 4, lalu
+      5; indeks terbesar 3. Batas akhir diubah menjadi `len(data)`, lalu kasus uji itu dijalankan ulang untuk memastikan
+      hasilnya 5'
   - id: b
-    text: '`IndexError` berarti `data` kosong; perbaikannya memeriksa `len(data) > 0` sebelum perulangan'
+    text: 'Penelusuran balik: `IndexError` di baris 4. Dengan `print(i)` sebelum baris 4 tercetak 2, 3, lalu 4;
+      indeks terbesar 3. Batas akhir diubah menjadi `len(data)`, dan hilangnya error sudah membuktikan bahwa fungsi
+      benar'
   - id: c
-    text: Penelusuran balik menyebut `IndexError` di baris 4; `print(i)` sebelum baris 4 menampilkan 2, 3, lalu
-      4, padahal indeks terbesar 3. Ubah batas akhir menjadi `len(data)`, lalu jalankan ulang kasus uji sampai hasilnya
-      5
+    text: 'Penelusuran balik: `IndexError` di baris 4. Dengan `print(i)` sebelum baris 4 tercetak 2, 3, lalu 4;
+      indeks terbesar 3. Batas akhir diubah menjadi `len(data)`, lalu kasus uji itu dijalankan ulang untuk memastikan
+      hasilnya 5'
   - id: d
-    text: Ganti `total += data[i]` menjadi `total += i` karena error hilang
+    text: 'Penelusuran balik: `IndexError` di baris 4. Dengan `print(i)` sebelum baris 4 tercetak 2, 3, 4, lalu
+      5; indeks terbesar 3. Batas akhir diubah menjadi `len(data)`, dan hilangnya error sudah membuktikan bahwa
+      fungsi benar'
   key: c
   distractor_rationale:
-    a: Penelusuran balik menunjuk baris tempat error terjadi (baris 4), dan perbaikan harus dibuktikan dengan menjalankan
-      ulang kasus uji
-    b: Data tidak kosong; `print(i)` menunjukkan indeks 4 yang melewati indeks terbesar 3
-    d: Error memang hilang, tetapi kasus uji memberi 9, bukan 5; kasus uji membuktikan perbaikan itu salah
+    a: '`print(i)` hanya mencetak nilai sampai error terjadi: tercetak 2, 3, lalu 4 dan program berhenti di baris
+      4. Nilai sesudahnya tidak pernah dicetak (`range` juga tidak mengikutkan batas akhir).'
+    b: 'Hilangnya error tidak membuktikan fungsi benar: mengganti `range(len(data) - n, len(data) + 1)` menjadi
+      `range(len(data) - n - 1, len(data))` juga menghilangkan error, tetapi kasus uji memberi 10, bukan 5. Kasus
+      uji yang hasilnya diketahui harus dijalankan ulang.'
+    d: '`print(i)` hanya mencetak nilai sampai error terjadi: tercetak 2, 3, lalu 4 dan program berhenti di baris
+      4. Nilai sesudahnya tidak pernah dicetak (`range` juga tidak mengikutkan batas akhir). Hilangnya error tidak
+      membuktikan fungsi benar: mengganti `range(len(data) - n, len(data) + 1)` menjadi `range(len(data) - n - 1,
+      len(data))` juga menghilangkan error, tetapi kasus uji memberi 10, bukan 5. Kasus uji yang hasilnya diketahui
+      harus dijalankan ulang.'
   credit_rule: 3 bila pilihan = kunci; selain itu 0
   reachable_values:
   - 0
   - 3
-  feedback: Baca penelusuran balik (jenis error dan baris), telusuri nilai dengan `print` untuk melihat kapan nilainya
-    salah, lalu perbaiki dan **jalankan ulang** kasus uji yang hasilnya diketahui.
+  feedback: 'Penelusuran balik hanya menunjukkan **di mana** error terjadi. `print` di dalam perulangan menunjukkan
+    nilai yang benar-benar dicapai sampai error terjadi, sehingga terlihat kapan nilainya mulai salah. Hilangnya
+    error belum membuktikan fungsi benar: setelah perbaikan, **jalankan ulang** kasus uji yang hasilnya diketahui.'
 - item_id: item-w12-c-s06-b
   variant_id: mod-w12.concept.s06.vB
-  item_version: '1.1'
+  item_version: '2.0'
   stem: Fungsi berikut seharusnya mengambil `n` karakter pertama `kata`. Kasus uji `ambil_awal("kode", 4)` seharusnya
-    menghasilkan `"kode"`. Pilih langkah debugging yang paling tepat.
+    menghasilkan `"kode"`, tetapi program berhenti dengan error. Pilih langkah debugging dan kesimpulan yang **semuanya**
+    benar.
   code: |
     def ambil_awal(kata, n):
         hasil = ""
@@ -66,25 +80,36 @@ variants:
         return hasil
   options:
   - id: a
-    text: Penelusuran balik menyebut `IndexError` di baris 4; `print(i)` sebelum baris 4 menampilkan 0 sampai 4,
-      padahal indeks terbesar 3. Ubah menjadi `range(n)`, lalu jalankan ulang kasus uji sampai hasilnya `"kode"`
+    text: 'Penelusuran balik: `IndexError` di baris 4. Dengan `print(i)` sebelum baris 4 tercetak 0, 1, 2, 3, lalu
+      4; indeks terbesar 3. `range(n + 1)` diubah menjadi `range(n)`, lalu kasus uji itu dijalankan ulang untuk
+      memastikan hasilnya `"kode"`'
   - id: b
-    text: Penelusuran balik selalu menunjuk baris `for`, jadi error ada di baris 3; setelah `+ 1` dihapus kasus
-      uji tidak perlu dijalankan lagi
+    text: 'Penelusuran balik: `IndexError` di baris 4. Dengan `print(i)` sebelum baris 4 tercetak 0, 1, 2, 3, 4,
+      lalu 5; indeks terbesar 3. `range(n + 1)` diubah menjadi `range(n)`, dan hilangnya error sudah membuktikan
+      bahwa fungsi benar'
   - id: c
-    text: '`IndexError` berarti `kata` kosong; perbaikannya memeriksa `len(kata) > 0` sebelum perulangan'
+    text: 'Penelusuran balik: `IndexError` di baris 4. Dengan `print(i)` sebelum baris 4 tercetak 0, 1, 2, 3, 4,
+      lalu 5; indeks terbesar 3. `range(n + 1)` diubah menjadi `range(n)`, lalu kasus uji itu dijalankan ulang untuk
+      memastikan hasilnya `"kode"`'
   - id: d
-    text: Ganti `hasil += kata[i]` menjadi `hasil += kata[0]` karena error hilang
+    text: 'Penelusuran balik: `IndexError` di baris 4. Dengan `print(i)` sebelum baris 4 tercetak 0, 1, 2, 3, lalu
+      4; indeks terbesar 3. `range(n + 1)` diubah menjadi `range(n)`, dan hilangnya error sudah membuktikan bahwa
+      fungsi benar'
   key: a
   distractor_rationale:
-    b: Penelusuran balik menunjuk baris tempat error terjadi (baris 4), dan perbaikan harus dibuktikan dengan menjalankan
-      ulang kasus uji
-    c: Teks tidak kosong; `print(i)` menunjukkan indeks 4 yang melewati indeks terbesar 3
-    d: Error memang hilang, tetapi kasus uji memberi `"kkkkk"`, bukan `"kode"`; kasus uji membuktikan perbaikan
-      itu salah
+    b: '`print(i)` hanya mencetak nilai sampai error terjadi: tercetak 0, 1, 2, 3, lalu 4 dan program berhenti di
+      baris 4. Nilai sesudahnya tidak pernah dicetak (`range` juga tidak mengikutkan batas akhir). Hilangnya error
+      tidak membuktikan fungsi benar: mengganti `range(n + 1)` menjadi `range(n - 1)` juga menghilangkan error,
+      tetapi kasus uji memberi `"kod"`, bukan `"kode"`. Kasus uji yang hasilnya diketahui harus dijalankan ulang.'
+    c: '`print(i)` hanya mencetak nilai sampai error terjadi: tercetak 0, 1, 2, 3, lalu 4 dan program berhenti di
+      baris 4. Nilai sesudahnya tidak pernah dicetak (`range` juga tidak mengikutkan batas akhir).'
+    d: 'Hilangnya error tidak membuktikan fungsi benar: mengganti `range(n + 1)` menjadi `range(n - 1)` juga menghilangkan
+      error, tetapi kasus uji memberi `"kod"`, bukan `"kode"`. Kasus uji yang hasilnya diketahui harus dijalankan
+      ulang.'
   credit_rule: 3 bila pilihan = kunci; selain itu 0
   reachable_values:
   - 0
   - 3
-  feedback: Baca penelusuran balik (jenis error dan baris), telusuri nilai dengan `print` untuk melihat kapan nilainya
-    salah, lalu perbaiki dan **jalankan ulang** kasus uji yang hasilnya diketahui.
+  feedback: 'Penelusuran balik hanya menunjukkan **di mana** error terjadi. `print` di dalam perulangan menunjukkan
+    nilai yang benar-benar dicapai sampai error terjadi, sehingga terlihat kapan nilainya mulai salah. Hilangnya
+    error belum membuktikan fungsi benar: setelah perbaikan, **jalankan ulang** kasus uji yang hasilnya diketahui.'

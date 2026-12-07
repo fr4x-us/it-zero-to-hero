@@ -134,26 +134,31 @@ def build_project():
     check(tline == 'IndexError' and ln[-1] == 5, f'proyek F2: IndexError di baris 5 ({tline}, {ln})')
     check(out(F3_CODE)[1] == '81 4' and out(F3_CODE.replace('while x < 40:', 'while x * 3 < 40:'))[1] == '27 3', 'proyek F3 = 81 4; model "berhenti sebelum melewati" = 27 3')
     K4 = [('comp-w12-collection-01', 'Mengapa `nilai_valid` menulis `t.isdigit() and len(t) <= 3 and int(t) <= 100` dengan `int(t)` di operand paling kanan?',
-           {'a': 'Karena `and` selalu menghitung semua operand, jadi urutannya hanya soal gaya',
-            'b': 'Karena `and` berhenti pada operand pertama yang False, sehingga `int(t)` tidak dijalankan untuk teks berhuruf, kosong, atau digit yang terlalu panjang (tidak ada ValueError)',
-            'c': 'Karena `len(t) <= 3` mengubah teks menjadi bilangan tiga digit', 'd': 'Karena `int(t)` harus selalu ditulis di akhir baris fungsi'}, 'b',
+           {'a': 'Karena `and` selalu menghitung semua operand dari kiri ke kanan, jadi urutan operand di sini hanya soal gaya penulisan',
+            'b': 'Karena `and` berhenti pada operand pertama yang False, sehingga `int(t)` tidak dijalankan untuk teks yang tidak sah',
+            'c': 'Karena `len(t) <= 3` lebih dulu mengubah teks menjadi bilangan tiga digit, lalu `int(t)` hanya merapikannya',
+            'd': 'Karena aturan Python mewajibkan `int(t)` ditulis di akhir ekspresi, apa pun operand yang ada sebelumnya'}, 'b',
            'Hubung-singkat `and` dan batas panjang sebelum `int()` (W11, pelajaran 3).'),
           ('comp-w12-func-01', 'Mengapa `return hasil` di `rekap_nilai` ditulis sejajar `for`, bukan di dalam perulangan?',
-           {'a': 'Karena `return` di dalam perulangan menyebabkan SyntaxError', 'b': 'Karena `return` hanya boleh ditulis di baris terakhir berkas',
-            'c': 'Karena hasilnya sama saja; letak `return` hanya soal kerapian',
-            'd': 'Karena `return` langsung menghentikan fungsi; di dalam perulangan, hanya nilai pertama yang sempat dihitung'}, 'd',
+           {'a': 'Karena `return` yang ditulis di dalam perulangan selalu menyebabkan SyntaxError ketika program mulai dibaca',
+            'b': 'Karena `return` hanya boleh ditulis di baris terakhir berkas, sesudah semua perulangan selesai',
+            'c': 'Karena hasilnya sama saja; letak `return` di dalam atau di luar perulangan hanya soal kerapian',
+            'd': 'Karena `return` langsung menghentikan fungsi, sehingga di dalam perulangan hanya teks pertama yang dihitung'}, 'd',
            '`return` menghentikan fungsi dan mengirim nilai kembali (pelajaran 3).'),
           ('comp-w12-accum-01', 'Mengapa nilai awal `"tertinggi": 0` aman di proyek ini, padahal untuk data yang semuanya negatif nilai awal 0 memberi hasil salah?',
-           {'a': 'Karena semua nilai yang sah berada di 0–100 (tidak ada yang negatif), dan aturan proyek menetapkan 0 bila tidak ada nilai sah',
-            'b': 'Karena Python selalu memulai variabel bilangan dari 0', 'c': 'Karena `for` otomatis mencari nilai terbesar',
-            'd': 'Karena nilai 0 tidak pernah muncul di daftar nilai'}, 'a', 'Nilai awal pencarian terbesar harus aman untuk seluruh domain data (pelajaran 2).'),
+           {'a': 'Karena semua nilai sah berada di 0–100 (tidak ada yang negatif), dan aturan proyek menetapkan 0 bila tidak ada nilai sah',
+            'b': 'Karena Python selalu memulai setiap variabel bilangan dari 0, berapa pun nilai yang ditulis sebagai nilai awal',
+            'c': 'Karena perulangan `for` otomatis mencari nilai terbesar, sehingga nilai awal yang ditulis tidak pernah dipakai',
+            'd': 'Karena nilai 0 tidak pernah muncul di daftar nilai mana pun, sehingga tidak ada nilai sah yang lebih kecil dari nilai awal itu'}, 'a', 'Nilai awal pencarian terbesar harus aman untuk seluruh domain data (pelajaran 2).'),
           ('comp-w12-debug-01', 'Kasus uji mana yang menunjukkan bug "elemen pertama dilewati" pada `hitung_remedial` versi rusak, tanpa ikut terpengaruh bug `<=`?',
            {'a': '`hitung_remedial([80, 60, 70], 75)`', 'b': '`hitung_remedial([], 75)`',
-            'c': '`hitung_remedial([50, 90, 80], 75)`: nilai di bawah `batas` ada di posisi pertama dan tidak ada nilai yang tepat sama dengan `batas`', 'd': '`hitung_remedial([90, 75, 74], 75)`'}, 'c',
+            'c': '`hitung_remedial([50, 90, 80], 75)`', 'd': '`hitung_remedial([90, 75, 74], 75)`'}, 'c',
            'Kasus uji yang baik mengisolasi satu bug: nilai pertama di bawah batas, tanpa nilai tepat di batas (pelajaran 4).'),
           ('comp-w12-debug-01', 'Mengapa perbaikan `hitung_remedial` memakai `n < batas`, bukan `n <= batas`?',
-           {'a': 'Karena `<=` tidak boleh dipakai di dalam perulangan', 'b': 'Karena nilai yang tepat sama dengan `batas` sudah lulus, jadi tidak termasuk remedial; `<=` ikut menghitung nilai yang tepat sama dengan `batas`, berapa pun nilai `batas` yang diberikan',
-            'c': 'Karena `<` dihitung lebih cepat daripada `<=`', 'd': 'Karena untuk bilangan bulat `n < batas` sama dengan `n <= batas`'}, 'b',
+           {'a': 'Karena operator `<=` tidak boleh dipakai di dalam perulangan `for` yang membaca list bilangan',
+            'b': 'Karena nilai yang tepat sama dengan `batas` sudah lulus, sedangkan `<=` ikut menghitungnya sebagai remedial',
+            'c': 'Karena `<` dihitung lebih cepat daripada `<=`, sehingga perulangan selesai lebih awal untuk list yang sangat panjang',
+            'd': 'Karena untuk bilangan bulat `n < batas` selalu sama dengan `n <= batas`, jadi pilihan operator bebas'}, 'b',
            'Uji nilai tepat di batas untuk memastikan operator perbandingan sesuai aturan (pelajaran 4).')]
     # N05: K4.q4 diturunkan dengan menjalankan dua perbaikan sebagian pada setiap opsi (bukan klaim tangan)
     import ast as _ast
@@ -164,8 +169,12 @@ def build_project():
         r = {nm: decode(W.run_python_call(code, 'hitung_remedial', args, 10)[1]) for nm, code in (('benar', PREF), ('range', rng_only), ('le', le_only))}
         isolates = r['range'] != r['benar'] and r['le'] == r['benar']
         check(isolates == (oid == q4[3]), f'proyek K4.q4 opsi {oid}: menunjukkan bug elemen pertama tanpa bug <= = {isolates} ({r})')
+    # audit mandiri putaran 4: kunci K4 bukan opsi terpanjang maupun terpendek yang unik (panjang opsi tidak menunjukkan kunci)
+    for i, (lo, st_, op, k, fb) in enumerate(K4, 1):
+        Ls = sorted(len(t) for t in op.values()); kl = len(op[k])
+        check(not (kl == Ls[-1] and Ls.count(kl) == 1) and not (kl == Ls[0] and Ls.count(kl) == 1), f'proyek K4.q{i}: panjang kunci {kl} bukan terpanjang/terpendek unik {Ls}')
     items = [{'id': f'mod-w12.project.K4.q{i}', 'lo': lo, 'stem': st_, 'options': op, 'key': k, 'points': 2, 'feedback': fb} for i, (lo, st_, op, k, fb) in enumerate(K4, 1)]
-    rb = {'component': 'mod-w12.project', 'content_version': '4.0',   # TPL-17 mayor: 2.0 fixture dan contoh negatif (W12-R01/R02); 3.0 fixture dan pembagian test nilai_valid/rekap_nilai/hitung_remedial (N02), K4.q4/q5 (N05); 4.0 fixture c13–c16 dan poin per fixture (putaran 3: N06–N08, L-5)
+    rb = {'component': 'mod-w12.project', 'content_version': '5.0',   # TPL-17 mayor: 2.0 fixture dan contoh negatif (W12-R01/R02); 3.0 fixture dan pembagian test nilai_valid/rekap_nilai/hitung_remedial (N02), K4.q4/q5 (N05); 4.0 fixture c13–c16 dan poin per fixture (putaran 3: N06–N08, L-5); 5.0 aturan nilai F2 tanpa int() dan bentuk ketat F3 (putaran 4: N12, N13)
            'max_points': 100, 'project_kind': 'python',
           'functions': ['nilai_valid', 'rekap_nilai', 'hitung_remedial'],
           'reference_solution': PREF, 'buggy_program_given': BUGGY, 'equivalent_solution_example': PALT, 'negative_examples': [{'name': nm, 'code': cd} for nm, cd in NEGS],
@@ -174,9 +183,12 @@ def build_project():
           'constants': {'key': {'F2': '5', 'F3': '81 4'}, 'F2_code': F2_CODE, 'F3_code': F3_CODE, 'program_tests_t_ms_total': sum(c['t_ms'] for c in coded)},
           'field_rules': {
               'program': 'P1 = isi program Python (berkas `program.py`) yang hanya berisi definisi tiga fungsi bertanda tangan tetap (KA-03.1); dinilai lewat test fungsi (KA-03); kode kosong → setiap test FAIL_ERROR',
-              'text_readable': ('F2: nomor baris; dibaca setelah membuang spasi tepi dan awalan "baris " (huruf besar/kecil tidak dibedakan) bila ada, lalu harus seluruhnya digit '
-                                '(`5`, `baris 5`, `Baris 5` dibaca sebagai 5). F3: teks keluaran; dibaca setelah membuang spasi tepi dan satu pasang tanda kutip pembuka/penutup bila ada'),
-              'text_strict': 'K3 (bentuk, bukan nilai): F2 ditulis hanya angka (`5`, tanpa awalan); F3 ditulis tanpa tanda kutip, persis seperti keluaran Python',
+              'text_readable': ('F2: nomor baris; dibaca setelah membuang spasi tepi dan awalan "baris " (huruf besar/kecil tidak dibedakan) bila ada, lalu harus seluruhnya digit ASCII '
+                                '(`5`, `baris 5`, `Baris 5` dibaca sebagai 5). Nilainya dibandingkan sebagai teks digit setelah nol di depan dibuang (`05` dan `0005` bernilai 5), '
+                                'tanpa konversi ke bilangan bulat dan tanpa batas panjang (W12-N12). F3: teks keluaran; dibaca setelah membuang spasi tepi dan satu pasang tanda kutip '
+                                'pembuka/penutup yang sama (`"…"` atau `\'…\'`) bila ada'),
+              'text_strict': ('K3 (bentuk, bukan nilai): F2 ditulis hanya angka (`5`, tanpa awalan); F3 ditulis tanpa tanda kutip, persis seperti keluaran Python: '
+                              'teks setelah spasi tepi dibuang tidak memuat `"` maupun `\'` di mana pun, termasuk kutip tidak berpasangan atau di tengah (W12-N13)'),
               'validity': 'Isian kosong/tidak terbaca → INVALID_ANSWER untuk isian itu saja; pemeriksaan yang depends_on isian itu bernilai 0; isian lain tetap dinilai. Kegagalan aplikasi/konten → EVALUATION_ERROR (D-24 IE-2), bukan skor 0',
               'value_compare': 'F2 dan F3 dibandingkan dengan kunci konstanta (bukan dengan program pelajar); program dinilai test fungsi (kredit independen MR-2)',
               'credit_independence': ('W12-H02: kebenaran NILAI (K1.c11 F2, K1.c12 F3; setelah text_readable) dan BENTUK ketat (K3.c01 F2, K3.c02 F3; text_strict) adalah '
@@ -199,7 +211,7 @@ def build_project():
                   {'id': 'mod-w12.project.K2.c03', 'rule': 'F3 terbaca menurut text_readable', 'depends_on': ['F3'], 'points': 7}]},
               'K3': {'name': 'Struktur dan format', 'points': 10, 'checks': [
                   {'id': 'mod-w12.project.K3.c01', 'rule': 'F2 terbaca DAN text_strict (hanya angka)', 'depends_on': ['F2'], 'points': 5},
-                  {'id': 'mod-w12.project.K3.c02', 'rule': 'F3 terbaca DAN text_strict (tanpa tanda kutip)', 'depends_on': ['F3'], 'points': 5}]},
+                  {'id': 'mod-w12.project.K3.c02', 'rule': 'F3 terbaca DAN text_strict (tanpa tanda kutip di mana pun)', 'depends_on': ['F3'], 'points': 5}]},
               'K4': {'name': 'Penjelasan proyek (komposisi K-A, 5 × CE-S1, P = 2)', 'points': 10,
                      'note': 'Soal tentang tugas proyek ini; terpisah dari komponen Concept explanation W12 (D-33 A.2a). Posisi kunci: b, d, a, c, b', 'items': items}},
           'point_check': 'K1 (nilai_valid 7×2 + rekap_nilai 3×6 + regresi 2×5 + hitung_remedial tambahan 2×4 = 50) + 5 + 5 = 60; K2 6 + 7 + 7 = 20; K3 5 + 5 = 10; K4 5×2 = 10; total 100'}
@@ -224,10 +236,16 @@ NGF = [('hitung_remedial', ([[80, 60, 70], 75], 2)), ('hitung_remedial', ([[0, 1
        ('hitung_remedial', ([[100, 0], 1], 1))]
 
 def read_f2(s):
+    """text_readable F2: teks digit ASCII (bentuk asli dipertahankan) atau None."""
     if s is None: return None
     t = str(s).strip()
     if t.lower().startswith('baris '): t = t[6:].strip()
     return t if t.isdigit() and t.isascii() else None
+
+def f2_value(t):
+    """W12-N12: nilai numerik F2 sebagai TEKS digit tanpa nol di depan ('0005' → '5', '000' → '0'), tanpa int(): tidak ada batas
+    panjang konversi (CPython ≥ 3.10.7/3.11 menolak int() > 4300 digit dengan ValueError) dan hasilnya deterministik."""
+    return t.lstrip('0') or '0'
 
 def read_f3(s):
     if s is None: return None
@@ -235,19 +253,63 @@ def read_f3(s):
     if len(t) >= 2 and t[0] == t[-1] and t[0] in '"\'': t = t[1:-1].strip()
     return t or None
 
+QUOTES = '"\''
+def score_fields(F2, F3):
+    """Kredit isian F2/F3 (MR-2, H02): nilai (K1), keterbacaan (K2), dan bentuk ketat (K3) dihitung TERPISAH.
+    F2: nilai = f2_value(teks terbaca) == '5' (N12); bentuk ketat = teks asli setelah strip tepat sama dengan teks terbaca (hanya digit).
+    F3: nilai = teks terbaca == '81 4'; bentuk ketat (N13) = terbaca DAN teks asli setelah strip tidak memuat tanda kutip ' atau \"
+    di mana pun DAN sama dengan teks terbaca. Kutip berpasangan di tepi tetap dibaca untuk nilai (tidak berubah)."""
+    f2, f3 = read_f2(F2), read_f3(F3)
+    raw2 = None if F2 is None else str(F2).strip(); raw3 = None if F3 is None else str(F3).strip()
+    k1 = (5 if f2 is not None and f2_value(f2) == '5' else 0) + (5 if f3 == '81 4' else 0)
+    k2 = (7 if f2 is not None else 0) + (7 if f3 is not None else 0)
+    k3 = (5 if f2 is not None and raw2 == f2 else 0) + (5 if f3 is not None and raw3 == f3 and not any(q in raw3 for q in QUOTES) else 0)
+    return k1, k2, k3
+
+# W12-N12/N13: kasus ekstrem isian; harapan (K1, K2, K3) dari F2/F3 SAJA, ditulis tangan dari aturan, lalu dibandingkan dengan evaluator
+FIELD_CASES = [
+    ('F2 4300 digit 9 (salah)', '9' * 4300, '81 4', (5, 14, 10)),
+    ('F2 4301 digit 9 (salah)', '9' * 4301, '81 4', (5, 14, 10)),
+    ('F2 5000 digit salah (1 diikuti nol)', '1' + '0' * 4999, '81 4', (5, 14, 10)),
+    ('F2 4300 nol lalu 5 (4301 karakter, nilai benar)', '0' * 4300 + '5', '81 4', (10, 14, 10)),
+    ('F2 10000 nol lalu 5 (nilai benar)', '0' * 10000 + '5', '81 4', (10, 14, 10)),
+    ('F2 4301 digit dengan spasi tepi dan awalan Baris (nilai benar, bukan bentuk ketat)', '  Baris ' + '0' * 4300 + '5  ', '81 4', (10, 14, 5)),
+    ('F2 spasi tepi', ' 5 ', '81 4', (10, 14, 10)),
+    ('F2 awalan "baris "', 'baris 5', '81 4', (10, 14, 5)),
+    ('F2 awalan "Baris " huruf besar', 'Baris 5', '81 4', (10, 14, 5)),
+    ('F2 kosong', '', '81 4', (5, 7, 5)),
+    ('F2 hanya spasi', '   ', '81 4', (5, 7, 5)),
+    ('F2 tanda plus', '+5', '81 4', (5, 7, 5)),
+    ('F2 tanda minus', '-5', '81 4', (5, 7, 5)),
+    ('F2 non-digit', 'lima', '81 4', (5, 7, 5)),
+    ('F2 desimal', '5.0', '81 4', (5, 7, 5)),
+    ('F2 digit non-ASCII', '\u0665', '81 4', (5, 7, 5)),
+    ('F2 spasi di tengah', '1 5', '81 4', (5, 7, 5)),
+    ('F2 nol', '0', '81 4', (5, 14, 10)),
+    ('F2 nol di depan (05)', '05', '81 4', (10, 14, 10)),
+    ('F3 tanpa kutip', '5', '81 4', (10, 14, 10)),
+    ('F3 kutip ganda berpasangan', '5', '"81 4"', (10, 14, 5)),
+    ('F3 kutip tunggal berpasangan', '5', "'81 4'", (10, 14, 5)),
+    ('F3 kutip pembuka tanpa penutup', '5', '"81 4', (5, 14, 5)),
+    ('F3 kutip penutup tanpa pembuka', '5', "81 4'", (5, 14, 5)),
+    ('F3 kutip campuran tidak berpasangan', '5', '"81 4\'', (5, 14, 5)),
+    ('F3 kutip di tengah', '5', '81 "4', (5, 14, 5)),
+    ('F3 kutip di tengah, nilai salah', '5', "27' 3", (5, 14, 5)),
+    ('F3 tanpa kutip, nilai salah (bentuk ketat tetap)', '5', '27 3', (5, 14, 10)),
+    ('F3 spasi tepi', '5', '  81 4  ', (10, 14, 10)),
+    ('F3 hanya sepasang kutip', '5', '""', (5, 7, 5)),
+    ('F3 kosong', '5', '', (5, 7, 5)),
+]
+
 def crit_checks(rb): return [c for c in rb['criteria']['K1']['checks'] if c.get('kind') == 'python_call']
 
 def evaluate(rb, sub):
     crit = rb['criteria']; K = {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0}
     for c in crit['K1']['checks']:
         if c.get('kind') == 'python_call' and W.python_check_result(sub['P1'] or '', c) == 'PASS': K['K1'] += c['points']
-    f2, f3 = read_f2(sub['F2']), read_f3(sub['F3'])
-    K['K1'] += 5 if f2 is not None and int(f2) == 5 else 0
-    K['K1'] += 5 if f3 == '81 4' else 0
+    k1, k2, k3 = score_fields(sub['F2'], sub['F3'])
     nonempty = any(l.strip() and not l.strip().startswith('#') for l in (sub['P1'] or '').splitlines())
-    K['K2'] += 6 if nonempty else 0; K['K2'] += 7 if f2 is not None else 0; K['K2'] += 7 if f3 is not None else 0
-    K['K3'] += 5 if (f2 is not None and str(sub['F2']).strip() == f2) else 0
-    K['K3'] += 5 if (f3 is not None and str(sub['F3']).strip() == f3) else 0
+    K['K1'] += k1; K['K2'] += (6 if nonempty else 0) + k2; K['K3'] += k3
     for q in crit['K4']['items']:
         if sub.get('K4', {}).get(q['id'][-2:]) == q['key']: K['K4'] += q['points']
     return K
@@ -281,6 +343,10 @@ def reviewer_examples(rb):
     # H01: input() di tingkat modul → setiap test FAIL_ERROR (konsekuensi perilaku, bukan penalti struktur); print di tingkat modul → lulus (E12)
     inp = PREF + 'x = input()\n'
     check(all(W.python_check_result(inp, c) == 'FAIL_ERROR' for c in crit_checks(rb)), 'proyek (H01): input() di tingkat modul → setiap test FAIL_ERROR (EOFError saat modul dimuat)')
+    # N12/N13: kasus ekstrem F2/F3 dihitung evaluator = harapan tangan; tidak ada exception
+    for nm, f2_, f3_, want in FIELD_CASES:
+        got = score_fields(f2_, f3_); check(got == want, f'proyek (N12/N13) {nm}: (K1, K2, K3) isian = {got}, harapan {want}')
+    check(len(FIELD_CASES) == 31, 'proyek (N12/N13): 31 kasus isian ekstrem')
     rows = []
     for eid, case, sub, want in EX:
         K = evaluate(rb, sub); got = (K['K1'], K['K2'], K['K3'], K['K4'])

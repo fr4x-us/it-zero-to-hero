@@ -6,6 +6,7 @@ CV = ['CE-V1 kosong → 0 poin', 'CE-V2 ID tidak dikenal → 0 poin, INVALID_ANS
       'CE-V4 bentuk salah → 0 poin, INVALID_ANSWER', 'CE-V5 jawaban sebagian dinilai sesuai format', 'CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin']
 CFB = 'Kunci dan umpan balik ditampilkan setelah attempt dinilai'
 CONCEPT = {}
+S06_MODELS = {}
 
 # ---- s01 CE-S4 (LO1) — perilaku while: 0 putaran, tidak berhenti (tanpa perubahan / arah salah), banyak putaran
 # Setiap item kiri = (nilai awal, kondisi, badan); verifikasi menjalankan program dengan batas pengaman 100 putaran.
@@ -118,31 +119,57 @@ CONCEPT['s05'] = dict(lo=5, fmt='CE-S2', maxp=3, rc=['fungsi mengirim hasilnya l
        feedback='Fungsi mengirim hasil lewat `return`; tanpa `return` nilainya `None`. `if k in d` mencegah KeyError untuk kunci baru. Urutan kunci mengikuti kemunculan pertama.')])
 
 # ---- s06 CE-S1 (LO6) — debugging: penelusuran balik, penelusuran dengan print, kasus uji
+# W12-N11 (putaran 4): SEMUA opsi menyebut penelusuran balik yang sama dan benar (`IndexError` di baris 4) dan perbaikan yang
+# sama, sehingga membaca penelusuran balik saja tidak menentukan kunci. Opsi berbeda pada dua dimensi seimbang (2 × 2):
+#   P = hasil `print(i)` sebelum baris error: benar (dijalankan) atau model "range ikut batas akhir dan print berlanjut
+#       melewati error" (dijalankan);
+#   R = sesudah perbaikan: kasus uji dijalankan ulang, atau "error hilang berarti fungsi pasti benar".
+# Kunci = P benar dan R benar. Setiap nilai P dan R muncul tepat di dua opsi, jadi kunci bukan "opsi tengah" pola.
 P06A = 'def total_akhir(data, n):\n    total = 0\n    for i in range(len(data) - n, len(data) + 1):\n        total += data[i]\n    return total\n'
 F06A = 'def total_akhir(data, n):\n    total = 0\n    for i in range(len(data) - n, len(data)):\n        total += data[i]\n    return total\n'
 P06B = 'def ambil_awal(kata, n):\n    hasil = ""\n    for i in range(n + 1):\n        hasil += kata[i]\n    return hasil\n'
 F06B = 'def ambil_awal(kata, n):\n    hasil = ""\n    for i in range(n):\n        hasil += kata[i]\n    return hasil\n'
+S06_TB = 'Penelusuran balik: `IndexError` di baris 4.'
+def s06_opt(trace, fix, retest):
+    return f'{S06_TB} Dengan `print(i)` sebelum baris 4 tercetak {trace}; indeks terbesar 3. {fix}, {retest}'
+def s06_variant(prog, fixed, call, want, tr_ok, tr_bad, fix, rt_ok, rt_bad, layout, wrong_fix, model_bad, stem):
+    """layout: huruf → (P benar?, R benar?). Kunci = (True, True). Rasional dihitung dari dimensi yang salah."""
+    want_t = want if want.isdigit() else f'`"{want}"`'
+    why_p = (f'`print(i)` hanya mencetak nilai sampai error terjadi: tercetak {tr_ok} dan program berhenti di baris 4. '
+             f'Nilai sesudahnya tidak pernah dicetak (`range` juga tidak mengikutkan batas akhir)')
+    a_, b_, got = wrong_fix
+    why_r = (f'Hilangnya error tidak membuktikan fungsi benar: mengganti `{a_}` menjadi `{b_}` juga menghilangkan error, tetapi '
+             f'kasus uji memberi {got}, bukan {want_t}. Kasus uji yang hasilnya diketahui harus dijalankan ulang')
+    opts, dr, tags = [], {}, {}
+    for L in 'abcd':
+        p_ok, r_ok = layout[L]; tags[L] = (p_ok, r_ok)
+        opts.append({'id': L, 'text': s06_opt(tr_ok if p_ok else tr_bad, fix, rt_ok if r_ok else rt_bad)})
+        if not (p_ok and r_ok): dr[L] = ' '.join(w + '.' for ok, w in ((p_ok, why_p), (r_ok, why_r)) if not ok)
+    key = [L for L in 'abcd' if layout[L] == (True, True)][0]
+    return dict(prog=prog, fixed=fixed, call=call, want=want, err=('IndexError', 4), opts=opts, dr=dr, key=key, tags=tags,
+                tr_ok=tr_ok, tr_bad=tr_bad, wrong_fix=wrong_fix, model_bad=model_bad, stem=stem,
+                feedback='Penelusuran balik hanya menunjukkan **di mana** error terjadi. `print` di dalam perulangan menunjukkan nilai '
+                         'yang benar-benar dicapai sampai error terjadi, sehingga terlihat kapan nilainya mulai salah. Hilangnya '
+                         'error belum membuktikan fungsi benar: setelah perbaikan, **jalankan ulang** kasus uji yang hasilnya diketahui.')
 CONCEPT['s06'] = dict(lo=6, fmt='CE-S1', maxp=3, rc=['penelusuran balik (traceback) menunjukkan jenis error dan baris tempat error terjadi',
     'penelusuran dengan print menampilkan nilai variabel di setiap putaran, sehingga terlihat kapan nilainya mulai salah',
     'kasus uji dengan hasil yang diketahui membuktikan bug dan dijalankan ulang untuk memastikan perbaikan'], variants=[
-  dict(prog=P06A, fixed=F06A, call='total_akhir([2, 5, 1, 4], 2)', want='5', err=('IndexError', 4), trace='2 3 4',
-       stem='Fungsi berikut seharusnya menjumlahkan `n` elemen terakhir `data`. Kasus uji `total_akhir([2, 5, 1, 4], 2)` seharusnya menghasilkan 5. Pilih langkah debugging yang paling tepat.',
-       mc=('Penelusuran balik menyebut `IndexError` di baris 4; `print(i)` sebelum baris 4 menampilkan 2, 3, lalu 4, padahal indeks terbesar 3. Ubah batas akhir menjadi `len(data)`, lalu jalankan ulang kasus uji sampai hasilnya 5', [
-           ('Penelusuran balik selalu menunjuk baris `for`, jadi error ada di baris 3; setelah `+ 1` dihapus kasus uji tidak perlu dijalankan lagi', 'Penelusuran balik menunjuk baris tempat error terjadi (baris 4), dan perbaikan harus dibuktikan dengan menjalankan ulang kasus uji'),
-           ('`IndexError` berarti `data` kosong; perbaikannya memeriksa `len(data) > 0` sebelum perulangan', 'Data tidak kosong; `print(i)` menunjukkan indeks 4 yang melewati indeks terbesar 3'),
-           ('Ganti `total += data[i]` menjadi `total += i` karena error hilang', 'Error memang hilang, tetapi kasus uji memberi 9, bukan 5; kasus uji membuktikan perbaikan itu salah')], 'c'),
-       wrong_fix=('total += data[i]', 'total += i', '9'),
-       feedback='Baca penelusuran balik (jenis error dan baris), telusuri nilai dengan `print` untuk melihat kapan nilainya salah, lalu perbaiki dan **jalankan ulang** kasus uji yang hasilnya diketahui.'),
-  dict(prog=P06B, fixed=F06B, call='ambil_awal("kode", 4)', want='kode', err=('IndexError', 4), trace='0 1 2 3 4',
-       stem='Fungsi berikut seharusnya mengambil `n` karakter pertama `kata`. Kasus uji `ambil_awal("kode", 4)` seharusnya menghasilkan `"kode"`. Pilih langkah debugging yang paling tepat.',
-       mc=('Penelusuran balik menyebut `IndexError` di baris 4; `print(i)` sebelum baris 4 menampilkan 0 sampai 4, padahal indeks terbesar 3. Ubah menjadi `range(n)`, lalu jalankan ulang kasus uji sampai hasilnya `"kode"`', [
-           ('Penelusuran balik selalu menunjuk baris `for`, jadi error ada di baris 3; setelah `+ 1` dihapus kasus uji tidak perlu dijalankan lagi', 'Penelusuran balik menunjuk baris tempat error terjadi (baris 4), dan perbaikan harus dibuktikan dengan menjalankan ulang kasus uji'),
-           ('`IndexError` berarti `kata` kosong; perbaikannya memeriksa `len(kata) > 0` sebelum perulangan', 'Teks tidak kosong; `print(i)` menunjukkan indeks 4 yang melewati indeks terbesar 3'),
-           ('Ganti `hasil += kata[i]` menjadi `hasil += kata[0]` karena error hilang', 'Error memang hilang, tetapi kasus uji memberi `"kkkkk"`, bukan `"kode"`; kasus uji membuktikan perbaikan itu salah')], 'a'),
-       wrong_fix=('hasil += kata[i]', 'hasil += kata[0]', 'kkkkk'),
-       feedback='Baca penelusuran balik (jenis error dan baris), telusuri nilai dengan `print` untuk melihat kapan nilainya salah, lalu perbaiki dan **jalankan ulang** kasus uji yang hasilnya diketahui.')])
+  s06_variant(P06A, F06A, 'total_akhir([2, 5, 1, 4], 2)', '5', '2, 3, lalu 4', '2, 3, 4, lalu 5', 'Batas akhir diubah menjadi `len(data)`',
+              'lalu kasus uji itu dijalankan ulang untuk memastikan hasilnya 5', 'dan hilangnya error sudah membuktikan bahwa fungsi benar',
+              {'a': (False, True), 'b': (True, False), 'c': (True, True), 'd': (False, False)},
+              ('range(len(data) - n, len(data) + 1)', 'range(len(data) - n - 1, len(data))', '10'),
+              ('range(len(data) - n, len(data) + 1)', 'range(len(data) - n, len(data) + 2)'),
+              'Fungsi berikut seharusnya menjumlahkan `n` elemen terakhir `data`. Kasus uji `total_akhir([2, 5, 1, 4], 2)` seharusnya '
+              'menghasilkan 5, tetapi program berhenti dengan error. Pilih langkah debugging dan kesimpulan yang **semuanya** benar.'),
+  s06_variant(P06B, F06B, 'ambil_awal("kode", 4)', 'kode', '0, 1, 2, 3, lalu 4', '0, 1, 2, 3, 4, lalu 5', '`range(n + 1)` diubah menjadi `range(n)`',
+              'lalu kasus uji itu dijalankan ulang untuk memastikan hasilnya `"kode"`', 'dan hilangnya error sudah membuktikan bahwa fungsi benar',
+              {'a': (True, True), 'b': (False, False), 'c': (False, True), 'd': (True, False)},
+              ('range(n + 1)', 'range(n - 1)', '`"kod"`'),
+              ('range(n + 1)', 'range(n + 2)'),
+              'Fungsi berikut seharusnya mengambil `n` karakter pertama `kata`. Kasus uji `ambil_awal("kode", 4)` seharusnya '
+              'menghasilkan `"kode"`, tetapi program berhenti dengan error. Pilih langkah debugging dan kesimpulan yang **semuanya** benar.')])
 
-VERSION = {'s01': '1.2', 's02': '1.1', 's03': '1.1', 's04': '1.1', 's05': '2.1', 's06': '1.1'}   # TPL-17: 1.0 produksi awal CB-3.4; s01 1.1/1.2 minor (rumusan konsep wajib/umpan balik, W12-F01/N03); s05 2.0 mayor (data dan pengecoh urutan, W12-F03); semua +minor: reachable_values (§3a, N04)
+VERSION = {'s01': '1.2', 's02': '1.1', 's03': '1.1', 's04': '1.1', 's05': '2.1', 's06': '2.0'}   # TPL-17: 1.0 produksi awal CB-3.4; s01 1.1/1.2 minor (rumusan konsep wajib/umpan balik, W12-F01/N03); s05 2.0 mayor (data dan pengecoh urutan, W12-F03); semua +minor: reachable_values (§3a, N04); s06 2.0 mayor (opsi dan kunci, W12-N11)
 
 def build_concept():
     tot = 0
@@ -164,7 +191,7 @@ def build_concept():
                 corr, ds, key = v['corr']; opts, dr = mc(corr, ds, key); d['correction_options'] = opts; d['correction_key'] = key; d['distractor_rationale'] = dr
                 d['credit_rule'] = f'P = {c["maxp"]}: baris salah dan perbaikan benar = {c["maxp"]}; hanya baris salah benar = {c["maxp"] // 2}; selain itu 0 (CE-S5)'
             elif c['fmt'] == 'CE-S1':
-                corr, ds, key = v['mc']; opts, dr = mc(corr, ds, key); d['options'] = opts; d['key'] = key; d['distractor_rationale'] = dr
+                d['options'] = v['opts']; d['key'] = v['key']; d['distractor_rationale'] = v['dr']
                 d['credit_rule'] = f'{c["maxp"]} bila pilihan = kunci; selain itu 0'
             elif c['fmt'] == 'CE-S2':
                 d['options'] = [{'id': L, 'text': t} for L, (t, _, _) in zip('abcde', v['multi'])]; d['key'] = [L for L, (t, w, _) in zip('abcde', v['multi']) if w is None]
@@ -270,13 +297,35 @@ def verify_concept():
         check(err_of(p.replace('        if k in hasil:\n            hasil[k] += 1\n        else:\n            hasil[k] = 1\n', '        hasil[k] += 1\n')) == 'KeyError', 'concept s05: tanpa if k in d → KeyError')
         check(out(p.replace('    return hasil\n', '') + 'print(r)\n')[1] == 'None', 'concept s05: tanpa return → r = None')
         tags = sorted(t for _, w, t in v['multi'] if w is None); check(tags == ['in-d', 'return', 'urutan'], f'concept s05: tiga pernyataan benar, satu per konsep {tags}')
-    # s06: penelusuran balik, penelusuran print, kasus uji, dan perbaikan salah dijalankan
-    for v in CONCEPT['s06']['variants']:
+    # s06 (W12-N11): semua fakta opsi dijalankan; strategi pengetahuan parsial A–C tidak menghasilkan kunci, D menghasilkan kunci
+    for x, v in zip('AB', CONCEPT['s06']['variants']):
         p, fx = v['prog'], v['fixed']
-        st, o, e = out(p + f'print({v["call"]})\n'); typ = e.strip().splitlines()[-1].split(':')[0]; ln = [int(x) for x in re.findall(r'line (\d+)', e)]
-        check(typ == v['err'][0] and v['err'][1] in ln, f'concept s06: {v["call"]} → {typ}, baris fungsi {ln} memuat {v["err"][1]}')
-        tr = p.replace('        hasil += kata[i]', '        print(i)\n        hasil += kata[i]').replace('        total += data[i]', '        print(i)\n        total += data[i]')
-        check(' '.join(out(tr + f'print({v["call"]})\n')[1].split('\n')) == v['trace'], f'concept s06: print(i) → {v["trace"]}')
-        check(out(fx + f'print({v["call"]})\n')[1] == v['want'], f'concept s06: perbaikan → {v["want"]} (kasus uji lulus)')
-        a, b, got = v['wrong_fix']; check(out(p.replace(a, b) + f'print({v["call"]})\n')[1] == got and got != v['want'], f'concept s06: perbaikan salah tanpa error tetapi kasus uji memberi {got}')
-        check(not W.python_topic_errors(fx, '12'), 'concept s06: versi benar subset W12')
+        st, o, e = out(p + f'print({v["call"]})\n'); typ = e.strip().splitlines()[-1].split(':')[0]; ln = [int(q) for q in re.findall(r'line (\d+)', e)]
+        check(typ == v['err'][0] and v['err'][1] in ln, f'concept s06 v{x}: {v["call"]} → {typ}, baris fungsi {ln} memuat {v["err"][1]} (penelusuran balik di semua opsi benar)')
+        body = '        hasil += kata[i]' if 'kata[i]' in p else '        total += data[i]'
+        seq = lambda code: [q for q in out(code + v['call'] + '\n')[1].split('\n') if q.isdigit()]   # pemanggilan saja: hanya keluaran print(i)
+        words = lambda t: [q.strip(',') for q in t.split() if q.strip(',').isdigit()]
+        tr = seq(p.replace(body, '        print(i)\n' + body))
+        check(tr == words(v['tr_ok']), f'concept s06 v{x}: print(i) sebelum baris 4 dijalankan → {tr} = teks opsi "{v["tr_ok"]}"')
+        a_, b_ = v['model_bad']; mb = seq(p.replace(a_, b_).replace(body, '        print(i)'))
+        check(mb == words(v['tr_bad']) and mb != tr, f'concept s06 v{x}: model "range ikut batas akhir, print melewati error" dijalankan → {mb} = "{v["tr_bad"]}" ≠ nyata')
+        check(max(int(q) for q in tr) == 3 + 1 and len(eval(v['call'].split('(', 1)[1].rsplit(',', 1)[0])) - 1 == 3, f'concept s06 v{x}: indeks terbesar 3; nilai terakhir yang tercetak 4')
+        check(out(fx + f'print({v["call"]})\n')[1] == v['want'].strip('`"'), f'concept s06 v{x}: perbaikan → {v["want"]} (kasus uji dijalankan ulang lulus)')
+        wa, wb, got = v['wrong_fix']; r_ = out(p.replace(wa, wb) + f'print({v["call"]})\n')
+        check(r_[0] == 'OK' and r_[1] == got.strip('`"') and r_[1] != v['want'].strip('`"'), f'concept s06 v{x}: perbaikan lain tanpa error memberi {got} ≠ {v["want"]} (hilangnya error bukan bukti)')
+        check(not W.python_topic_errors(fx, '12') and not W.python_topic_errors(p.replace(wa, wb), '12'), f'concept s06 v{x}: versi benar dan perbaikan salah subset W12')
+        tx = {o['id']: o['text'] for o in v['opts']}
+        check(all(t.startswith(S06_TB) and t.count('IndexError') == 1 and t.count('baris 4') == 2 for t in tx.values()), f'concept s06 v{x}: semua opsi menyebut jenis error dan baris yang sama (penelusuran balik tidak menentukan kunci)')
+        check(sorted(v['tags'].values()) == [(False, False), (False, True), (True, False), (True, True)], f'concept s06 v{x}: 2 × 2 seimbang (setiap nilai P dan R tepat di dua opsi)')
+        ln_ = sorted(len(t) for t in tx.values()); k_ = len(tx[v['key']])
+        check(ln_[0] < k_ < ln_[-1], f'concept s06 v{x}: panjang kunci {k_} bukan terpendek maupun terpanjang {ln_}')
+        # strategi: pilih opsi yang SEMUA pernyataannya sesuai keyakinan; kredit penuh hanya bila satu-satunya pilihan = kunci
+        def pick(p_belief, r_belief):
+            return [L for L, (p_ok, r_ok) in v['tags'].items() if (p_belief is None or p_ok == p_belief) and (r_belief is None or r_ok == r_belief)]
+        A, B, C, D = pick(None, None), pick(False, True), pick(True, False), pick(True, True)
+        check(len(A) == 4, f'concept s06 v{x}: model A (hanya penelusuran balik) tidak dapat menyingkirkan satu opsi pun {A}')
+        check(len(B) == 1 and B[0] != v['key'], f'concept s06 v{x}: model B (penelusuran balik + perbaikan, print salah) memilih {B} ≠ kunci → 0')
+        check(len(C) == 1 and C[0] != v['key'], f'concept s06 v{x}: model C (penelusuran balik + print, tanpa uji ulang) memilih {C} ≠ kunci → 0')
+        check(D == [v['key']], f'concept s06 v{x}: model D (ketiga konsep) memilih kunci {D} → 3')
+        S06_MODELS[x] = {'A': A, 'B': B, 'C': C, 'D': D, 'key': v['key']}
+    check(CONCEPT['s06']['variants'][0]['key'] == 'c' and CONCEPT['s06']['variants'][1]['key'] == 'a', 'concept s06: posisi kunci tetap (c, a)')

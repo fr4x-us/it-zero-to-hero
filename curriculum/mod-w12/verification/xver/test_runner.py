@@ -43,6 +43,14 @@ CASES = [
     ('lain=FAIL tanpa versi gagal', [step(1, '@@STATUS ' + ALL('PASS') + ' lain=FAIL')], OK_GIT(), 1),
     ('git gagal sebelum', [step(0, cross=False)], git_seq((None, None, 'perintah git gagal'), (SHA1, '', None)), 1),
     ('git gagal sesudah', [step(0, cross=False)], git_seq((SHA1, '', None), (None, None, 'perintah git gagal')), 1),
+    # W12-N10: sentinel @@STATUS sebagai token utuh (fail-closed untuk baris mesin cacat)
+    ('N10 @@STATUS_BROKEN dengan empat PASS dan exit 0', [step(0, '@@STATUS_BROKEN ' + ALL('PASS'))], OK_GIT(), 1),
+    ('N10 @@STATUS_BROKEN pada langkah tanpa versi', [step(0, '@@STATUS_BROKEN ' + ALL('PASS'), cross=False)], OK_GIT(), 1),
+    ('N10 @@STATUS: (tanda baca menempel)', [step(0, '@@STATUS: ' + ALL('PASS'))], OK_GIT(), 1),
+    ('N10 @@status huruf kecil', [step(0, '@@status ' + ALL('PASS'))], OK_GIT(), 1),
+    ('N10 baris sah + baris cacat', [step(0, '@@STATUS ' + ALL('PASS'), extra=f'print({"@@STATUSX " + ALL("PASS")!r});')], OK_GIT(), 1),
+    ('N10 teks @@STATUS di tengah baris biasa tetap bukan baris mesin', [step(0, '@@STATUS ' + ALL('PASS'), extra="print('  OK runner: @@STATUS pada langkah tanpa versi');")], OK_GIT(), 0),
+    ('N10 langkah tanpa versi mencetak nama uji berisi @@STATUS di tengah baris', [step(0, cross=False, extra="print('  OK runner: @@STATUS ganda');")], OK_GIT(), 0),
     ('HEAD berubah', [step(0, cross=False)], git_seq((SHA1, '', None), (SHA2, '', None)), 1),
     ('status tree berubah', [step(0, cross=False)], git_seq((SHA1, '', None), (SHA1, ' M x\n', None)), 1),
 ]
@@ -91,14 +99,27 @@ def unit_config():
         def run_cfg(cfg):
             env = {k: v for k, v in os.environ.items() if k not in ('W12_PYTHONS', 'W11_PYTHONS')}; env['PATH'] = d; env['W12_PYTHONS'] = cfg
             r = subprocess.run([PY, '-I', '-B', '-c', code, HERE], capture_output=True, text=True, env=env)
-            return r.returncode, [l for l in r.stdout.splitlines() if l.startswith('@@STATUS')], r.stdout
+            return r.returncode, [l for l in r.stdout.splitlines() if l.split()[:1] == ['@@STATUS']], r.stdout
         for name, cfg in [('versi di luar daftar (3.9)', f'3.9={PY}'), ('versi ganda', f'{real}={PY},{real}={PY}'), ('entri rusak', 'abc'),
                           ('bukan CPython', f'3.11={pypy}'), ('probe exit ≠ 0', f'3.12={rc3}'), ('keluaran probe tidak sah', f'3.10={junk}'),
                           ('major.minor tidak sesuai', f'3.10={PY}' if real != '3.10' else f'3.11={PY}')]:
             rc, st, out = run_cfg(cfg)
             res.append((f'pyver H04: {name} → exit 1, lain=FAIL', rc == 1 and len(st) == 1 and st[0].endswith('lain=FAIL') and 'KESALAHAN KONFIGURASI' in out))
+        # W12-N10: entri kosong dalam konfigurasi eksplisit; komponen patch bool/negatif dari probe
+        mm = real.split('.')
+        ptrue = fake('ptrue', f'echo \'["cpython", [{mm[0]}, {mm[1]}, true]]\'')
+        pneg = fake('pneg', f'echo \'["cpython", [{mm[0]}, {mm[1]}, -1]]\'')
+        pfalse = fake('pfalse', f'echo \'["cpython", [{mm[0]}, false, 0]]\'')
+        for name, cfg in [('N10 entri kosong di akhir (koma)', f'{real}={PY},'), ('N10 entri kosong di awal', f',{real}={PY}'),
+                          ('N10 entri kosong di tengah (,,)', f'{real}={PY},,'), ('N10 entri hanya spasi', f'{real}={PY}, ,'),
+                          ('N10 probe patch boolean true', f'{real}={ptrue}'), ('N10 probe patch negatif -1', f'{real}={pneg}'),
+                          ('N10 probe minor boolean false', f'{real}={pfalse}')]:
+            rc, st, out = run_cfg(cfg)
+            res.append((f'pyver {name} → exit 1, lain=FAIL (bukan NOT RUN)', rc == 1 and len(st) == 1 and st[0].endswith('lain=FAIL') and 'KESALAHAN KONFIGURASI' in out))
         rc, st, out = run_cfg(f'{real}={PY}')
         res.append((f'pyver H04: konfigurasi sah ({real}) → tanpa kesalahan', rc == 0 and 'TANPA-KESALAHAN' in out))
+        rc, st, out = run_cfg('   ')
+        res.append(('pyver N10: W12_PYTHONS hanya spasi = tidak dikonfigurasi (PATH kosong → NOT RUN exit 2, bukan FAIL)', rc == 2 and st and st[0].split() == ['@@STATUS'] + [f'{v}=NOT_RUN' for v in RA.VERSIONS]))
     code2 = 'import sys; sys.path.insert(0, sys.argv[1]); import pyver; pyver.finish({"3.9": 3}, {})'
     r = subprocess.run([PY, '-I', '-B', '-c', code2, HERE], capture_output=True, text=True)
     res.append(('pyver H04: finish() dengan hitungan untuk versi tidak dijalankan → exit 1', r.returncode == 1 and 'STATUS TIDAK KONSISTEN' in r.stdout))

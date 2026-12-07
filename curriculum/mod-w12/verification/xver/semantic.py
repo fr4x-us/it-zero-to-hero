@@ -91,6 +91,34 @@ for x, (fn, bug, fix, opts) in S20.items():
     for o, args in opts.items():
         cases.append((f'c18 teori s20 {x} opsi {o}: versi rusak {"≠" if o == key else "="} versi benar', 'fix', (code, sub(code, (bug, fix)), fn, args), o == key))
 
+# c17/c18 concept s06 (W12-N11): semua opsi menyebut penelusuran balik yang sama, jadi bukti datang dari dua dimensi lain.
+#  - print tracing: keluaran print(i) yang DIJALANKAN = urutan di opsi kunci, ≠ urutan opsi model "range ikut batas akhir / print
+#    melewati error" (model B);
+#  - uji ulang: perbaikan lain yang menghilangkan error DIJALANKAN dan memberi hasil ≠ kasus uji (model C salah);
+#  - strategi pengetahuan parsial: A (hanya penelusuran balik) tidak menyingkirkan opsi; B dan C memilih opsi ≠ kunci; D = kunci.
+import re as _re
+C06 = ld('concept/items/s06.yaml')
+for v in C06['variants']:
+    x = v['variant_id'][-2:]; prog = v['code']; tx = {o['id']: o['text'] for o in v['options']}
+    body = '        hasil += kata[i]' if 'kata[i]' in prog else '        total += data[i]'
+    seqs = {L: [int(q) for q in _re.findall(r'\d+', t.split('tercetak', 1)[1].split(';', 1)[0])] for L, t in tx.items()}
+    call_ = _re.search(r'Kasus uji `([^`]+)`', v['stem']).group(1)
+    rt_ok = {L: 'dijalankan ulang' in t for L, t in tx.items()}
+    real = seqs[v['key']]
+    p_ok = {L: seqs[L] == real for L in tx}
+    cases.append((f'c17 concept s06 {x}: print(i) dijalankan = urutan opsi kunci {real}', 'trace', (prog.replace(body, '        print(i)\n' + body), call_, real), True))
+    bad = [L for L in tx if not p_ok[L]]
+    mb = prog.replace('range(n + 1)', 'range(n + 2)').replace('range(len(data) - n, len(data) + 1)', 'range(len(data) - n, len(data) + 2)').replace(body, '        print(i)')
+    cases.append((f'c17 concept s06 {x}: model B (range ikut batas akhir, print melewati error) = urutan opsi {bad} ≠ nyata', 'trace', (mb, call_, seqs[bad[0]]), True))
+    cases.append((f'c17 concept s06 {x}: dua opsi urutan salah memuat urutan model yang sama', 'static', len(bad) == 2 and seqs[bad[0]] == seqs[bad[1]] != real, True))
+    wrong = prog.replace('range(n + 1)', 'range(n - 1)').replace('range(len(data) - n, len(data) + 1)', 'range(len(data) - n - 1, len(data))')
+    fixed = prog.replace('range(n + 1)', 'range(n)').replace('range(len(data) - n, len(data) + 1)', 'range(len(data) - n, len(data))')
+    cases.append((f'c18 concept s06 {x}: perbaikan lain tanpa error memberi hasil ≠ perbaikan benar (hilangnya error bukan bukti)', 'nofixproof', (wrong, fixed, call_), True))
+    pick = lambda pb, rb: [L for L in tx if (pb is None or p_ok[L] == pb) and (rb is None or rt_ok[L] == rb)]
+    cases.append((f'c16/c17/c18 concept s06 {x}: strategi A {pick(None, None)} tak menentukan; B {pick(False, True)} dan C {pick(True, False)} ≠ kunci {v["key"]}; D = kunci',
+                  'static', len(pick(None, None)) == 4 and pick(False, True) != [v['key']] and len(pick(False, True)) == 1 and pick(True, False) != [v['key']]
+                  and len(pick(True, False)) == 1 and pick(True, True) == [v['key']] and all(t.count('IndexError') == 1 for t in tx.values()), True))
+
 # ---- 2. bukti lemah lab/proyek: program alternatif TANPA konstruksi konsep lulus fixture yang sama
 lab = {a: ld(f'lab/{a}/checks.yaml')['variants'] for a in ('act-01', 'act-02', 'act-03')}
 ALT = {
@@ -127,6 +155,12 @@ def check(py, kind, d):
     if kind == 'tf2':
         r = run(py, d[0], []); ok, mo = norm(r['out']).split('\n'); assert ok == repr(d[1]), (ok, d[1]); return ok != mo
     if kind == 'fix': return call(py, d[0], d[2], d[3]) != call(py, d[1], d[2], d[3])
+    if kind == 'trace':
+        r = run(py, d[0] + d[1] + '\n', []); return [int(q) for q in norm(r['out']).split('\n') if q.strip().isdigit()] == d[2]
+    if kind == 'nofixproof':
+        a_, b_ = run(py, d[0] + f'print({d[2]})\n', []), run(py, d[1] + f'print({d[2]})\n', [])
+        return a_['type'] is None and b_['type'] is None and norm(a_['out']) != norm(b_['out'])
+    if kind == 'static': return d
 
 if __name__ == '__main__':
     require(); counts, fails = {}, {}

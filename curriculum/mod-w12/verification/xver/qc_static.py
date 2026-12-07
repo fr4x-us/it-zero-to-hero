@@ -63,11 +63,20 @@ def f3(s):
     t = s.strip()
     if len(t) >= 2 and t[0] == t[-1] and t[0] in '"\'': t = t[1:-1].strip()
     return t or None
+def val2(t):   # W12-N12: nilai F2 sebagai teks digit tanpa nol di depan (tanpa int())
+    while len(t) > 1 and t[0] == '0': t = t[1:]
+    return t
 EX = [('F2', ' 5 ', '5', True), ('F2', 'Baris 5', '5', False), ('F2', 'lima', None, False), ('F2', '5.0', None, False), ('F2', '', None, False),
-      ('F3', '81 4', '81 4', True), ('F3', '"81 4"', '81 4', False), ('F3', "'81 4'", '81 4', False), ('F3', '  ', None, False)]
+      ('F2', '0' * 4300 + '5', '5', True), ('F2', '9' * 4301, '9' * 4301, True), ('F2', '+5', None, False), ('F2', '1 5', None, False),
+      ('F3', '81 4', '81 4', True), ('F3', '"81 4"', '81 4', False), ('F3', "'81 4'", '81 4', False), ('F3', '  ', None, False),
+      ('F3', '"81 4', '"81 4', False), ('F3', '81 "4', '81 "4', False), ("F3", "81 4'", "81 4'", False)]
 for fld, inp, read, strict in EX:
-    got = (f2 if fld == 'F2' else f3)(inp); st = got is not None and inp.strip() == got
-    R('QC-08', f'{fld} {inp!r}: terbaca {read!r}, bentuk ketat {strict}', got == read and st == strict, f'dapat {got!r}/{st}')
+    got = (f2 if fld == 'F2' else f3)(inp)
+    if fld == 'F2' and got is not None: got = val2(got)
+    st = got is not None and (inp.strip().isdigit() if fld == 'F2' else (inp.strip() == got and '"' not in inp and "'" not in inp))
+    R('QC-08', f'{fld} {inp[:12]!r}{"…" if len(inp) > 12 else ""} ({len(inp)} karakter): nilai terbaca {read[:12] if read else read!r}, bentuk ketat {strict}', got == read and st == strict, f'dapat {got!r:.20}/{st}')
+R('QC-08', 'rubric (N12/N13): text_readable menyebut perbandingan teks digit tanpa int(); text_strict menyebut kutip di mana pun',
+  'tanpa konversi ke bilangan bulat' in rb['field_rules']['text_readable'] and 'di mana pun' in rb['field_rules']['text_strict'])
 fr = rb['field_rules']
 R('QC-08', 'rubric: aturan text_readable, text_strict, validity, dependency_rule tertulis', all(k in fr for k in ('text_readable', 'text_strict', 'validity', 'dependency_rule')))
 deps = [c for K in ('K1', 'K2', 'K3') for c in rb['criteria'][K]['checks'] if not c.get('kind')]

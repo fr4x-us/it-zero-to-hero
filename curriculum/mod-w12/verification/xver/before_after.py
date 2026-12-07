@@ -13,6 +13,7 @@ from xver_graded import passes
 BASE = '9e506c3d06637abae6347b2c2be9886e6236b846'    # HEAD review putaran 1
 BASE2 = 'd45195752c71144fb757e389b01d5e976cbc7eba'   # HEAD review putaran 2 (N02)
 BASE3 = 'cb40e2a5265620a22f5dbcd5fcebbf6d59ec41c1'   # HEAD review putaran 3 (N06–N08, L-5)
+BASE4 = '6d9a2d9ae9a9b1f6053f294e906efa62b720f761'   # HEAD review putaran 4 (N11)
 def old(p, base=BASE):
     r = subprocess.run(['git', '-C', ROOT, 'show', f'{base}:curriculum/mod-w12/{p}'], capture_output=True, text=True)
     if r.returncode: print(f'NOT RUN: git show {base[:7]}:{p} gagal ({r.stderr.strip()[:80]})'); print('@@STATUS ' + ' '.join(f'{v}=NOT_RUN' for v in ('3.10', '3.11', '3.12', '3.13'))); sys.exit(2)
@@ -60,6 +61,22 @@ M.append(('N08', 'proyek: hitung_remedial tanpa nilai kembali untuk daftar koson
 M.append(('N08', 'proyek: hitung_remedial mengembalikan False untuk daftar kosong (tipe bool)', ref.replace('    jumlah = 0\n    for n in daftar_nilai:', '    if len(daftar_nilai) == 0:\n        return False\n    jumlah = 0\n    for n in daftar_nilai:'), pk(P_OLD3), pk(P_NEW)))
 M.append(('N08', 'proyek: hitung_remedial menghitung nilai tepat di batas hanya bila batas 0', ref.replace('        if n < batas:', '        if n < batas or (batas == 0 and n == 0):'), pk(P_OLD3), pk(P_NEW)))
 
+# W12-N11 (baseline 6d9a2d9): strategi A "pilih opsi yang menyebut IndexError di baris 4" (hanya membaca penelusuran balik).
+# LAMA: tepat satu opsi → kunci (3/3, RED). BARU: semua opsi menyebutnya → strategi tidak menentukan (GREEN).
+C_OLD, C_NEW = old('concept/items/s06.yaml', BASE4)['variants'], new('concept/items/s06.yaml')['variants']
+def tb_only(v): return [o['id'] for o in v['options'] if 'IndexError` di baris 4' in o['text']]
+N11 = []
+for vo, vn in zip(C_OLD, C_NEW):
+    x = vn['variant_id'][-2:]
+    N11.append((f'N11 concept s06 {x}: hanya penelusuran balik → LAMA {tb_only(vo)} (kunci {vo["key"]}) → BARU {tb_only(vn)}',
+                tb_only(vo) == [vo['key']] and len(tb_only(vn)) == 4))
+    pr = lambda v: [o['id'] for o in v['options'] if 'print(i)' in o['text']]
+    N11.append((f'N11 concept s06 {x}: opsi yang memuat hasil print(i) → LAMA {pr(vo)} (hanya kunci; print tidak dibedakan) → BARU {pr(vn)} (dua urutan berbeda)',
+                pr(vo) == [vo['key']] and len(pr(vn)) == 4 and len({o['text'].split('tercetak', 1)[1].split(';', 1)[0] for o in vn['options']}) == 2))
+    ul = lambda v: [o['id'] for o in v['options'] if 'dijalankan ulang' in o['text'] or 'jalankan ulang' in o['text']]
+    N11.append((f'N11 concept s06 {x}: opsi yang menyebut uji ulang → LAMA {ul(vo)} → BARU {ul(vn)} (dua dari empat; kunci di antaranya)',
+                vo['key'] in ul(vo) and len(ul(vn)) == 2 and vn['key'] in ul(vn)))
+
 if __name__ == '__main__':
     require(); counts, fails = {}, {}
     for ver, py in PYS.items():
@@ -76,4 +93,8 @@ if __name__ == '__main__':
             if not all(passes(py, chk['reference_solution'], c) for c in chk['checks']): F(); print(f'  GAGAL [{ver}] acuan {nm} tidak lulus fixture baru')
         counts[ver] += 1
         if not all(passes(py, ref, c) for c in pk(P_NEW)): F(); print(f'  GAGAL [{ver}] acuan proyek tidak lulus fixture baru')
+        for lab_, ok_ in N11:
+            counts[ver] += 1
+            if not ok_: F(); print(f'  GAGAL [{ver}] {lab_}')
+            elif ver == list(PYS)[0]: print(f'  OK {lab_}')
     finish(counts, fails)

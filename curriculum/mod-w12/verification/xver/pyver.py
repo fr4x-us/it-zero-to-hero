@@ -23,7 +23,8 @@ def probe(p):
     if r.returncode != 0: return None, f'{p}: probe keluar dengan kode {r.returncode}'
     try:
         impl, ver = json.loads(r.stdout.strip().splitlines()[-1])
-        assert isinstance(impl, str) and isinstance(ver, list) and len(ver) == 3 and all(isinstance(x, int) for x in ver)
+        # W12-N10: komponen versi harus int SEBENARNYA (bool adalah subkelas int: True/False ditolak) dan nonnegatif
+        assert type(impl) is str and impl and type(ver) is list and len(ver) == 3 and all(type(x) is int and x >= 0 for x in ver)
     except Exception:
         return None, f'{p}: keluaran probe tidak sah {r.stdout.strip()[:60]!r}'
     return (impl, '.'.join(str(x) for x in ver), f'{ver[0]}.{ver[1]}'), None
@@ -34,9 +35,11 @@ def discover():
     found = {}
     env = (os.environ.get('W12_PYTHONS') or os.environ.get('W11_PYTHONS') or '').strip()
     if env:
+        # W12-N10: konfigurasi eksplisit yang tidak kosong tidak boleh memuat entri kosong (',,', koma di awal/akhir): itu
+        # kesalahan konfigurasi (FAIL), bukan interpreter tidak tersedia. Variabel kosong/hanya spasi = tidak dikonfigurasi.
         for part in env.split(','):
             part = part.strip()
-            if not part: continue
+            if not part: CONFIG_ERRORS.append(f'entri konfigurasi kosong di W12_PYTHONS {env!r}'); continue
             if part.count('=') != 1 or not all(x.strip() for x in part.split('=')):
                 CONFIG_ERRORS.append(f'entri konfigurasi rusak {part!r}'); continue
             v, p = (x.strip() for x in part.split('='))

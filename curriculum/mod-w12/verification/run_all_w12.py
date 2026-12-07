@@ -37,13 +37,14 @@ STEPS = [
     ('butir bernilai dan contoh negatif lintas versi', X('xver_graded.py'), True),
     ('bukti klasifikasi semantik kuat/lemah lintas versi', X('semantic.py'), True),
     ('model miskonsepsi tambahan dan fungsi mandiri (audit) lintas versi', X('misconceptions.py'), True),
-    ('bukti sebelum/sesudah revisi (fixture lama dari git 9e506c3, d451957, dan cb40e2a)', X('before_after.py'), True),
+    ('bukti sebelum/sesudah revisi (fixture lama dari git 9e506c3, d451957, cb40e2a, dan 6d9a2d9)', X('before_after.py'), True),
+    ('red-green evaluator isian F2/F3 lintas versi (N12/N13; evaluator lama dari git 6d9a2d9)', X('xver_fields.py'), True),
     ('QC-06 tumpang-tindih materi ↔ butir bernilai', X('qc06_overlap.py'), False),
     ('referensi berkas, skrip, dan bagian review.md (R04)', X('refs_check.py'), False),
     ('preservasi data matriks W9–W11 dan matriks Codex terhadap baseline main', X('matrix_preservation.py'), False),
     ('QC statis: nama field §3a, reachable_values, spec ↔ YAML, visibilitas VC-1–VC-5', X('qc_static.py'), False),
-    ('uji regresi runner dan propagasi status (N01)', X('test_runner.py'), False),
-    ('red-green runner dan pyver terhadap HEAD review d451957 (N01)', X('runner_redgreen.py'), False),
+    ('uji regresi runner dan propagasi status (N01, N10)', X('test_runner.py'), False),
+    ('red-green runner dan pyver terhadap HEAD review d451957 dan 6d9a2d9 (N01, N10)', X('runner_redgreen.py'), False),
 ]
 GATES = [
     ('gate: build_matrix_w09_w16.py (cek, tanpa --write)', [PY, '-B', os.path.join(V, 'build_matrix_w09_w16.py')], False),
@@ -54,9 +55,23 @@ GATES = [
     ('gate: test_provenance.py', [PY, '-B', os.path.join(V, 'test_provenance.py')], False),
 ]
 
+SENTINEL = '@@STATUS'
+def status_lines(lines):
+    """W12-N10: baris mesin dikenali per TOKEN, bukan per awalan string. Kandidat = baris yang token pertamanya diawali
+    '@@STATUS' (tanpa membedakan huruf besar/kecil). Kandidat sah hanya bila token pertamanya TEPAT '@@STATUS'; kandidat lain
+    (mis. '@@STATUS_BROKEN …', '@@STATUS:…', '@@status …') adalah baris cacat dan membuat langkah FAIL (fail-closed).
+    Teks '@@STATUS' di tengah baris biasa (mis. nama skenario uji) bukan baris mesin. Kembalikan (sah, cacat)."""
+    ok, bad = [], []
+    for l in lines:
+        toks = l.split()
+        if not toks or not toks[0].upper().startswith(SENTINEL): continue
+        (ok if toks[0] == SENTINEL else bad).append(l)
+    return ok, bad
+
 def parse_status(lines):
-    """Kembalikan (dict versi→status, lain_fail, galat). Menolak baris hilang/ganda, versi hilang/ganda/asing, nilai tidak sah."""
-    found = [l for l in lines if l.startswith('@@STATUS')]
+    """Kembalikan (dict versi→status, lain_fail, galat). Menolak baris hilang/ganda/cacat, versi hilang/ganda/asing, nilai tidak sah."""
+    found, bad = status_lines(lines)
+    if bad: return None, False, f'baris status mesin cacat {bad[0][:60]!r} (sentinel harus token utuh {SENTINEL!r})'
     if not found: return None, False, '@@STATUS tidak ada'
     if len(found) > 1: return None, False, f'@@STATUS ganda ({len(found)} baris)'
     toks = found[0].split()[1:]; st = {}; lain = False
@@ -77,7 +92,7 @@ def classify(rc, out, cross):
     """Status satu langkah dari exit code dan keluarannya. Kembalikan (status, ringkasan versi, galat)."""
     lines = [l.strip() for l in out.splitlines() if l.strip()]
     if not cross:
-        if any(l.startswith('@@STATUS') for l in lines): return 'FAIL', '', '@@STATUS pada langkah tanpa versi'
+        if any(status_lines(lines)): return 'FAIL', '', '@@STATUS (atau sentinel cacat) pada langkah tanpa versi'
         return {0: 'PASS', 2: 'NOT RUN'}.get(rc, 'FAIL'), '', None if rc in (0, 1, 2) else f'exit code tidak dikenal {rc}'
     st, lain, err = parse_status(lines)
     if err: return 'FAIL', '', f'status mesin rusak: {err}'
@@ -120,7 +135,7 @@ def main(argv=None, steps=None, git=None, runner=subprocess.run, cwd=ROOT):
         except Exception as e: rc, out = 1, f'perintah tidak dapat dijalankan: {e}'
         st, vs, err = classify(rc, out, cross); dt = time.time() - t0
         rows.append((st, name, rc, dt, vs, err))
-        tail = [l for l in out.strip().splitlines() if l.strip() and not l.startswith('@@STATUS')][-3:]
+        tail = [l for l in out.strip().splitlines() if l.strip() and not any(status_lines([l]))][-3:]
         print(f'\n[{st}] {name} (exit {rc}, {dt:.0f} s)' + (f'\n    per versi: {vs}' if vs else '') + (f'\n    galat status: {err}' if err else ''))
         for l in tail: print('    ' + l[:200])
     head2, after, gerr2 = git()
