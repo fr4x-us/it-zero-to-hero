@@ -4,8 +4,9 @@ Status: kerangka dibuat INT-02 (Issue #54, 2026-12-06). **W9 diisi CB-3.1**
 (Issue #56; diterima owner, PR #59 merge `438a1db`). **W10 diisi CB-3.2**
 (Issue #66 ditutup; PR #67 merge `7191d58`). **W11 diisi CB-3.3**
 (Issue #68 ditutup; PR #69 merge `6e934f9`; koreksi FIX-01 PR #73 merge
-`7f85a57`). **W12 diisi CB-3.4** (Issue #74, 2026-12-07; anotasi penulis,
-belum review independen atau penerimaan owner). Data W09, W10, dan W11 tidak
+`7f85a57`). **W12 diisi CB-3.4** (Issue #74, 2026-12-07; direvisi atas review
+independen putaran 1 (W12-F01–F05, R01–R04); anotasi penulis, belum
+penerimaan owner). Data W09, W10, dan W11 tidak
 diubah oleh CB-3.4.
 
 Pemilik eksklusif: **Claude** (CB-3; keputusan owner I54:K-5). Dokumen ini

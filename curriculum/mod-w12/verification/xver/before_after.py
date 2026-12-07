@@ -1,0 +1,56 @@
+"""Bukti sebelum/sesudah revisi review W12 (R01, R02, audit mandiri), lintas CPython 3.10–3.13.
+
+Fixture LAMA dibaca dari commit yang direview (9e506c3) lewat git; fixture BARU dari checkout. Untuk setiap model yang ditutup:
+  - pada fixture lama model itu LULUS semua test bernilai (celah memang ada; bila tidak, klaim celah salah → FAIL);
+  - pada fixture baru model itu GAGAL ≥ 1 test bernilai;
+  - solusi acuan baru lulus semua fixture baru.
+Tanpa git atau commit lama: NOT RUN (exit 2), bukan PASS."""
+import os, sys, subprocess, yaml
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.dont_write_bytecode = True
+from pyver import PYS, MOD, ROOT, require, finish
+from xver_graded import passes
+BASE = '9e506c3d06637abae6347b2c2be9886e6236b846'
+def old(p):
+    r = subprocess.run(['git', '-C', ROOT, 'show', f'{BASE}:curriculum/mod-w12/{p}'], capture_output=True, text=True)
+    if r.returncode: print(f'NOT RUN: git show {BASE[:7]}:{p} gagal ({r.stderr.strip()[:80]})'); print('@@STATUS ' + ' '.join(f'{v}=NOT_RUN' for v in ('3.10', '3.11', '3.12', '3.13'))); sys.exit(2)
+    return yaml.safe_load(r.stdout)
+new = lambda p: yaml.safe_load(open(os.path.join(MOD, p), encoding='utf-8'))
+L_OLD, L_NEW = old('lab/act-03/checks.yaml')['variants'], new('lab/act-03/checks.yaml')['variants']
+P_OLD, P_NEW = old('project/rubric.yaml'), new('project/rubric.yaml')
+pk = lambda rb: [c for c in rb['criteria']['K1']['checks'] if c.get('kind')]
+negs = lambda d: {n['name']: n['code'] for n in d['negative_examples']}
+M = []   # (temuan, label, kode, fixture lama, fixture baru)
+for i in (0, 1):
+    n = negs(L_NEW[i]); x = 'AB'[i]
+    M.append(('R01', f'lab act-03 v{x}: menolak semua angka bernol di depan', n['menolak semua angka bernol di depan'], L_OLD[i]['checks'], L_NEW[i]['checks']))
+    M.append(('audit', f'lab act-03 v{x}: len(bagian) >= 2 (catatan tiga bagian diterima)', n['menerima catatan dengan lebih dari dua bagian (len(bagian) >= 2)'], L_OLD[i]['checks'], L_NEW[i]['checks']))
+M.append(('audit', 'lab act-03 vB: panjang dihitung sebelum strip', negs(L_NEW[1])['panjang dihitung sebelum strip'], L_OLD[1]['checks'], L_NEW[1]['checks']))
+n = negs(P_NEW); ref = P_NEW['reference_solution']
+M.append(('R01', 'proyek: nilai_valid menolak semua nilai bernol di depan', n['nilai_valid menolak semua nilai bernol di depan (085 dianggap tidak sah)'], pk(P_OLD), pk(P_NEW)))
+M.append(('R02', 'proyek: hitung_remedial memakai konstanta 75', n['hitung_remedial mengabaikan parameter batas (konstanta 75)'], pk(P_OLD), pk(P_NEW)))
+# audit: nilai_valid tanpa isdigit, sedangkan rekap_nilai memvalidasi sendiri (tidak memanggil nilai_valid)
+indep = ref.replace('t.isdigit() and len(t) <= 3 and int(t) <= 100', 'len(t) >= 1 and len(t) <= 3 and int(t) <= 100').replace(
+    '        if nilai_valid(teks):\n', '        u = teks.strip()\n        if u.isdigit() and len(u) <= 3 and int(u) <= 100:\n')
+assert indep != ref and 'if nilai_valid(teks)' not in indep
+M.append(('audit', 'proyek: nilai_valid tanpa isdigit, rekap_nilai memvalidasi sendiri', indep, pk(P_OLD), pk(P_NEW)))
+plus = ref.replace('    t = teks.strip()\n', '    t = teks.strip()\n    if len(t) > 1 and t[0] == "+":\n        t = t[1:]\n')
+M.append(('audit', 'proyek: tanda plus diterima ("+5" sah)', plus, pk(P_OLD), pk(P_NEW)))
+
+if __name__ == '__main__':
+    require(); counts, fails = {}, {}
+    for ver, py in PYS.items():
+        F = lambda: fails.__setitem__(ver, fails.get(ver, 0) + 1)
+        for tag, label, code, fo, fn in M:
+            counts[ver] = counts.get(ver, 0) + 2
+            fo_fail = [c.get('check_id', c.get('id'))[-3:] for c in fo if not passes(py, code, c)]
+            fn_fail = [c.get('check_id', c.get('id'))[-3:] for c in fn if not passes(py, code, c)]
+            if fo_fail: F(); print(f'  GAGAL [{ver}] {tag} {label}: pada fixture lama sudah gagal {fo_fail} (bukan celah)')
+            if not fn_fail: F(); print(f'  GAGAL [{ver}] {tag} {label}: masih lulus semua fixture baru')
+            if ver == list(PYS)[0] and not fo_fail and fn_fail: print(f'  OK {tag} {label}: lama lulus semua ({len(fo)} test) → baru gagal {fn_fail}')
+        for nm, chk in (('lab act-03 vA', L_NEW[0]), ('lab act-03 vB', L_NEW[1])):
+            counts[ver] += 1
+            if not all(passes(py, chk['reference_solution'], c) for c in chk['checks']): F(); print(f'  GAGAL [{ver}] acuan {nm} tidak lulus fixture baru')
+        counts[ver] += 1
+        if not all(passes(py, ref, c) for c in pk(P_NEW)): F(); print(f'  GAGAL [{ver}] acuan proyek tidak lulus fixture baru')
+    finish(counts, fails)

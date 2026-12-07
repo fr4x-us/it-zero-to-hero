@@ -26,6 +26,8 @@ STEPS = [
     ('model miskonsepsi tambahan (audit mandiri) lintas versi', [PY, '-B', os.path.join(HERE, 'xver', 'misconceptions.py')]),
     ('QC-06 tumpang-tindih materi ↔ butir bernilai', [PY, '-B', os.path.join(HERE, 'xver', 'qc06_overlap.py')]),
     ('referensi berkas, skrip, dan bagian review.md (R04)', [PY, '-B', os.path.join(HERE, 'xver', 'refs_check.py')]),
+    ('bukti sebelum/sesudah revisi (fixture lama dari git 9e506c3)', [PY, '-B', os.path.join(HERE, 'xver', 'before_after.py')]),
+    ('preservasi data matriks W9–W11 dan matriks Codex terhadap baseline main', [PY, '-B', os.path.join(HERE, 'xver', 'matrix_preservation.py')]),
 ]
 GATES = [
     ('gate: build_matrix_w09_w16.py (cek, tanpa --write)', [PY, '-B', os.path.join(V, 'build_matrix_w09_w16.py')]),

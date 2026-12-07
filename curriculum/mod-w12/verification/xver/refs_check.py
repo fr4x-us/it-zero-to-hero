@@ -5,6 +5,8 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); MOD = os.path.dirname(os.path.dirname(HERE)); ROOT = os.path.dirname(os.path.dirname(MOD))
 # Nama yang BUKAN referensi berkas repository: berkas deliverable pelajar, berkas sementara skrip, dan pola nama
 NOT_REPO = {'program.py', 'runner.py', 'solusi.py', 's.py', 'h.py', 'lab/act-0N/spec.md'}
+# Penyebutan historis referensi mati yang sudah diperbaiki (register W12-R04) — diizinkan HANYA di review.md
+HISTORICAL = {'verification/xver/' + 'xver_w12' + '.py'}   # ditulis terpisah agar skrip ini tidak merujuk dirinya
 files = [f for f in glob.glob(os.path.join(MOD, '**', '*'), recursive=True) if os.path.isfile(f) and f.endswith(('.md', '.yaml', '.py'))]
 mx = open(os.path.join(ROOT, 'docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md'), encoding='utf-8').read()
 srcs = [(f, open(f, encoding='utf-8').read()) for f in files] + [('matriks blok W12', mx[mx.index('\nW12:'):mx.index('<!-- DATA-CAKUPAN:SELESAI -->')])]
@@ -15,6 +17,7 @@ for f, t in srcs:
     for m in pat.finditer(t):
         ref = m.group(1) or m.group(2) or m.group(3); n += 1
         if ref in NOT_REPO: continue
+        if ref in HISTORICAL and f.endswith('review.md'): continue
         cands = ([os.path.join(os.path.dirname(f), ref)] if os.path.isabs(f) else []) + [os.path.join(b, ref) for b in bases]
         if not any(os.path.isfile(os.path.normpath(c)) for c in cands): bad.append((ref, os.path.relpath(f, ROOT) if os.path.isabs(f) else f))
 rv = open(os.path.join(MOD, 'review.md'), encoding='utf-8').read()
