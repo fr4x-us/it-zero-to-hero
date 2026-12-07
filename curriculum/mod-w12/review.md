@@ -1,8 +1,8 @@
 ---
 module_id: mod-w12
-content_version: "3.0"   # TPL-17 mayor: 2.0 revisi putaran 1 (W12-F01–F05, R01–R04, audit), §20; 3.0 revisi putaran 2 (W12-N01–N05), §21
+content_version: "4.0"   # TPL-17 mayor: 2.0 revisi putaran 1 (W12-F01–F05, R01–R04, audit), §20; 3.0 revisi putaran 2 (W12-N01–N05), §21; 4.0 revisi putaran 3 (W12-N06–N09, L-5), §23
 template: TPL-19, TPL-20
-review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-07, CB-3.4 (Issue #74); revisi atas review independen ChatGPT putaran 1 (HEAD 9e506c3, NO-GO), §20, dan putaran 2 (HEAD d451957, NO-GO), §21. Belum diterima owner"
+review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-07, CB-3.4 (Issue #74); revisi atas review independen ChatGPT putaran 1 (HEAD 9e506c3, NO-GO), §20, putaran 2 (HEAD d451957, NO-GO), §21, dan putaran 3 (HEAD cb40e2a, NO-GO), §23. Belum diterima owner"
 ---
 
 # W12 — Review Kualitas, Kesetaraan Varian, dan Bukti
@@ -13,7 +13,7 @@ review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-07, CB-3.4 (Iss
 |---|---|
 | Dokumentasi diproduksi | **YA** (CB-3.4) |
 | Review mandiri penyusun | **YA** (dokumen ini) |
-| Review independen (ChatGPT) | **Putaran 1 (HEAD `9e506c3`): NO-GO**; koreksi W12-F01–F05 dan W12-R01–R04 dikerjakan dalam satu batch (§20). Register F06–F08 tidak dapat dipulihkan dan **tidak** diklaim selesai (NOT VERIFIED). **Putaran 2 (HEAD `d451957`): NO-GO**; koreksi W12-N01–N05 (§21). Putaran berikutnya **BELUM** |
+| Review independen (ChatGPT) | **Putaran 1 (HEAD `9e506c3`): NO-GO**; koreksi W12-F01–F05 dan W12-R01–R04 dikerjakan dalam satu batch (§20). Register F06–F08 tidak dapat dipulihkan dan **tidak** diklaim selesai (NOT VERIFIED). **Putaran 2 (HEAD `d451957`): NO-GO**; koreksi W12-N01–N05 dan addendum H01–H04 (§21, §22). **Putaran 3 (HEAD `cb40e2a`): NO-GO**; koreksi W12-N06–N09 dan L-5 (opsi A owner: fixture proyek tambahan) (§23). Putaran berikutnya **BELUM** |
 | Diterima owner | **BELUM** (penerimaan dicatat tugas INT jangkar, MULTI_AGENT_PROTOCOL MA-P8) |
 | Runtime Python aplikasi (O-04, LB-2) | **NOT VERIFIED**. Kunci, fixture, dan contoh hanya diverifikasi di **CPython desktop** 3.10.20, 3.11.18, 3.12.3, 3.13.18 (I54:K-4), bukan runtime Android |
 | Durasi diuji dengan pelajar | **TIDAK** |
@@ -33,7 +33,7 @@ diubah; tidak ditemukan konflik dengan kebijakan LOCKED.
 | Soal teori | **40** (20 slot × 2) |
 | Soal concept | **12** (6 slot × 2) |
 | Spesifikasi lab | **6** (3 aktivitas × 2 varian). act-01 dan act-02 `python_io` (KA-02; 3 dan 5 test); act-03 `python_call` (KA-03; 3 test fungsi). 11 test bernilai per varian; 3/4/10 contoh negatif per varian; act-03: 5 test panjang **tidak dinilai** per varian |
-| Mini-project | 1 (`spec.md` + `rubric.yaml`, `project_kind: python`, 3 fungsi, 10 test fungsi bernilai (5 `nilai_valid`, 3 `rekap_nilai`, 2 `hitung_remedial`; N02), versi rusak `buggy_program_given`, 17 contoh negatif, 1 bentuk setara, 16 contoh evaluasi, 5 test `hitung_remedial` **tidak dinilai**) |
+| Mini-project | 1 (`spec.md` + `rubric.yaml`, `project_kind: python`, 3 fungsi, 14 test fungsi bernilai = 50 poin (7 `nilai_valid` × 2, 3 `rekap_nilai` × 6, 2 regresi `hitung_remedial` × 5, 2 `hitung_remedial` lain × 4; putaran 3, §23), versi rusak `buggy_program_given`, 21 contoh negatif, 1 bentuk setara, 16 contoh evaluasi, 4 test `hitung_remedial` **tidak dinilai**) |
 | Remedial / review | 1 (6 bagian) / 1 |
 | Data cakupan QC-13 | 18 konsep wajib, 6 entri register kesetaraan, di `docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md` (pemilik Claude, I54:K-5); data W9–W11 tidak diubah |
 | Paket verifikasi penyusun | `verification/` (generator `w12gen/`, 15 skrip `xver/`, `run_all_w12.py`, README) |
@@ -88,7 +88,7 @@ proyek `b, d, a, c, b`.
 ## 5. Verifikasi (CPython desktop, I54:K-4)
 
 Generator penyusun (`verification/w12gen/gen_w12.py`) membangkitkan YAML
-penilaian dan spec lab, lalu menjalankan **630 asersi** (539 produksi, 589 setelah §20, 623 setelah N01–N05, 630 setelah H01–H04). Mode bawaan
+penilaian dan spec lab, lalu menjalankan **655 asersi** (539 produksi, 589 setelah §20, 623 setelah N01–N05, 630 setelah H01–H04, 655 setelah putaran 3). Mode bawaan
 `--check` membangkitkan ulang ke salinan sementara dan membandingkan 34
 berkas per byte dengan repository: **34/34 identik** (hasil pengujian
 aktual). Setiap kunci **dan setiap pengecoh bernilai** diturunkan dengan
@@ -105,13 +105,13 @@ Verifikasi **lintas versi** di CPython 3.10.20, 3.11.18, 3.12.3, 3.13.18
 
 | Pemeriksaan | Kasus per versi | Hasil teramati (4 versi) |
 |---|---|---|
-| Solusi acuan lab (6 varian, 22 test) dan proyek (10 test), bentuk setara proyek, test tidak dinilai proyek, program teori/concept identik antarversi, TF-3 ∈ `accepted_answers`, F2/F3, serta contoh negatif (lab 34, proyek 17) yang masing-masing gagal ≥ 1 test (`xver_graded.py`) | 153 | 612/612; negatif 204/204 |
+| Solusi acuan lab (6 varian, 22 test) dan proyek (14 test), bentuk setara proyek, test tidak dinilai proyek, program teori/concept identik antarversi, TF-3 ∈ `accepted_answers`, F2/F3, serta contoh negatif (lab 34, proyek 21) yang masing-masing gagal ≥ 1 test (`xver_graded.py`) | 163 | 652/652; negatif 220/220 |
 | Semua blok `python` pelajaran, klaim tabel, latihan, pembahasan, 4 tabel/teks penelusuran, banyak bilangan `range`, lima keadaan berhenti `while` dan `for` yang diakhiri `return` (`xver_lessons.py`) | 91 | 364/364 |
 | Remedial, contoh spec lab/proyek, contoh terlihat spec proyek = rubric, versi rusak di spec = `rubric.yaml`, aturan kutip f-string (`xver_remedial_spec.py`) | 26 | 104/104 |
-| Batas `int()`, model tanpa batas panjang vs fixture bernilai, alternatif benar, test panjang tidak dinilai, `nilai_valid` pada teks ekstrem (`xver_length.py`) | 179 | 716/716 |
-| Bukti klasifikasi semantik `kuat`/`lemah` (`semantic.py`) | 81 | 324/324 |
+| Batas `int()`, model tanpa batas panjang vs fixture bernilai, alternatif benar, test panjang tidak dinilai, `nilai_valid` pada teks ekstrem (`xver_length.py`) | 199 | 796/796 |
+| Bukti klasifikasi semantik `kuat`/`lemah` (`semantic.py`) | 85 | 340/340 |
 | Model miskonsepsi tambahan, fungsi yang tidak saling bergantung, tipe nilai kembali (gagal), dan bentuk benar yang setara (lulus) (`misconceptions.py`) | 46 | 184/184 |
-| Sebelum/sesudah: model yang ditutup lulus fixture lama (`9e506c3`, `d451957`) dan gagal fixture baru (`before_after.py`) | 27 | 108/108 |
+| Sebelum/sesudah: model yang ditutup lulus fixture lama (`9e506c3`, `d451957`, `cb40e2a`) dan gagal fixture baru (`before_after.py`) | 39 | 156/156 |
 | Aturan kutip sama di dalam f-string | 1 | `SyntaxError` di 3.10 dan 3.11; sah di 3.12 dan 3.13 |
 
 Status setiap skrip dilaporkan per versi (`@@STATUS`); versi yang tidak
@@ -127,10 +127,10 @@ ditetapkan (O-04, KA-08.3).
 |---|---|---|---|---|---|---|
 | E01 | Isian acuan | 60 | 20 | 10 | 10 | 100 |
 | E02 | Versi rusak `hitung_remedial` tidak diperbaiki | 50 | 20 | 10 | 10 | 90 |
-| E03 | Hanya `range` yang diperbaiki | 55 | 20 | 10 | 10 | 95 |
-| E04 | `nilai_valid` tanpa pemeriksaan panjang | 50 | 20 | 10 | 10 | 90 |
-| E05 | `rekap_nilai` dengan `return` di dalam perulangan | 45 | 20 | 10 | 10 | 85 |
-| E06 | `rekap_nilai` memakai `> 75` | 50 | 20 | 10 | 10 | 90 |
+| E03 | Hanya `range` yang diperbaiki | 51 | 20 | 10 | 10 | 91 |
+| E04 | `nilai_valid` tanpa pemeriksaan panjang | 52 | 20 | 10 | 10 | 92 |
+| E05 | `rekap_nilai` dengan `return` di dalam perulangan | 42 | 20 | 10 | 10 | 82 |
+| E06 | `rekap_nilai` memakai `> 75` | 48 | 20 | 10 | 10 | 88 |
 | E07 | Bentuk setara (bersarang, `while`, indeks) | 60 | 20 | 10 | 10 | 100 |
 | E08 | F2 = `baris 5` | 60 | 20 | 5 | 10 | 95 |
 | E09 | F2 = `4` (baris `while`) | 55 | 20 | 10 | 10 | 95 |
@@ -146,7 +146,7 @@ Setiap baris dihitung evaluator generator dan dibandingkan dengan harapan
 yang ditulis tangan lebih dulu (keduanya sama; satu harapan tangan, E05,
 dikoreksi 45 → 40 saat produksi karena `rekap_nilai([])` dengan `return`
 di dalam perulangan mengembalikan `None` dan juga gagal test daftar kosong,
-sekarang c07). Setelah revisi §20 semua total E01–E16 tetap sama; setelah N02 (§21.3) hanya E05 berubah 80 → 85 karena `rekap_nilai` kini memiliki tiga test, bukan empat. Kredit
+sekarang c07). Setelah revisi §20 semua total E01–E16 tetap sama; setelah N02 (§21.3) hanya E05 berubah 80 → 85 karena `rekap_nilai` kini memiliki tiga test, bukan empat. Setelah putaran 3 (§23.4) poin per test berubah (2/6/5/4), sehingga E03 95 → 91, E04 90 → 92, E05 85 → 82, dan E06 90 → 88; E02 tetap 90 dan E01, E07–E16 tetap. Kredit
 independen (MR-2): F2/F3 dinilai terhadap kunci konstanta, bukan terhadap
 keluaran program pelajar.
 
@@ -168,14 +168,23 @@ adalah list bilangan bulat yang **dijamin** domain (tanpa validasi).
 | c08 | `["60", "100", "075", "0", "101", "", "-5", "0085", "+5", "90"]`: lima sah (0 dan 100 inklusif, `075` tepat pada batas lulus, tertinggi 100 tidak di awal maupun akhir) dan lima tidak sah (di atas 100, kosong, minus, plus, terlalu panjang) |
 | c09 | `([40, 95, 78, 70, 99], 100)` → 5: regresi bug "elemen pertama dilewati" saja; batas atas domain 100; elemen terakhir di bawah batas |
 | c10 | `([90, 60, 61, 59], 60)` → 1: regresi bug `<=` saja (nilai tepat 60); elemen terakhir di bawah batas |
+| c13 (putaran 3, N06) | `nilai_valid("-5")` → `False`: tanda minus ditolak langsung di `nilai_valid` |
+| c14 (putaran 3, N07) | `nilai_valid("085")` → `True`: nol di depan sah pada nilai bukan nol, panjang tepat 3 |
+| c15 (putaran 3, N08) | `hitung_remedial([], 75)` → 0: daftar kosong, nilai kembali `int` |
+| c16 (putaran 3, N08) | `hitung_remedial([0, 80, 50], 0)` → 0: batas bawah domain 0, nilai tepat sama dengan batas di posisi pertama |
+
+ID c11 dan c12 tetap F2 dan F3; test fungsi baru memakai ID c13–c16 agar
+rujukan lama tidak bergeser (`test_index` tetap 1–14 berurutan, KA-02.5).
+Nilai 75 **tidak** diuji langsung di `nilai_valid`; batas lulus 75/74 diuji
+lewat `rekap_nilai` (c06, c08). Spec proyek kini menyatakannya demikian (N09).
 
 Setiap fungsi kini dinilai sendiri: setiap model `nilai_valid` yang salah
 gagal pada test `nilai_valid` langsung, walaupun `rekap_nilai` memvalidasi
-dengan caranya sendiri (`misconceptions.py`, 9 model × 2 arah).
+dengan caranya sendiri (`misconceptions.py`, 11 model × 2 arah).
 
 Test tidak dinilai `hitung_remedial` (rubric `nongraded_function_tests`):
-contoh rekan guru `([80, 60, 70], 75)` → 2 (versi rusak juga 2), `([], 75)`
-→ 0, `([0, 100, 50], 0)` → 0, `([0, 100, 100], 100)` → 1 (versi rusak 2),
+contoh rekan guru `([80, 60, 70], 75)` → 2 (versi rusak juga 2),
+`([0, 100, 50], 0)` → 0, `([0, 100, 100], 100)` → 1 (versi rusak 2),
 `([100, 0], 1)` → 1. Spasi di tengah (`"1 0"`) dan teks 5000 digit diuji di
 `xver_length.py`; teks 5000 digit ditolak tanpa error oleh acuan,
 sedangkan model tanpa batas panjang menimbulkan `ValueError`.
@@ -254,7 +263,7 @@ tugas debugging) dan identik dengan `rubric.yaml` (diuji).
 | Teori s20 | hanya kasus uji kunci membedakan versi rusak dari versi benar | ketiga pengecoh memberi hasil sama di kedua versi |
 | Concept s01–s06 | setiap baris kiri / pernyataan / langkah / baris CE-S5 dijalankan | R5 s01 = model do-while dijalankan |
 | Lab | solusi acuan lulus; contoh negatif gagal ≥ 1 test, dan test yang harus gagal diasersikan (mis. act-03 nol depan ditolak → tepat c02); act-03: 5 test panjang tidak dinilai | — |
-| Proyek | 10 test; 17 contoh negatif dengan test gagal yang diasersikan; bentuk setara lulus; F2/F3 dari CPython; 5 test tidak dinilai | test regresi c09/c10 masing-masing mengisolasi satu bug; konstanta 75 gagal keduanya |
+| Proyek | 14 test (putaran 3); 21 contoh negatif dengan test gagal yang diasersikan; bentuk setara lulus; F2/F3 dari CPython; 4 test tidak dinilai | test regresi c09/c10 masing-masing mengisolasi satu bug; konstanta 75 gagal c09, c10, c16; c15/c16 daftar kosong dan batas 0 |
 
 ## 10. QC-01–QC-13 (definisi resmi CURRICULUM_TEMPLATES_CB0 §3b)
 
@@ -268,15 +277,15 @@ semantik.
 | QC | Definisi resmi (§3b) | Lokasi bukti | Metode | Hasil aktual | Keterbatasan | Status |
 |---|---|---|---|---|---|---|
 | QC-01 | Setiap maksimum yang dinyatakan dapat dicapai (contoh jawaban yang mencapai maksimum untuk setiap pemeriksaan berkredit parsial dan setiap komponen) | §4; `reachable_values` 12 varian concept; `xver/qc_static.py` (QC-01); `xver_graded.py`; contoh E01 | Dijalankan: jawaban kunci setiap varian concept dinilai ulang dengan `credit_rule` → maksimum; acuan lab lulus semua test (100); E01 = 100 dihitung evaluator generator; Σ teori 56 | 56 / 100 / 100 / 20 dapat dicapai; semua kunci concept mencapai `max_points` = nilai tertinggi `reachable_values` | Evaluator proyek adalah implementasi penyusun atas `rubric.yaml`, bukan evaluator aplikasi | PASS (aktual) |
-| QC-02 | Setiap contoh skor cocok dengan aturan skor yang berlaku | §5.1 (E01–E16); `reachable_values` | Dijalankan: setiap contoh E01–E16 dihitung ulang dari aturan K1–K4 oleh generator dan dibandingkan dengan harapan tangan; nilai yang dapat dicapai concept dihitung dari enumerasi semua jawaban menurut `credit_rule` (dua implementasi terpisah: generator dan `qc_static.py`) | 16/16 contoh cocok; E05 berubah 80 → 85 karena pembagian test N02 (§21.3); 12/12 `reachable_values` cocok | Idem QC-01 | PASS (aktual) |
+| QC-02 | Setiap contoh skor cocok dengan aturan skor yang berlaku | §5.1 (E01–E16); `reachable_values` | Dijalankan: setiap contoh E01–E16 dihitung ulang dari aturan K1–K4 oleh generator dan dibandingkan dengan harapan tangan; nilai yang dapat dicapai concept dihitung dari enumerasi semua jawaban menurut `credit_rule` (dua implementasi terpisah: generator dan `qc_static.py`) | 16/16 contoh cocok; E05 berubah 80 → 85 karena pembagian test N02 (§21.3), lalu E03/E04/E05/E06 = 91/92/82/88 karena poin per test putaran 3 (§23.4); 12/12 `reachable_values` cocok | Idem QC-01 | PASS (aktual) |
 | QC-03 | Setiap rumus konversi satuan benar ke dua arah | `xver/qc_static.py` (QC-03) | Dijalankan: pemindaian materi V-L untuk rumus konversi satuan | Tidak ada konversi satuan di W12 | — | TIDAK BERLAKU (alasan: W12 tidak mengajarkan atau menilai konversi satuan; dibuktikan pemindaian) |
 | QC-04 | Varian setara menilai konsep wajib yang setara | §6; register kesetaraan matriks (6/6); `semantic.py`; concept s05 (F03) | Validator: register dan `concept_elements` setiap konsep di kedua varian. Dijalankan: model miskonsepsi yang sama memberi hasil berbeda dari kunci di kedua varian (`semantic.py`, termasuk concept s05 vA/vB). Review statis: tuntutan kognitif sebanding | Register 6/6 PASS; 324 pemeriksaan semantik lulus di 4 versi | Kesetaraan tuntutan kognitif adalah penilaian penyusun; s13 dan s16 teori hanya dihitung untuk varian yang terbukti (§15) | PASS (validator + aktual); kesetaraan kognitif: review statis |
 | QC-05 | Model teknis yang disederhanakan diberi label | §7 | Review statis; klaim yang dapat dijalankan diuji `xver_lessons.py` (mis. lima keadaan berhenti `while`, banyak bilangan `range`) | 9 model sederhana dengan kenyataannya | Kelengkapan daftar adalah penilaian penyusun | PASS (review statis; klaim teknis dijalankan) |
 | QC-06 | Contoh pengajaran tidak memuat jawaban lengkap tugas bernilai | §8; `xver/qc06_overlap.py` | Dijalankan: jendela 3 baris yang sama persis → FAIL; baris tunggal → INFO ditinjau manual | 0 jendela sama; 39 baris idiomatis INFO | Kemiripan semantik tanpa teks yang sama hanya ditinjau manual | PASS (aktual untuk jendela; review statis untuk INFO) |
-| QC-07 | Instruksi pelajar dan metadata penilai sesuai (perbandingan spec.md vs YAML) | `xver/qc_static.py` (QC-07); generator `--check` (spec lab dibangkitkan dari `checks.yaml`); `xver_remedial_spec.py` (contoh terlihat spec proyek = test terlihat rubric; versi rusak di spec = rubric) | Dijalankan | Tanda tangan fungsi, banyak dan pembagian test (5/3/2), 3 terlihat, poin K1–K4, domain 1–3 digit 0–100, Σ `t_ms` 3000, versi dan `t_ms` spec lab = YAML | — | PASS (aktual) |
+| QC-07 | Instruksi pelajar dan metadata penilai sesuai (perbandingan spec.md vs YAML) | `xver/qc_static.py` (QC-07); generator `--check` (spec lab dibangkitkan dari `checks.yaml`); `xver_remedial_spec.py` (contoh terlihat spec proyek = test terlihat rubric; versi rusak di spec = rubric) | Dijalankan | Tanda tangan fungsi, banyak dan pembagian test (7/3/4; putaran 3), 3 terlihat, poin K1–K4, poin per test di tabel penilaian (7×2, 3×6, 2×5, 2×4 = 50; N09), klaim batas spec = fixture yang ada (75 hanya lewat `rekap_nilai`, minus, daftar kosong, batas 0; N09), domain 1–3 digit 0–100, Σ `t_ms` 2800 (200 ms per test), versi dan `t_ms` spec lab = YAML | Pemeriksaan teks spec memakai frasa tetap; redaksi lain yang setara perlu review statis | PASS (aktual) |
 | QC-08 | Aturan normalisasi dan ketergantungan deterministik (contoh diterima/ditolak) | `xver/qc_static.py` (QC-08); `rubric.yaml` `field_rules`; teori TF-3 `normalization`; E08–E11, E13, E14, E16 | Dijalankan: contoh F2/F3 diterima/ditolak dihitung dari `text_readable`/`text_strict` (implementasi ulang terpisah dari generator); setiap pemeriksaan isian memiliki `depends_on` | 9 contoh diterima/ditolak sesuai; 7/7 pemeriksaan isian punya `depends_on` | — | PASS (aktual) |
 | QC-09 | Semua nama field mengikuti §3a | `xver/qc_static.py` (QC-09) | Dijalankan: tidak ada nama lama (`answer_normalization`, `expected_sequence`, `needs`); `reachable_values` ada di setiap butir berkredit parsial dan sama dengan enumerasi ulang | 0 nama lama; 12/12 `reachable_values` (ditambahkan pada batch ini, temuan N04) | Test lab/proyek memakai `expected_stdout`/`expected_return` menurut kontrak KA-02/KA-03 (I54:K-2), bukan `expected` §3a; nama itu ditetapkan kontrak antarmodul dan diperiksa validator | PASS (aktual) dengan catatan |
-| QC-10 | Fixture batas mencakup batas yang dapat dicapai | §5.2; `xver/qc_static.py` (QC-10); `before_after.py`; `misconceptions.py` | Dijalankan: pasangan batas ada di fixture **bernilai** (act-01 tepat di target dan 0 putaran; act-02 hari 0 dan 1; act-03 panjang L dan L+1; proyek `000`/` 100 ` sah dan `101`/`0085` tidak sah langsung di `nilai_valid`, 75/74 dan 0/100/101 di `rekap_nilai`, nilai tepat = batas dan batas 100 di `hitung_remedial`) | Semua pasangan ada; model yang salah di setiap batas gagal ≥ 1 test bernilai | `hitung_remedial([], …)` dan batas 0 hanya di test tidak dinilai (L-5, §21.6) | PASS (aktual) dengan keterbatasan L-5 |
+| QC-10 | Fixture batas mencakup batas yang dapat dicapai | §5.2; `xver/qc_static.py` (QC-10); `before_after.py`; `misconceptions.py` | Dijalankan: pasangan batas ada di fixture **bernilai** (act-01 tepat di target dan 0 putaran; act-02 hari 0 dan 1; act-03 panjang L dan L+1; proyek `000`/` 100 `/`085` sah dan `101`/`0085`/`-5` tidak sah langsung di `nilai_valid`, 75/74 dan 0/100/101 di `rekap_nilai`, nilai tepat = batas, batas 100 dan batas 0, serta daftar kosong di `hitung_remedial`) | Semua pasangan ada; model yang salah di setiap batas gagal ≥ 1 test bernilai | L-5 ditutup putaran 3 (c15, c16; §23). Cakupan tidak diklaim mutlak (L-2) | PASS (aktual) |
 | QC-11 | Berkas V-L mematuhi kontrak visibilitas §1a (VC-1–VC-5) | §8; `xver/qc_static.py` (QC-11); validator (D-36 HF-A: `case_description` tidak membocorkan nilai) | VC-1 dijalankan (tidak ada field V-E di berkas V-L) dan validator; VC-2 dijalankan (`display_order` ≠ urutan diterima); VC-3, VC-4 review statis; VC-5 `qc06_overlap.py` | VC-1, VC-2 PASS; validator menolak deskripsi c09 yang memuat `100` saat revisi dan diperbaiki | Test terlihat bernilai (3 per proyek, 1 per varian lab) ditampilkan di spec mengikuti D-36 HF-A, sama dengan W9–W11 yang diterima; §1a menyebut "contoh terlihat bernilai 0" | PASS (aktual + review statis) dengan catatan |
 | QC-12 | Satuan desimal vs biner dinyatakan; desimal bawaan | `xver/qc_static.py` (QC-12) | Dijalankan: pemindaian satuan data | Satu-satunya satuan: "64 KB", batas keluaran platform yang dikutip dari D-10/PY:F-13 | Dokumen sumber tidak menetapkan apakah KB desimal atau biner; W12 tidak mengubah konstanta global itu sepihak | TIDAK BERLAKU untuk materi W12; konstanta platform: NOT VERIFIED |
 | QC-13 | Cakupan D-39: setiap konsep wajib dijamin di setiap jalur penilaian yang sah; varian setara; bukti semantik dicatat terpisah dari bukti jalur | §15; matriks `docs/CURRICULUM_COVERAGE_MATRIX_W09_W12.md`; `semantic.py` | Validator: bukti jalur (18/18). Dijalankan: model miskonsepsi untuk setiap `kuat` dan program alternatif untuk setiap `lemah`. Anotasi `kuat`/`lemah`: penilaian penulis | 18 PASS, 0 OPEN, 0 GAP; kesetaraan 6/0; 324 pemeriksaan semantik lulus | Anotasi semantik bukan review independen | PASS jalur (validator); semantik: anotasi penulis didukung model yang dijalankan |
@@ -633,7 +642,7 @@ berubah.
 | L-2 | Audit tidak membuktikan tidak ada model miskonsepsi lain | Klaim penyusun |
 | L-3 | F06–F08 tidak diketahui | NOT VERIFIED |
 | L-4 | Runtime Android, O-04, LB-2, durasi pada pelajar, CA-11, penerimaan owner | NOT VERIFIED / BELUM |
-| L-5 | `hitung_remedial` untuk daftar kosong dan batas 0 hanya diuji test **tidak dinilai** (dua slot bernilai dipakai test regresi yang mengisolasi dua bug); model yang salah hanya pada kasus itu tidak kehilangan poin | Tidak diklaim terlindungi. Opsi yang memerlukan keputusan owner: (a) menambah jumlah test proyek (mengubah jumlah fixture yang dikunci untuk revisi ini); (b) menggabungkan kedua regresi menjadi satu test (melemahkan isolasi bug, tidak disarankan); (c) menerima keterbatasan |
+| L-5 | `hitung_remedial` untuk daftar kosong dan batas 0 hanya diuji test **tidak dinilai** (dua slot bernilai dipakai test regresi yang mengisolasi dua bug); model yang salah hanya pada kasus itu tidak kehilangan poin | **Ditutup di putaran 3 (§23)**: owner memilih opsi (a); fixture bernilai c15 dan c16 ditambahkan, dua test regresi tetap terpisah. Teks asli baris ini dipertahankan sebagai catatan sejarah |
 | L-6 | Konstanta platform "64 KB" (QC-12) tidak dinyatakan desimal/biner oleh sumbernya | Tidak diubah sepihak; NOT VERIFIED |
 
 ### 21.7 Hasil quality gate final
@@ -657,3 +666,199 @@ KA-10.2 tetap keputusan global yang belum diselesaikan dan tidak diubah di
 PR ini. F06–F08 tetap NOT VERIFIED. Versi: `project/rubric.yaml` tetap 3.0
 (label dan `field_rules` dalam revisi yang sama), `project/spec.md` 3.0,
 lab act-03 2.1 (minor: catatan KA-03.1 di spec).
+
+## 23. Revisi review putaran 3 (HEAD `cb40e2a` → batch ini)
+
+Review terkonsolidasi putaran 3 atas HEAD `cb40e2a`: **NO-GO MERGE, GO
+REVISION**. Owner memilih **opsi A** untuk L-5 (§21.6): fixture proyek
+boleh ditambah secara terbatas untuk N06–N09 dan L-5. Persetujuan itu
+menggantikan batas 10 fixture sebelumnya, tetapi tidak mengubah keputusan
+LOCKED lain. Invarian yang dipertahankan: total 100 (K1 60, K2 20, K3 10,
+K4 10); anggaran test fungsi K1 = 50 dengan F2 dan F3 masing-masing 5;
+poin bilangan bulat positif; Σ `t_ms` ≤ 3000; tiga contoh terlihat; D-36,
+durasi 480/33 menit, XP 305, aturan lulus dan remedial, penilaian
+berbasis perilaku, KA-03, data W09–W11, matriks Codex, dan blueprint.
+Tidak ditemukan konflik LOCKED.
+
+### 23.1 Register N06–N09
+
+| ID | Temuan | Disposisi dan perubahan | Bukti (hasil pengujian aktual) |
+|---|---|---|---|
+| N06 (A04 dibuka ulang) | `nilai_valid` yang menerima minus hanya tertangkap lewat `rekap_nilai` c08; bila `rekap_nilai` memvalidasi sendiri, model itu lolos | **Ditutup.** Fixture bernilai c13 `nilai_valid("-5")` → `False` (2 poin). Contoh negatif baru "menerima teks bertanda minus" | Model mandiri (rekap benar sendiri) lulus 10/10 fixture `cb40e2a` → gagal **c13** saja (`before_after.py`, 4 versi). Generator: contoh negatif gagal tepat {c08, c13}; model tanpa `isdigit` gagal {c05, c06, c08, c13} |
+| N07 (R01 dibuka ulang sebagian) | Representasi sah seperti `"085"` tidak diuji langsung di `nilai_valid` | **Ditutup.** Fixture bernilai c14 `nilai_valid("085")` → `True` (2 poin). Test batas 0 (`000`), 100 (` 100 `), panjang berlebih (`0085`), batas atas eksklusif (`101`), spasi tepi, dan tanda plus dipertahankan (c01–c05) | Model "menolak nol depan pada nilai bukan nol" (mandiri) lulus 10/10 fixture `cb40e2a` → gagal **c14** saja. Model "menolak semua nol depan" kini gagal {c02, c08, c14} |
+| N08 (L-5) | `hitung_remedial` untuk daftar kosong dan `batas` 0 hanya diuji test tidak dinilai | **Ditutup.** c15 `hitung_remedial([], 75)` → 0 dan c16 `hitung_remedial([0, 80, 50], 0)` → 0 (masing-masing 4 poin). Dua test regresi c09 dan c10 **tetap terpisah** (masing-masing 5 poin, tidak digabung) | Empat model lulus 10/10 fixture `cb40e2a` → gagal fixture baru: batas 0 diganti 75 → c16; `return` tanpa nilai untuk daftar kosong → c15; `False` untuk daftar kosong (tipe) → c15; nilai tepat di batas dihitung bila batas 0 → c16. Perbaikan sebagian `<=` kini gagal {c10, c16}, perbaikan sebagian `range` tetap {c09}, versi rusak tetap {c09, c10} |
+| N09 (QC-07) | Spec mengklaim batas 75 diuji "untuk `nilai_valid` maupun `rekap_nilai`", padahal tidak ada fixture `nilai_valid` 75 | **Ditutup dengan perbaikan redaksi** (tidak menambah test 75): spec kini menyatakan batas 0 dan 100 diuji langsung di `nilai_valid` dan `rekap_nilai`, sedangkan batas lulus 75 diuji lewat `rekap_nilai`, bukan langsung di `nilai_valid`. Spec, rubrik (`solution_analysis`, `mr_a_mapping`, `point_check`), generator, `module.yaml`, deskripsi kasus, dan review diselaraskan. Contoh terlihat tetap tiga (c01, c05, c06) | `qc_static.py` baru (70 pemeriksaan, 0 gagal) dengan tiga pemeriksaan N09: poin per test di tabel penilaian = rubrik; tidak ada klaim 75 untuk `nilai_valid` dan tidak ada fixture `nilai_valid` 75; klaim minus, daftar kosong, dan batas 0 ada di rubrik. Pada checkout `cb40e2a` skrip yang sama gagal 8 pemeriksaan (termasuk klaim 75) → **RED**; batch ini 0 gagal → **GREEN** |
+
+### 23.2 Fixture sebelum dan sesudah
+
+| | `cb40e2a` | Batch ini |
+|---|---|---|
+| Test fungsi bernilai | 10 (5 `nilai_valid`, 3 `rekap_nilai`, 2 `hitung_remedial`) | **14** (7 / 3 / 4) |
+| Poin per test | 5 semua | `nilai_valid` 2, `rekap_nilai` 6, regresi 5, `hitung_remedial` lain 4 |
+| Poin per fungsi | 25 / 15 / 10 = 50 | 14 / 18 / 18 = 50 |
+| `t_ms` | 10 × 300 = 3000 | 14 × 200 = 2800 |
+| Terlihat | c01, c05, c06 | c01, c05, c06 (tetap) |
+| ID | c01–c10 (+ F2 c11, F3 c12) | c01–c10, **c13–c16** (+ F2 c11, F3 c12, ID tidak bergeser); `test_index` 1–14 berurutan |
+| Test tidak dinilai | 5 | 4 (`([], 75)` dihapus karena kini sama persis dengan c15) |
+
+### 23.3 Poin dan `t_ms` per fixture
+
+| ID | Fungsi | Masukan | Harapan | Poin | `t_ms` |
+|---|---|---|---|---|---|
+| c01 (terlihat) | `nilai_valid` | `" 100 "` | `True` | 2 | 200 |
+| c02 | `nilai_valid` | `"000"` | `True` | 2 | 200 |
+| c03 | `nilai_valid` | `"0085"` | `False` | 2 | 200 |
+| c04 | `nilai_valid` | `"101"` | `False` | 2 | 200 |
+| c05 (terlihat) | `nilai_valid` | `"+5"` | `False` | 2 | 200 |
+| c06 (terlihat) | `rekap_nilai` | `["80", " 75 ", "74", "8O"]` | dict 3/1/229/80/2 | 6 | 200 |
+| c07 | `rekap_nilai` | `[]` | dict nol | 6 | 200 |
+| c08 | `rekap_nilai` | 10 teks (§5.2) | dict 5/5/325/100/3 | 6 | 200 |
+| c09 | `hitung_remedial` | `[40, 95, 78, 70, 99], 100` | 5 | 5 | 200 |
+| c10 | `hitung_remedial` | `[90, 60, 61, 59], 60` | 1 | 5 | 200 |
+| c13 | `nilai_valid` | `"-5"` | `False` | 2 | 200 |
+| c14 | `nilai_valid` | `"085"` | `True` | 2 | 200 |
+| c15 | `hitung_remedial` | `[], 75` | 0 | 4 | 200 |
+| c16 | `hitung_remedial` | `[0, 80, 50], 0` | 0 | 4 | 200 |
+| | | | **Σ** | **50** | **2800** |
+
+Dasar distribusi poin (MR-A tidak menetapkan poin per fungsi; validator
+hanya mensyaratkan bilangan bulat ≥ 1 dan Σ K1 = 60):
+
+- **Setiap fixture menilai satu pemanggilan satu fungsi** dan dinilai
+  sekali; tidak ada fixture yang dihitung dua kali (tanpa kredit ganda).
+  Kesalahan `nilai_valid` dapat juga menggagalkan test `rekap_nilai` bila
+  `rekap_nilai` memanggilnya; itu konsekuensi perilaku, bukan kredit ganda,
+  dan model mandiri §23.5 menunjukkan setiap fungsi dinilai sendiri.
+- **`rekap_nilai` 18 dan `hitung_remedial` 18**: `rekap_nilai` memuat inti
+  LO2/LO3 (perulangan, akumulasi lima kunci dict, tertinggi, batas lulus),
+  dan `hitung_remedial` memuat inti debugging D-33 A.3 (LO6). Keduanya
+  mendapat bobot sama dan lebih besar daripada `nilai_valid`, yang
+  menerapkan validasi KA-08.4 yang sudah diajarkan W11.
+- **`nilai_valid` 14 (7 × 2)**: setiap fixture `nilai_valid` menguji satu
+  sifat domain. Bobot 25 di `cb40e2a` hanya akibat pembagian slot N02,
+  bukan keputusan bobot. Dengan 7 fixture, 2 poin adalah bilangan bulat
+  terkecil yang membuat seluruh fungsi tetap 14.
+- **Regresi 5, kasus tepi 4**: test regresi adalah bukti perbaikan bug yang
+  diminta D-33 A.3, jadi bobot per bug tetap 5 seperti sebelumnya. Kasus
+  daftar kosong dan `batas` 0 diberi 4 agar jumlah `hitung_remedial` 18.
+- **`t_ms` 200 per test**: setiap test memanggil satu fungsi dengan masukan
+  ≤ 10 elemen. Waktu acuan di CPython desktop sekitar 32–37 ms/test (hanya
+  informasi, bukan asersi dan bukan runtime Android, O-04). Σ 2800
+  menyisakan 200 ms dari anggaran 3000. Batas per test turun dari 300 ke
+  200 ms; risiko perangkat lambat dicatat di §23.9.
+
+### 23.4 Perhitungan ulang E01–E16
+
+Dihitung evaluator generator dari `rubric.yaml` dan dibandingkan dengan
+harapan yang ditulis tangan lebih dulu (16/16 cocok).
+
+| Contoh | Test gagal | K1 | K2 | K3 | K4 | Total | `cb40e2a` |
+|---|---|---|---|---|---|---|---|
+| E01 acuan | — | 60 | 20 | 10 | 10 | 100 | 100 |
+| E02 versi rusak | c09, c10 (5 + 5) | 50 | 20 | 10 | 10 | 90 | 90 |
+| E03 hanya `range` | c10 (5), c16 (4) | 51 | 20 | 10 | 10 | 91 | 95 |
+| E04 tanpa batas panjang | c03 (2), c08 (6) | 52 | 20 | 10 | 10 | 92 | 90 |
+| E05 `return` di perulangan | c06, c07, c08 (3 × 6) | 42 | 20 | 10 | 10 | 82 | 85 |
+| E06 `> 75` | c06, c08 (2 × 6) | 48 | 20 | 10 | 10 | 88 | 90 |
+| E07 bentuk setara | — | 60 | 20 | 10 | 10 | 100 | 100 |
+| E08 F2 `baris 5` | — | 60 | 20 | 5 | 10 | 95 | 95 |
+| E09 F2 `4` | F2 | 55 | 20 | 10 | 10 | 95 | 95 |
+| E10 F3 bertanda kutip | — | 60 | 20 | 5 | 10 | 95 | 95 |
+| E11 F3 `27 3` | F3 | 55 | 20 | 10 | 10 | 95 | 95 |
+| E12 `print` tingkat modul | — | 60 | 20 | 10 | 10 | 100 | 100 |
+| E13 program kosong | 14 test (50) | 10 | 14 | 10 | 10 | 44 | 44 |
+| E14 semua kosong | semua | 0 | 0 | 0 | 0 | 0 | 0 |
+| E15 K4 dua salah | — | 60 | 20 | 10 | 6 | 96 | 96 |
+| E16 F2 tidak terbaca | F2 | 55 | 13 | 5 | 10 | 83 | 83 |
+
+E03 kini juga kehilangan poin c16, karena perbaikan sebagian `<=` salah
+pada nilai tepat di batas 0. H01 (`input()` di tingkat modul → 14/14 test
+`FAIL_ERROR`) dan H02 (E08/E10 hanya K3 −5; E09/E11 hanya K1 −5) tetap
+diasersikan generator.
+
+### 23.5 Matriks cakupan domain dan model kesalahan
+
+Fixture yang disebut adalah fixture **bernilai**. "Model" adalah model yang
+dijalankan (contoh negatif rubrik, `misconceptions.py`, atau
+`before_after.py`) dan gagal pada fixture itu. Model "mandiri" berarti
+fungsi yang diuji salah, sedangkan dua fungsi lain benar dan tidak saling
+bergantung.
+
+| Domain | Fixture | Model yang tertangkap (fixture yang gagal) |
+|---|---|---|
+| Nilai sah biasa | c06 (`80`), c08 (`60`, `90`) | Konstanta per fungsi (generator); `> 75` (c06, c08) |
+| Batas 0 dan 100 inklusif | c01, c02, c08 | `0 < n < 100` (c01, c02, c08); `< 100` mandiri (c01); `> 0` mandiri (c02) |
+| Nol depan sah | c02 (`000`), c14 (`085`), c08 (`075`) | Menolak semua nol depan (c02, c08, c14); menolak nol depan nonnol (c08, c14; mandiri c14) |
+| Nol depan tidak sah (panjang) | c03, c08 | Tanpa batas panjang (c03, c08) |
+| Spasi tepi | c01, c06 | Tanpa `strip` (c01, c06); panjang sebelum `strip` (c01, c06) |
+| Teks kosong | c08 (`""`, hanya lewat `rekap_nilai`) | Tidak ada model yang dijalankan yang salah **hanya** pada teks kosong (`"".isdigit()` bernilai `False`, sehingga bentuk umum menolaknya). Lihat L-10 |
+| Non-digit (huruf) | c06 (`8O`) | Tanpa `isdigit` → `FAIL_ERROR` di c06 (contoh negatif rubrik) |
+| Tanda minus | c13, c08 | Minus diterima (c08, c13; mandiri c13); tanpa `isdigit` (c05, c06, c08, c13) |
+| Tanda plus | c05, c08 | Plus diterima (c05, c08; mandiri c05) |
+| Digit sangat panjang | c03 (4 karakter); 5000 digit hanya di `xver_length.py` (tidak dinilai) | Tanpa batas panjang gagal c03/c08 sebelum mencapai batas 4300 digit |
+| `rekap_nilai` daftar kosong | c07 | `return` di dalam perulangan (c06, c07, c08) |
+| Daftar tanpa nilai sah | Tidak ada fixture khusus; c07 memeriksa dict nol | Lihat L-7 (§23.9) |
+| Akumulasi, tertinggi, batas lulus | c06, c08 | Tertinggi tanpa perbandingan; `> 75`; total `float` |
+| `batas` dinamis | c09 (100), c10 (60), c15 (75), c16 (0) | Konstanta 75 (c09, c10, c16); batas 0 diganti 75 (c16) |
+| Dua regresi terisolasi | c09, c10 | Versi rusak (c09, c10); hanya `range` diperbaiki (c10, c16); hanya batas diperbaiki (c09); elemen terakhir dilewati (c09, c10) |
+| `hitung_remedial` daftar kosong | c15 | `return` tanpa nilai (c15); `False` (c15) |
+| `hitung_remedial` batas 0 | c16 | Batas 0 diganti 75 (c16); nilai tepat di batas dihitung bila batas 0 (c16); menghitung yang lulus (c09, c10, c16) |
+| Tipe nilai kembali | semua | `nilai_valid` 1/0; total `float`; `hitung_remedial` `float`; `False` untuk daftar kosong |
+| Urutan kunci dict | c06–c08 | Kunci dalam urutan lain |
+
+Bentuk benar yang setara tetap lulus semua test: validasi bersarang,
+`while` dengan indeks, `return 0` lebih awal untuk daftar kosong atau
+`batas` 0, dan `nilai_valid` dengan `int()` sesudah pemeriksaan. Matriks
+ini tidak mengklaim cakupan mutlak (L-2): model yang tidak terpikirkan
+tetap mungkin lolos.
+
+### 23.6 Bukti red-green
+
+| Temuan | Model | `cb40e2a` (10 test) | Batch ini (14 test) |
+|---|---|---|---|
+| N06 | `nilai_valid` menerima minus; `rekap_nilai` benar sendiri | lulus 10/10 (RED: celah) | gagal c13 (GREEN) |
+| N07 | `nilai_valid` menolak `085`; `rekap_nilai` benar sendiri | lulus 10/10 | gagal c14 |
+| N08 | `batas` 0 diganti 75 | lulus 10/10 | gagal c16 |
+| N08 | `return` tanpa nilai untuk daftar kosong | lulus 10/10 | gagal c15 |
+| N08 | `False` untuk daftar kosong | lulus 10/10 | gagal c15 |
+| N08 | nilai tepat di batas dihitung bila batas 0 | lulus 10/10 | gagal c16 |
+| N09 | `qc_static.py` baru terhadap spec/rubrik | `cb40e2a`: 8 gagal, termasuk klaim 75 | 0 gagal |
+
+Model N06–N08 dijalankan `before_after.py` di CPython 3.10.20, 3.11.18,
+3.12.3, dan 3.13.18 dengan hasil sama. Bukti N09 adalah run satu versi
+(`python3` 3.13.18) pada worktree sementara `cb40e2a` yang dihapus
+sesudahnya. Model putaran 1 dan 2 (R01, R02, audit, N02) tetap lulus
+fixture lama dan gagal fixture baru (39 pemeriksaan per versi, 0 gagal).
+
+### 23.7 Verifikasi ulang regresi
+
+F01–F05, R01–R04, A01–A10, N01–N05, dan H01–H04 diverifikasi ulang oleh
+skrip yang sama seperti §21.2 dan §22 (hasil di §23.8): asersi generator,
+`xver_lessons.py` (F01, F04, F05, N03/H03), `xver_remedial_spec.py`,
+`before_after.py` (R01, R02, audit, N02), `test_runner.py` dan
+`runner_redgreen.py` (R03, N01, H04, tetap 39 dan 6 skenario),
+`refs_check.py` (R04), `qc_static.py` (N04), dan K4.q4/q5 (N05).
+Perbaikan runner dan interpreter tidak diubah. F06–F08 tetap **NOT
+VERIFIED**.
+
+### 23.8 Versi (TPL-17)
+
+Mayor 4.0: `project/rubric.yaml`, `project/spec.md`, `module.yaml`,
+`review.md` (test, poin, dan isi soal berubah). Data konsep matriks W12
+tidak berubah; hanya paragraf status yang menyebut putaran 3. `item_id`,
+`xp_id`, ID fixture lama, dan identitas kompetensi tidak berubah. KA-10.2
+tidak diubah.
+
+### 23.9 Keterbatasan dan risiko tersisa
+
+| ID | Keterbatasan | Status |
+|---|---|---|
+| L-2 | Audit tidak membuktikan tidak ada model miskonsepsi lain | Klaim penyusun |
+| L-3 | F06–F08 tidak diketahui | NOT VERIFIED |
+| L-4 | Runtime Android, O-04, LB-2, durasi pada pelajar, CA-11, penerimaan owner | NOT VERIFIED / BELUM |
+| L-5 | Daftar kosong dan `batas` 0 tanpa fixture bernilai | **Ditutup** (c15, c16) |
+| L-6 | Konstanta platform "64 KB" | NOT VERIFIED |
+| L-7 (baru) | `rekap_nilai` untuk daftar **tidak kosong tanpa nilai sah** tidak punya fixture khusus. Model yang hanya salah pada kasus itu (mis. tertinggi diambil dari teks pertama tanpa validasi) bisa lolos | Tidak diklaim terlindungi; tidak ditambah fixture agar penambahan tetap minimum sesuai instruksi |
+| L-8 (baru) | Batas waktu per test turun 300 → 200 ms. Belum diukur di runtime Android | NOT VERIFIED (O-04) |
+| L-10 (baru) | `nilai_valid("")` tidak diuji langsung; teks kosong hanya ada di `rekap_nilai` c08. Model `nilai_valid` mandiri yang menerima teks kosong akan lolos semua test `nilai_valid` | Tidak diklaim terlindungi; tidak ditambah fixture (penambahan minimum) |
+| L-9 (baru) | Pemeriksaan N09 di `qc_static.py` mencocokkan frasa tetap; redaksi lain yang setara memerlukan review statis | Review statis penyusun |

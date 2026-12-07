@@ -1,7 +1,7 @@
 # W12 — rubrik mini-project (MR-A, D-33). Kunci, solusi acuan, versi rusak, contoh evaluasi hanya untuk reviewer/penilai;
 # tidak ditampilkan kepada pelajar sebelum dinilai.
 component: mod-w12.project
-content_version: '3.0'
+content_version: '4.0'
 max_points: 100
 project_kind: python
 functions:
@@ -554,6 +554,122 @@ negative_examples:
             if n < batas:
                 jumlah += 1
         return jumlah
+- name: nilai_valid menerima teks bertanda minus ("-5" sah)
+  code: |
+    # Rekap nilai dan perbaikan bug
+    def nilai_valid(teks):
+        t = teks.strip()
+        return (t.isdigit() or (len(t) > 1 and t[0] == "-" and t[1:].isdigit())) and len(t) <= 3 and int(t) <= 100
+
+    def rekap_nilai(daftar):
+        hasil = {"valid": 0, "tidak_valid": 0, "total": 0, "tertinggi": 0, "lulus": 0}
+        for teks in daftar:
+            if nilai_valid(teks):
+                n = int(teks)
+                hasil["valid"] += 1
+                hasil["total"] += n
+                if n > hasil["tertinggi"]:
+                    hasil["tertinggi"] = n
+                if n >= 75:
+                    hasil["lulus"] += 1
+            else:
+                hasil["tidak_valid"] += 1
+        return hasil
+
+    def hitung_remedial(daftar_nilai, batas):
+        jumlah = 0
+        for n in daftar_nilai:
+            if n < batas:
+                jumlah += 1
+        return jumlah
+- name: nilai_valid menolak nol di depan pada nilai bukan nol (085 tidak sah, 000 sah)
+  code: |
+    # Rekap nilai dan perbaikan bug
+    def nilai_valid(teks):
+        t = teks.strip()
+        return t.isdigit() and (t[0] != "0" or int(t) == 0) and len(t) <= 3 and int(t) <= 100
+
+    def rekap_nilai(daftar):
+        hasil = {"valid": 0, "tidak_valid": 0, "total": 0, "tertinggi": 0, "lulus": 0}
+        for teks in daftar:
+            if nilai_valid(teks):
+                n = int(teks)
+                hasil["valid"] += 1
+                hasil["total"] += n
+                if n > hasil["tertinggi"]:
+                    hasil["tertinggi"] = n
+                if n >= 75:
+                    hasil["lulus"] += 1
+            else:
+                hasil["tidak_valid"] += 1
+        return hasil
+
+    def hitung_remedial(daftar_nilai, batas):
+        jumlah = 0
+        for n in daftar_nilai:
+            if n < batas:
+                jumlah += 1
+        return jumlah
+- name: hitung_remedial mengganti batas 0 dengan 75
+  code: |
+    # Rekap nilai dan perbaikan bug
+    def nilai_valid(teks):
+        t = teks.strip()
+        return t.isdigit() and len(t) <= 3 and int(t) <= 100
+
+    def rekap_nilai(daftar):
+        hasil = {"valid": 0, "tidak_valid": 0, "total": 0, "tertinggi": 0, "lulus": 0}
+        for teks in daftar:
+            if nilai_valid(teks):
+                n = int(teks)
+                hasil["valid"] += 1
+                hasil["total"] += n
+                if n > hasil["tertinggi"]:
+                    hasil["tertinggi"] = n
+                if n >= 75:
+                    hasil["lulus"] += 1
+            else:
+                hasil["tidak_valid"] += 1
+        return hasil
+
+    def hitung_remedial(daftar_nilai, batas):
+        if batas == 0:
+            batas = 75
+        jumlah = 0
+        for n in daftar_nilai:
+            if n < batas:
+                jumlah += 1
+        return jumlah
+- name: hitung_remedial tanpa nilai kembali untuk daftar kosong
+  code: |
+    # Rekap nilai dan perbaikan bug
+    def nilai_valid(teks):
+        t = teks.strip()
+        return t.isdigit() and len(t) <= 3 and int(t) <= 100
+
+    def rekap_nilai(daftar):
+        hasil = {"valid": 0, "tidak_valid": 0, "total": 0, "tertinggi": 0, "lulus": 0}
+        for teks in daftar:
+            if nilai_valid(teks):
+                n = int(teks)
+                hasil["valid"] += 1
+                hasil["total"] += n
+                if n > hasil["tertinggi"]:
+                    hasil["tertinggi"] = n
+                if n >= 75:
+                    hasil["lulus"] += 1
+            else:
+                hasil["tidak_valid"] += 1
+        return hasil
+
+    def hitung_remedial(daftar_nilai, batas):
+        if len(daftar_nilai) == 0:
+            return
+        jumlah = 0
+        for n in daftar_nilai:
+            if n < batas:
+                jumlah += 1
+        return jumlah
 nongraded_function_tests:
   status: 'NON-GRADED: 0 poin, bukan bagian checks, tidak dijalankan pemeriksa aplikasi, dan tidak memakai anggaran
     t_ms. Diuji generator dan verification/xver/xver_graded.py (CPython desktop, bukan runtime Android)'
@@ -565,11 +681,6 @@ nongraded_function_tests:
       - 70
     - 75
     expected_return: 2
-  - function: hitung_remedial
-    args:
-    - []
-    - 75
-    expected_return: 0
   - function: hitung_remedial
     args:
     - - 0
@@ -609,7 +720,7 @@ constants:
         x = x * 3
         langkah += 1
     print(x, langkah)
-  program_tests_t_ms_total: 3000
+  program_tests_t_ms_total: 2800
 field_rules:
   program: P1 = isi program Python (berkas `program.py`) yang hanya berisi definisi tiga fungsi bertanda tangan
     tetap (KA-03.1); dinilai lewat test fungsi (KA-03); kode kosong → setiap test FAIL_ERROR
@@ -635,9 +746,9 @@ field_rules:
     terhadap keluaran print di tingkat modul belum diverifikasi (O-04); verifikasi penyusun memakai CPython desktop'
   dependency_rule: 'MR-2: pemeriksaan bernilai 0 bila isian yang dibutuhkannya kosong atau tidak terbaca; tanpa
     gerbang nol global. Formulir tanpa isian sama sekali = 0 untuk K1–K3 (MR-6)'
-mr_a_mapping: K1 kebenaran nilai (sepuluh test fungsi termasuk dua test regresi bug + F2 + F3); K2 isian ada dan
-  terbaca; K3 bentuk ketat F2/F3; K4 penjelasan proyek (K-A, 5 × CE-S1, P = 2). Test fungsi membandingkan nilai
-  kembali dan tipenya (KA-03.2); pemeriksaan struktur kode tidak dipakai (D-33 CR-2)
+mr_a_mapping: K1 kebenaran nilai (empat belas test fungsi = 50 poin, termasuk dua test regresi bug terpisah, + F2
+  5 + F3 5); K2 isian ada dan terbaca; K3 bentuk ketat F2/F3; K4 penjelasan proyek (K-A, 5 × CE-S1, P = 2). Test
+  fungsi membandingkan nilai kembali dan tipenya (KA-03.2); pemeriksaan struktur kode tidak dipakai (D-33 CR-2)
 criteria:
   K1:
     name: Kebenaran fungsional
@@ -647,8 +758,8 @@ criteria:
       kind: python_call
       test_index: 1
       visibility: visible
-      t_ms: 300
-      points: 5
+      t_ms: 200
+      points: 2
       function: nilai_valid
       args:
       - ' 100 '
@@ -657,8 +768,8 @@ criteria:
       kind: python_call
       test_index: 2
       visibility: hidden
-      t_ms: 300
-      points: 5
+      t_ms: 200
+      points: 2
       function: nilai_valid
       args:
       - '000'
@@ -668,8 +779,8 @@ criteria:
       kind: python_call
       test_index: 3
       visibility: hidden
-      t_ms: 300
-      points: 5
+      t_ms: 200
+      points: 2
       function: nilai_valid
       args:
       - 0085
@@ -679,8 +790,8 @@ criteria:
       kind: python_call
       test_index: 4
       visibility: hidden
-      t_ms: 300
-      points: 5
+      t_ms: 200
+      points: 2
       function: nilai_valid
       args:
       - '101'
@@ -690,8 +801,8 @@ criteria:
       kind: python_call
       test_index: 5
       visibility: visible
-      t_ms: 300
-      points: 5
+      t_ms: 200
+      points: 2
       function: nilai_valid
       args:
       - '+5'
@@ -700,8 +811,8 @@ criteria:
       kind: python_call
       test_index: 6
       visibility: visible
-      t_ms: 300
-      points: 5
+      t_ms: 200
+      points: 6
       function: rekap_nilai
       args:
       - - '80'
@@ -718,8 +829,8 @@ criteria:
       kind: python_call
       test_index: 7
       visibility: hidden
-      t_ms: 300
-      points: 5
+      t_ms: 200
+      points: 6
       function: rekap_nilai
       args:
       - []
@@ -734,8 +845,8 @@ criteria:
       kind: python_call
       test_index: 8
       visibility: hidden
-      t_ms: 300
-      points: 5
+      t_ms: 200
+      points: 6
       function: rekap_nilai
       args:
       - - '60'
@@ -761,7 +872,7 @@ criteria:
       kind: python_call
       test_index: 9
       visibility: hidden
-      t_ms: 300
+      t_ms: 200
       points: 5
       function: hitung_remedial
       args:
@@ -778,7 +889,7 @@ criteria:
       kind: python_call
       test_index: 10
       visibility: hidden
-      t_ms: 300
+      t_ms: 200
       points: 5
       function: hitung_remedial
       args:
@@ -790,6 +901,54 @@ criteria:
       expected_return: 1
       case_description: 'regresi bug: nilai tepat sama dengan batas tidak termasuk remedial; nilai di bawah batas
         di posisi terakhir; batas selain 75 dan empat nilai'
+    - id: mod-w12.project.K1.c13
+      kind: python_call
+      test_index: 11
+      visibility: hidden
+      t_ms: 200
+      points: 2
+      function: nilai_valid
+      args:
+      - '-5'
+      expected_return: false
+      case_description: teks bertanda minus (bilangan negatif)
+    - id: mod-w12.project.K1.c14
+      kind: python_call
+      test_index: 12
+      visibility: hidden
+      t_ms: 200
+      points: 2
+      function: nilai_valid
+      args:
+      - 085
+      expected_return: true
+      case_description: nilai sah bernol di depan dengan panjang tepat sama dengan batas panjang domain
+    - id: mod-w12.project.K1.c15
+      kind: python_call
+      test_index: 13
+      visibility: hidden
+      t_ms: 200
+      points: 4
+      function: hitung_remedial
+      args:
+      - []
+      - 75
+      expected_return: 0
+      case_description: daftar nilai kosong
+    - id: mod-w12.project.K1.c16
+      kind: python_call
+      test_index: 14
+      visibility: hidden
+      t_ms: 200
+      points: 4
+      function: hitung_remedial
+      args:
+      - - 0
+        - 80
+        - 50
+      - 0
+      expected_return: 0
+      case_description: batas sama dengan batas bawah domain; nilai tepat sama dengan batas di posisi pertama
     - id: mod-w12.project.K1.c11
       rule: F2 = 5 (setelah text_readable)
       depends_on:
@@ -902,24 +1061,29 @@ criteria:
       key: b
       points: 2
       feedback: Uji nilai tepat di batas untuk memastikan operator perbandingan sesuai aturan (pelajaran 4).
-point_check: K1 10×5 + 5 + 5 = 60; K2 6 + 7 + 7 = 20; K3 5 + 5 = 10; K4 5×2 = 10; total 100
+point_check: K1 (nilai_valid 7×2 + rekap_nilai 3×6 + regresi 2×5 + hitung_remedial tambahan 2×4 = 50) + 5 + 5 =
+  60; K2 6 + 7 + 7 = 20; K3 5 + 5 = 10; K4 5×2 = 10; total 100
 solution_analysis:
-  program: 'Solusi acuan menghasilkan sepuluh nilai kembali (CPython desktop). Lima test nilai_valid langsung: spasi
-    tepi dengan batas atas inklusif (` 100 `), nol di depan sah dengan batas bawah inklusif (`000`), nol di depan
-    yang melebihi panjang, satu di atas batas atas, dan tanda plus (tanpa isdigit diterima); tiga test rekap_nilai:
-    batas lulus 75/74, daftar kosong, dan satu daftar berisi batas 0/100, `075` tepat pada batas lulus, tertinggi
-    di tengah, serta teks kosong, bertanda minus/plus, berhuruf, dan terlalu panjang; test hitung_remedial terdiri
-    atas dua test regresi dengan batas selain 75, masing-masing menunjukkan satu bug versi rusak'
+  program: 'Solusi acuan menghasilkan empat belas nilai kembali (CPython desktop). Tujuh test nilai_valid langsung:
+    spasi tepi dengan batas atas inklusif (` 100 `), nol di depan sah dengan batas bawah inklusif (`000`), nol di
+    depan yang melebihi panjang, satu di atas batas atas, tanda plus, tanda minus (c13), dan nol di depan sah pada
+    nilai bukan nol dengan panjang tepat 3 (`085`, c14). Nilai 75 tidak diuji langsung di nilai_valid; 75/74 diuji
+    lewat rekap_nilai; tiga test rekap_nilai: batas lulus 75/74, daftar kosong, dan satu daftar berisi batas 0/100,
+    `075` tepat pada batas lulus, tertinggi di tengah, serta teks kosong, bertanda minus/plus, berhuruf, dan terlalu
+    panjang; test hitung_remedial terdiri atas dua test regresi dengan batas selain 75, masing-masing menunjukkan
+    satu bug versi rusak, ditambah daftar kosong (c15) dan batas 0 (c16)'
   debugging: 'Versi rusak `buggy_program_given` memuat dua bug: `range(1, len(...))` melewati elemen pertama dan
     `<=` ikut menghitung nilai tepat di batas. Versi rusak gagal c09 dan c10; perbaikan sebagian gagal tepat salah
     satunya (contoh negatif). Contoh rekan guru [80, 60, 70] (75) lulus pada versi rusak dan hanya dicatat sebagai
-    test tidak dinilai, karena lulus contoh itu saja tidak membuktikan perbaikan. Batas test bernilai 100 dan 60,
-    sehingga fungsi yang mengabaikan parameter batas (konstanta 75) gagal c09 dan c10'
+    test tidak dinilai, karena lulus contoh itu saja tidak membuktikan perbaikan. Batas test bernilai 100, 60, 75,
+    dan 0, sehingga fungsi yang mengabaikan parameter batas (konstanta 75) gagal c09, c10, dan c16; c15 (daftar
+    kosong) dan c16 (batas 0, nilai tepat di batas) adalah test terpisah dari dua test regresi'
   validation: nilai_valid memeriksa isdigit() dan len(t) <= 3 sebelum int() (hubung-singkat and; KA-08.4, W11-F05);
     domain nilai 1–3 digit, 0–100
   equivalent_forms: 'Bentuk setara yang lulus semua test: validasi bersarang dengan return lebih awal, perulangan
     while dengan indeks, tertinggi dari nilai sah pertama, dan perhitungan tidak_valid dari len(daftar) − valid'
-  t_ms: 10 test × 300 ms = 3.000 ms (batas D-24/D-35). Waktu jalan di CPython desktop hanya dicetak generator sebagai
+  t_ms: 14 test × 200 ms = 2.800 ms (≤ 3.000, batas D-24/D-35); setiap test hanya memanggil satu fungsi dengan masukan
+    ≤ 10 elemen, sehingga anggaran per test disamakan. Waktu jalan di CPython desktop hanya dicetak generator sebagai
     informasi, bukan asersi dan bukan pengukuran runtime Android (O-04 NOT VERIFIED)
   reference_strict:
     F2: '5'
@@ -941,32 +1105,32 @@ reviewer_examples:
   total: 90
 - id: E03
   case: Hanya range yang diperbaiki
-  K1: 55
+  K1: 51
   K2: 20
   K3: 10
   K4: 10
-  total: 95
+  total: 91
 - id: E04
   case: nilai_valid tanpa pemeriksaan panjang
-  K1: 50
+  K1: 52
   K2: 20
   K3: 10
   K4: 10
-  total: 90
+  total: 92
 - id: E05
   case: rekap_nilai dengan return di dalam perulangan
-  K1: 45
+  K1: 42
   K2: 20
   K3: 10
   K4: 10
-  total: 85
+  total: 82
 - id: E06
   case: rekap_nilai memakai > 75
-  K1: 50
+  K1: 48
   K2: 20
   K3: 10
   K4: 10
-  total: 90
+  total: 88
 - id: E07
   case: Bentuk setara (bersarang, while, indeks)
   K1: 60

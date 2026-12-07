@@ -29,15 +29,26 @@ R('QC-12', 'satuan data hanya batas keluaran platform "64 KB" (kutipan D-10/PY:F
 # QC-07: spec proyek ↔ rubric
 rb = ld('project/rubric.yaml'); sp = VLT['project/spec.md']; k1 = [c for c in rb['criteria']['K1']['checks'] if c.get('kind')]
 for fn in rb['functions']: R('QC-07', f'spec proyek memuat tanda tangan {fn}(…)', re.search(rf'`{fn}\(', sp))
-R('QC-07', 'spec proyek: "sepuluh test fungsi" = banyak test rubric', len(k1) == 10 and 'sepuluh** test fungsi' in sp)
+R('QC-07', 'spec proyek: "empat belas test fungsi" = banyak test rubric', len(k1) == 14 and 'empat belas** test fungsi' in sp and 'sebelas tersembunyi' in sp)
 nvis = sum(c['visibility'] == 'visible' for c in k1)
 R('QC-07', 'spec proyek: "tiga terlihat" = test terlihat rubric', nvis == 3 and 'tiga terlihat' in sp, f'{nvis} terlihat')
 cnt = {fn: sum(c['function'] == fn for c in k1) for fn in rb['functions']}
-R('QC-07', 'spec proyek: pembagian test per fungsi sama dengan rubric', cnt == {'nilai_valid': 5, 'rekap_nilai': 3, 'hitung_remedial': 2} and 'Lima test memanggil' in sp and 'tiga memanggil `rekap_nilai`' in sp and 'dua memanggil' in sp, str(cnt))
+R('QC-07', 'spec proyek: pembagian test per fungsi sama dengan rubric', cnt == {'nilai_valid': 7, 'rekap_nilai': 3, 'hitung_remedial': 4} and 'Tujuh test memanggil' in sp and 'tiga memanggil `rekap_nilai`' in sp and 'empat memanggil' in sp, str(cnt))
+# W12-N09: poin per test di tabel penilaian spec = rubric; klaim batas spec = fixture yang benar-benar ada
+ptf = {}
+for c in k1: ptf.setdefault((c['function'], c['case_description'].startswith('regresi bug') if c.get('case_description') else False), set()).add(c['points'])
+R('QC-07', 'spec proyek (N09): poin per test di tabel penilaian = rubric (7×2, 3×6, regresi 2×5, lain 2×4; Σ 50)', ptf == {('nilai_valid', False): {2}, ('rekap_nilai', False): {6}, ('hitung_remedial', True): {5}, ('hitung_remedial', False): {4}} and sum(c['points'] for c in k1) == 50
+  and 'tujuh test `nilai_valid` × 2, tiga test `rekap_nilai` × 6, dua test regresi `hitung_remedial` × 5, dua test `hitung_remedial` lain × 4' in sp, str(ptf))
+nv_args = [c['args'][0].strip() for c in k1 if c['function'] == 'nilai_valid']
+R('QC-07', 'spec proyek (N09): tidak mengklaim 75 diuji langsung di nilai_valid; 75 hanya lewat rekap_nilai (sesuai rubric)', '75' not in nv_args and 'untuk `nilai_valid` maupun `rekap_nilai`' not in sp
+  and 'batas lulus 75 diuji lewat `rekap_nilai` (bukan langsung\ndi `nilai_valid`)' in sp and any(' 75 ' in c['args'][0] for c in k1 if c['function'] == 'rekap_nilai'), str(nv_args))
+R('QC-07', 'spec proyek (N09): klaim test tersembunyi minus, daftar kosong, dan batas 0 hitung_remedial ada di rubric', 'teks bertanda minus' in sp and '-5' in nv_args
+  and 'satu test daftar nilai kosong' in sp and 'test dengan `batas` 0' in sp and any(c['args'] == [[], 75] for c in k1) and any(c['function'] == 'hitung_remedial' and c['args'][1] == 0 for c in k1))
 pts = {k: v['points'] for k, v in rb['criteria'].items()}
 R('QC-07', 'spec proyek: tabel penilaian K1–K4 = poin rubric (60/20/10/10)', pts == {'K1': 60, 'K2': 20, 'K3': 10, 'K4': 10} and all(f'| K{i} ' in sp for i in range(1, 5)), str(pts))
 R('QC-07', 'spec proyek: domain 1–3 digit, 0–100 = acuan (len(t) <= 3, int(t) <= 100)', '**1–3 digit**' in sp and '**0–100**' in sp and 'len(t) <= 3 and int(t) <= 100' in rb['reference_solution'])
-R('QC-07', 'rubric: Σ t_ms proyek = 3000', sum(c['t_ms'] for c in k1) == 3000 == rb['constants']['program_tests_t_ms_total'])
+R('QC-07', 'rubric: Σ t_ms proyek = 2800 (14 × 200) ≤ 3000 dan spec menyebut 200 ms / Σ 2.800 ms', sum(c['t_ms'] for c in k1) == 2800 == rb['constants']['program_tests_t_ms_total'] and {c['t_ms'] for c in k1} == {200}
+  and 'batas waktu 200 ms per test (Σ 2.800 ms)' in sp)
 for a in ('act-01', 'act-02', 'act-03'):
     ck = ld(f'lab/{a}/checks.yaml'); s_ = VLT[f'lab/{a}/spec.md']
     R('QC-07', f'spec {a}: content_version = checks.yaml', f'content_version: "{ck["content_version"]}"' in s_)
@@ -110,10 +121,12 @@ for i, (ok_, bad_) in enumerate((('W11;045', 'W12;0045'), ('roti;0012000', 'susu
     R('QC-10', f'act-03 v{"AB"[i]}: batas panjang L (sah) dan L+1 (tidak sah) ada di c02', ok_ in c02 and bad_ in c02)
 pv = {c['args'][0] if c['function'] == 'nilai_valid' else None: c['expected_return'] for c in k1}
 R('QC-10', 'proyek nilai_valid: batas 0, 100 (sah) dan 101, 4 karakter (tidak sah) diuji langsung', pv.get('000') is True and pv.get(' 100 ') is True and pv.get('101') is False and pv.get('0085') is False)
+R('QC-10', 'proyek nilai_valid (N06/N07): minus (tidak sah) dan nol depan sah tepat 3 karakter pada nilai bukan nol diuji langsung', pv.get('-5') is False and pv.get('085') is True)
 rk = [c for c in k1 if c['function'] == 'rekap_nilai']
 R('QC-10', 'proyek rekap_nilai: 75/74 (batas lulus), 0, 100, 101 ada', any(' 75 ' in c['args'][0] and '74' in c['args'][0] for c in rk) and any({'0', '100', '101'} <= set(c['args'][0]) for c in rk))
 hr = [c for c in k1 if c['function'] == 'hitung_remedial']
-R('QC-10', 'proyek hitung_remedial: nilai tepat = batas ada; batas atas domain 100 dipakai', any(c['args'][1] in c['args'][0] for c in hr) and any(c['args'][1] == 100 for c in hr))
+R('QC-10', 'proyek hitung_remedial: nilai tepat = batas ada; batas atas domain 100 dan batas bawah 0 dipakai; daftar kosong (N08)', any(c['args'][1] in c['args'][0] for c in hr) and any(c['args'][1] == 100 for c in hr)
+  and any(c['args'][1] == 0 and 0 in c['args'][0] for c in hr) and any(c['args'][0] == [] for c in hr))
 
 # QC-11: VC-1 dan VC-2
 VE = ['key:', 'accepted_answers', 'accepted_sequences', 'key_mapping', 'error_line', 'correction_key', 'reviewer_examples', 'distractor_rationale', 'expected_return:', 'expected_stdout:']

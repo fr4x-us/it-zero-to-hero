@@ -1,6 +1,6 @@
-"""Bukti sebelum/sesudah revisi review W12 (R01, R02, audit mandiri), lintas CPython 3.10–3.13.
+"""Bukti sebelum/sesudah revisi review W12 (R01, R02, audit mandiri, N02, putaran 3 N06–N08), lintas CPython 3.10–3.13.
 
-Fixture LAMA dibaca dari commit yang direview (9e506c3) lewat git; fixture BARU dari checkout. Untuk setiap model yang ditutup:
+Fixture LAMA dibaca dari commit yang direview (9e506c3, d451957, cb40e2a) lewat git; fixture BARU dari checkout. Untuk setiap model yang ditutup:
   - pada fixture lama model itu LULUS semua test bernilai (celah memang ada; bila tidak, klaim celah salah → FAIL);
   - pada fixture baru model itu GAGAL ≥ 1 test bernilai;
   - solusi acuan baru lulus semua fixture baru.
@@ -12,6 +12,7 @@ from pyver import PYS, MOD, ROOT, require, finish
 from xver_graded import passes
 BASE = '9e506c3d06637abae6347b2c2be9886e6236b846'    # HEAD review putaran 1
 BASE2 = 'd45195752c71144fb757e389b01d5e976cbc7eba'   # HEAD review putaran 2 (N02)
+BASE3 = 'cb40e2a5265620a22f5dbcd5fcebbf6d59ec41c1'   # HEAD review putaran 3 (N06–N08, L-5)
 def old(p, base=BASE):
     r = subprocess.run(['git', '-C', ROOT, 'show', f'{base}:curriculum/mod-w12/{p}'], capture_output=True, text=True)
     if r.returncode: print(f'NOT RUN: git show {base[:7]}:{p} gagal ({r.stderr.strip()[:80]})'); print('@@STATUS ' + ' '.join(f'{v}=NOT_RUN' for v in ('3.10', '3.11', '3.12', '3.13'))); sys.exit(2)
@@ -47,6 +48,17 @@ for nm, bad in [('model auditor: 0 < int(t) < 100', 't.isdigit() and len(t) <= 3
                 ('menolak 0 (> 0)', 't.isdigit() and len(t) <= 3 and 0 < int(t) <= 100')]:
     code = indep(bad); assert code != ref and 'if nilai_valid(teks)' not in code
     M.append(('N02', f'proyek: nilai_valid {nm}, rekap_nilai benar sendiri', code, pk(P_OLD2), pk(P_NEW)))
+# Putaran 3 (baseline cb40e2a): model yang lulus SEMUA fixture bernilai cb40e2a dan harus gagal fixture baru c13–c16.
+# N06/N07: nilai_valid salah, rekap_nilai memvalidasi sendiri dengan benar (fungsi lain benar); N08/L-5: hitung_remedial salah (dua fungsi lain = acuan)
+P_OLD3 = old('project/rubric.yaml', BASE3)
+for tag, nm, bad in [('N06', 'menerima teks bertanda minus', '(t.isdigit() or (len(t) > 1 and t[0] == "-" and t[1:].isdigit())) and len(t) <= 3 and int(t) <= 100'),
+                     ('N07', 'menolak nol depan pada nilai bukan nol (085)', 't.isdigit() and (t[0] != "0" or int(t) == 0) and len(t) <= 3 and int(t) <= 100')]:
+    code = indep(bad); assert code != ref and 'if nilai_valid(teks)' not in code
+    M.append((tag, f'proyek: nilai_valid {nm}, rekap_nilai benar sendiri', code, pk(P_OLD3), pk(P_NEW)))
+M.append(('N08', 'proyek: hitung_remedial mengganti batas 0 dengan 75', n['hitung_remedial mengganti batas 0 dengan 75'], pk(P_OLD3), pk(P_NEW)))
+M.append(('N08', 'proyek: hitung_remedial tanpa nilai kembali untuk daftar kosong', n['hitung_remedial tanpa nilai kembali untuk daftar kosong'], pk(P_OLD3), pk(P_NEW)))
+M.append(('N08', 'proyek: hitung_remedial mengembalikan False untuk daftar kosong (tipe bool)', ref.replace('    jumlah = 0\n    for n in daftar_nilai:', '    if len(daftar_nilai) == 0:\n        return False\n    jumlah = 0\n    for n in daftar_nilai:'), pk(P_OLD3), pk(P_NEW)))
+M.append(('N08', 'proyek: hitung_remedial menghitung nilai tepat di batas hanya bila batas 0', ref.replace('        if n < batas:', '        if n < batas or (batas == 0 and n == 0):'), pk(P_OLD3), pk(P_NEW)))
 
 if __name__ == '__main__':
     require(); counts, fails = {}, {}

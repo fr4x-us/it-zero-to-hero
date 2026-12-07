@@ -63,11 +63,24 @@ for nm, bad in [('0 < nilai < 100', 't.isdigit() and len(t) <= 3 and 0 < int(t) 
                 ('menolak 0', 't.isdigit() and len(t) <= 3 and 0 < int(t) <= 100'), ('tanpa isdigit', 'len(t) >= 1 and len(t) <= 3 and int(t) <= 100'),
                 ('tanpa batas panjang', 't.isdigit() and int(t) <= 100'), ('tanpa batas atas', 't.isdigit() and len(t) <= 3'),
                 ('panjang sebelum strip', 't.isdigit() and len(teks) <= 3 and int(t) <= 100'), ('menolak nol depan', 't.isdigit() and (t[0] != "0" or t == "0") and len(t) <= 3 and int(t) <= 100'),
-                ('tanpa strip', 'teks.isdigit() and len(teks) <= 3 and int(teks) <= 100')]:
+                ('tanpa strip', 'teks.isdigit() and len(teks) <= 3 and int(teks) <= 100'),
+                # putaran 3 (N06, N07): sebelumnya hanya tertangkap lewat rekap_nilai c08; kini harus gagal pada test nilai_valid sendiri
+                ('menerima minus', '(t.isdigit() or (len(t) > 1 and t[0] == "-" and t[1:].isdigit())) and len(t) <= 3 and int(t) <= 100'),
+                ('menolak nol depan pada nilai bukan nol', 't.isdigit() and (t[0] != "0" or int(t) == 0) and len(t) <= 3 and int(t) <= 100')]:
     M.append((f'proyek mandiri: nilai_valid {nm}, rekap_nilai benar sendiri', indep_nv(bad), NVF, 'GAGAL'))
     M.append((f'proyek mandiri: nilai_valid benar, rekap_nilai {nm} sendiri', indep_rk(bad.replace('teks.', 't.').replace('int(teks)', 'int(t)').replace('len(teks)', 'len(teks)')), RKF, 'GAGAL'))
 M.append(('proyek mandiri: nilai_valid menerima tanda plus, rekap_nilai benar sendiri', indep_nv(GOOD).replace('    t = teks.strip()\n    return', '    t = teks.strip()\n    if len(t) > 1 and t[0] == "+":\n        t = t[1:]\n    return'), NVF, 'GAGAL'))
 M.append(('proyek mandiri: kedua fungsi benar, rekap_nilai tidak memanggil nilai_valid (setara)', indep_nv(GOOD), PK, 'LULUS'))
+# putaran 3 (N08): hitung_remedial tidak memanggil fungsi lain, jadi model ini selalu mandiri (dua fungsi lain = acuan)
+HRF = 'hitung_remedial'
+proj('hitung_remedial mengganti batas 0 dengan 75', lambda r: sub(r, ('    jumlah = 0\n    for n in daftar_nilai:', '    if batas == 0:\n        batas = 75\n    jumlah = 0\n    for n in daftar_nilai:')), 'GAGAL', HRF)
+proj('hitung_remedial tanpa nilai kembali untuk daftar kosong', lambda r: sub(r, ('    jumlah = 0\n    for n in daftar_nilai:', '    if len(daftar_nilai) == 0:\n        return\n    jumlah = 0\n    for n in daftar_nilai:')), 'GAGAL', HRF)
+proj('hitung_remedial mengembalikan False untuk daftar kosong (tipe bool)', lambda r: sub(r, ('    jumlah = 0\n    for n in daftar_nilai:', '    if len(daftar_nilai) == 0:\n        return False\n    jumlah = 0\n    for n in daftar_nilai:')), 'GAGAL', HRF)
+proj('hitung_remedial menghitung nilai tepat di batas hanya bila batas 0', lambda r: sub(r, ('        if n < batas:', '        if n < batas or (batas == 0 and n == 0):')), 'GAGAL', HRF)
+proj('hitung_remedial langsung 0 bila batas 0 (setara: tidak ada nilai domain < 0)', lambda r: sub(r, ('    jumlah = 0\n    for n in daftar_nilai:', '    if batas == 0:\n        return 0\n    jumlah = 0\n    for n in daftar_nilai:')), 'LULUS', HRF)
+proj('hitung_remedial langsung 0 bila daftar kosong (setara)', lambda r: sub(r, ('    jumlah = 0\n    for n in daftar_nilai:', '    if len(daftar_nilai) == 0:\n        return 0\n    jumlah = 0\n    for n in daftar_nilai:')), 'LULUS', HRF)
+proj('nilai_valid 085 sah karena int() mengabaikan nol depan (setara)', lambda r: sub(r, ('    return t.isdigit() and len(t) <= 3 and int(t) <= 100\n', '    if not t.isdigit() or len(t) > 3:\n        return False\n    n = int(t)\n    return n >= 0 and n <= 100\n')), 'LULUS', 'nilai_valid')
+
 # tipe nilai kembali (KA-03.2)
 proj('nilai_valid mengembalikan 1/0, bukan True/False', lambda r: sub(r, ('    return t.isdigit() and len(t) <= 3 and int(t) <= 100\n', '    if t.isdigit() and len(t) <= 3 and int(t) <= 100:\n        return 1\n    return 0\n')), 'GAGAL', 'nilai_valid')
 proj('rekap_nilai total bertipe float', lambda r: sub(r, ('hasil["total"] += n', 'hasil["total"] += n / 1')), 'GAGAL', 'rekap_nilai')

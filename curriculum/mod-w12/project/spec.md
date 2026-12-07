@@ -1,6 +1,6 @@
 ---
 component: mod-w12.project
-content_version: "3.0"   # TPL-17 mayor: 2.0 contoh terlihat dan kesalahan umum mengikuti fixture baru (W12-R01/R02); 3.0 fixture dan pembagian test proyek N02
+content_version: "4.0"   # TPL-17 mayor: 2.0 contoh terlihat dan kesalahan umum mengikuti fixture baru (W12-R01/R02); 3.0 fixture dan pembagian test proyek N02; 4.0 empat test tambahan dan poin per test (putaran 3: N06–N09, L-5)
 competencies: [comp-w12-while-01, comp-w12-for-01, comp-w12-accum-01, comp-w12-func-01, comp-w12-collection-01, comp-w12-debug-01]
 max_points: 100
 estimated_minutes: 90
@@ -135,16 +135,21 @@ Contoh `hitung_remedial` dari laporan rekan guru (bukan test bernilai):
 rusak maupun versi yang benar. Karena itu contoh ini **tidak** membuktikan
 perbaikan; tulis kasus ujimu sendiri.
 
-Program diuji dengan **sepuluh** test fungsi: tiga terlihat di atas dan
-tujuh tersembunyi di dalam domain yang sama. Lima test memanggil
-`nilai_valid` langsung, tiga memanggil `rekap_nilai`, dan dua memanggil
+Program diuji dengan **empat belas** test fungsi: tiga terlihat di atas dan
+sebelas tersembunyi di dalam domain yang sama. Tujuh test memanggil
+`nilai_valid` langsung, tiga memanggil `rekap_nilai`, dan empat memanggil
 `hitung_remedial`; setiap fungsi dinilai sendiri, jadi `nilai_valid` harus
-benar walaupun `rekap_nilai` memeriksa nilai dengan caranya sendiri. Test tersembunyi memeriksa
-teks sah dan tidak sah (termasuk nol di depan yang masih dalam batas dan
-yang melebihi panjang, serta nilai di atas 100), daftar kosong, nilai
-batas 0, 100, dan 75 (untuk `nilai_valid` maupun `rekap_nilai`), posisi nilai tertinggi, serta dua **test regresi**
-untuk bug `hitung_remedial` dengan `batas` selain 75 dan panjang daftar
-yang berbeda. Masukan
+benar walaupun `rekap_nilai` memeriksa nilai dengan caranya sendiri.
+Test tersembunyi `nilai_valid` memeriksa teks sah dan tidak sah langsung:
+nol di depan yang masih dalam batas panjang (termasuk nilai 0) dan yang
+melebihi panjang, nilai di atas 100, serta teks bertanda minus. Batas
+nilai 0 dan 100 diuji langsung di `nilai_valid` dan juga di
+`rekap_nilai`; batas lulus 75 diuji lewat `rekap_nilai` (bukan langsung
+di `nilai_valid`). Test `rekap_nilai` juga memeriksa daftar kosong dan
+posisi nilai tertinggi. Untuk `hitung_remedial` ada dua **test regresi**
+terpisah untuk bug versi rusak (dengan `batas` selain 75 dan panjang
+daftar yang berbeda), ditambah satu test daftar nilai kosong dan satu
+test dengan `batas` 0. Masukan
 dan nilai kembali test tersembunyi tidak ditampilkan (D-36); setelah
 evaluasi kamu melihat kode hasil dan deskripsi singkat setiap kasus.
 
@@ -225,13 +230,15 @@ print(x, langkah)
 | Kunci dict berbeda nama atau urutan, atau nilainya teks | Dict dibandingkan beserta urutan kunci dan tipe → `FAIL_OUTPUT` |
 | `hitung_remedial` memakai angka 75, bukan parameter `batas` | Hasil salah untuk batas lain → `FAIL_OUTPUT` |
 | `nilai_valid` menolak 0 atau 100 | Batas 0–100 inklusif; `nilai_valid` diuji langsung → `FAIL_OUTPUT` |
+| `nilai_valid` menerima tanda minus atau plus | Teks bertanda bukan nilai sah; `nilai_valid` diuji langsung → `FAIL_OUTPUT` |
+| `hitung_remedial` tidak mengembalikan `0` untuk daftar kosong, atau mengganti `batas` yang diberikan | Nilai kembali harus bilangan bulat dan memakai `batas` apa adanya → `FAIL_OUTPUT` |
 | `hitung_remedial` hanya diperbaiki sebagian | Salah satu test regresi gagal → `FAIL_OUTPUT` |
 
 ## Penilaian (MR-A, rincian di `rubric.yaml`)
 
 | Kriteria | Poin | Isi |
 |---|---|---|
-| K1 Kebenaran fungsional | 60 | Sepuluh test fungsi × 5 poin (termasuk dua test regresi); F2 benar 5; F3 benar 5 |
+| K1 Kebenaran fungsional | 60 | Empat belas test fungsi, 50 poin: tujuh test `nilai_valid` × 2, tiga test `rekap_nilai` × 6, dua test regresi `hitung_remedial` × 5, dua test `hitung_remedial` lain × 4; F2 benar 5; F3 benar 5 |
 | K2 Kelengkapan deliverable | 20 | P1 berisi kode (6); F2 dapat dibaca (7); F3 dapat dibaca (7) |
 | K3 Struktur dan format | 10 | F2 hanya angka (5); F3 tanpa tanda kutip (5). Bentuk dinilai terpisah dari kebenaran nilai di K1: nilai salah dengan bentuk benar tetap mendapat poin K3, dan nilai benar dengan bentuk salah tetap mendapat poin K1 |
 | K4 Penjelasan proyek | 10 | 5 soal × 2 poin (komposisi K-A) |
@@ -239,7 +246,7 @@ print(x, langkah)
 
 Setiap test dinilai terpisah dengan kode hasil yang sama seperti lab
 (`PASS`, `FAIL_OUTPUT`, `FAIL_ERROR`, `FAIL_TIMEOUT`, `FAIL_OUTPUT_LIMIT`,
-`NOT_RUN_LEARNER`); batas waktu 300 ms per test (Σ 3.000 ms).
+`NOT_RUN_LEARNER`); batas waktu 200 ms per test (Σ 2.800 ms).
 `EVALUATION_ERROR` berarti gangguan sistem, dan evaluasi diulang tanpa skor
 0 (D-24 IE-2). Isian yang kosong atau tidak terbaca membuat pemeriksaan
 yang membutuhkannya bernilai 0; isian lain tetap dinilai (MR-2). Struktur

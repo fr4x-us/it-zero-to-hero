@@ -21,16 +21,23 @@ PALT = ('def nilai_valid(teks):\n    t = teks.strip()\n    if len(t) == 0 or len
         '            n = int(daftar[i])\n            valid += 1\n            total += n\n            if valid == 1 or n > tertinggi:\n                tertinggi = n\n            if not n < 75:\n                lulus += 1\n        i += 1\n'
         '    return {"valid": valid, "tidak_valid": len(daftar) - valid, "total": total, "tertinggi": tertinggi, "lulus": lulus}\n\n'
         'def hitung_remedial(daftar_nilai, batas):\n    jumlah = 0\n    for i in range(len(daftar_nilai)):\n        if daftar_nilai[i] < batas:\n            jumlah += 1\n    return jumlah\n')
-PTESTS = [('nilai_valid', [' 100 '], 'visible', None),
-          ('nilai_valid', ['000'], 'hidden', 'nilai 0 (batas bawah) ditulis dengan nol di depan dalam batas panjang'),
-          ('nilai_valid', ['0085'], 'hidden', 'nilai bernol di depan yang melebihi panjang domain'),
-          ('nilai_valid', ['101'], 'hidden', 'nilai satu di atas batas atas'),
-          ('nilai_valid', ['+5'], 'visible', None),
-          ('rekap_nilai', [['80', ' 75 ', '74', '8O']], 'visible', None),
-          ('rekap_nilai', [[]], 'hidden', 'daftar kosong'),
-          ('rekap_nilai', [['60', '100', '075', '0', '101', '', '-5', '0085', '+5', '90']], 'hidden', 'lima nilai sah (batas bawah dan atas, nol di depan tepat pada batas lulus, tertinggi tidak di awal maupun di akhir) dan lima teks tidak sah (di atas batas, kosong, bertanda minus dan plus, nol di depan melebihi panjang)'),
-          ('hitung_remedial', [[40, 95, 78, 70, 99], 100], 'hidden', 'regresi bug: nilai di bawah batas berada di posisi pertama; batas sama dengan batas atas domain dan lima nilai'),
-          ('hitung_remedial', [[90, 60, 61, 59], 60], 'hidden', 'regresi bug: nilai tepat sama dengan batas tidak termasuk remedial; nilai di bawah batas di posisi terakhir; batas selain 75 dan empat nilai')]
+PTESTS = [('nilai_valid', [' 100 '], 'visible', None, 2),
+          ('nilai_valid', ['000'], 'hidden', 'nilai 0 (batas bawah) ditulis dengan nol di depan dalam batas panjang', 2),
+          ('nilai_valid', ['0085'], 'hidden', 'nilai bernol di depan yang melebihi panjang domain', 2),
+          ('nilai_valid', ['101'], 'hidden', 'nilai satu di atas batas atas', 2),
+          ('nilai_valid', ['+5'], 'visible', None, 2),
+          ('rekap_nilai', [['80', ' 75 ', '74', '8O']], 'visible', None, 6),
+          ('rekap_nilai', [[]], 'hidden', 'daftar kosong', 6),
+          ('rekap_nilai', [['60', '100', '075', '0', '101', '', '-5', '0085', '+5', '90']], 'hidden', 'lima nilai sah (batas bawah dan atas, nol di depan tepat pada batas lulus, tertinggi tidak di awal maupun di akhir) dan lima teks tidak sah (di atas batas, kosong, bertanda minus dan plus, nol di depan melebihi panjang)', 6),
+          ('hitung_remedial', [[40, 95, 78, 70, 99], 100], 'hidden', 'regresi bug: nilai di bawah batas berada di posisi pertama; batas sama dengan batas atas domain dan lima nilai', 5),
+          ('hitung_remedial', [[90, 60, 61, 59], 60], 'hidden', 'regresi bug: nilai tepat sama dengan batas tidak termasuk remedial; nilai di bawah batas di posisi terakhir; batas selain 75 dan empat nilai', 5),
+          # W12 putaran 3 (N06–N08, L-5; opsi A owner): fixture bernilai tambahan dengan ID stabil c13–c16 (c11/c12 tetap F2/F3)
+          ('nilai_valid', ['-5'], 'hidden', 'teks bertanda minus (bilangan negatif)', 2),
+          ('nilai_valid', ['085'], 'hidden', 'nilai sah bernol di depan dengan panjang tepat sama dengan batas panjang domain', 2),
+          ('hitung_remedial', [[], 75], 'hidden', 'daftar nilai kosong', 4),
+          ('hitung_remedial', [[0, 80, 50], 0], 'hidden', 'batas sama dengan batas bawah domain; nilai tepat sama dengan batas di posisi pertama', 4)]
+# test_index 1–14 berurutan (KA-02.5); ID: test_index 1–10 → c01–c10, 11–14 → c13–c16
+PID = lambda i: f'mod-w12.project.K1.c{i if i <= 10 else i + 2:02d}'
 NEGS = [('nilai_valid tanpa pemeriksaan panjang (nol di depan melebihi panjang diterima)', PREF.replace('t.isdigit() and len(t) <= 3 and int(t) <= 100', 't.isdigit() and int(t) <= 100')),
         ('nilai_valid tanpa batas atas 100', PREF.replace(' and int(t) <= 100', '')),
         ('nilai_valid tanpa strip (nilai berspasi ditolak)', PREF.replace('    t = teks.strip()\n', '    t = teks\n')),
@@ -48,15 +55,26 @@ NEGS = [('nilai_valid tanpa pemeriksaan panjang (nol di depan melebihi panjang d
         ('nilai_valid tanpa isdigit (teks bertanda minus diterima)', PREF.replace('t.isdigit() and len(t) <= 3 and int(t) <= 100', 'len(t) >= 1 and len(t) <= 3 and int(t) <= 100')),
         ('nilai_valid menolak batas 0 dan 100 (0 < nilai < 100)', PREF.replace('int(t) <= 100', '0 < int(t) < 100')),
         ('nilai_valid menerima tanda plus ("+5" sah)', PREF.replace('    t = teks.strip()\n    return', '    t = teks.strip()\n    if len(t) > 1 and t[0] == "+":\n        t = t[1:]\n    return')),
-        ('hitung_remedial melewati elemen terakhir', PREF.replace('    for n in daftar_nilai:\n        if n < batas:', '    for i in range(len(daftar_nilai) - 1):\n        n = daftar_nilai[i]\n        if n < batas:'))]
+        ('hitung_remedial melewati elemen terakhir', PREF.replace('    for n in daftar_nilai:\n        if n < batas:', '    for i in range(len(daftar_nilai) - 1):\n        n = daftar_nilai[i]\n        if n < batas:')),
+        # putaran 3 (N06–N08): model yang lolos semua fixture bernilai di cb40e2a bila fungsi lain divalidasi mandiri
+        ('nilai_valid menerima teks bertanda minus ("-5" sah)', PREF.replace('t.isdigit() and len(t) <= 3', '(t.isdigit() or (len(t) > 1 and t[0] == "-" and t[1:].isdigit())) and len(t) <= 3')),
+        ('nilai_valid menolak nol di depan pada nilai bukan nol (085 tidak sah, 000 sah)', PREF.replace('t.isdigit() and len(t) <= 3', 't.isdigit() and (t[0] != "0" or int(t) == 0) and len(t) <= 3')),
+        ('hitung_remedial mengganti batas 0 dengan 75', PREF.replace('    jumlah = 0\n    for n in daftar_nilai:', '    if batas == 0:\n        batas = 75\n    jumlah = 0\n    for n in daftar_nilai:')),
+        ('hitung_remedial tanpa nilai kembali untuk daftar kosong', PREF.replace('    jumlah = 0\n    for n in daftar_nilai:', '    if len(daftar_nilai) == 0:\n        return\n    jumlah = 0\n    for n in daftar_nilai:'))]
 F2_CODE = 'data = [12, 7, 9]\ni = 0\ntotal = 0\nwhile i <= len(data):\n    total += data[i]\n    i += 1\nprint(total)\n'
 F3_CODE = 'x = 1\nlangkah = 0\nwhile x < 40:\n    x = x * 3\n    langkah += 1\nprint(x, langkah)\n'
 
 def build_project():
     coded = []
-    for i, (fn, args, vis, desc) in enumerate(PTESTS, 1):
+    for i, (fn, args, vis, desc, pts) in enumerate(PTESTS, 1):
         st, val = W.run_python_call(PREF, fn, args, 10); check(st == 'OK', f'proyek test {i} berjalan')
-        coded.append(dict(id=f'mod-w12.project.K1.c{i:02d}', **call(i, vis, fn, args, decode(val), 5, 300, desc)))
+        coded.append(dict(id=PID(i), **call(i, vis, fn, args, decode(val), pts, 200, desc)))
+    # putaran 3: anggaran test fungsi K1 = 50 (MR-A K1 60 − F2 5 − F3 5); nilai_valid 7 × 2, rekap_nilai 3 × 6, regresi 2 × 5, hitung_remedial tambahan 2 × 4
+    PTS = {}
+    for c in coded: PTS[c['function']] = PTS.get(c['function'], 0) + c['points']
+    check(sum(PTS.values()) == 50 and PTS == {'nilai_valid': 14, 'rekap_nilai': 18, 'hitung_remedial': 18}, f'proyek: poin test fungsi = 50 (14/18/18) {PTS}')
+    check(all(type(c['points']) is int and c['points'] >= 1 for c in coded) and len({c['id'] for c in coded}) == 14, 'proyek: 14 test, poin bilangan bulat positif, ID unik')
+    check([c['id'][-3:] for c in coded if c['visibility'] == 'visible'] == ['c01', 'c05', 'c06'], 'proyek: tiga contoh terlihat tetap c01, c05, c06')
     # bukan program berkeluaran tetap: setiap fungsi punya ≥ 2 hasil berbeda, dan model "selalu mengembalikan nilai yang sama" DIJALANKAN dan gagal
     for fn in ('nilai_valid', 'rekap_nilai', 'hitung_remedial'):
         outs_ = [c['expected_return'] for c in coded if c['function'] == fn]
@@ -64,14 +82,15 @@ def build_project():
         for o in outs_:
             const = PREF.replace(f'def {fn}(', f'def {fn}_asli(') + f'\ndef {fn}(*a):\n    return {o!r}\n'
             check(any(W.python_check_result(const, c) != 'PASS' for c in coded if c['function'] == fn), f'proyek: {fn} yang selalu mengembalikan {o!r} gagal ≥ 1 test')
-    check(sum(c['t_ms'] for c in coded) <= 3000, 'proyek: Σ t_ms ≤ 3000 (D-24/D-35)')
+    check(sum(c['t_ms'] for c in coded) == 2800 <= 3000, 'proyek: Σ t_ms = 14 × 200 = 2800 ≤ 3000 (D-24/D-35)')
     check(not W.python_topic_errors(PREF, '12') and not W.python_topic_errors(PALT, '12') and not W.python_topic_errors(BUGGY, '12'), 'proyek: acuan, bentuk setara, dan versi rusak subset W12')
     check(not W.module_level_io_errors(PREF) and not W.input_prompt_errors(PREF), 'proyek: tanpa input/print di tingkat modul (KA-03.1)')
     t0 = time.perf_counter(); [W.python_check_result(PREF, c) for c in coded]; TIMING['ms'] = round((time.perf_counter() - t0) / len(coded) * 1000)
     # hand-written expectations (ditulis tangan lebih dulu, lalu dibandingkan dengan CPython)
     HAND = [True, True, False, False, False, {'valid': 3, 'tidak_valid': 1, 'total': 229, 'tertinggi': 80, 'lulus': 2},
-            {'valid': 0, 'tidak_valid': 0, 'total': 0, 'tertinggi': 0, 'lulus': 0}, {'valid': 5, 'tidak_valid': 5, 'total': 325, 'tertinggi': 100, 'lulus': 3}, 5, 1]
-    check([c['expected_return'] for c in coded] == HAND, 'proyek: nilai kembali CPython = harapan tulisan tangan (10 test)')
+            {'valid': 0, 'tidak_valid': 0, 'total': 0, 'tertinggi': 0, 'lulus': 0}, {'valid': 5, 'tidak_valid': 5, 'total': 325, 'tertinggi': 100, 'lulus': 3}, 5, 1,
+            False, True, 0, 0]
+    check([c['expected_return'] for c in coded] == HAND, 'proyek: nilai kembali CPython = harapan tulisan tangan (14 test)')
     check(all(type(c['expected_return']) is type(h) for c, h in zip(coded, HAND)), 'proyek: tipe nilai kembali sesuai (bool/dict/int)')
     check(all(W.python_check_result(PALT, c) == 'PASS' for c in coded), 'proyek: bentuk setara (validasi bersarang, while, indeks) lulus semua test')
     for nm, cd in NEGS:
@@ -80,24 +99,32 @@ def build_project():
         check(fails, f'proyek: contoh negatif "{nm}" gagal ≥ 1 test {fails}'); NEGF[nm] = fails
     # regresi bug: versi rusak gagal kedua test regresi; perbaikan sebagian gagal tepat satu
     check(NEGF['hitung_remedial versi rusak (dua bug) tidak diperbaiki'] == {'c09': 'FAIL_OUTPUT', 'c10': 'FAIL_OUTPUT'}, 'proyek: versi rusak gagal c09 dan c10 (test regresi)')
-    check(NEGF['hitung_remedial: hanya range yang diperbaiki (<= tetap)'] == {'c10': 'FAIL_OUTPUT'}, 'proyek: perbaikan sebagian (<=) gagal tepat c10')
+    check(NEGF['hitung_remedial: hanya range yang diperbaiki (<= tetap)'] == {'c10': 'FAIL_OUTPUT', 'c16': 'FAIL_OUTPUT'}, 'proyek: perbaikan sebagian (<=) gagal c10 (regresi) dan c16 (nilai tepat di batas 0); tidak gagal c09')
     check(NEGF['hitung_remedial: hanya batas yang diperbaiki (elemen pertama tetap dilewati)'] == {'c09': 'FAIL_OUTPUT'}, 'proyek: perbaikan sebagian (range) gagal tepat c09')
     check(NEGF['nilai_valid tanpa pemeriksaan panjang (nol di depan melebihi panjang diterima)'] == {'c03': 'FAIL_OUTPUT', 'c08': 'FAIL_OUTPUT'}, 'proyek: tanpa batas panjang → c03, c08 FAIL_OUTPUT')
     check(NEGF['rekap_nilai memakai > 75 untuk lulus'] == {'c06': 'FAIL_OUTPUT', 'c08': 'FAIL_OUTPUT'}, 'proyek: > 75 → c06, c08 (nilai tepat 75)')
-    check(NEGF['nilai_valid menolak semua nilai bernol di depan (085 dianggap tidak sah)'] == {'c02': 'FAIL_OUTPUT', 'c08': 'FAIL_OUTPUT'}, 'proyek (R01): menolak semua nol di depan → c02 (nilai_valid) dan c08 (rekap_nilai) FAIL_OUTPUT')
+    check(NEGF['nilai_valid menolak semua nilai bernol di depan (085 dianggap tidak sah)'] == {'c02': 'FAIL_OUTPUT', 'c08': 'FAIL_OUTPUT', 'c14': 'FAIL_OUTPUT'}, 'proyek (R01/N07): menolak semua nol di depan → c02, c14 (nilai_valid) dan c08 (rekap_nilai) FAIL_OUTPUT')
     check(NEGF['nilai_valid menghitung panjang sebelum strip'] == {'c01': 'FAIL_OUTPUT', 'c06': 'FAIL_OUTPUT'}, 'proyek: panjang sebelum strip → c01, c06 FAIL_OUTPUT')
-    check(NEGF['nilai_valid tanpa isdigit (teks bertanda minus diterima)'].get('c05') == 'FAIL_OUTPUT', 'proyek (audit): nilai_valid tanpa isdigit → c05 FAIL_OUTPUT (gagal pada test nilai_valid sendiri, bukan hanya lewat rekap_nilai)')
+    check(set(NEGF['nilai_valid tanpa isdigit (teks bertanda minus diterima)']) == {'c05', 'c06', 'c08', 'c13'} and NEGF['nilai_valid tanpa isdigit (teks bertanda minus diterima)']['c13'] == 'FAIL_OUTPUT', 'proyek (audit/N06): nilai_valid tanpa isdigit → c05, c13 (nilai_valid langsung), c06, c08')
+    check(NEGF['nilai_valid menerima teks bertanda minus ("-5" sah)'] == {'c08': 'FAIL_OUTPUT', 'c13': 'FAIL_OUTPUT'}, 'proyek (N06): minus diterima → c13 (nilai_valid langsung) dan c08')
+    check(NEGF['nilai_valid menolak nol di depan pada nilai bukan nol (085 tidak sah, 000 sah)'] == {'c08': 'FAIL_OUTPUT', 'c14': 'FAIL_OUTPUT'}, 'proyek (N07): nol depan nonnol ditolak → c14 (nilai_valid langsung) dan c08')
+    check(NEGF['hitung_remedial mengganti batas 0 dengan 75'] == {'c16': 'FAIL_OUTPUT'}, 'proyek (N08): batas 0 diganti 75 → tepat c16')
+    check(NEGF['hitung_remedial tanpa nilai kembali untuk daftar kosong'] == {'c15': 'FAIL_OUTPUT'}, 'proyek (N08): daftar kosong tanpa nilai kembali → tepat c15')
+    check(NEGF['nilai_valid tanpa batas atas 100'] == {'c04': 'FAIL_OUTPUT', 'c08': 'FAIL_OUTPUT'} and NEGF['nilai_valid tanpa strip (nilai berspasi ditolak)'] == {'c01': 'FAIL_OUTPUT', 'c06': 'FAIL_OUTPUT'}, 'proyek: tanpa batas atas → c04, c08; tanpa strip → c01, c06')
     check(NEGF['nilai_valid menolak batas 0 dan 100 (0 < nilai < 100)'] == {'c01': 'FAIL_OUTPUT', 'c02': 'FAIL_OUTPUT', 'c08': 'FAIL_OUTPUT'}, 'proyek (N02): 0 < nilai < 100 → c01, c02 (nilai_valid langsung) dan c08')
     check(NEGF['nilai_valid menerima tanda plus ("+5" sah)'] == {'c05': 'FAIL_OUTPUT', 'c08': 'FAIL_OUTPUT'}, 'proyek: tanda plus → c05 (nilai_valid langsung) dan c08')
     check(NEGF['hitung_remedial melewati elemen terakhir'] == {'c09': 'FAIL_OUTPUT', 'c10': 'FAIL_OUTPUT'}, 'proyek (audit): elemen terakhir dilewati → c09, c10 FAIL_OUTPUT')
-    check(NEGF['hitung_remedial mengembalikan jumlah nilai lulus, bukan remedial'] == {'c09': 'FAIL_OUTPUT', 'c10': 'FAIL_OUTPUT'}, 'proyek: menghitung yang lulus → c09, c10')
+    check(NEGF['hitung_remedial mengembalikan jumlah nilai lulus, bukan remedial'] == {'c09': 'FAIL_OUTPUT', 'c10': 'FAIL_OUTPUT', 'c16': 'FAIL_OUTPUT'}, 'proyek: menghitung yang lulus → c09, c10, c16')
     # setiap fungsi punya ≥ 1 test bernilai yang memanggilnya langsung untuk setiap sifat domain nilai_valid (audit mandiri)
     nv = {c['args'][0]: c['expected_return'] for c in coded if c['function'] == 'nilai_valid'}
-    check(nv == {' 100 ': True, '000': True, '0085': False, '101': False, '+5': False}, f'proyek (N02): test nilai_valid langsung = spasi + batas atas inklusif, nol depan sah + batas bawah inklusif, panjang, batas atas, non-digit {nv}')
-    check(NEGF['hitung_remedial mengabaikan parameter batas (konstanta 75)'] == {'c09': 'FAIL_OUTPUT', 'c10': 'FAIL_OUTPUT'}, 'proyek (R02): konstanta 75 → c09, c10 FAIL_OUTPUT')
+    check(nv == {' 100 ': True, '000': True, '0085': False, '101': False, '+5': False, '-5': False, '085': True}, f'proyek (N02/N06/N07): test nilai_valid langsung = spasi + batas atas inklusif, nol depan sah + batas bawah inklusif, panjang, batas atas, plus, minus, nol depan sah bukan nol {nv}')
+    check(NEGF['hitung_remedial mengabaikan parameter batas (konstanta 75)'] == {'c09': 'FAIL_OUTPUT', 'c10': 'FAIL_OUTPUT', 'c16': 'FAIL_OUTPUT'}, 'proyek (R02): konstanta 75 → c09, c10, c16 FAIL_OUTPUT')
     # R02: setiap test regresi tetap mengisolasi satu bug, dan setiap test hitung_remedial memakai batas berbeda atau panjang list berbeda
-    hr = [c for c in coded if c['function'] == 'hitung_remedial']
-    check(len(hr) == 2 and all(c['args'][1] != 75 for c in hr) and len({c['args'][1] for c in hr}) == 2 and len({len(c['args'][0]) for c in hr}) == 2, 'proyek (R02): dua test regresi dengan batas berbeda dari 75 (100, 60) dan panjang list berbeda (5, 4)')
+    hr = [c for c in coded if c['function'] == 'hitung_remedial' and c['case_description'].startswith('regresi bug')]
+    check([c['id'][-3:] for c in hr] == ['c09', 'c10'] and all(c['points'] == 5 for c in hr), 'proyek (L-5): dua test regresi tetap terpisah (c09, c10), masing-masing 5 poin')
+    check(all(c['args'][1] != 75 for c in hr) and len({c['args'][1] for c in hr}) == 2 and len({len(c['args'][0]) for c in hr}) == 2, 'proyek (R02): dua test regresi dengan batas berbeda dari 75 (100, 60) dan panjang list berbeda (5, 4)')
+    ex = {c['id'][-3:]: c['args'] for c in coded if c['function'] == 'hitung_remedial' and c not in hr}
+    check(ex == {'c15': [[], 75], 'c16': [[0, 80, 50], 0]}, f'proyek (N08): fixture bernilai daftar kosong dan batas 0 {ex}')
     for nm, cd in NGF:
         st, val = W.run_python_call(PREF, nm, cd[0], 10); check(st == 'OK' and decode(val) == cd[1], f'proyek test tidak dinilai {nm}{tuple(cd[0])} = {cd[1]} (acuan)')
         for bn, bc in (('versi rusak', FIX_PART + BUGGY), ('konstanta 75', PREF.replace('        if n < batas:', '        if n < 75:'))):
@@ -138,7 +165,7 @@ def build_project():
         isolates = r['range'] != r['benar'] and r['le'] == r['benar']
         check(isolates == (oid == q4[3]), f'proyek K4.q4 opsi {oid}: menunjukkan bug elemen pertama tanpa bug <= = {isolates} ({r})')
     items = [{'id': f'mod-w12.project.K4.q{i}', 'lo': lo, 'stem': st_, 'options': op, 'key': k, 'points': 2, 'feedback': fb} for i, (lo, st_, op, k, fb) in enumerate(K4, 1)]
-    rb = {'component': 'mod-w12.project', 'content_version': '3.0',   # TPL-17 mayor: 2.0 fixture dan contoh negatif (W12-R01/R02); 3.0 fixture dan pembagian test nilai_valid/rekap_nilai/hitung_remedial (N02), K4.q4/q5 (N05)
+    rb = {'component': 'mod-w12.project', 'content_version': '4.0',   # TPL-17 mayor: 2.0 fixture dan contoh negatif (W12-R01/R02); 3.0 fixture dan pembagian test nilai_valid/rekap_nilai/hitung_remedial (N02), K4.q4/q5 (N05); 4.0 fixture c13–c16 dan poin per fixture (putaran 3: N06–N08, L-5)
            'max_points': 100, 'project_kind': 'python',
           'functions': ['nilai_valid', 'rekap_nilai', 'hitung_remedial'],
           'reference_solution': PREF, 'buggy_program_given': BUGGY, 'equivalent_solution_example': PALT, 'negative_examples': [{'name': nm, 'code': cd} for nm, cd in NEGS],
@@ -161,7 +188,7 @@ def build_project():
                                          'yang ada hanya perilaku: input() di tingkat modul menghentikan pemuatan program (EOFError) sehingga setiap test FAIL_ERROR. '
                                          'Perilaku pemeriksa aplikasi terhadap keluaran print di tingkat modul belum diverifikasi (O-04); verifikasi penyusun memakai CPython desktop'),
               'dependency_rule': 'MR-2: pemeriksaan bernilai 0 bila isian yang dibutuhkannya kosong atau tidak terbaca; tanpa gerbang nol global. Formulir tanpa isian sama sekali = 0 untuk K1–K3 (MR-6)'},
-          'mr_a_mapping': 'K1 kebenaran nilai (sepuluh test fungsi termasuk dua test regresi bug + F2 + F3); K2 isian ada dan terbaca; K3 bentuk ketat F2/F3; K4 penjelasan proyek (K-A, 5 × CE-S1, P = 2). Test fungsi membandingkan nilai kembali dan tipenya (KA-03.2); pemeriksaan struktur kode tidak dipakai (D-33 CR-2)',
+          'mr_a_mapping': 'K1 kebenaran nilai (empat belas test fungsi = 50 poin, termasuk dua test regresi bug terpisah, + F2 5 + F3 5); K2 isian ada dan terbaca; K3 bentuk ketat F2/F3; K4 penjelasan proyek (K-A, 5 × CE-S1, P = 2). Test fungsi membandingkan nilai kembali dan tipenya (KA-03.2); pemeriksaan struktur kode tidak dipakai (D-33 CR-2)',
           'criteria': {
               'K1': {'name': 'Kebenaran fungsional', 'points': 60, 'checks': coded + [
                   {'id': 'mod-w12.project.K1.c11', 'rule': 'F2 = 5 (setelah text_readable)', 'depends_on': ['F2 terbaca'], 'points': 5},
@@ -175,24 +202,25 @@ def build_project():
                   {'id': 'mod-w12.project.K3.c02', 'rule': 'F3 terbaca DAN text_strict (tanpa tanda kutip)', 'depends_on': ['F3'], 'points': 5}]},
               'K4': {'name': 'Penjelasan proyek (komposisi K-A, 5 × CE-S1, P = 2)', 'points': 10,
                      'note': 'Soal tentang tugas proyek ini; terpisah dari komponen Concept explanation W12 (D-33 A.2a). Posisi kunci: b, d, a, c, b', 'items': items}},
-          'point_check': 'K1 10×5 + 5 + 5 = 60; K2 6 + 7 + 7 = 20; K3 5 + 5 = 10; K4 5×2 = 10; total 100'}
+          'point_check': 'K1 (nilai_valid 7×2 + rekap_nilai 3×6 + regresi 2×5 + hitung_remedial tambahan 2×4 = 50) + 5 + 5 = 60; K2 6 + 7 + 7 = 20; K3 5 + 5 = 10; K4 5×2 = 10; total 100'}
     rb['solution_analysis'] = {
-        'program': ('Solusi acuan menghasilkan sepuluh nilai kembali (CPython desktop). Lima test nilai_valid langsung: spasi tepi dengan batas atas inklusif (` 100 `), nol di depan sah dengan batas bawah inklusif (`000`), nol di depan '
-                    'yang melebihi panjang, satu di atas batas atas, dan tanda plus (tanpa isdigit diterima); tiga test rekap_nilai: batas lulus 75/74, daftar kosong, dan satu daftar '
+        'program': ('Solusi acuan menghasilkan empat belas nilai kembali (CPython desktop). Tujuh test nilai_valid langsung: spasi tepi dengan batas atas inklusif (` 100 `), nol di depan sah dengan batas bawah inklusif (`000`), nol di depan '
+                    'yang melebihi panjang, satu di atas batas atas, tanda plus, tanda minus (c13), dan nol di depan sah pada nilai bukan nol dengan panjang tepat 3 (`085`, c14). Nilai 75 tidak diuji langsung di nilai_valid; 75/74 diuji lewat rekap_nilai; tiga test rekap_nilai: batas lulus 75/74, daftar kosong, dan satu daftar '
                     'berisi batas 0/100, `075` tepat pada batas lulus, tertinggi di tengah, serta teks kosong, bertanda minus/plus, berhuruf, dan terlalu panjang; test hitung_remedial terdiri atas dua test regresi dengan batas selain 75, masing-masing '
-                    'menunjukkan satu bug versi rusak'),
+                    'menunjukkan satu bug versi rusak, ditambah daftar kosong (c15) dan batas 0 (c16)'),
         'debugging': ('Versi rusak `buggy_program_given` memuat dua bug: `range(1, len(...))` melewati elemen pertama dan `<=` ikut menghitung nilai tepat di batas. '
                       'Versi rusak gagal c09 dan c10; perbaikan sebagian gagal tepat salah satunya (contoh negatif). Contoh rekan guru [80, 60, 70] (75) lulus pada versi rusak '
-                      'dan hanya dicatat sebagai test tidak dinilai, karena lulus contoh itu saja tidak membuktikan perbaikan. Batas test bernilai 100 dan 60, sehingga fungsi yang mengabaikan parameter batas (konstanta 75) gagal c09 dan c10'),
+                      'dan hanya dicatat sebagai test tidak dinilai, karena lulus contoh itu saja tidak membuktikan perbaikan. Batas test bernilai 100, 60, 75, dan 0, sehingga fungsi yang mengabaikan parameter batas (konstanta 75) gagal c09, c10, dan c16; c15 (daftar kosong) dan c16 (batas 0, nilai tepat di batas) adalah test terpisah dari dua test regresi'),
         'validation': 'nilai_valid memeriksa isdigit() dan len(t) <= 3 sebelum int() (hubung-singkat and; KA-08.4, W11-F05); domain nilai 1–3 digit, 0–100',
         'equivalent_forms': 'Bentuk setara yang lulus semua test: validasi bersarang dengan return lebih awal, perulangan while dengan indeks, tertinggi dari nilai sah pertama, dan perhitungan tidak_valid dari len(daftar) − valid',
-        't_ms': '10 test × 300 ms = 3.000 ms (batas D-24/D-35). Waktu jalan di CPython desktop hanya dicetak generator sebagai informasi, bukan asersi dan bukan pengukuran runtime Android (O-04 NOT VERIFIED)',
+        't_ms': '14 test × 200 ms = 2.800 ms (≤ 3.000, batas D-24/D-35); setiap test hanya memanggil satu fungsi dengan masukan ≤ 10 elemen, sehingga anggaran per test disamakan. Waktu jalan di CPython desktop hanya dicetak generator sebagai informasi, bukan asersi dan bukan pengukuran runtime Android (O-04 NOT VERIFIED)',
         'reference_strict': {'F2': '5', 'F3': '81 4'}}
     return rb, coded
 
 TIMING = {}; NEGF = {}; NGF_RES = {}
-# Test tambahan hitung_remedial yang TIDAK dinilai (R02): list kosong dan batas domain 0/100; dicatat di rubric dan diuji generator + xver
-NGF = [('hitung_remedial', ([[80, 60, 70], 75], 2)), ('hitung_remedial', ([[], 75], 0)), ('hitung_remedial', ([[0, 100, 50], 0], 0)), ('hitung_remedial', ([[0, 100, 100], 100], 1)),
+# Test tambahan hitung_remedial yang TIDAK dinilai (R02): contoh rekan guru dan batas domain 0/100; dicatat di rubric dan diuji generator + xver.
+# Putaran 3: daftar kosong dan batas 0 kini juga fixture BERNILAI (c15, c16); ([], 75) dihapus dari sini karena sama persis dengan c15
+NGF = [('hitung_remedial', ([[80, 60, 70], 75], 2)), ('hitung_remedial', ([[0, 100, 50], 0], 0)), ('hitung_remedial', ([[0, 100, 100], 100], 1)),
        ('hitung_remedial', ([[100, 0], 1], 1))]
 
 def read_f2(s):
@@ -230,10 +258,10 @@ def reviewer_examples(rb):
     base = lambda p, f2='5', f3='81 4', k4=full: {'P1': p, 'F2': f2, 'F3': f3, 'K4': k4}
     EX = [('E01', 'Isian acuan', base(PREF), (60, 20, 10, 10)),
           ('E02', 'Versi rusak hitung_remedial tidak diperbaiki', base(neg['hitung_remedial versi rusak (dua bug) tidak diperbaiki']), (50, 20, 10, 10)),
-          ('E03', 'Hanya range yang diperbaiki', base(neg['hitung_remedial: hanya range yang diperbaiki (<= tetap)']), (55, 20, 10, 10)),
-          ('E04', 'nilai_valid tanpa pemeriksaan panjang', base(neg['nilai_valid tanpa pemeriksaan panjang (nol di depan melebihi panjang diterima)']), (50, 20, 10, 10)),
-          ('E05', 'rekap_nilai dengan return di dalam perulangan', base(neg['rekap_nilai dengan return di dalam perulangan']), (45, 20, 10, 10)),
-          ('E06', 'rekap_nilai memakai > 75', base(neg['rekap_nilai memakai > 75 untuk lulus']), (50, 20, 10, 10)),
+          ('E03', 'Hanya range yang diperbaiki', base(neg['hitung_remedial: hanya range yang diperbaiki (<= tetap)']), (51, 20, 10, 10)),
+          ('E04', 'nilai_valid tanpa pemeriksaan panjang', base(neg['nilai_valid tanpa pemeriksaan panjang (nol di depan melebihi panjang diterima)']), (52, 20, 10, 10)),
+          ('E05', 'rekap_nilai dengan return di dalam perulangan', base(neg['rekap_nilai dengan return di dalam perulangan']), (42, 20, 10, 10)),
+          ('E06', 'rekap_nilai memakai > 75', base(neg['rekap_nilai memakai > 75 untuk lulus']), (48, 20, 10, 10)),
           ('E07', 'Bentuk setara (bersarang, while, indeks)', base(PALT), (60, 20, 10, 10)),
           ('E08', 'F2 = `baris 5` (nilai benar, bentuk tidak ketat: K1 penuh, K3 −5)', base(PREF, f2='baris 5'), (60, 20, 5, 10)),
           ('E09', 'F2 = `4`, baris while (nilai salah, bentuk ketat: K1 −5, K3 penuh)', base(PREF, f2='4'), (55, 20, 10, 10)),

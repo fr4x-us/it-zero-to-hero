@@ -37,7 +37,7 @@ STEPS = [
     ('butir bernilai dan contoh negatif lintas versi', X('xver_graded.py'), True),
     ('bukti klasifikasi semantik kuat/lemah lintas versi', X('semantic.py'), True),
     ('model miskonsepsi tambahan dan fungsi mandiri (audit) lintas versi', X('misconceptions.py'), True),
-    ('bukti sebelum/sesudah revisi (fixture lama dari git 9e506c3 dan d451957)', X('before_after.py'), True),
+    ('bukti sebelum/sesudah revisi (fixture lama dari git 9e506c3, d451957, dan cb40e2a)', X('before_after.py'), True),
     ('QC-06 tumpang-tindih materi ↔ butir bernilai', X('qc06_overlap.py'), False),
     ('referensi berkas, skrip, dan bagian review.md (R04)', X('refs_check.py'), False),
     ('preservasi data matriks W9–W11 dan matriks Codex terhadap baseline main', X('matrix_preservation.py'), False),
