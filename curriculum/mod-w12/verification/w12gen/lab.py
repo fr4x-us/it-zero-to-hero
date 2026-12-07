@@ -106,8 +106,8 @@ def lab_header(aid, act):
             'feedback_stage': 'Setelah aktivitas dievaluasi: kode hasil per test; test terlihat beserta masukan dan hasil'}
 
 NEG_FAILS = {}; NG_RES = {}
-# TPL-17: act-01 1.1 minor (catatan while di spec dibatasi, W12-F01); act-03 2.0 mayor (fixture c02 dan contoh negatif, W12-R01/R04)
-VERSION = {'act-01': '1.1', 'act-02': '1.0', 'act-03': '2.0'}
+# TPL-17: act-01 1.1/1.2 minor (catatan while di spec, W12-F01/N03); act-03 2.0 mayor (fixture c02 dan contoh negatif, W12-R01/R04)
+VERSION = {'act-01': '1.2', 'act-02': '1.0', 'act-03': '2.0'}
 def build_lab():
     for act_id, act in LAB.items():
         aid = f'mod-w12.lab.{act_id}'; doc = lab_header(aid, act); doc['variants'] = []

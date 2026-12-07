@@ -10,7 +10,7 @@ CONCEPT = {}
 # ---- s01 CE-S4 (LO1) — perilaku while: 0 putaran, tidak berhenti (tanpa perubahan / arah salah), banyak putaran
 # Setiap item kiri = (nilai awal, kondisi, badan); verifikasi menjalankan program dengan batas pengaman 100 putaran.
 CONCEPT['s01'] = dict(lo=1, fmt='CE-S4', maxp=4, rc=['kondisi while diperiksa sebelum setiap putaran, sehingga badan dapat dijalankan 0 kali',
-    'pada perulangan while yang berhenti karena kondisinya menjadi False, badan harus mengubah variabel kondisi ke arah yang membuat kondisi False; tanpa perubahan itu (dan tanpa return yang keluar dari fungsi), perulangan tidak pernah berhenti',
+    'bila kondisi while masih True saat pertama diperiksa, perulangan tanpa return dan tanpa error hanya berhenti bila badan mengubah variabel kondisi sampai kondisi menjadi False; tanpa perubahan ke arah itu, perulangan tidak pernah berhenti',
     'banyak putaran ditentukan nilai awal, kondisi, dan besar perubahan (+= atau -=)'], variants=[
   dict(stem='Setiap baris kiri menjelaskan satu program `while`. Cocokkan dengan perilaku program itu.', var='n',
        loops=[('n = 5', 'n < 3', 'n += 1'), ('n = 0', 'n < 3', 'print(n)'), ('n = 0', 'n < 3', 'n += 1'), ('n = 0', 'n < 3', 'n -= 1')],
@@ -18,14 +18,14 @@ CONCEPT['s01'] = dict(lo=1, fmt='CE-S4', maxp=4, rc=['kondisi while diperiksa se
               'Badan tidak dijalankan sama sekali: kondisi sudah False sebelum putaran pertama', 'Tidak pernah berhenti: `n` bergerak menjauhi batas sehingga kondisi selalu True',
               'Badan dijalankan satu kali dulu, lalu berhenti'],
        mapping={'L1': 'R3', 'L2': 'R1', 'L3': 'R2', 'L4': 'R4'}, r5='do-while',
-       feedback='Kondisi diperiksa **sebelum** setiap putaran (bisa 0 putaran). Pada program-program ini (di luar fungsi, tanpa `return`), perulangan berhenti hanya bila badan mengubah variabel kondisi ke arah yang membuat kondisi False. R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.'),
+       feedback='Kondisi diperiksa **sebelum** setiap putaran: bila sudah False sejak awal, badan dijalankan 0 kali, ke mana pun arah perubahannya. Bila kondisi True di awal, program-program ini (di luar fungsi, tanpa `return`, tanpa error) hanya berhenti bila badan mengubah variabel kondisi sampai kondisi menjadi False; tanpa perubahan ke arah itu, perulangan tidak pernah berhenti. (Di dalam fungsi, `return` juga mengakhiri perulangan; error menghentikan seluruh program.) R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.'),
   dict(stem='Setiap baris kiri menjelaskan satu program `while`. Cocokkan dengan perilaku program itu.', var='s',
        loops=[('s = 9', 's > 5', 's += 2'), ('s = 9', 's > 5', 's -= 2'), ('s = 2', 's > 5', 's -= 1'), ('s = 9', 's > 5', 'print(s)')],
        right=['Badan tidak dijalankan sama sekali: kondisi sudah False sebelum putaran pertama', 'Tidak pernah berhenti: `s` bergerak menjauhi batas sehingga kondisi selalu True',
               'Tidak pernah berhenti: `s` tidak diubah di badan perulangan', 'Berhenti setelah 2 putaran dengan `s` = 5',
               'Badan dijalankan satu kali dulu, lalu berhenti'],
        mapping={'L1': 'R2', 'L2': 'R4', 'L3': 'R1', 'L4': 'R3'}, r5='do-while',
-       feedback='Kondisi diperiksa **sebelum** setiap putaran (bisa 0 putaran). Pada program-program ini (di luar fungsi, tanpa `return`), perulangan berhenti hanya bila badan mengubah variabel kondisi ke arah yang membuat kondisi False. R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.')])
+       feedback='Kondisi diperiksa **sebelum** setiap putaran: bila sudah False sejak awal, badan dijalankan 0 kali, ke mana pun arah perubahannya. Bila kondisi True di awal, program-program ini (di luar fungsi, tanpa `return`, tanpa error) hanya berhenti bila badan mengubah variabel kondisi sampai kondisi menjadi False; tanpa perubahan ke arah itu, perulangan tidak pernah berhenti. (Di dalam fungsi, `return` juga mengakhiri perulangan; error menghentikan seluruh program.) R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.')])
 for v in CONCEPT['s01']['variants']:
     v['left'] = [f'`{a}`, lalu `while {c}:` dengan badan `{b}`' for a, c, b in v['loops']]
 
@@ -34,7 +34,7 @@ P02A = 'nilai = [7, 4, 9]\nfor i in range(len(nilai)):\n    print(i, nilai[i])\n
 P02B = 'kata = "pena"\nfor i in range(len(kata)):\n    print(i, kata[i])\n'
 CONCEPT['s02'] = dict(lo=2, fmt='CE-S2', maxp=3, rc=['for mengambil elemen satu per satu dari kiri ke kanan, sekali per putaran',
     'range(a, b) menghasilkan a sampai b − 1 (batas akhir tidak ikut); range(len(x)) menghasilkan tepat semua indeks sah x',
-    'perulangan for berhenti sendiri setelah nilai terakhir; variabel perulangan tidak perlu diubah di badan'], variants=[
+    'perulangan for berhenti sendiri setelah nilai terakhir bila tidak diakhiri lebih awal oleh return atau error; variabel perulangan tidak perlu diubah di badan'], variants=[
   dict(prog=P02A, stem='Perhatikan program berikut. Pilih **semua** pernyataan yang benar.',
        multi=[('Baris pertama yang dicetak adalah `0 7`', None, 'urutan'),
               ('`range(len(nilai))` menghasilkan 0 sampai 3, sehingga program berhenti dengan IndexError', 'Batas akhir 3 tidak ikut; `range(3)` menghasilkan 0, 1, 2, tepat semua indeks sah', None),
@@ -142,7 +142,7 @@ CONCEPT['s06'] = dict(lo=6, fmt='CE-S1', maxp=3, rc=['penelusuran balik (traceba
        wrong_fix=('hasil += kata[i]', 'hasil += kata[0]', 'kkkkk'),
        feedback='Baca penelusuran balik (jenis error dan baris), telusuri nilai dengan `print` untuk melihat kapan nilainya salah, lalu perbaiki dan **jalankan ulang** kasus uji yang hasilnya diketahui.')])
 
-VERSION = {'s01': '1.1', 's05': '2.0'}   # TPL-17: 1.0 produksi awal CB-3.4; s01 1.1 minor (rumusan konsep wajib/umpan balik dibatasi, W12-F01); s05 2.0 mayor (data dan pengecoh urutan, W12-F03)
+VERSION = {'s01': '1.2', 's02': '1.1', 's03': '1.1', 's04': '1.1', 's05': '2.1', 's06': '1.1'}   # TPL-17: 1.0 produksi awal CB-3.4; s01 1.1/1.2 minor (rumusan konsep wajib/umpan balik, W12-F01/N03); s05 2.0 mayor (data dan pengecoh urutan, W12-F03); semua +minor: reachable_values (§3a, N04)
 
 def build_concept():
     tot = 0
@@ -171,6 +171,8 @@ def build_concept():
                 d['distractor_rationale'] = {L: w for L, (t, w, _) in zip('abcde', v['multi']) if w}
                 d['credit_rule'] = 'max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan hanya di soal ini, tidak pernah negatif'
                 check(len(d['key']) == c['maxp'], f'concept {sid}: CE-S2 maks = jumlah kunci')
+            d['reachable_values'] = reachable(c['fmt'], d, c['maxp'])
+            check(d['reachable_values'][0] == 0 and d['reachable_values'][-1] == c['maxp'], f'concept {sid} v{x}: reachable_values {d["reachable_values"]} memuat 0 dan maksimum {c["maxp"]} (QC-01)')
             d['feedback'] = v['feedback']; variants.append(d)
         doc = {'slot_id': f'mod-w12.concept.{sid}', 'competency': COMP[c['lo']], 'required_concepts': c['rc'], 'format': c['fmt'], 'max_points': c['maxp'],
                'content_version': VERSION.get(sid, '1.0'), 'validation': CV, 'feedback_stage': CFB, 'variants': variants}
@@ -180,6 +182,28 @@ def build_concept():
     for sid in ('s02', 's05'):
         ks = [load(f'concept/items/{sid}.yaml')['variants'][i]['key'] for i in (0, 1)]
         check(ks[0] != ks[1], f'concept {sid}: posisi kunci CE-S2 berbeda antarvarian ({ks})')
+
+def score(fmt, d, maxp, ans):
+    """Skor satu jawaban berbentuk sah menurut credit_rule butir (dipakai enumerasi reachable_values dan contoh QC-01/QC-02)."""
+    if fmt == 'CE-S1': return maxp if ans == d['key'] else 0
+    if fmt == 'CE-S2': return max(0, len(set(ans) & set(d['key'])) - len(set(ans) - set(d['key'])))
+    if fmt == 'CE-S3':
+        return max(sum(1 for a, b in zip(ans, ans[1:]) if b in seq and a in seq and seq.index(b) == seq.index(a) + 1) for seq in d['accepted_sequences'])
+    if fmt == 'CE-S4': return sum(1 for l, r in ans.items() if d['key_mapping'].get(l) == r)
+    if fmt == 'CE-S5':
+        line, corr = ans
+        return maxp if line == d['error_line'] and corr == d['correction_key'] else (maxp // 2 if line == d['error_line'] else 0)
+def answers(fmt, d):
+    import itertools
+    if fmt == 'CE-S1': return [o['id'] for o in d['options']]
+    if fmt == 'CE-S2': ids = [o['id'] for o in d['options']]; return [list(c) for n in range(1, 6) for c in itertools.combinations(ids, n)]
+    if fmt == 'CE-S3': return [list(p) for p in itertools.permutations([i['id'] for i in d['items']])]
+    if fmt == 'CE-S4':
+        L = [x['id'] for x in d['left']]; Rr = [x['id'] for x in d['right']]
+        return [dict(zip(L, p)) for p in itertools.permutations(Rr, len(L))]
+    if fmt == 'CE-S5': return [(l['id'], c['id']) for l in d['lines'] for c in d['correction_options']]
+def reachable(fmt, d, maxp):
+    return sorted({score(fmt, d, maxp, a) for a in answers(fmt, d)})
 
 def _loop(init, cond, body, var):
     """Jalankan satu while dengan batas pengaman 100 putaran; kembalikan (putaran, nilai akhir, berhenti?)."""

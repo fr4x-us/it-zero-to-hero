@@ -1,6 +1,6 @@
 ---
 component: mod-w12.project
-content_version: "2.0"   # TPL-17 mayor: contoh terlihat test 1 dan kesalahan umum mengikuti fixture baru (W12-R01/R02)
+content_version: "3.0"   # TPL-17 mayor: 2.0 contoh terlihat dan kesalahan umum mengikuti fixture baru (W12-R01/R02); 3.0 fixture dan pembagian test proyek N02
 competencies: [comp-w12-while-01, comp-w12-for-01, comp-w12-accum-01, comp-w12-func-01, comp-w12-collection-01, comp-w12-debug-01]
 max_points: 100
 estimated_minutes: 90
@@ -101,19 +101,19 @@ dengan kasus uji yang hasilnya kamu hitung tangan, perbaiki fungsinya, lalu
 jalankan ulang semua kasus ujimu. Satu kasus yang lulus belum membuktikan
 fungsi benar.
 
-## Contoh terlihat (juga test 1, 4, dan 5 proyek)
+## Contoh terlihat (juga test 1, 5, dan 6 proyek)
 
 ```python
-nilai_valid(" 075 ")
+nilai_valid(" 100 ")
 ```
 
-Nilai kembali yang diharapkan: `True` (spasi tepi dibuang; `075` berisi 3 karakter, jadi nol di depannya masih dalam batas)
+Nilai kembali yang diharapkan: `True` (spasi tepi dibuang; 100 masih termasuk 0–100)
 
 ```python
-nilai_valid("-5")
+nilai_valid("+5")
 ```
 
-Nilai kembali yang diharapkan: `False` (tanda minus bukan digit; `isdigit()` bernilai `False`, sehingga `int()` tidak dijalankan)
+Nilai kembali yang diharapkan: `False` (tanda plus bukan digit; `isdigit()` bernilai `False`, sehingga `int()` tidak dijalankan)
 
 ```python
 rekap_nilai(["80", " 75 ", "74", "8O"])
@@ -131,12 +131,13 @@ rusak maupun versi yang benar. Karena itu contoh ini **tidak** membuktikan
 perbaikan; tulis kasus ujimu sendiri.
 
 Program diuji dengan **sepuluh** test fungsi: tiga terlihat di atas dan
-tujuh tersembunyi di dalam domain yang sama. Empat test memanggil
-`nilai_valid`, empat memanggil `rekap_nilai`, dan dua memanggil
-`hitung_remedial`. Test tersembunyi memeriksa
+tujuh tersembunyi di dalam domain yang sama. Lima test memanggil
+`nilai_valid` langsung, tiga memanggil `rekap_nilai`, dan dua memanggil
+`hitung_remedial`; setiap fungsi dinilai sendiri, jadi `nilai_valid` harus
+benar walaupun `rekap_nilai` memeriksa nilai dengan caranya sendiri. Test tersembunyi memeriksa
 teks sah dan tidak sah (termasuk nol di depan yang masih dalam batas dan
 yang melebihi panjang, serta nilai di atas 100), daftar kosong, nilai
-batas 0, 100, dan 75, posisi nilai tertinggi, serta dua **test regresi**
+batas 0, 100, dan 75 (untuk `nilai_valid` maupun `rekap_nilai`), posisi nilai tertinggi, serta dua **test regresi**
 untuk bug `hitung_remedial` dengan `batas` selain 75 dan panjang daftar
 yang berbeda. Masukan
 dan nilai kembali test tersembunyi tidak ditampilkan (D-36); setelah
@@ -218,6 +219,7 @@ print(x, langkah)
 | Lulus memakai `> 75` | Nilai tepat 75 tidak dihitung lulus → `FAIL_OUTPUT` |
 | Kunci dict berbeda nama atau urutan, atau nilainya teks | Dict dibandingkan beserta urutan kunci dan tipe → `FAIL_OUTPUT` |
 | `hitung_remedial` memakai angka 75, bukan parameter `batas` | Hasil salah untuk batas lain → `FAIL_OUTPUT` |
+| `nilai_valid` menolak 0 atau 100 | Batas 0–100 inklusif; `nilai_valid` diuji langsung → `FAIL_OUTPUT` |
 | `hitung_remedial` hanya diperbaiki sebagian | Salah satu test regresi gagal → `FAIL_OUTPUT` |
 
 ## Penilaian (MR-A, rincian di `rubric.yaml`)

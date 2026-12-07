@@ -1,0 +1,89 @@
+"""W12-N01: uji regresi runner run_all_w12.py dan identitas interpreter pyver.py (tanpa interpreter lintas versi).
+
+Langkah palsu adalah proses Python kecil yang mencetak `@@STATUS` dan keluar dengan exit code tertentu; git palsu mengembalikan
+SHA/status tertentu atau gagal. Setiap skenario punya exit runner yang diharapkan (0 PASS, 1 FAIL, 2 TIDAK LENGKAP).
+Identitas interpreter diuji dengan "interpreter" palsu di PATH sementara. Exit skrip: 0 bila semua skenario sesuai, 1 bila tidak."""
+import io, os, sys, contextlib, importlib.util, subprocess, tempfile, stat
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location('run_all_w12', os.path.join(os.path.dirname(HERE), 'run_all_w12.py'))
+RA = importlib.util.module_from_spec(spec); spec.loader.exec_module(RA)
+PY = sys.executable
+def step(rc, status=None, cross=True, extra=''):
+    code = (f'print({status!r});' if status is not None else '') + extra + f'raise SystemExit({rc})'
+    return ('palsu', [PY, '-c', code], cross)
+ALL = lambda v: ' '.join(f'{x}={v}' for x in RA.VERSIONS)
+S = lambda **kw: '@@STATUS ' + ' '.join(f'{x}={kw.get("v" + x.replace(".", ""), "PASS")}' for x in RA.VERSIONS)
+SHA1, SHA2 = 'a' * 40, 'b' * 40
+def git_seq(*states):
+    it = iter(states)
+    return lambda: next(it)
+OK_GIT = lambda: git_seq((SHA1, '', None), (SHA1, '', None))
+CASES = [
+    ('semua PASS', [step(0, '@@STATUS ' + ALL('PASS')), step(0, cross=False)], OK_GIT(), 0),
+    ('FAIL tunggal (versi 3.11)', [step(0, '@@STATUS ' + ALL('PASS')), step(1, S(v311='FAIL'))], OK_GIT(), 1),
+    ('FAIL + NOT RUN (FAIL diprioritaskan)', [step(1, S(v310='NOT_RUN', v312='FAIL')), step(2, '@@STATUS ' + ALL('NOT_RUN'))], OK_GIT(), 1),
+    ('tidak ada interpreter', [step(2, '@@STATUS ' + ALL('NOT_RUN')), step(0, cross=False)], OK_GIT(), 2),
+    ('sebagian interpreter', [step(3, S(v310='NOT_RUN', v311='NOT_RUN'))], OK_GIT(), 2),
+    ('baseline git hilang (langkah tanpa versi exit 2)', [step(2, cross=False)], OK_GIT(), 2),
+    ('baseline git hilang (langkah lintas versi exit 2)', [step(2, '@@STATUS ' + ALL('NOT_RUN'))], OK_GIT(), 2),
+    ('status mesin hilang', [step(0)], OK_GIT(), 1),
+    ('status mesin ganda', [step(0, '@@STATUS ' + ALL('PASS'), extra=f'print({"@@STATUS " + ALL("PASS")!r});')], OK_GIT(), 1),
+    ('versi hilang', [step(0, '@@STATUS 3.10=PASS 3.11=PASS 3.12=PASS')], OK_GIT(), 1),
+    ('versi ganda', [step(0, '@@STATUS 3.10=PASS 3.10=PASS 3.11=PASS 3.12=PASS 3.13=PASS')], OK_GIT(), 1),
+    ('versi asing', [step(0, '@@STATUS ' + ALL('PASS') + ' 3.9=PASS')], OK_GIT(), 1),
+    ('nilai status tidak sah', [step(0, S(v313='OK'))], OK_GIT(), 1),
+    ('exit 0 bertentangan (ada FAIL)', [step(0, S(v312='FAIL'))], OK_GIT(), 1),
+    ('exit 0 bertentangan (ada NOT_RUN)', [step(0, S(v310='NOT_RUN'))], OK_GIT(), 1),
+    ('exit 3 bertentangan (tanpa NOT_RUN)', [step(3, '@@STATUS ' + ALL('PASS'))], OK_GIT(), 1),
+    ('exit 2 bertentangan (ada PASS)', [step(2, S(v310='NOT_RUN'))], OK_GIT(), 1),
+    ('exit 1 tanpa FAIL', [step(1, '@@STATUS ' + ALL('PASS'))], OK_GIT(), 1),
+    ('exit code tidak dikenal', [step(5, '@@STATUS ' + ALL('PASS'))], OK_GIT(), 1),
+    ('@@STATUS pada langkah tanpa versi', [step(0, '@@STATUS ' + ALL('PASS'), cross=False)], OK_GIT(), 1),
+    ('lain=FAIL tanpa versi gagal', [step(1, '@@STATUS ' + ALL('PASS') + ' lain=FAIL')], OK_GIT(), 1),
+    ('git gagal sebelum', [step(0, cross=False)], git_seq((None, None, 'perintah git gagal'), (SHA1, '', None)), 1),
+    ('git gagal sesudah', [step(0, cross=False)], git_seq((SHA1, '', None), (None, None, 'perintah git gagal')), 1),
+    ('HEAD berubah', [step(0, cross=False)], git_seq((SHA1, '', None), (SHA2, '', None)), 1),
+    ('status tree berubah', [step(0, cross=False)], git_seq((SHA1, '', None), (SHA1, ' M x\n', None)), 1),
+]
+def unit_git():
+    """git_state: perintah gagal dan SHA tidak sah ditolak; direktori bukan repository → galat."""
+    class R:
+        def __init__(s, rc, out): s.returncode, s.stdout, s.stderr = rc, out, ''
+    res = []
+    res.append(('git_state: rev-parse gagal', RA.git_state(lambda c, **k: R(128 if 'rev-parse' in c else 0, ''))[2] is not None))
+    res.append(('git_state: SHA tidak sah', RA.git_state(lambda c, **k: R(0, 'bukan-sha\n' if 'rev-parse' in c else ''))[2] is not None))
+    res.append(('git_state: SHA sah', RA.git_state(lambda c, **k: R(0, SHA1 + '\n' if 'rev-parse' in c else ''))[2] is None))
+    with tempfile.TemporaryDirectory() as d: res.append(('git_state: bukan repository', RA.git_state(root=d)[2] is not None))
+    return res
+def unit_identity():
+    """pyver: 'interpreter' palsu (bukan CPython / versi salah / tidak dapat dibaca) ditolak; CPython asli diterima."""
+    res = []
+    with tempfile.TemporaryDirectory() as d:
+        def fake(name, body):
+            p = os.path.join(d, name); open(p, 'w').write('#!/bin/sh\n' + body + '\n'); os.chmod(p, os.stat(p).st_mode | stat.S_IEXEC); return p
+        fake('python3.10', 'echo \'["pypy", [3, 10, 14]]\'')         # bukan CPython
+        fake('python3.11', 'echo \'["cpython", [3, 12, 3]]\'')       # versi salah
+        fake('python3.12', 'echo 3.12.9')                              # keluaran lama berbentuk versi saja
+        os.symlink(PY, os.path.join(d, 'python3.13'))                   # interpreter asli (versi yang menjalankan skrip ini)
+        env = {k: v for k, v in os.environ.items() if k not in ('W12_PYTHONS', 'W11_PYTHONS')}; env['PATH'] = d
+        code = 'import sys; sys.path.insert(0, sys.argv[1]); import pyver; print(sorted(pyver.PYS)); print(sorted(pyver.REJECTED))'
+        r = subprocess.run([PY, '-I', '-B', '-c', code, HERE], capture_output=True, text=True, env=env)
+        lines = r.stdout.strip().splitlines()
+        real = f'{sys.version_info[0]}.{sys.version_info[1]}'
+        want_ok = ['3.13'] if real == '3.13' else []
+        res.append((f'pyver: pypy/versi salah/keluaran lama ditolak, CPython {real} {"diterima" if want_ok else "(bukan 3.13: ditolak)"}',
+                    r.returncode == 0 and len(lines) == 2 and lines[0] == str(want_ok) and all(v in lines[1] for v in ('3.10', '3.11', '3.12'))))
+    return res
+
+if __name__ == '__main__':
+    fails = 0
+    for name, steps, git, want in CASES:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf): got = RA.main([], steps=steps, git=git)
+        ok = got == want; fails += not ok
+        print(f'  {"OK" if ok else "GAGAL"} runner: {name}: exit {got} (harapan {want})')
+    units = unit_git() + unit_identity()
+    for name, ok in units:
+        fails += not ok; print(f'  {"OK" if ok else "GAGAL"} {name}')
+    print(f'TOTAL {len(CASES) + len(units)} skenario, {fails} gagal'); sys.exit(1 if fails else 0)

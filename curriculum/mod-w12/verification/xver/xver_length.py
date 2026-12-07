@@ -3,7 +3,7 @@
 Yang diuji (hasil pengujian aktual):
   1. Batas interpreter: default_max_str_digits 4300; 4301 digit dan 4301 nol → ValueError; spasi tepi tidak dihitung.
   2. Fixture BERNILAI membedakan solusi tanpa batas panjang: model "tanpa pemeriksaan panjang" gagal lab act-03 c02 (kedua
-     varian) dan proyek c02/c07, dan lulus test bernilai lainnya.
+     varian) dan proyek c03/c08, dan lulus test bernilai lainnya.
   3. Solusi alternatif yang BENAR tetap lulus semua test bernilai (perilaku, bukan struktur; D-33 CR-2): len < L+1, len
      diperiksa sebelum isdigit, perbandingan berantai, validasi bersarang.
   4. Test TIDAK DINILAI lab act-03 (5000 digit dll.): acuan = nilai kembali tulisan tangan; model tanpa batas → ValueError.
@@ -48,7 +48,7 @@ ref = rb['reference_solution']; cond = 't.isdigit() and len(t) <= 3 and int(t) <
 palts = {'bentuk setara (bersarang, while)': rb['equivalent_solution_example'], 'len < 4': ref.replace(cond, 't.isdigit() and len(t) < 4 and int(t) <= 100'),
          'len lebih dulu': ref.replace(cond, 'len(t) <= 3 and t.isdigit() and int(t) <= 100'), 'berantai 1 <= len <= 3': ref.replace(cond, '1 <= len(t) <= 3 and t.isdigit() and int(t) <= 100')}
 for c in pk:
-    cases.append((f'proyek {c["id"][-3:]} model tanpa batas panjang {"GAGAL" if c["id"][-3:] in ("c02", "c07") else "lulus"}', 'graded', (nolen, c, c['id'][-3:] not in ('c02', 'c07'))))
+    cases.append((f'proyek {c["id"][-3:]} model tanpa batas panjang {"GAGAL" if c["id"][-3:] in ("c03", "c08") else "lulus"}', 'graded', (nolen, c, c['id'][-3:] not in ("c03", "c08"))))
     for nm, code in palts.items(): cases.append((f'proyek {c["id"][-3:]} alternatif benar ({nm}) lulus', 'graded', (code, c, True)))
 NV = [('9' * 5000, False), ('0' * 5000 + '1', False), ('', False), ('   ', False), (' 7 ', True), ('-5', False), ('+5', False), ('100', True), ('085', True), ('0085', False), ('101', False), ('1 0', False), ('0', True)]
 for s, want in NV:

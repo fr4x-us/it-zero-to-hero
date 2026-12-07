@@ -2,7 +2,7 @@
 lesson_id: mod-w12.les-02
 practice_id: mod-w12.prac-02
 module_id: mod-w12
-content_version: "1.1"   # TPL-17 minor: banyak bilangan range bila awal >= akhir (W12-F05), prasyarat list tidak kosong (W12-F02)
+content_version: "1.2"   # TPL-17 minor: 1.1 banyak bilangan range (W12-F05), prasyarat list tidak kosong (W12-F02); 1.2 for dapat diakhiri lebih awal oleh return/error (N03)
 title: "Perulangan for atas List, Teks, dan range"
 language: id
 duration_minutes: 40        # materi 28 + latihan terbimbing 12
@@ -75,7 +75,9 @@ selesai
 elemen terakhir perulangan berhenti.
 
 `n` adalah **variabel perulangan**. Kamu tidak menulis `n += 1` atau
-kondisi berhenti; `for` mengambil elemen berikutnya dan berhenti sendiri.
+kondisi berhenti; `for` mengambil elemen berikutnya dan berhenti sendiri
+setelah elemen terakhir (kecuali diakhiri lebih awal oleh `return` di
+dalam fungsi, pelajaran 3, atau oleh error).
 
 Teks juga dapat diulang, satu karakter per putaran:
 

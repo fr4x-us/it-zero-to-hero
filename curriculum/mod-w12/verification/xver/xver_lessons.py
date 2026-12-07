@@ -29,6 +29,15 @@ EXTRA = [
  ('l1 latihan 2 nol kali', 'k = 7\nwhile k < 4:\n    print("coba")\n    k += 1\nprint("x")\n', O('x')),
  ('l1 latihan 4 diperbaiki', 'sisa = 10\nwhile sisa > 0:\n    sisa -= 2\nprint(sisa)\n', O('0')),
  ('l1 k += 1 untuk k > 0 tidak berhenti', 'k = 10\nwhile k > 0:\n    k += 1\n', T),
+ # W12-F01/N03: lima keadaan berhenti while (les-01 §5 tabel, concept s01, spec act-01) dan for yang diakhiri return, dijalankan
+ ('N03 kondisi False sejak awal, badan menjauhi batas: 0 putaran, berhenti', 'n = 5\nputaran = 0\nwhile n < 3:\n    n += 1\n    putaran += 1\nprint(n, putaran)\n', O('5 0')),
+ ('N03 kondisi menjadi False setelah beberapa putaran', 'n = 0\nputaran = 0\nwhile n < 3:\n    n += 1\n    putaran += 1\nprint(n, putaran)\n', O('3 3')),
+ ('N03 return di dalam fungsi menghentikan while yang kondisinya tetap True', 'def f(x):\n    while x > 0:\n        if x == 7:\n            return "berhenti oleh return"\n    return "kondisi False"\n\nprint(f(7))\n', O('berhenti oleh return')),
+ ('N03 tanpa return, while yang sama tidak berhenti', 'def f(x):\n    while x > 0:\n        if x == 7:\n            return "berhenti oleh return"\n    return "kondisi False"\n\nprint(f(5))\n', T),
+ ('N03 error menghentikan while yang kondisinya selalu True', 'data = [1, 2]\ni = 0\nwhile i >= 0:\n    print(data[i])\n    i += 1\n', E('IndexError', 4, '1\n2')),
+ ('N03 kondisi True, variabel menjauhi batas, tanpa return/error: tidak berhenti', 'n = 0\nwhile n < 3:\n    n -= 1\n', T),
+ ('N03 kondisi True, variabel tidak diubah: tidak berhenti', 'n = 0\nwhile n < 3:\n    x = n\n', T),
+ ('N03 for diakhiri lebih awal oleh return', 'def pertama(d):\n    for x in d:\n        return x\n    return -1\n\nprint(pertama([4, 5, 6]), pertama([]))\n', O('4 -1')),
  # les-02
  ('l2 miskonsepsi range(1, 10)', 'print(list(range(1, 10))[-1])\n', O('9')),
  ('l2 tabel range', 'print(list(range(5)), list(range(4, 9)), list(range(1, 12, 3)), list(range(8, 3)))\n', O('[0, 1, 2, 3, 4] [4, 5, 6, 7, 8] [1, 4, 7, 10] []')),

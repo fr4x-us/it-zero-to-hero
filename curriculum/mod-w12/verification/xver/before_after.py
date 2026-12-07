@@ -10,10 +10,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
 from pyver import PYS, MOD, ROOT, require, finish
 from xver_graded import passes
-BASE = '9e506c3d06637abae6347b2c2be9886e6236b846'
-def old(p):
-    r = subprocess.run(['git', '-C', ROOT, 'show', f'{BASE}:curriculum/mod-w12/{p}'], capture_output=True, text=True)
-    if r.returncode: print(f'NOT RUN: git show {BASE[:7]}:{p} gagal ({r.stderr.strip()[:80]})'); print('@@STATUS ' + ' '.join(f'{v}=NOT_RUN' for v in ('3.10', '3.11', '3.12', '3.13'))); sys.exit(2)
+BASE = '9e506c3d06637abae6347b2c2be9886e6236b846'    # HEAD review putaran 1
+BASE2 = 'd45195752c71144fb757e389b01d5e976cbc7eba'   # HEAD review putaran 2 (N02)
+def old(p, base=BASE):
+    r = subprocess.run(['git', '-C', ROOT, 'show', f'{base}:curriculum/mod-w12/{p}'], capture_output=True, text=True)
+    if r.returncode: print(f'NOT RUN: git show {base[:7]}:{p} gagal ({r.stderr.strip()[:80]})'); print('@@STATUS ' + ' '.join(f'{v}=NOT_RUN' for v in ('3.10', '3.11', '3.12', '3.13'))); sys.exit(2)
     return yaml.safe_load(r.stdout)
 new = lambda p: yaml.safe_load(open(os.path.join(MOD, p), encoding='utf-8'))
 L_OLD, L_NEW = old('lab/act-03/checks.yaml')['variants'], new('lab/act-03/checks.yaml')['variants']
@@ -36,6 +37,16 @@ assert indep != ref and 'if nilai_valid(teks)' not in indep
 M.append(('audit', 'proyek: nilai_valid tanpa isdigit, rekap_nilai memvalidasi sendiri', indep, pk(P_OLD), pk(P_NEW)))
 plus = ref.replace('    t = teks.strip()\n', '    t = teks.strip()\n    if len(t) > 1 and t[0] == "+":\n        t = t[1:]\n')
 M.append(('audit', 'proyek: tanda plus diterima ("+5" sah)', plus, pk(P_OLD), pk(P_NEW)))
+# N02 (baseline d451957): nilai_valid salah pada batas inklusif atau tanda, sedangkan rekap_nilai memvalidasi sendiri dengan benar
+P_OLD2 = old('project/rubric.yaml', BASE2)
+def indep(bad):
+    return ref.replace('t.isdigit() and len(t) <= 3 and int(t) <= 100', bad).replace(
+        '        if nilai_valid(teks):\n', '        t = teks.strip()\n        if t.isdigit() and len(t) <= 3 and int(t) <= 100:\n')
+for nm, bad in [('model auditor: 0 < int(t) < 100', 't.isdigit() and len(t) <= 3 and 0 < int(t) < 100'),
+                ('batas atas eksklusif (< 100)', 't.isdigit() and len(t) <= 3 and int(t) < 100'),
+                ('menolak 0 (> 0)', 't.isdigit() and len(t) <= 3 and 0 < int(t) <= 100')]:
+    code = indep(bad); assert code != ref and 'if nilai_valid(teks)' not in code
+    M.append(('N02', f'proyek: nilai_valid {nm}, rekap_nilai benar sendiri', code, pk(P_OLD2), pk(P_NEW)))
 
 if __name__ == '__main__':
     require(); counts, fails = {}, {}

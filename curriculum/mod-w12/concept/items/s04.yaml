@@ -7,7 +7,7 @@ required_concepts:
 - nilai kembali menggantikan pemanggilan di ekspresi pemanggil
 format: CE-S3
 max_points: 3
-content_version: '1.0'
+content_version: '1.1'
 validation:
 - CE-V1 kosong → 0 poin
 - CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
@@ -19,7 +19,7 @@ feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
 variants:
 - item_id: item-w12-c-s04-a
   variant_id: mod-w12.concept.s04.vA
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Urutkan langkah yang dikerjakan Python saat baris `hasil = luas(2 + 1, 4) + 5` dijalankan, dari pertama
     sampai terakhir.
   code: |
@@ -49,11 +49,16 @@ variants:
     - D
   credit_rule: Skor = jumlah pasangan berurutan (x_i, x_{i+1}) yang juga berurutan di SATU urutan diterima; maksimum
     atas urutan diterima; pasangan dari urutan berbeda tidak digabung (CE-S3a–S3c)
+  reachable_values:
+  - 0
+  - 1
+  - 2
+  - 3
   feedback: 'Saat fungsi dipanggil: argumen dihitung, dipasangkan ke parameter menurut urutan, badan dijalankan
     sampai `return`, lalu nilai kembali menggantikan pemanggilan di ekspresi.'
 - item_id: item-w12-c-s04-b
   variant_id: mod-w12.concept.s04.vB
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Urutkan langkah yang dikerjakan Python saat baris `sisa = kurangi(10, 3 * 2) * 2` dijalankan, dari pertama
     sampai terakhir.
   code: |
@@ -83,5 +88,10 @@ variants:
     - D
   credit_rule: Skor = jumlah pasangan berurutan (x_i, x_{i+1}) yang juga berurutan di SATU urutan diterima; maksimum
     atas urutan diterima; pasangan dari urutan berbeda tidak digabung (CE-S3a–S3c)
+  reachable_values:
+  - 0
+  - 1
+  - 2
+  - 3
   feedback: 'Saat fungsi dipanggil: argumen dihitung, dipasangkan ke parameter menurut urutan, badan dijalankan
     sampai `return`, lalu nilai kembali menggantikan pemanggilan di ekspresi.'

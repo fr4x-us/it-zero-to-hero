@@ -11,6 +11,7 @@ MOD = os.path.dirname(os.path.dirname(HERE))                      # curriculum/m
 ROOT = os.path.dirname(os.path.dirname(MOD))                      # akar repository
 WANTED = ['3.10', '3.11', '3.12', '3.13']
 
+REJECTED = {}
 def discover():
     found = {}
     env = (os.environ.get('W12_PYTHONS') or os.environ.get('W11_PYTHONS') or '').strip()
@@ -24,12 +25,17 @@ def discover():
             if p: found[v] = p
     ok = {}
     for v, p in sorted(found.items()):
+        if v not in WANTED: REJECTED[v] = f'{p}: versi {v} tidak diminta'; continue
+        # W12-N01: identitas diperiksa dari dalam interpreter: implementasi harus CPython dan major.minor sama persis
         try:
-            r = subprocess.run([p, '-I', '-c', 'import sys; print("%d.%d.%d" % sys.version_info[:3])'], capture_output=True, text=True, timeout=10)
-            full = r.stdout.strip()
-            if '.'.join(full.split('.')[:2]) == v: ok[v] = (p, full)   # major.minor harus sama persis
-        except Exception:
-            pass
+            r = subprocess.run([p, '-I', '-c', 'import sys, json; print(json.dumps([sys.implementation.name, list(sys.version_info[:3])]))'],
+                               capture_output=True, text=True, timeout=10)
+            impl, ver = json.loads(r.stdout.strip().splitlines()[-1])
+            full = '.'.join(str(x) for x in ver)
+            if r.returncode == 0 and impl == 'cpython' and f'{ver[0]}.{ver[1]}' == v: ok[v] = (p, full)
+            else: REJECTED[v] = f'{p}: implementasi {impl} {full} (diminta CPython {v})'
+        except Exception as e:
+            REJECTED[v] = f'{p}: identitas tidak dapat dibaca ({type(e).__name__})'
     return ok
 
 _FOUND = discover()
@@ -38,7 +44,7 @@ FULL = {v: full for v, (_, full) in _FOUND.items()}
 
 def report_versions():
     for v in WANTED:
-        print(f'  CPython {v}: ' + (f'DIPAKAI ({FULL[v]}, {PYS[v]})' if v in PYS else 'NOT RUN (interpreter tidak ditemukan)'))
+        print(f'  CPython {v}: ' + (f'DIPAKAI ({FULL[v]}, {PYS[v]})' if v in PYS else 'NOT RUN (interpreter tidak ditemukan' + (f'; ditolak: {REJECTED[v]}' if v in REJECTED else '') + ')'))
     if not PYS: print('  Tidak ada interpreter yang ditemukan: semua pemeriksaan lintas versi NOT RUN')
 
 def require():

@@ -7,7 +7,7 @@ competencies:
 - comp-w12-accum-01
 max_points: 30
 estimated_minutes: 50
-content_version: '1.1'
+content_version: '1.2'
 xp: Tidak ada identitas XP per aktivitas; XP pada identitas komponen mod-w12.lab (D-28 XI-2)
 io_contract: 'KA-02: stdin satu nilai per baris; input() tanpa prompt; stdout dinormalisasi (CRLF → LF, spasi/tab
   akhir baris dan baris kosong di akhir dibuang) lalu dibandingkan persis; domain karakter: semua masukan hanya

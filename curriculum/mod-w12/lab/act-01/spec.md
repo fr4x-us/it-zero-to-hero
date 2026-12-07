@@ -1,7 +1,7 @@
 ---
 activity_id: mod-w12.lab.act-01
 component: mod-w12.lab
-content_version: "1.1"
+content_version: "1.2"
 variants: [mod-w12.lab.act-01.vA, mod-w12.lab.act-01.vB]
 competencies: [comp-w12-while-01, comp-w12-accum-01]
 max_points: 30
@@ -40,7 +40,7 @@ Semua masukan hanya memuat karakter yang dapat diketik di keyboard biasa (ASCII)
 
 **Runtime.** Runtime Python aplikasi (O-04, LB-2) belum terverifikasi. Kunci dan seluruh test diverifikasi dengan menjalankan solusi acuan di CPython desktop 3.10–3.13 (I54:K-4), bukan di runtime Android.
 
-**Ingat:** kondisi `while` diperiksa **sebelum** setiap putaran, jadi badan bisa dijalankan 0 kali. Program ini tidak berada di dalam fungsi (tidak ada `return`), jadi perulangan hanya berhenti bila badan mengubah variabel kondisi ke arah yang membuat kondisi False; tanpa perubahan itu perulangan tidak pernah berhenti (`FAIL_TIMEOUT`). Uji nilai yang membuat perulangan berhenti **tepat** di batas (pelajaran 1).
+**Ingat:** kondisi `while` diperiksa **sebelum** setiap putaran: bila sudah False sejak awal, badan dijalankan 0 kali (ke mana pun arah perubahannya). Bila kondisi True di awal, program ini (tidak berada di dalam fungsi, jadi tidak ada `return`) hanya berhenti bila badan mengubah variabel kondisi sampai kondisi menjadi False; tanpa perubahan ke arah itu perulangan tidak pernah berhenti (`FAIL_TIMEOUT`). Error menghentikan program lebih awal (`FAIL_ERROR`). Uji nilai yang membuat perulangan berhenti **tepat** di batas (pelajaran 1).
 
 ## Soal per varian
 

@@ -8,7 +8,7 @@ required_concepts:
 - nilai akumulator diperbarui di setiap putaran, sehingga nilai antaranya dapat ditelusuri
 format: CE-S5
 max_points: 4
-content_version: '1.0'
+content_version: '1.1'
 validation:
 - CE-V1 kosong → 0 poin
 - CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
@@ -20,7 +20,7 @@ feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
 variants:
 - item_id: item-w12-c-s03-a
   variant_id: mod-w12.concept.s03.vA
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Seorang siswa menjelaskan program berikut. Temukan baris penjelasan yang salah, lalu pilih koreksinya.
   code: |
     data = [3, 8, 5]
@@ -57,11 +57,15 @@ variants:
     c: '`total` sudah diberi nilai di dalam perulangan, jadi tetap ada setelah perulangan'
     d: '`total = 0` di setiap putaran membuang total sebelumnya'
   credit_rule: 'P = 4: baris salah dan perbaikan benar = 4; hanya baris salah benar = 2; selain itu 0 (CE-S5)'
+  reachable_values:
+  - 0
+  - 2
+  - 4
   feedback: Akumulator diberi nilai awal **sekali**, sebelum perulangan. Bila nilai awal ditulis di dalam perulangan,
     total dihapus setiap putaran.
 - item_id: item-w12-c-s03-b
   variant_id: mod-w12.concept.s03.vB
-  item_version: '1.0'
+  item_version: '1.1'
   stem: Seorang siswa menjelaskan program berikut. Temukan baris penjelasan yang salah, lalu pilih koreksinya.
   code: |
     stok = [10, 4, 6]
@@ -96,5 +100,9 @@ variants:
     b: '`sisa` sudah diberi nilai di dalam perulangan, jadi tetap ada setelah perulangan'
     c: '`sisa = 50` di setiap putaran membuang hasil pengurangan sebelumnya'
   credit_rule: 'P = 4: baris salah dan perbaikan benar = 4; hanya baris salah benar = 2; selain itu 0 (CE-S5)'
+  reachable_values:
+  - 0
+  - 2
+  - 4
   feedback: Akumulator diberi nilai awal **sekali**, sebelum perulangan. Bila nilai awal ditulis di dalam perulangan,
     hasil putaran sebelumnya hilang.

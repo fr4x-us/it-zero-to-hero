@@ -2,7 +2,7 @@
 lesson_id: mod-w12.les-01
 practice_id: mod-w12.prac-01
 module_id: mod-w12
-content_version: "1.1"   # TPL-17 minor: syarat berhenti while dibatasi (W12-F01), judul tabel penelusuran (W12-F04), jaminan masukan sentinel
+content_version: "1.2"   # TPL-17 minor: 1.1 syarat berhenti while (W12-F01), judul tabel penelusuran (W12-F04), jaminan sentinel; 1.2 lima keadaan berhenti while (N03)
 title: "Perulangan while dan Pemberian Nilai Gabungan"
 language: id
 duration_minutes: 40        # materi 28 + latihan terbimbing 12
@@ -182,7 +182,7 @@ Untuk pola ini ada tiga syarat:
 |---|---|---|
 | Variabel kondisi diberi nilai awal **sebelum** `while` | `jumlah = int(input())` | `NameError`, atau perulangan mulai dari nilai yang salah |
 | Kondisi memakai operator batas yang tepat | `jumlah < batas` (berhenti saat jumlah tepat sama dengan batas) | satu putaran terlalu banyak atau terlalu sedikit |
-| Badan **mengubah** variabel kondisi ke arah yang membuat kondisi `False` | `jumlah = jumlah * 2` | perulangan tidak pernah berhenti |
+| Badan **mengubah** variabel kondisi ke arah yang membuat kondisi `False` | `jumlah = jumlah * 2` | bila kondisi `True` di awal: perulangan tidak pernah berhenti |
 
 ```python
 # SENGAJA-SALAH: perulangan tidak pernah berhenti
@@ -198,12 +198,18 @@ seperti ini dihentikan oleh batas waktu dan dinilai `FAIL_TIMEOUT`. Saat
 mencoba sendiri di komputer, hentikan program yang tidak berhenti dengan
 **Ctrl+C**.
 
-Syarat ketiga berlaku untuk perulangan yang berhenti lewat kondisinya.
-Perulangan juga dapat berakhir dengan cara lain: **error** menghentikan
-seluruh program, dan di pelajaran 3 kamu akan melihat bahwa `return` di
-dalam fungsi menghentikan perulangan sekaligus fungsinya. Perulangan tanpa
-perubahan variabel kondisi baru tidak pernah berhenti bila tidak ada cara
-lain itu, seperti pada contoh di atas.
+Bedakan lima keadaan:
+
+| Keadaan | Yang terjadi |
+|---|---|
+| Kondisi sudah `False` sejak awal | Badan dijalankan 0 kali, ke mana pun arah perubahannya (bagian 4) |
+| Kondisi `True`, badan mengubah variabel ke arah batas | Berhenti setelah beberapa putaran, saat kondisi menjadi `False` |
+| `return` di dalam fungsi (pelajaran 3) | Perulangan dan fungsinya berhenti seketika, walau kondisi masih `True` |
+| Error di dalam badan | Seluruh program berhenti dengan penelusuran balik (pelajaran 4) |
+| Kondisi `True`, variabel tidak diubah atau menjauhi batas, tanpa `return` dan tanpa error | Tidak pernah berhenti, seperti contoh di atas |
+
+Syarat ketiga di tabel atas berlaku untuk keadaan kedua: perulangan yang
+berhenti lewat kondisinya.
 
 ## 6. Menghitung putaran dengan penghitung
 
@@ -340,10 +346,11 @@ di dalam fungsi dan error juga menghentikan perulangan).
 - `x += a` sama dengan `x = x + a`; `x -= a` sama dengan `x = x - a`.
 - Nilai akhir dapat melewati batas; uji nilai yang membuat perulangan
   berhenti **tepat** di batas.
-- Agar perulangan berhenti lewat kondisinya, badan harus mengubah variabel
-  kondisi ke arah yang membuat kondisi `False`; tanpa perubahan itu (dan
-  tanpa `return` di dalam fungsi atau error), perulangan tidak pernah
-  berhenti.
+- Bila kondisi `True` di awal, perulangan berhenti lewat kondisinya hanya
+  bila badan mengubah variabel kondisi ke arah yang membuat kondisi
+  `False`; tanpa perubahan itu (dan tanpa `return` di dalam fungsi atau
+  error), perulangan tidak pernah berhenti. Bila kondisi `False` sejak
+  awal, badan tidak dijalankan sama sekali.
 
 ## Glosarium
 

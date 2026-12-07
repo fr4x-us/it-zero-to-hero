@@ -3,13 +3,13 @@ slot_id: mod-w12.concept.s01
 competency: comp-w12-while-01
 required_concepts:
 - kondisi while diperiksa sebelum setiap putaran, sehingga badan dapat dijalankan 0 kali
-- pada perulangan while yang berhenti karena kondisinya menjadi False, badan harus mengubah variabel kondisi ke
-  arah yang membuat kondisi False; tanpa perubahan itu (dan tanpa return yang keluar dari fungsi), perulangan tidak
-  pernah berhenti
+- bila kondisi while masih True saat pertama diperiksa, perulangan tanpa return dan tanpa error hanya berhenti bila
+  badan mengubah variabel kondisi sampai kondisi menjadi False; tanpa perubahan ke arah itu, perulangan tidak pernah
+  berhenti
 - banyak putaran ditentukan nilai awal, kondisi, dan besar perubahan (+= atau -=)
 format: CE-S4
 max_points: 4
-content_version: '1.1'
+content_version: '1.2'
 validation:
 - CE-V1 kosong → 0 poin
 - CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
@@ -21,7 +21,7 @@ feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
 variants:
 - item_id: item-w12-c-s01-a
   variant_id: mod-w12.concept.s01.vA
-  item_version: '1.1'
+  item_version: '1.2'
   stem: Setiap baris kiri menjelaskan satu program `while`. Cocokkan dengan perilaku program itu.
   left:
   - id: L1
@@ -50,12 +50,20 @@ variants:
     L4: R4
   credit_rule: 1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali
     → INVALID_ANSWER (CE-V3)
-  feedback: 'Kondisi diperiksa **sebelum** setiap putaran (bisa 0 putaran). Pada program-program ini (di luar fungsi,
-    tanpa `return`), perulangan berhenti hanya bila badan mengubah variabel kondisi ke arah yang membuat kondisi
-    False. R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.'
+  reachable_values:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  feedback: 'Kondisi diperiksa **sebelum** setiap putaran: bila sudah False sejak awal, badan dijalankan 0 kali,
+    ke mana pun arah perubahannya. Bila kondisi True di awal, program-program ini (di luar fungsi, tanpa `return`,
+    tanpa error) hanya berhenti bila badan mengubah variabel kondisi sampai kondisi menjadi False; tanpa perubahan
+    ke arah itu, perulangan tidak pernah berhenti. (Di dalam fungsi, `return` juga mengakhiri perulangan; error
+    menghentikan seluruh program.) R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.'
 - item_id: item-w12-c-s01-b
   variant_id: mod-w12.concept.s01.vB
-  item_version: '1.1'
+  item_version: '1.2'
   stem: Setiap baris kiri menjelaskan satu program `while`. Cocokkan dengan perilaku program itu.
   left:
   - id: L1
@@ -84,6 +92,14 @@ variants:
     L4: R3
   credit_rule: 1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali
     → INVALID_ANSWER (CE-V3)
-  feedback: 'Kondisi diperiksa **sebelum** setiap putaran (bisa 0 putaran). Pada program-program ini (di luar fungsi,
-    tanpa `return`), perulangan berhenti hanya bila badan mengubah variabel kondisi ke arah yang membuat kondisi
-    False. R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.'
+  reachable_values:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  feedback: 'Kondisi diperiksa **sebelum** setiap putaran: bila sudah False sejak awal, badan dijalankan 0 kali,
+    ke mana pun arah perubahannya. Bila kondisi True di awal, program-program ini (di luar fungsi, tanpa `return`,
+    tanpa error) hanya berhenti bila badan mengubah variabel kondisi sampai kondisi menjadi False; tanpa perubahan
+    ke arah itu, perulangan tidak pernah berhenti. (Di dalam fungsi, `return` juga mengakhiri perulangan; error
+    menghentikan seluruh program.) R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.'

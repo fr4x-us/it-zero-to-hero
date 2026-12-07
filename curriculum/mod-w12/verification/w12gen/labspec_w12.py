@@ -133,7 +133,7 @@ daya akhir: <daya setelah jam terakhir; boleh negatif>
 ```
 
 {OUT_NOTE}"""],
- '**Ingat:** kondisi `while` diperiksa **sebelum** setiap putaran, jadi badan bisa dijalankan 0 kali. Program ini tidak berada di dalam fungsi (tidak ada `return`), jadi perulangan hanya berhenti bila badan mengubah variabel kondisi ke arah yang membuat kondisi False; tanpa perubahan itu perulangan tidak pernah berhenti (`FAIL_TIMEOUT`). Uji nilai yang membuat perulangan berhenti **tepat** di batas (pelajaran 1).',
+ '**Ingat:** kondisi `while` diperiksa **sebelum** setiap putaran: bila sudah False sejak awal, badan dijalankan 0 kali (ke mana pun arah perubahannya). Bila kondisi True di awal, program ini (tidak berada di dalam fungsi, jadi tidak ada `return`) hanya berhenti bila badan mengubah variabel kondisi sampai kondisi menjadi False; tanpa perubahan ke arah itu perulangan tidak pernah berhenti (`FAIL_TIMEOUT`). Error menghentikan program lebih awal (`FAIL_ERROR`). Uji nilai yang membuat perulangan berhenti **tepat** di batas (pelajaran 1).',
  'Satu program Python (satu berkas) untuk varian yang diberikan.',
  'Materi remedial: R-WHILE (kondisi, nol putaran, berhenti), R-AKUM (`+=`, `-=`).')
 

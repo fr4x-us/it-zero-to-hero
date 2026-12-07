@@ -1,6 +1,6 @@
 ---
 module_id: mod-w12
-content_version: "1.1"   # TPL-17 minor: syarat berhenti while dibatasi (W12-F01), prasyarat list tidak kosong (W12-F02)
+content_version: "1.2"   # TPL-17 minor: 1.1 syarat berhenti while (W12-F01), prasyarat list tidak kosong (W12-F02); 1.2 keadaan berhenti while/for (N03)
 template: TPL-14
 purpose: "Penjelasan ulang dan latihan tambahan per kompetensi untuk persiapan remedial (tidak dinilai)"
 ---
@@ -19,10 +19,11 @@ sesuai dengan kompetensi yang belum tercapai di laporan hasilmu.
   sejak awal, badan tidak dijalankan sama sekali.
 - Kondisi baru diperiksa lagi setelah seluruh badan selesai, sehingga
   nilai akhir dapat melewati batas.
-- Agar perulangan berhenti lewat kondisinya, badan harus mengubah
-  variabel kondisi ke arah yang membuat kondisi `False`. Tanpa perubahan
-  itu (dan tanpa `return` di dalam fungsi atau error), perulangan tidak
-  pernah berhenti (di aplikasi: `FAIL_TIMEOUT`).
+- Bila kondisi `True` di awal, perulangan berhenti lewat kondisinya hanya
+  bila badan mengubah variabel kondisi ke arah yang membuat kondisi
+  `False`. Tanpa perubahan itu (dan tanpa `return` di dalam fungsi atau
+  error), perulangan tidak pernah berhenti (di aplikasi: `FAIL_TIMEOUT`).
+  Bila kondisi `False` sejak awal, badan tidak dijalankan sama sekali.
 
 **Kesalahan yang paling sering:** mengira badan dijalankan minimal sekali;
 mengira perulangan berhenti "sebelum melewati batas"; lupa mengubah
@@ -58,7 +59,8 @@ pemeriksaan kondisi**, termasuk pemeriksaan terakhir yang menghasilkan
 **Ingat kembali:**
 
 - `for x in koleksi:` mengambil setiap elemen list atau setiap karakter
-  teks dari kiri ke kanan, lalu berhenti sendiri.
+  teks dari kiri ke kanan, lalu berhenti sendiri setelah elemen terakhir
+  (kecuali diakhiri lebih awal oleh `return` di dalam fungsi atau error).
 - `range(awal, akhir, langkah)` dimulai dari `awal`, dan `akhir` **tidak**
   ikut. `range(n)` = 0 sampai n − 1. `range(len(x))` = semua indeks sah.
 - Bila `awal` ≥ `akhir` (langkah positif), `range` kosong dan badan tidak

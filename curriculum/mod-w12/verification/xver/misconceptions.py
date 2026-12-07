@@ -49,6 +49,30 @@ proj('nilai_valid menerima tanda plus ("+5" dianggap sah)', lambda r: sub(r, (' 
 proj('rekap_nilai kunci dalam urutan lain', lambda r: sub(r, ('hasil = {"valid": 0, "tidak_valid": 0, "total": 0, "tertinggi": 0, "lulus": 0}', 'hasil = {"total": 0, "valid": 0, "tidak_valid": 0, "tertinggi": 0, "lulus": 0}')), 'GAGAL')
 proj('hitung_remedial n <= batas - 1 (setara untuk bilangan bulat)', lambda r: sub(r, ('        if n < batas:', '        if n <= batas - 1:')), 'LULUS')
 
+# N02: fungsi yang TIDAK saling bergantung. (1) nilai_valid salah, rekap_nilai memvalidasi sendiri dengan benar; harus gagal pada test
+# nilai_valid langsung. (2) nilai_valid benar, rekap_nilai memvalidasi sendiri dengan salah; harus gagal pada test rekap_nilai.
+GOOD = 't.isdigit() and len(t) <= 3 and int(t) <= 100'
+def indep_nv(bad):   # nilai_valid memakai kondisi `bad`; rekap_nilai memakai kondisi benar sendiri
+    r = RB['reference_solution']
+    return sub(r, (GOOD, bad), ('        if nilai_valid(teks):\n', '        t = teks.strip()\n        if ' + GOOD + ':\n'))
+def indep_rk(bad, pre=''):   # nilai_valid benar; rekap_nilai memakai kondisi `bad` sendiri
+    r = RB['reference_solution']
+    return sub(r, ('        if nilai_valid(teks):\n', '        t = teks.strip()\n' + pre + '        if ' + bad + ':\n'))
+NVF = [c for c in PK if c['function'] == 'nilai_valid']; RKF = [c for c in PK if c['function'] == 'rekap_nilai']
+for nm, bad in [('0 < nilai < 100', 't.isdigit() and len(t) <= 3 and 0 < int(t) < 100'), ('batas atas eksklusif', 't.isdigit() and len(t) <= 3 and int(t) < 100'),
+                ('menolak 0', 't.isdigit() and len(t) <= 3 and 0 < int(t) <= 100'), ('tanpa isdigit', 'len(t) >= 1 and len(t) <= 3 and int(t) <= 100'),
+                ('tanpa batas panjang', 't.isdigit() and int(t) <= 100'), ('tanpa batas atas', 't.isdigit() and len(t) <= 3'),
+                ('panjang sebelum strip', 't.isdigit() and len(teks) <= 3 and int(t) <= 100'), ('menolak nol depan', 't.isdigit() and (t[0] != "0" or t == "0") and len(t) <= 3 and int(t) <= 100'),
+                ('tanpa strip', 'teks.isdigit() and len(teks) <= 3 and int(teks) <= 100')]:
+    M.append((f'proyek mandiri: nilai_valid {nm}, rekap_nilai benar sendiri', indep_nv(bad), NVF, 'GAGAL'))
+    M.append((f'proyek mandiri: nilai_valid benar, rekap_nilai {nm} sendiri', indep_rk(bad.replace('teks.', 't.').replace('int(teks)', 'int(t)').replace('len(teks)', 'len(teks)')), RKF, 'GAGAL'))
+M.append(('proyek mandiri: nilai_valid menerima tanda plus, rekap_nilai benar sendiri', indep_nv(GOOD).replace('    t = teks.strip()\n    return', '    t = teks.strip()\n    if len(t) > 1 and t[0] == "+":\n        t = t[1:]\n    return'), NVF, 'GAGAL'))
+M.append(('proyek mandiri: kedua fungsi benar, rekap_nilai tidak memanggil nilai_valid (setara)', indep_nv(GOOD), PK, 'LULUS'))
+# tipe nilai kembali (KA-03.2)
+proj('nilai_valid mengembalikan 1/0, bukan True/False', lambda r: sub(r, ('    return t.isdigit() and len(t) <= 3 and int(t) <= 100\n', '    if t.isdigit() and len(t) <= 3 and int(t) <= 100:\n        return 1\n    return 0\n')), 'GAGAL', 'nilai_valid')
+proj('rekap_nilai total bertipe float', lambda r: sub(r, ('hasil["total"] += n', 'hasil["total"] += n / 1')), 'GAGAL', 'rekap_nilai')
+proj('hitung_remedial mengembalikan float', lambda r: sub(r, ('    for n in daftar_nilai:\n        if n < batas:\n            jumlah += 1\n    return jumlah\n', '    for n in daftar_nilai:\n        if n < batas:\n            jumlah += 1\n    return jumlah / 1\n')), 'GAGAL', 'hitung_remedial')
+
 if __name__ == '__main__':
     require(); counts, fails = {}, {}
     for ver, py in PYS.items():

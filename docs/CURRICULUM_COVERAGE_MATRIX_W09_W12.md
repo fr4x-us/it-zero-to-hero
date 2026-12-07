@@ -681,13 +681,13 @@ W12:
         - {component: lab, location: act-01.c02, variants: AB, semantic: lemah}
       note: "Concept: R5 kedua varian adalah model do-while ('badan dijalankan satu kali dulu'). Teori s03 AB: model do-while dijalankan dan memberi keluaran berbeda dari kunci '0 kali'. Lab act-01.c02 (saldo/daya sudah memenuhi batas) lemah: program tanpa while (aritmetika langsung) lulus test yang sama. Pembuktian ulang: verification/xver/semantic.py"
     - slot: s01
-      concept: "pada perulangan while yang berhenti karena kondisinya menjadi False, badan harus mengubah variabel kondisi ke arah yang membuat kondisi False; tanpa perubahan itu (dan tanpa return yang keluar dari fungsi), perulangan tidak pernah berhenti"
+      concept: "bila kondisi while masih True saat pertama diperiksa, perulangan tanpa return dan tanpa error hanya berhenti bila badan mengubah variabel kondisi sampai kondisi menjadi False; tanpa perubahan ke arah itu, perulangan tidak pernah berhenti"
       class: inti
       concept_variants: AB
       concept_semantic: kuat
       concept_elements: {A: [L2, L4], B: [L4, L1]}
       alternatives: []
-      note: "Rumusan dibatasi pada perulangan yang berhenti lewat kondisinya (W12-F01): return di dalam fungsi dan error juga menghentikan perulangan; keempat program concept berada di luar fungsi dan tanpa return. Hanya concept AB (dua baris kiri per varian: variabel tidak diubah, dan diubah menjauhi batas). Perulangan tak berhenti tidak dinilai otomatis di teori/lab (hanya pelajaran les-01 bertanda SENGAJA-SALAH dan remedial R-WHILE c, keduanya tidak dihitung)"
+      note: "Rumusan membedakan lima keadaan (W12-F01, N03): kondisi False sejak awal (0 putaran, konsep pertama; L1 vA/L3 vB, termasuk badan yang menjauhi batas), kondisi menjadi False setelah beberapa putaran (L3 vA/L2 vB), penghentian oleh return di dalam fungsi, penghentian oleh error, dan perulangan yang benar-benar tidak berhenti (L2, L4 vA / L4, L1 vB). Keempat program concept berada di luar fungsi, tanpa return dan tanpa error; kelima keadaan dibuktikan dengan menjalankan program di xver_lessons.py. Hanya concept AB (dua baris kiri per varian: variabel tidak diubah, dan diubah menjauhi batas). Perulangan tak berhenti tidak dinilai otomatis di teori/lab (hanya pelajaran les-01 bertanda SENGAJA-SALAH dan remedial R-WHILE c, keduanya tidak dihitung)"
     - slot: s01
       concept: "banyak putaran ditentukan nilai awal, kondisi, dan besar perubahan (+= atau -=)"
       class: inti
@@ -722,7 +722,7 @@ W12:
         - {component: lab, location: act-02.c01–c05, variants: AB, semantic: lemah}
       note: "Elemen concept: pernyataan benar 'setiap indeks dipakai tepat sekali' dan pernyataan salah 'range(len) sampai len → IndexError'. Teori s05/s08 AB: model batas akhir ikut dijalankan dan memberi hasil berbeda. Teori s06 AB: himpunan pernyataan yang benar menurut model batas-ikut berbeda dari kunci (semua opsi menguji batas akhir). Lab act-02 lemah: while dengan penghitung tanpa for/range lulus kelima test. Pembuktian ulang: verification/xver/semantic.py"
     - slot: s02
-      concept: "perulangan for berhenti sendiri setelah nilai terakhir; variabel perulangan tidak perlu diubah di badan"
+      concept: "perulangan for berhenti sendiri setelah nilai terakhir bila tidak diakhiri lebih awal oleh return atau error; variabel perulangan tidak perlu diubah di badan"
       class: pendukung
       concept_variants: AB
       concept_semantic: kuat
