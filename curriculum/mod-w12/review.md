@@ -110,7 +110,7 @@ Verifikasi **lintas versi** di CPython 3.10.20, 3.11.18, 3.12.3, 3.13.18
 | Remedial, contoh spec lab/proyek, contoh terlihat spec proyek = rubric, versi rusak di spec = `rubric.yaml`, aturan kutip f-string (`xver_remedial_spec.py`) | 26 | 104/104 |
 | Batas `int()`, model tanpa batas panjang vs fixture bernilai, alternatif benar, test panjang tidak dinilai, `nilai_valid` pada teks ekstrem (`xver_length.py`) | 199 | 796/796 |
 | Bukti klasifikasi semantik `kuat`/`lemah` (`semantic.py`) | 85 | 340/340 |
-| Model miskonsepsi tambahan, fungsi yang tidak saling bergantung, tipe nilai kembali (gagal), dan bentuk benar yang setara (lulus) (`misconceptions.py`) | 46 | 184/184 |
+| Model miskonsepsi tambahan, fungsi yang tidak saling bergantung, tipe nilai kembali (gagal), dan bentuk benar yang setara (lulus) (`misconceptions.py`) | 57 | 228/228 |
 | Sebelum/sesudah: model yang ditutup lulus fixture lama (`9e506c3`, `d451957`, `cb40e2a`) dan gagal fixture baru (`before_after.py`) | 39 | 156/156 |
 | Aturan kutip sama di dalam f-string | 1 | `SyntaxError` di 3.10 dan 3.11; sah di 3.12 dan 3.13 |
 
@@ -833,7 +833,7 @@ fixture lama dan gagal fixture baru (39 pemeriksaan per versi, 0 gagal).
 ### 23.7 Verifikasi ulang regresi
 
 F01–F05, R01–R04, A01–A10, N01–N05, dan H01–H04 diverifikasi ulang oleh
-skrip yang sama seperti §21.2 dan §22 (hasil di §23.8): asersi generator,
+skrip yang sama seperti §21.2 dan §22 (hasil di §23.10): asersi generator,
 `xver_lessons.py` (F01, F04, F05, N03/H03), `xver_remedial_spec.py`,
 `before_after.py` (R01, R02, audit, N02), `test_runner.py` dan
 `runner_redgreen.py` (R03, N01, H04, tetap 39 dan 6 skenario),
@@ -862,3 +862,10 @@ tidak diubah.
 | L-8 (baru) | Batas waktu per test turun 300 → 200 ms. Belum diukur di runtime Android | NOT VERIFIED (O-04) |
 | L-10 (baru) | `nilai_valid("")` tidak diuji langsung; teks kosong hanya ada di `rekap_nilai` c08. Model `nilai_valid` mandiri yang menerima teks kosong akan lolos semua test `nilai_valid` | Tidak diklaim terlindungi; tidak ditambah fixture (penambahan minimum) |
 | L-9 (baru) | Pemeriksaan N09 di `qc_static.py` mencocokkan frasa tetap; redaksi lain yang setara memerlukan review statis | Review statis penyusun |
+
+### 23.10 Hasil quality gate final
+
+Dicatat di deskripsi PR #75 bersama HEAD final, dari `run_all_w12.py
+--gates` pada tree bersih (generator, semua skrip `xver/`, validator
+`--require 12` dan regresi 09/10/11/13/14/15, matrix check,
+`test_w09_w16.py`, `run_all.py --official`, `test_provenance.py`).
