@@ -5,11 +5,11 @@ week: 10
 title: "Variabel dan Tipe Data"
 locked_scope: "W10 Variabel dan Tipe Data (B01 M-02, D-01 M-02; PB-A W10 D-32: tipe data, type(), konversi lengkap, operasi string, f-string, list, dict; tanpa percabangan, perulangan, atau exception; lab Python, runtime O-04)"
 language: id
-content_version: "1.1"   # TPL-17 minor: klarifikasi LO2 dan io_contract (batas domain digit ASCII, review W10-F01)
+content_version: "2.0"   # TPL-17 mayor: domain token bilangan bulat Lab 2–3 dan isi concept s02 (FIX-01)
 status:
   documentation: PRODUCED          # konten lengkap ditulis (CB-3.2, Issue #66)
-  reviewed: CLAUDE_SELF_REVIEW     # review dokumentasi oleh penyusun; lihat review.md
-  owner_accepted: NO               # belum diterima owner; penerimaan dicatat tugas INT jangkar (MULTI_AGENT_PROTOCOL MA-P8)
+  reviewed: CODEX_SELF_REVIEW      # review dokumentasi revisi FIX-01; lihat review.md
+  owner_accepted: NO               # revisi FIX-01 menunggu review dan penerimaan; baseline PR #67 telah diterima owner
   runtime_verified: NOT_VERIFIED   # runtime Python aplikasi O-04/LB-2 NOT VERIFIED; kunci diverifikasi CPython desktop (I54:K-4), bukan runtime Android
   learner_tested: NO               # estimasi durasi belum diuji dengan pelajar
 audience: "Pelajar yang telah menyelesaikan W1–W9 (dapat menulis program Python berurutan dengan print, input, int, float)"
@@ -17,7 +17,7 @@ prerequisites: [mod-w09]
 nominal_minutes: 480
 objective_source: "Topik PB-A W10 (D-32, CURRICULUM_CONTENT_DECISION_SHEETS §E.1 topik 1–7), subset Python W10 kontrak KA-01, jembatan KA-06.2 dan KA-07.1, dan kebutuhan capstone KA-10.8 (split, strip, isdigit, len, indeks/slicing, dict, list, append, f-string). Rumusan LO rinci disusun penyusun mengikuti pola W1–W9 (CU-1 tetap PROPOSED) — bukan keputusan owner baru"
 python_scope: "Subset kumulatif W9–W10 (KA-01): W9 + indeks dan slicing `[ ]`, literal list `[...]` dan dict `{k: v}`, f-string dengan penentu `:.Nf`, operator keanggotaan `in`, builtin `type`, `str`, `bool`, `len`, metode `upper`, `strip`, `split`, `isdigit`, `append`, `keys`, `values`. Tanpa percabangan, perulangan, perbandingan `== != < > <= >=`, `not`, fungsi buatan sendiri, `round()`, `import`, atau try/except (D-32, KA-01, KA-08). Perbandingan dan kondisi baru di W11"
-io_contract: "Lab dan proyek mengikuti KA-02 (stdin per baris, input() tanpa prompt, normalisasi stdout, float sederhana R-A) dan KA-08 (error dinilai dari jenis dan nomor baris; pemeriksaan sebelum konversi memakai strip dan isdigit, KA-08.4). Domain karakter semua masukan: ASCII yang dapat diketik di keyboard biasa (huruf Latin, digit 0–9, spasi, tanda baca); hanya dalam domain ini isdigit() bernilai True menjamin int() berhasil (\"²\".isdigit() bernilai True, int(\"²\") ValueError; review W10-F01). Di W10 hasil isdigit() ditampilkan (pemeriksaan manual); validasi otomatis dengan if mulai W11"
+io_contract: "Lab dan proyek mengikuti KA-02 (stdin per baris, input() tanpa prompt, normalisasi stdout, float sederhana R-A) dan KA-08 (error dibaca dari jenis dan nomor baris). Masukan tetap ASCII. isdigit() memeriksa bentuk digit; True saja tidak menjamin int() berhasil karena panjang teks juga dapat dibatasi. Untuk token bilangan bulat yang dikonversi di Lab 2 dan 3, setelah strip() harus ada 1–6 digit 0–9. Nol di depan dihitung; satu tanda + atau - yang sah tidak dihitung; rentang nilai tiap varian tetap berlaku. Bentuk, panjang, dan rentang adalah prasyarat yang diperiksa manual. Validasi otomatis mulai W11."
 notation: "Indeks Python dimulai dari 0: elemen pertama `a[0]` (W8 menulis `A[1]`); jembatan KA-06.2 di pelajaran 2 dan 4. Nilai Boolean Python `True`/`False` (W6 menulis 1/0 dan BENAR/SALAH); jembatan KA-07.1 di pelajaran 1"
 
 learning_objectives:
@@ -26,7 +26,7 @@ learning_objectives:
     text: "Menentukan tipe nilai (int, float, str, bool) dari bentuk penulisannya dan dengan type(), serta memperkirakan tipe hasil operasi"
   - id: LO2
     competency: comp-w10-convert-01
-    text: "Mengonversi antartipe dengan int(), float(), str(), bool(); menjelaskan kapan konversi gagal (ValueError dibaca, tidak ditangani) dan memeriksa teks dengan strip() dan isdigit() sebelum konversi untuk masukan dalam domain ASCII (digit 0–9)"
+    text: "Mengonversi antartipe dengan int(), float(), str(), bool(); menjelaskan kapan konversi gagal (ValueError dibaca, tidak ditangani) dan memeriksa bentuk digit serta panjang teks secara manual sebelum konversi; strip() membuang spasi tepi dan isdigit() hanya memeriksa digit"
   - id: LO3
     competency: comp-w10-string-01
     text: "Mengolah teks dengan penggabungan, len(), indeks (dimulai 0, termasuk negatif), slicing [a:b], dan metode upper(), strip(), split(), isdigit()"
