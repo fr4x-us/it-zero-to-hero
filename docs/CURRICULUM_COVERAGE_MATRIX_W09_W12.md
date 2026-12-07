@@ -860,5 +860,5 @@ W12:
 | W9 | CB-3.1 | PASS | 18 | 18 | 0 | 0 | 6/0 | Lolos pemeriksaan dokumentasi penulis; belum review independen/penerimaan owner |
 | W10 | CB-3.2 | PASS | 18 | 18 | 0 | 0 | 6/0 | Lolos pemeriksaan dokumentasi penulis; belum review independen/penerimaan owner |
 | W11 | CB-3.3 | PASS | 18 | 18 | 0 | 0 | 6/0 | Lolos pemeriksaan dokumentasi penulis; belum review independen/penerimaan owner |
-| W12 | CB-3.4 | PARTIAL | 18 | 18 | 0 | 0 | 6/0 | Belum ada (bukan PASS) |
+| W12 | CB-3.4 | PASS | 18 | 18 | 0 | 0 | 6/0 | Lolos pemeriksaan dokumentasi penulis; belum review independen/penerimaan owner |
 <!-- RINGKASAN-OTOMATIS:SELESAI -->
