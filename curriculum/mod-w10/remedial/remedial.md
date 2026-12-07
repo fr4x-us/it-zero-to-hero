@@ -1,6 +1,6 @@
 ---
 module_id: mod-w10
-content_version: "1.2"   # TPL-17 minor: 1.1 batas domain digit ASCII (W10-F01); 1.2 aturan bool() lengkap, syarat b − a slicing, tipe hasil metode, domain latihan R-CONVERT 3 (W10-F02–F04, F01 lanjutan)
+content_version: "1.3"   # TPL-17 minor: pemeriksaan manual panjang dan bentuk digit (FIX-01)
 template: TPL-14
 purpose: "Penjelasan ulang dan latihan tambahan per kompetensi untuk persiapan remedial (tidak dinilai)"
 ---
@@ -57,11 +57,12 @@ bandingkan dengan dugaanmu sebelum menjalankan.
   bernilai `True`, termasuk `bool("False")`, `bool([0])`, dan
   `bool({"a": 0})`: isinya tidak dibaca, hanya kosong atau tidaknya.
 - Teks yang bukan bilangan sah → `ValueError` (dibaca, tidak ditangani).
-- Urutan aman untuk masukan ASCII (karakter keyboard biasa):
-  `strip()` → `isdigit()` → `int()`. Untuk karakter ASCII, digit hanya
-  `0`–`9`, sehingga `isdigit()` bernilai `True` menjamin `int()` berhasil.
-- Di luar ASCII jaminan itu tidak berlaku: `"²".isdigit()` bernilai `True`,
-  tetapi `int("²")` → `ValueError`. Semua masukan kursus dibatasi ASCII.
+- Setelah `strip()`, periksa bentuk digit ASCII dan panjangnya sebelum `int()`.
+  `isdigit()` memeriksa bentuk. `"²"` dan deretan 5.000 digit ASCII dapat
+  lolos pemeriksaan itu tetapi menghasilkan `ValueError`.
+- Di Lab 2 dan 3, token bilangan bulat setelah `strip()` memuat 1–6 digit.
+  Hitung nol di depan, tanpa menghitung tanda yang sah. Periksa juga
+  rentang nilai soal.
 - W10 hanya **menampilkan** hasil `isdigit()` (pemeriksaan manual); program
   belum dapat memilih langkah sendiri. Validasi otomatis memakai `if` (W11).
 
@@ -77,8 +78,8 @@ berikutnya.
 2. Tentukan: (a) `" 30".isdigit()` (b) `" 30".strip().isdigit()`
    (c) `"3O".isdigit()` (huruf O) (d) `"-30".isdigit()`
 3. Masukan berisi jumlah siswa. **Domain:** masukan dijamin bilangan bulat
-   tidak negatif yang ditulis dengan digit ASCII `0`–`9`, mungkin dengan
-   spasi di awal/akhir. Tulis tiga baris kode yang mencetak hasil
+   tidak negatif yang ditulis dengan 1–6 digit ASCII `0`–`9` setelah
+   spasi tepi dibuang. Tulis tiga baris kode yang mencetak hasil
    pemeriksaan angka, lalu jumlah siswa + 1.
 
 *Jawaban:* (1) (a) `30` (b) `ValueError` (c) `30.0` (d) `True` (satu spasi
@@ -93,8 +94,8 @@ print("tambah satu:", int(jumlah) + 1)
 
 Baris 2 hanya **menampilkan** hasil `isdigit()` (pemeriksaan manual); baris
 itu bukan validasi otomatis dan tidak mencegah apa pun. `int()` di baris 3
-aman karena **domain soal** menjamin masukan bilangan bulat dengan digit
-0–9, bukan karena hasil pemeriksaan dicetak. Bila masukan di luar domain
+menerima masukan yang memenuhi **prasyarat soal**: 1–6 digit ASCII.
+Hasil yang dicetak pada baris 2 hanya membantu pemeriksaan manual. Bila masukan di luar domain
 (mis. `tiga`), baris 2 mencetak `angka: False` lalu baris 3 tetap
 menghasilkan `ValueError`. Memilih langkah berdasarkan hasil pemeriksaan
 memakai `if` (W11).

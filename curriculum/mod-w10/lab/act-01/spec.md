@@ -1,7 +1,7 @@
 ---
 activity_id: mod-w10.lab.act-01
 component: mod-w10.lab
-content_version: "1.1"
+content_version: "1.2"
 variants: [mod-w10.lab.act-01.vA, mod-w10.lab.act-01.vB]
 competencies: [comp-w10-string-01, comp-w10-fstring-01, comp-w10-type-01]
 max_points: 30
@@ -36,7 +36,7 @@ Kontrak masukan dan keluaran (KA-02) yang dipakai pemeriksa otomatis:
 
 Domain masukan ditulis di setiap varian. Semua test, termasuk yang tersembunyi, memakai masukan **di dalam domain**. Programmu harus benar untuk **seluruh** domain, bukan hanya untuk contoh terlihat.
 
-Semua masukan hanya memuat karakter yang dapat diketik di keyboard biasa (ASCII): huruf Latin, digit `0`–`9`, spasi, dan tanda baca. Dalam domain ini, teks yang sudah di-`strip()` dan bernilai `True` untuk `isdigit()` selalu dapat diubah dengan `int()`. Di luar domain ini jaminan itu tidak berlaku: Python juga menganggap karakter seperti `²` sebagai digit (`"²".isdigit()` bernilai `True`), tetapi `int("²")` menghasilkan `ValueError` (pelajaran 1).
+Masukan tetap ASCII (huruf Latin, digit `0`–`9`, spasi, dan tanda baca).
 
 **Runtime.** Runtime Python aplikasi (O-04, LB-2) belum terverifikasi. Kunci dan seluruh test diverifikasi dengan menjalankan solusi acuan di CPython desktop 3.10–3.13 (I54:K-4), bukan di runtime Android.
 

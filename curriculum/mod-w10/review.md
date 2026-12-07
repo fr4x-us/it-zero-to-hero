@@ -1,8 +1,8 @@
 ---
 module_id: mod-w10
-content_version: "1.2"   # TPL-17 minor: 1.1 tindak lanjut W10-F01 (§17); 1.2 tindak lanjut W10-F02–F04 dan F01 lanjutan (§18)
+content_version: "1.3"   # TPL-17 minor: bukti koreksi FIX-01 dan status revisi (§19)
 template: TPL-19, TPL-20
-review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-06, CB-3.2 (Issue #66). Belum direview independen; belum diterima owner"
+review_type: "Review dokumentasi: Claude untuk baseline CB-3.2 (Issue #66); Codex Contributor B untuk revisi FIX-01 (Issue #72)"
 ---
 
 # W10 — Review Kualitas, Kesetaraan Varian, dan Bukti
@@ -13,9 +13,9 @@ review_type: "Review dokumentasi oleh penyusun (Claude), 2026-12-06, CB-3.2 (Iss
 |---|---|
 | Dokumentasi diproduksi | **YA** (CB-3.2) |
 | Review mandiri penyusun | **YA** (dokumen ini) |
-| Review independen (ChatGPT) | **Berjalan**: review HEAD `4c3f06d` → W10-F01 (§17); review HEAD `a029917` → W10-F02–F04 dan F01 lanjutan (§18). Review atas revisi kedua **belum** |
-| Diterima owner | **BELUM** (penerimaan dicatat tugas INT jangkar, MULTI_AGENT_PROTOCOL MA-P8) |
-| Runtime Python aplikasi (O-04, LB-2) | **NOT VERIFIED**. Kunci, fixture, dan contoh hanya diverifikasi di **CPython desktop** 3.10.20, 3.11.18, 3.12.3, 3.13.18 (I54:K-4), bukan runtime Android |
+| Review independen (ChatGPT) | Baseline CB-3.2 direview pada PR #67; lihat jejak §17–18. Revisi FIX-01 menunggu review. |
+| Diterima owner | Baseline CB-3.2 diterima (PR #67 merged, Issue #66 closed). Revisi FIX-01 menunggu penerimaan; status jangkar dicatat lewat tugas INT sesuai MA-P8. |
+| Runtime Python aplikasi (O-04, LB-2) | **NOT VERIFIED**. Bukti historis CPython desktop 3.10.20, 3.11.18, 3.12.3 dan 3.13.18 berlaku untuk baseline. Verifikasi revisi FIX-01 memakai CPython desktop 3.12.14 (§19). |
 | Durasi diuji dengan pelajar | **TIDAK** |
 
 Acuan struktur: W1–W9 (W01-ACC–W09-ACC), kontrak antarmodul KA-01–KA-10
@@ -166,15 +166,15 @@ penulis). Ringkasan teori:
 | s19 | ubah/tambah dan urutan sisipan | tambah lalu ubah kunci pertama di keduanya; pengecoh identik |
 | s20 | `in` pada kunci | kunci ada → True ↔ nilai (bukan kunci) → False; aturan yang sama |
 | Lab act-01 | strip/upper/indeks/len/slicing | kartu nama ↔ label produk; test: terlihat, satu kata berspasi banyak, berspasi hanya di baris 2 |
-| Lab act-02 | split/konversi/`:.2f`/isdigit | nilai siswa ↔ penjualan toko; test: terlihat, spasi di semua bagian + kode angka, rata-rata bulat, rata-rata < 1 + kode angka berspasi |
-| Lab act-03 | dict ubah/tambah, list append, `in` | mapel ↔ stok; test: ubah kunci kedua, ubah kunci pertama berspasi, tambah kunci baru |
+| Lab act-02 | split/konversi/`:.2f`/isdigit | nilai siswa ↔ penjualan toko; test: terlihat, spasi di semua bagian + kode angka, rata-rata bulat, rata-rata < 1 + kode angka berspasi Kedua c02 juga memakai token bilangan enam digit dengan nol depan, tanda tambah, dan spasi tepi. |
+| Lab act-03 | dict ubah/tambah, list append, `in` | mapel ↔ stok; test: ubah kunci kedua, ubah kunci pertama berspasi, tambah kunci baru Kedua c02 menguji format token enam digit yang sama. |
 
 ## 7. Model sederhana vs kenyataan (QC-05)
 
 | Model W10 | Kenyataan | Tempat disebut |
 |---|---|---|
 | `<class 'int'>` dibaca "tipe int" | `class` adalah konsep pemrograman berorientasi objek | les-01 §2 |
-| `isdigit()` bernilai `True` → `int()` berhasil (untuk teks ASCII: bilangan bulat tidak negatif dengan digit 0–9) | `isdigit()` juga menerima karakter digit non-ASCII; sebagian ditolak `int()` (`"²"` → `ValueError`). Kursus membatasi domain masukan pada ASCII (W10-F01) | les-01 §6 (subbagian "Batas domain"); spec lab dan proyek; remedial R-CONVERT |
+| `isdigit()` memeriksa bentuk; periksa panjang dan domain sebelum `int()` | Sebagian digit Unicode ditolak `int()`. Deretan digit ASCII yang terlalu panjang dapat ditolak juga. Lab 2–3 membatasi token yang dikonversi pada 1–6 digit setelah `strip()`. | les-01 §6, PR #67 (§17 historis), FIX-01 (§19) |
 | `strip()` membuang spasi | Juga membuang tab dan baris baru | les-02 §4 (disebut) |
 | `int(teks)` menerima bilangan bulat dengan digit, tanda `-`/`+`, spasi tepi | Juga menerima garis bawah pemisah digit (`int("1_000")` = 1000); bentuk itu tidak dipakai di kursus | les-01 §5; review §18 |
 | `:.Nf` membulatkan ke terdekat | Pembulatan mengikuti nilai biner tersimpan (mis. 2.675 → 2.67) | les-03 §3 |
@@ -279,7 +279,7 @@ dengan keluaran model miskonsepsi itu.
 | KA-04, KA-05 | Tidak | SQL/HTML/Git W13–W15 |
 | KA-06 | Ya | les-02 dan les-04 `bridges: [KA-06]`; tabel `A[1]` ↔ `a[0]`, `A[k]` ↔ `a[k - 1]`, `A[n]` ↔ `a[-1]` dengan contoh berdampingan (KA-06.2); butir bernilai tidak memakai notasi W8 (KA-06.3) |
 | KA-07 | Ya | les-01 `bridges: [KA-07]`; tabel 1/BENAR → `True`, 0/SALAH → `False` (KA-07.1); jawaban Boolean memakai format TF/CE yang ada atau test kode (KA-07.3) |
-| KA-08 | Ya | Tanpa `try`; `ValueError`/`TypeError`/`IndexError`/`KeyError` dibaca dari jenis + baris; pemeriksaan sebelum konversi dengan `strip` + `isdigit` (KA-08.4) dalam domain masukan ASCII; di W10 hasilnya ditampilkan (pemeriksaan manual), validasi otomatis dengan `if` di W11 (W10-F01, §17); konten benar di 3.10–3.13 |
+| KA-08 | Ya | Error dibaca dari jenis dan baris. W10 memeriksa bentuk dan panjang token secara manual, dengan `isdigit()` terbatas pada bentuk. Lab 2–3 memakai batas 1–6 digit sebagai prasyarat setelah `strip()`. Validasi otomatis mulai W11. Bukti revisi pada CPython desktop 3.12.14 di §19. |
 | KA-09 | Ya | Glosarium keempat pelajaran memakai istilah kanonik (validator) |
 | KA-10 | Ya (pemasok) | §16: kesembilan topik KA-10.8 W10 dinilai dengan bukti kuat |
 
@@ -291,7 +291,7 @@ dengan keluaran model miskonsepsi itu.
 | F-07–F-08 | Bukti per butir dan visibilitas | Berlaku | §9; pemindai QC-06 + tinjauan semantik | 3 tumpang-tindih diperbaiki |
 | F-09–F-23 | Maksimum, normalisasi, kesetaraan, input rusak | Berlaku | Validator; KA-02.3; fixture spasi; program kosong → `FAIL_ERROR` | 56/100/100/20 |
 | F-24–F-27 | Keamanan skill, bukti aktivasi | Berlaku (proses) | Tidak diubah | — |
-| F-28–F-48 | Asumsi eksplisit, akurasi, kredit independen | Berlaku | Domain per varian, termasuk domain karakter ASCII (W10-F01); `isdigit` dijelaskan sebagai bilangan bulat tidak negatif untuk teks ASCII; float pendekatan | — |
+| F-28–F-48 | Asumsi eksplisit, akurasi, kredit independen | Berlaku | Domain ASCII dan rentang per varian. Lab 2–3 mencantumkan batas panjang token bilangan bulat secara manual. `isdigit()` menguji bentuk saja; float pendekatan. | §19 |
 | F-49–F-59 | Temuan asli yang dipulihkan | Berlaku | Semua bentuk setara diterima (test I/O, bukan struktur kode) | `100 * tinggi` = 100 (E06) |
 | F-60–F-70 | Akurasi pelajaran, remedial, konsistensi | Berlaku | Semua contoh dijalankan di 4 versi | 312 + 84 pemeriksaan lulus |
 | F-71–F-72 | Dependensi validitas, koleksi rusak | Berlaku | Isian kosong → hanya pemeriksaan terkait 0; formulir kosong (MR-6) | E12, E13 |
@@ -337,7 +337,7 @@ sekadar keluaran benar); kolom "Produktif" dapat berisi lokasi `lemah`.
 |---|---|---|
 | `split` | concept s05 AB (elemen a/d); teori s09 AB, s16 AB | lab act-02 (kuat: panjang bagian bervariasi), act-03; proyek (kuat) |
 | `strip` | concept s02 AB (B sebelum C); teori s09 AB, s10 vA | lab act-01 (kuat), act-02 c02/c04 (kuat), act-03 (kunci berspasi); proyek |
-| `isdigit` | concept s02 AB (C sebelum D); teori s10 vB | Pemakaian `isdigit`: lab act-02 (kuat: True/False bergantung masukan); proyek K1.c04 (kuat: tahun berhuruf, tanpa `int()`). Pemeriksaan **sebelum** `int()`: keduanya `lemah` (W10-F01: hanya pemeriksaan manual, tanpa `if`) |
+| `isdigit` | concept s02 AB (pasangan C→D); teori s10 vB | Lab act-02 dan proyek K1.c04 membuktikan pemakaian `isdigit` untuk kode/tahun. Keduanya lemah sebagai bukti urutan sebelum konversi: teks itu tidak dikonversi. Item C pada s02 mengikat hasil pemeriksaan bentuk dan hitung panjang manual sebelum D. |
 | `len` | concept s05 AB (elemen c/e); teori s09 AB, s15 AB, s17 AB | lab act-01 (kuat), act-03 (kuat: 2 vs 3 kunci); proyek (kuat: 2–4 hobi) |
 | indeks/slicing teks | concept s03 AB (kedua konsep di baris salah); teori s07 AB, s08 AB | lab act-01 (indeks kuat, slicing lemah); proyek (indeks kuat, slicing lemah); K4.q2 |
 | dict | concept s06 AB (akses, ubah/tambah, `in`); teori s18 AB, s19 AB, s20 AB | lab act-03 (kuat untuk ubah/tambah dan urutan sisipan); proyek (urutan kunci); K4.q5 |
@@ -354,6 +354,8 @@ dan perulangan yang melengkapi capstone tetap tugas W11–W12 (KA-10.8);
 validasi otomatis dengan `if` diajarkan di W11.
 
 ## 17. Tindak lanjut review independen ChatGPT PR #67 (HEAD `4c3f06d`): W10-F01
+
+Catatan historis sebelum FIX-01. Penjelasan dan pembuktian terkini tentang batas panjang ada di §19.
 
 **Temuan.** `isdigit()` bernilai `True` tidak selalu menjamin `int()`
 berhasil: `"²".isdigit()` bernilai `True`, tetapi `int("²")` menghasilkan
@@ -434,6 +436,8 @@ dinyatakan ASCII. KA-10 dan berkas Codex tidak diubah.
 
 ## 18. Tindak lanjut review independen ChatGPT PR #67 (HEAD `a029917`): W10-F02–F04 dan W10-F01 lanjutan
 
+Catatan historis sebelum FIX-01. Koreksi domain token bilangan bulat dan interpretasi hasil digit ada di §19.
+
 Semua klaim di bawah dijalankan di CPython 3.10.20, 3.11.18, 3.12.3,
 3.13.18 sebelum ditulis. Batas KA-01 tetap: tidak ada sintaks atau metode
 baru. Contoh hanya memakai literal, slicing, `bool()`, `type()`, dan
@@ -495,3 +499,60 @@ tetap (XI-6).
   example 92/92.
 - QC-06: 10 hit, tetap generik atau berasal dari umpan balik pascanilai
   (§17). Dua tumpang-tindih bawaan di remedial diperbaiki (lihat 18.2).
+
+## 19. Bukti koreksi FIX-01 (Issue #72)
+
+**Prasyarat owner.** Pada Lab 2–3, setiap token bilangan bulat yang akan
+dikonversi memuat 1–6 digit ASCII setelah `strip()`. Nol depan dihitung.
+Tanda tunggal yang sah tidak dihitung. Nilai ulangan tetap 0–100,
+penjualan tetap 0–1000, dan Lab 3 mempertahankan domain numerik bilangan
+bulat selain batas representasi enam digit yang baru. Kode Lab 2,
+tahun proyek, dan domain Lab 1 tetap mengikuti spesifikasi masing-masing.
+Program W10 tidak diminta memvalidasi panjang secara otomatis.
+
+**Sebelum.** CPython 3.12.14 desktop dengan mode `-I` menjalankan
+`isdigit()` pada deretan 5.000 digit ASCII dengan hasil `True`. `int()`
+menghasilkan `ValueError`. Pada kedua varian Lab 2, token sepanjang
+5.000 digit dapat mewakili 90 dengan nol di depan. Ini memenuhi rentang
+nilai lama, tetapi solusi acuan gagal. Lab 3 juga gagal pada token
+panjang yang tidak dikecualikan oleh domain lama.
+
+**Sesudah.** Batas aktif dan default CPython 3.12.14 sama-sama 4.300,
+tanpa mengubah konfigurasi. Audit berikut memisahkan hasil konversi
+desktop dari aturan masuk domain W10.
+
+| Uji token | Hasil desktop sesudah strip | Domain bentuk/panjang W10 |
+|---|---|---|
+| Digit biasa, nol, nilai batas 100/1000, 5 dan 6 digit, nol di depan, spasi tepi | `int()` berhasil | Di dalam bila rentang varian terpenuhi |
+| Tanda + atau - yang sah | `isdigit()` pada token bertanda False; `int()` berhasil | Tanda tidak dihitung; tanda minus dengan nilai negatif tetap di luar rentang Lab 2 |
+| Tujuh digit dengan nol depan | `isdigit()` True; `int()` berhasil | Di luar domain |
+| Kosong, spasi tengah, huruf, tanda saja atau ganda | `int()` menghasilkan `ValueError` | Di luar domain |
+| Superskrip ² | `isdigit()` True; `int()` menghasilkan `ValueError` | Di luar domain ASCII |
+| 4.299 dan 4.300 digit | `isdigit()` True; `int()` berhasil | Di luar domain |
+| 4.301 dan 5.000 digit | `isdigit()` True; `int()` menghasilkan `ValueError` | Di luar domain |
+
+22 kasus token dan 60 klasifikasi untuk empat varian Lab 2–3 lulus
+sesuai ekspektasi. Evaluator desktop menjalankan 20/20 fixture lab
+produksi, 22/22 eksekusi tambahan dengan masukan dalam domain dan
+8/8 kontrol luar domain dengan hasil yang diprediksi. Pembuktian
+kegagalan lama dan keberhasilan konversi tujuh digit adalah diagnostik.
+Keduanya tidak dimasukkan ke penilaian produksi.
+
+**Penilaian.** Keempat fixture c02 Lab 2–3 memakai token enam digit,
+nol depan, tanda sah dan spasi tepi. Nilai numerik, stdout, solusi
+acuan, ID cek, indeks, poin, visibilitas dan t_ms tetap. Concept s02
+mengubah isi bernilai pada C, sehingga kedua varian dan berkas menjadi
+versi 2.0 menurut TPL-17. C memeriksa bentuk dan panjang secara manual;
+D mengonversi. Kunci A→B→C→D, empat ID, aturan CE-S3 dan maksimum 3
+poin tetap. Perbandingan 24 permutasi untuk masing-masing varian
+menghasilkan kredit identik sebelum dan sesudah. Soal teori dan
+rubrik proyek tetap karena contoh konkretnya benar. Proyek hanya
+menampilkan hasil `isdigit()` pada tahun.
+
+**QC-13.** 18 konsep PASS, 0 OPEN, 0 GAP dan 6 kesetaraan PASS pada
+pemeriksaan dokumentasi. Baris s02 tetap menggunakan elemen C/D pada
+kedua varian. Bukti alternatif Lab 2/proyek tetap lemah untuk urutan
+pra-konversi. Data matriks W9, W11 dan W12 identik dengan basis baru.
+Isi W10 tetap 480 menit, 40 butir teori, 12 butir konsep serta bobot
+komponen dan anggaran eksekusi yang sama. Review independen revisi
+FIX-01, uji dengan pelajar, dan runtime Android belum dilakukan.
