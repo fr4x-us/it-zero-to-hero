@@ -1,6 +1,6 @@
 ---
 component: mod-w12.project
-content_version: "1.0"
+content_version: "2.0"   # TPL-17 mayor: contoh terlihat test 1 dan kesalahan umum mengikuti fixture baru (W12-R01/R02)
 competencies: [comp-w12-while-01, comp-w12-for-01, comp-w12-accum-01, comp-w12-func-01, comp-w12-collection-01, comp-w12-debug-01]
 max_points: 100
 estimated_minutes: 90
@@ -45,7 +45,7 @@ Pemeriksa memanggil fungsimu dan membandingkan **nilai kembali** beserta
 
 | Parameter | Domain |
 |---|---|
-| `teks` | Teks ASCII apa pun (boleh kosong, berspasi di tepi, berhuruf, bertanda minus, atau berupa digit yang sangat panjang) |
+| `teks` | Teks ASCII apa pun (boleh kosong, berspasi di tepi, berhuruf, bertanda minus atau plus, atau berupa digit yang sangat panjang) |
 
 Kembalikan `True` bila, setelah spasi tepi dibuang, teks itu terdiri atas
 **1–3 digit** dan nilainya **0–100**. Selain itu kembalikan `False`. Batas
@@ -101,13 +101,19 @@ dengan kasus uji yang hasilnya kamu hitung tangan, perbaiki fungsinya, lalu
 jalankan ulang semua kasus ujimu. Satu kasus yang lulus belum membuktikan
 fungsi benar.
 
-## Contoh terlihat (juga test 1, 4, dan 8 proyek)
+## Contoh terlihat (juga test 1, 4, dan 5 proyek)
 
 ```python
-nilai_valid(" 75 ")
+nilai_valid(" 075 ")
 ```
 
-Nilai kembali yang diharapkan: `True`
+Nilai kembali yang diharapkan: `True` (spasi tepi dibuang; `075` berisi 3 karakter, jadi nol di depannya masih dalam batas)
+
+```python
+nilai_valid("-5")
+```
+
+Nilai kembali yang diharapkan: `False` (tanda minus bukan digit; `isdigit()` bernilai `False`, sehingga `int()` tidak dijalankan)
 
 ```python
 rekap_nilai(["80", " 75 ", "74", "8O"])
@@ -119,17 +125,20 @@ Nilai kembali yang diharapkan:
 {"valid": 3, "tidak_valid": 1, "total": 229, "tertinggi": 80, "lulus": 2}
 ```
 
-```python
-hitung_remedial([80, 60, 70], 75)
-```
-
-Nilai kembali yang diharapkan: `2`
+Contoh `hitung_remedial` dari laporan rekan guru (bukan test bernilai):
+`hitung_remedial([80, 60, 70], 75)` mengembalikan `2`, baik pada versi
+rusak maupun versi yang benar. Karena itu contoh ini **tidak** membuktikan
+perbaikan; tulis kasus ujimu sendiri.
 
 Program diuji dengan **sepuluh** test fungsi: tiga terlihat di atas dan
-tujuh tersembunyi di dalam domain yang sama. Test tersembunyi memeriksa
-teks tidak sah (termasuk nol di depan yang melebihi panjang dan nilai di
-atas 100), daftar kosong, nilai batas 0, 100, dan 75, posisi nilai
-tertinggi, serta dua **test regresi** untuk bug `hitung_remedial`. Masukan
+tujuh tersembunyi di dalam domain yang sama. Empat test memanggil
+`nilai_valid`, empat memanggil `rekap_nilai`, dan dua memanggil
+`hitung_remedial`. Test tersembunyi memeriksa
+teks sah dan tidak sah (termasuk nol di depan yang masih dalam batas dan
+yang melebihi panjang, serta nilai di atas 100), daftar kosong, nilai
+batas 0, 100, dan 75, posisi nilai tertinggi, serta dua **test regresi**
+untuk bug `hitung_remedial` dengan `batas` selain 75 dan panjang daftar
+yang berbeda. Masukan
 dan nilai kembali test tersembunyi tidak ditampilkan (D-36); setelah
 evaluasi kamu melihat kode hasil dan deskripsi singkat setiap kasus.
 
@@ -189,7 +198,7 @@ print(x, langkah)
    kode: masukan dan hasil yang diharapkan. Pilih kasus yang menguji elemen
    pertama dan nilai yang tepat sama dengan `batas` (pelajaran 4).
 5. Uji ketiga fungsi dengan contoh terlihat **dan** kasus buatanmu sendiri,
-   termasuk daftar kosong, `""`, `"-5"`, `"101"`, `"0085"`, `"085"`, dan
+   termasuk daftar kosong, `""`, `"-5"`, `"+5"`, `"101"`, `"0085"`, `"085"`, dan
    `"100"`. Untuk menguji sendiri, kamu boleh menambahkan `print(...)`
    sementara di bawah fungsi, tetapi **hapus** sebelum menyerahkan.
 6. Isi F2 dan F3, jawab lima soal penjelasan, lalu tekan **Serahkan**
@@ -202,10 +211,13 @@ print(x, langkah)
 | Nama fungsi atau banyak parameter berbeda dari tanda tangan | Fungsi tidak ditemukan → `FAIL_ERROR` |
 | Mencetak hasil tanpa `return` | Nilai kembali `None` → `FAIL_OUTPUT` |
 | `return` di dalam perulangan | Hanya teks pertama yang dihitung → `FAIL_OUTPUT` |
+| Menolak semua nilai bernol di depan | `085` (sah) dianggap tidak sah → `FAIL_OUTPUT` |
+| Menghitung panjang sebelum spasi tepi dibuang | Nilai sah berspasi dianggap terlalu panjang → `FAIL_OUTPUT` |
 | Tanpa batas panjang sebelum `int()` | `0085` diterima sebagai 85 → `FAIL_OUTPUT`; teks berisi ribuan digit membuat `int()` berhenti dengan `ValueError` |
 | `int()` sebelum `isdigit()` | `ValueError` untuk teks berhuruf → `FAIL_ERROR` |
 | Lulus memakai `> 75` | Nilai tepat 75 tidak dihitung lulus → `FAIL_OUTPUT` |
 | Kunci dict berbeda nama atau urutan, atau nilainya teks | Dict dibandingkan beserta urutan kunci dan tipe → `FAIL_OUTPUT` |
+| `hitung_remedial` memakai angka 75, bukan parameter `batas` | Hasil salah untuk batas lain → `FAIL_OUTPUT` |
 | `hitung_remedial` hanya diperbaiki sebagian | Salah satu test regresi gagal → `FAIL_OUTPUT` |
 
 ## Penilaian (MR-A, rincian di `rubric.yaml`)

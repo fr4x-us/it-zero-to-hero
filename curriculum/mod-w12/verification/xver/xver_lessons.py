@@ -4,7 +4,7 @@ dan nomor baris, atau dari batas waktu (perulangan yang tidak pernah berhenti)."
 import sys, os, re, textwrap, subprocess, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
-from pyver import PYS, run, judge, norm, MOD, require
+from pyver import PYS, run, judge, norm, MOD, require, finish
 L = os.path.join(MOD, 'lessons') + '/'
 O = lambda s: ('out', s)
 E = lambda t, ln, before='': ('err', t, ln, before)
@@ -32,7 +32,11 @@ EXTRA = [
  # les-02
  ('l2 miskonsepsi range(1, 10)', 'print(list(range(1, 10))[-1])\n', O('9')),
  ('l2 tabel range', 'print(list(range(5)), list(range(4, 9)), list(range(1, 12, 3)), list(range(8, 3)))\n', O('[0, 1, 2, 3, 4] [4, 5, 6, 7, 8] [1, 4, 7, 10] []')),
- ('l2 banyak = akhir - awal', 'print(len(range(4, 9)) == 9 - 4)\n', O('True')),
+ # W12-F05: banyak bilangan range(awal, akhir) (langkah 1) = akhir - awal bila awal < akhir, 0 bila awal >= akhir; range(n) = n bila n > 0, selain itu 0
+ ('l2 F05 awal < akhir: range(4, 9) → 5 = 9 - 4', 'print(len(list(range(4, 9))), 9 - 4)\n', O('5 5')),
+ ('l2 F05 awal == akhir: range(5, 5) → 0', 'print(len(list(range(5, 5))))\n', O('0')),
+ ('l2 F05 awal > akhir: range(8, 3) → 0 (akhir - awal = -5 tidak berlaku)', 'print(len(list(range(8, 3))), 3 - 8)\n', O('0 -5')),
+ ('l2 F05 menyeluruh -3..12 × -3..12 dan range(n) -3..9; range(1, n + 1) untuk n = 0 kosong', 'ok = True\nfor a in range(-3, 13):\n    for b in range(-3, 13):\n        if len(list(range(a, b))) != (b - a if a < b else 0):\n            ok = False\nfor n in range(-3, 10):\n    if len(list(range(n))) != (n if n > 0 else 0):\n        ok = False\nprint(ok, list(range(1, 0 + 1)), list(range(1, 12, 3)))\n', O('True [] [1, 4, 7, 10]')),
  ('l2 total = 0 di dalam perulangan', 'nilai = [80, 74, 75, 90]\nfor n in nilai:\n    total = 0\n    total += n\nprint(total)\n', O('90')),
  ('l2 nilai awal 0 untuk selisih negatif', 'selisih = [-4, -1, -7]\nterbesar = 0\nfor x in selisih:\n    if x > terbesar:\n        terbesar = x\nprint(terbesar)\n', O('0')),
  ('l2 data[0] pada list kosong', 'data = []\nx = data[0]\n', E('IndexError', 2)),
@@ -63,6 +67,38 @@ EXTRA = [
  ('l4 print penelusuran tidak mengubah nilai kembali', 'def f(data):\n    t = 0\n    for x in data:\n        print("x =", x)\n        t += x\n    return t\n\ndef g(data):\n    t = 0\n    for x in data:\n        t += x\n    return t\n\nprint(f([1, 2]) == g([1, 2]))\n', O('x = 1\nx = 2\nTrue')),
 ]
 
+# W12-F04: tabel penelusuran "| `v` sebelum diperiksa | `kondisi` | ... |" dicocokkan dengan pemeriksaan kondisi yang DIJALANKAN pada
+# program pelajaran yang memuat `while kondisi:` (tepat satu blok); stdin per kondisi bila programnya membaca masukan.
+TRACE_STDIN = {'jumlah < batas': ['3', '50']}
+# Penelusuran berbentuk teks: "`v` diperiksa dengan nilai A, B, ... (True) lalu Z (False)"
+TEXT_TRACE_PROG = {('les-01', 'n'): 'n = 30\nwhile n > 8:\n    n -= 7\nprint(n)\n'}
+def trace_tables():
+    out = []   # (label, program, stdin, var, kondisi, baris [(nilai, bool)])
+    for i in range(1, 5):
+        t = open(f'{L}les-0{i}.md', encoding='utf-8').read()
+        blocks = [textwrap.dedent(b) for b in re.findall(r'```python\n(.*?)```', t, re.S)]
+        for m in re.finditer(r'^\| `(\w+)` sebelum diperiksa \| `([^`]+)` \|.*\n\|[-| ]+\|\n((?:\|.*\|\n)+)', t, re.M):
+            var, cond, body = m.group(1), m.group(2), m.group(3)
+            rows = [(int(r.split('|')[1].strip()), r.split('|')[2].strip().strip('`')) for r in body.strip().split('\n')]
+            progs = [b for b in blocks if f'while {cond}:' in b and not b.startswith('# SENGAJA-SALAH')]
+            out.append((f'les-0{i} tabel penelusuran `{cond}`', progs, TRACE_STDIN.get(cond, []), var, cond, rows))
+    for f in [f'{L}les-0{i}.md' for i in range(1, 5)] + [os.path.join(MOD, 'remedial/remedial.md')]:
+        t = open(f, encoding='utf-8').read(); key = os.path.basename(f)[:-3]
+        blocks = [textwrap.dedent(b) for b in re.findall(r'```python\n(.*?)```', t, re.S)]
+        for m in re.finditer(r'`(\w+)` diperiksa dengan nilai ([\d, ]+) \(True\),?\s+lalu (\d+) \(False\)', t):
+            var = m.group(1); vals = [int(x) for x in m.group(2).replace(',', ' ').split()]; last = int(m.group(3))
+            prog = TEXT_TRACE_PROG.get((key, var)) or next((b for b in blocks if re.search(rf'^while {var} ', b, re.M)), None)
+            cond = re.search(r'^while (.+):$', prog, re.M).group(1) if prog else None
+            out.append((f'{key} teks penelusuran `{var}`', [prog] if prog else [], [], var, cond, [(v, 'True') for v in vals] + [(last, 'False')]))
+    return out
+def instrument(prog, var, cond):
+    return prog.replace(f'while {cond}:\n', f'while True:\n    print("@@", {var}, {cond})\n    if not ({cond}):\n        break\n', 1)
+def check_trace(py, progs, stdin, var, cond, rows):
+    if len(progs) != 1: return f'program dengan while {cond} ditemukan {len(progs)} (harus 1)'
+    r = run(py, instrument(progs[0], var, cond), stdin)
+    got = [(int(l.split()[1]), l.split()[2]) for l in r['out'].splitlines() if l.startswith('@@ ')]
+    return None if got == rows else f'tabel {rows} ≠ dijalankan {got}'
+
 def run_timeout(py, code, secs=2):
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, 'program.py'); open(p, 'w', encoding='utf-8').write(code)
@@ -89,16 +125,22 @@ def main():
             cases.append((f'les-0{i} blok {j}', code, stdin, exp))
             for s2, o2 in MULTI.get((i, j), []): cases.append((f'les-0{i} blok {j} {s2}', code, s2, ('out', o2)))
     for e in EXTRA: cases.append((e[0], e[1], [], e[2]))
-    fails = n = 0
+    traces = trace_tables()
+    if len(traces) < 4: print(f'  GAGAL: hanya {len(traces)} tabel/teks penelusuran ditemukan (harapan ≥ 4)'); return 1
+    counts, fails = {}, {}
     for ver, py in PYS.items():
+        for label, progs, stdin, var, cond, rows in traces:
+            counts[ver] = counts.get(ver, 0) + 1; err = check_trace(py, progs, stdin, var, cond, rows)
+            if err: fails[ver] = fails.get(ver, 0) + 1; print(f'  GAGAL [{ver}] {label}: {err}')
+            elif ver == list(PYS)[0]: print(f'  OK {label}: {len(rows)} pemeriksaan kondisi cocok')
         for label, code, stdin, exp in cases:
-            n += 1
+            counts[ver] = counts.get(ver, 0) + 1
             if exp == T:
-                if not run_timeout(py, code): fails += 1; print(f'  GAGAL [{ver}] {label}: berhenti, padahal diklaim tidak pernah berhenti')
+                if not run_timeout(py, code): fails[ver] = fails.get(ver, 0) + 1; print(f'  GAGAL [{ver}] {label}: berhenti, padahal diklaim tidak pernah berhenti')
                 continue
             res = run(py, code, stdin)
-            if not judge(res, exp): fails += 1; print(f'  GAGAL [{ver}] {label}: {res} ≠ {str(exp)[:120]}')
-        print(f'  CPython {ver}: {len(cases)} kasus')
-    print(f'TOTAL {n} pemeriksaan, {fails} gagal'); return 1 if fails else 0
+            if not judge(res, exp): fails[ver] = fails.get(ver, 0) + 1; print(f'  GAGAL [{ver}] {label}: {res} ≠ {str(exp)[:120]}')
+        print(f'  CPython {ver}: {len(cases) + len(traces)} kasus')
+    finish(counts, fails)
 
 if __name__ == '__main__': sys.exit(main())

@@ -1,6 +1,6 @@
 ---
 module_id: mod-w12
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: syarat berhenti while dibatasi (W12-F01), prasyarat list tidak kosong (W12-F02)
 template: TPL-14
 purpose: "Penjelasan ulang dan latihan tambahan per kompetensi untuk persiapan remedial (tidak dinilai)"
 ---
@@ -19,9 +19,10 @@ sesuai dengan kompetensi yang belum tercapai di laporan hasilmu.
   sejak awal, badan tidak dijalankan sama sekali.
 - Kondisi baru diperiksa lagi setelah seluruh badan selesai, sehingga
   nilai akhir dapat melewati batas.
-- Badan harus mengubah variabel kondisi ke arah yang membuat kondisi
-  `False`. Bila tidak, perulangan tidak pernah berhenti (di aplikasi:
-  `FAIL_TIMEOUT`).
+- Agar perulangan berhenti lewat kondisinya, badan harus mengubah
+  variabel kondisi ke arah yang membuat kondisi `False`. Tanpa perubahan
+  itu (dan tanpa `return` di dalam fungsi atau error), perulangan tidak
+  pernah berhenti (di aplikasi: `FAIL_TIMEOUT`).
 
 **Kesalahan yang paling sering:** mengira badan dijalankan minimal sekali;
 mengira perulangan berhenti "sebelum melewati batas"; lupa mengubah
@@ -116,7 +117,7 @@ print(total, jauh)
 
 (a) Tulis outputnya. (b) Bila `total = 0` dipindah ke dalam perulangan
 (baris pertama badan), apa outputnya? (c) Tulis kode yang mencari nilai
-**terpendek** di `jarak` tanpa `min`.
+**terpendek** di `jarak` tanpa `min` (`jarak` tidak kosong).
 
 *Jawaban:* (a) `27 2` (12 + 15). (b) `15 2`: `total` dikosongkan setiap
 putaran dan hanya putaran terakhir yang tersisa; `jauh` tidak berubah.

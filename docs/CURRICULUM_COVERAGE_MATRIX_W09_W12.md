@@ -680,13 +680,13 @@ W12:
         - {component: lab, location: act-01.c02, variants: AB, semantic: lemah}
       note: "Concept: R5 kedua varian adalah model do-while ('badan dijalankan satu kali dulu'). Teori s03 AB: model do-while dijalankan dan memberi keluaran berbeda dari kunci '0 kali'. Lab act-01.c02 (saldo/daya sudah memenuhi batas) lemah: program tanpa while (aritmetika langsung) lulus test yang sama. Pembuktian ulang: verification/xver/semantic.py"
     - slot: s01
-      concept: "badan perulangan harus mengubah variabel kondisi ke arah yang membuat kondisi False; bila tidak, perulangan tidak pernah berhenti"
+      concept: "pada perulangan while yang berhenti karena kondisinya menjadi False, badan harus mengubah variabel kondisi ke arah yang membuat kondisi False; tanpa perubahan itu (dan tanpa return yang keluar dari fungsi), perulangan tidak pernah berhenti"
       class: inti
       concept_variants: AB
       concept_semantic: kuat
       concept_elements: {A: [L2, L4], B: [L4, L1]}
       alternatives: []
-      note: "Hanya concept AB (dua baris kiri per varian: variabel tidak diubah, dan diubah menjauhi batas). Perulangan tak berhenti tidak dinilai otomatis di teori/lab (hanya pelajaran les-01 bertanda SENGAJA-SALAH dan remedial R-WHILE c, keduanya tidak dihitung)"
+      note: "Rumusan dibatasi pada perulangan yang berhenti lewat kondisinya (W12-F01): return di dalam fungsi dan error juga menghentikan perulangan; keempat program concept berada di luar fungsi dan tanpa return. Hanya concept AB (dua baris kiri per varian: variabel tidak diubah, dan diubah menjauhi batas). Perulangan tak berhenti tidak dinilai otomatis di teori/lab (hanya pelajaran les-01 bertanda SENGAJA-SALAH dan remedial R-WHILE c, keduanya tidak dihitung)"
     - slot: s01
       concept: "banyak putaran ditentukan nilai awal, kondisi, dan besar perubahan (+= atau -=)"
       class: inti
@@ -815,7 +815,7 @@ W12:
       concept_elements: {A: [c, d], B: [e, b]}
       alternatives:
         - {component: theory, location: s16, variants: B, semantic: kuat}
-      note: "Teori s16 hanya vB: model 'kunci terurut abjad' memberi hasil berbeda; pada vA urutan kemunculan sama dengan urutan abjad sehingga model tidak dibedakan (dibuktikan, tidak dihitung). Pembuktian ulang: verification/xver/semantic.py"
+      note: "Concept AB (W12-F03): data kedua varian dipilih agar urutan sisipan berbeda dari urutan abjad (teh, kopi / pena, buku); pengecoh kedua varian adalah keluaran model 'kunci terurut abjad' yang dijalankan. Teori s16 hanya vB: model abjad memberi hasil berbeda; pada vA urutan kemunculan sama dengan urutan abjad sehingga model tidak dibedakan (dibuktikan, tidak dihitung). Pembuktian ulang: verification/xver/semantic.py dan generator concept s05"
     # s06 CE-S1 (LO6) — debugging
     - slot: s06
       concept: "penelusuran balik (traceback) menunjukkan jenis error dan baris tempat error terjadi"
@@ -847,7 +847,7 @@ W12:
     - {slot: s02, competency_core: "Menjelaskan for atas range(len(x)): urutan kiri ke kanan, batas akhir eksklusif dan indeks sah, berhenti sendiri", vA: "nilai (3 elemen); kunci [a, c, e]", vB: "kata (4 karakter); kunci [b, c, d]", comparison: "Tiga pernyataan benar (satu per konsep) dan dua salah identik jenisnya (range(len) sampai len → IndexError; i += 1 wajib); list bilangan vs teks; posisi opsi diacak; CE-S2 3 poin", status: PASS}
     - {slot: s03, competency_core: "Menemukan penjelasan salah tentang akumulator (nilai awal dipindah ke dalam perulangan) dan memilih koreksinya", vA: "total += x, mencetak 16; baris salah 4; koreksi b", vB: "sisa -= s, mencetak 30; baris salah 4; koreksi d", comparison: "Struktur identik (5 baris: nilai awal, +=/-= dari nilai lama, nilai antara, pemindahan nilai awal, hasil); += vs -=; tiga pengecoh koreksi identik jenisnya; P = 4", status: PASS}
     - {slot: s04, competency_core: "Mengurutkan alur pemanggilan fungsi: argumen dihitung, dipasangkan menurut posisi, badan sampai return, nilai kembali menggantikan pemanggilan", vA: "luas(2 + 1, 4) + 5 → 17; tampilan C, A, D, B", vB: "kurangi(10, 3 * 2) * 2 → 8; tampilan B, D, A, C", comparison: "Empat langkah identik jenisnya (argumen berekspresi, dua parameter, return, ekspresi pemanggil); operator berbeda; acak tampilan berbeda; CE-S3 3 poin", status: PASS}
-    - {slot: s05, competency_core: "Menjelaskan fungsi penghitung per kunci: return dan nilai kembali, if k in d (KA-10.5), urutan sisipan", vA: "hitung kopi/teh → {'kopi': 2, 'teh': 1}; kunci [a, c, e]", vB: "hitung pena/buku → {'pena': 2, 'buku': 3}; kunci [a, d, e]", comparison: "Tiga pernyataan benar (satu per konsep) dan dua salah identik jenisnya (tanpa return tetap dict; urutan diurutkan); pengecoh urutan: abjad (vA) / banyaknya (vB), keduanya berbeda dari urutan sisipan; posisi opsi diacak; CE-S2 3 poin", status: PASS}
+    - {slot: s05, competency_core: "Menjelaskan fungsi penghitung per kunci: return dan nilai kembali, if k in d (KA-10.5), urutan sisipan", vA: "hitung teh/kopi → {'teh': 2, 'kopi': 1}; pengecoh abjad {'kopi': 1, 'teh': 2}; kunci [a, c, e]", vB: "hitung pena/buku → {'pena': 2, 'buku': 3}; pengecoh abjad {'buku': 3, 'pena': 2}; kunci [a, d, e]", comparison: "Tiga pernyataan benar (satu per konsep) dan dua salah identik jenisnya (tanpa return tetap dict; kunci terurut abjad). Kedua varian memakai model abjad yang sama, dijalankan, dan berbeda dari urutan sisipan karena kunci yang muncul pertama berada lebih belakang menurut abjad (W12-F03); posisi opsi diacak; CE-S2 3 poin", status: PASS}
     - {slot: s06, competency_core: "Memilih langkah debugging yang benar: baca jenis dan baris di penelusuran balik, telusuri dengan print, kasus uji yang diketahui dan dijalankan ulang", vA: "total_akhir (IndexError baris 4); kunci c", vB: "ambil_awal (IndexError baris 4); kunci a", comparison: "Program identik strukturnya (range yang melewati indeks terbesar, IndexError di baris 4); kunci memuat ketiga konsep; tiga pengecoh identik jenisnya (baris for; data kosong; ganti ekspresi karena error hilang); CE-S1 3 poin", status: PASS}
 ```
 <!-- DATA-CAKUPAN:SELESAI -->

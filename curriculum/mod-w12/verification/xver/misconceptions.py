@@ -1,0 +1,61 @@
+"""Audit mandiri W12: model miskonsepsi TAMBAHAN yang dicari aktif (di luar negative_examples), lintas CPython 3.10–3.13.
+
+Setiap model dijalankan pada fixture BERNILAI unit itu:
+  - 'GAGAL' = model salah; harus gagal ≥ 1 test bernilai (bila lulus semua, fixture terlalu sempit → skrip FAIL).
+  - 'LULUS' = bentuk BENAR yang setara (bukan miskonsepsi); harus lulus semua test (perilaku, bukan struktur; D-33 CR-2).
+Model yang ditemukan lolos saat audit (R01, R02, catatan tiga bagian, panjang sebelum strip, nilai_valid tanpa isdigit bila rekap_nilai
+memvalidasi sendiri, elemen terakhir dilewati setelah test c08 lama dihapus) sudah ditutup dengan fixture
+bernilai dan dimasukkan ke negative_examples; di sini hanya model yang memang sudah ditangkap fixture lama atau yang setara."""
+import os, sys, yaml
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.dont_write_bytecode = True
+from pyver import PYS, MOD, require, finish
+from xver_graded import passes
+ld = lambda p: yaml.safe_load(open(os.path.join(MOD, p), encoding='utf-8'))
+LAB = {a: ld(f'lab/{a}/checks.yaml')['variants'] for a in ('act-01', 'act-02', 'act-03')}
+RB = ld('project/rubric.yaml'); PK = [c for c in RB['criteria']['K1']['checks'] if c.get('kind')]
+def sub(code, *pairs):
+    for a, b in pairs:
+        assert a in code, (a, code[:80]); code = code.replace(a, b)
+    return code
+M = []   # (label, kode, checks, harapan)
+def lab(a, i, name, f, want):
+    v = LAB[a][i]; M.append((f'{a} v{"AB"[i]}: {name}', f(v['reference_solution']), v['checks'], want))
+def proj(name, f, want, fn=None):
+    M.append((f'proyek: {name}', f(RB['reference_solution']), [c for c in PK if fn is None or c['function'] == fn], want))
+
+# act-01 (while menuju target)
+lab('act-01', 0, 'pembagian bulat tanpa pembulatan ke atas (tanpa while)', lambda r: 'saldo = int(input())\nsetoran = int(input())\ntarget = int(input())\nminggu = 0\nif saldo < target:\n    minggu = (target - saldo) // setoran\nprint(f"minggu: {minggu}")\nprint(f"saldo akhir: {saldo + minggu * setoran}")\n', 'GAGAL')
+lab('act-01', 0, 'kondisi saldo != target (tak berhenti bila melewati)', lambda r: sub(r, ('while saldo < target:', 'while saldo != target:')), 'GAGAL')
+lab('act-01', 0, 'saldo akhir dihitung ulang dari saldo awal (setara)', lambda r: sub(r, ('saldo = int(input())\n', 'saldo = int(input())\nawal = saldo\n'), ('print(f"saldo akhir: {saldo}")', 'print(f"saldo akhir: {awal + minggu * setoran}")')), 'LULUS')
+lab('act-01', 1, 'daya akhir dibatasi tidak negatif', lambda r: sub(r, ('print(f"jam: {jam}")', 'if daya < 0:\n    daya = 0\nprint(f"jam: {jam}")')), 'GAGAL')
+lab('act-01', 1, 'kondisi daya != batas', lambda r: sub(r, ('while daya > batas:', 'while daya != batas:')), 'GAGAL')
+# act-02 (for range dengan akumulasi)
+lab('act-02', 0, 'total dicetak di dalam perulangan', lambda r: sub(r, ('    menit += tambah\nprint(f"total: {total} menit")', '    menit += tambah\n    print(f"total: {total} menit")')), 'GAGAL')
+lab('act-02', 0, 'menit hari ke-h = menit + tambah * h (lebih satu)', lambda r: sub(r, ('    print(f"hari {h}: {menit} menit")\n    total += menit\n    menit += tambah\n', '    m = menit + tambah * h\n    print(f"hari {h}: {m} menit")\n    total += m\n')), 'GAGAL')
+lab('act-02', 0, 'range(hari) dengan h + 1 saat mencetak (setara)', lambda r: sub(r, ('for h in range(1, hari + 1):\n    print(f"hari {h}:', 'for h in range(hari):\n    print(f"hari {h + 1}:')), 'LULUS')
+lab('act-02', 1, 'stok tidak boleh negatif (berhenti mengurangi di 0)', lambda r: sub(r, ('    stok -= pakai\n', '    if stok >= pakai:\n        stok -= pakai\n')), 'GAGAL')
+lab('act-02', 1, 'terpakai dihitung hari × pakai sesudah perulangan (setara)', lambda r: sub(r, ('    terpakai += pakai\n', ''), ('print(f"sisa:', 'terpakai = hari * pakai\nprint(f"sisa:')), 'LULUS')
+# act-03 (rekap per kunci)
+for i, k in ((0, 'modul'), (1, 'kategori')):
+    lab('act-03', i, 'menghitung banyak catatan, bukan menjumlah', lambda r, k=k: sub(r, (f'rekap[{k}] += int(bagian[1])', f'rekap[{k}] += 1'), (f'rekap[{k}] = int(bagian[1])', f'rekap[{k}] = 1')), 'GAGAL')
+    lab('act-03', i, 'bagian dipisah dengan spasi, bukan ";"', lambda r: sub(r, ('split(";")', 'split()')), 'GAGAL')
+    lab('act-03', i, 'nilai disimpan sebagai teks', lambda r, k=k: sub(r, (f'rekap[{k}] = int(bagian[1])', f'rekap[{k}] = bagian[1].strip()'), (f'rekap[{k}] += int(bagian[1])', f'rekap[{k}] = str(int(rekap[{k}]) + int(bagian[1]))')), 'GAGAL')
+    lab('act-03', i, 'int() pada bagian yang di-strip (setara)', lambda r: sub(r, ('int(bagian[1])', 'int(bagian[1].strip())')), 'LULUS')
+# proyek
+proj('nilai_valid batas atas eksklusif (< 100)', lambda r: sub(r, ('int(t) <= 100', 'int(t) < 100')), 'GAGAL')
+proj('nilai_valid menolak 0 (> 0)', lambda r: sub(r, ('int(t) <= 100', 'int(t) <= 100 and int(t) > 0')), 'GAGAL')
+proj('nilai_valid menerima tanda plus ("+5" dianggap sah)', lambda r: sub(r, ('    t = teks.strip()\n', '    t = teks.strip()\n    if len(t) > 1 and t[0] == "+":\n        t = t[1:]\n')), 'GAGAL')
+proj('rekap_nilai kunci dalam urutan lain', lambda r: sub(r, ('hasil = {"valid": 0, "tidak_valid": 0, "total": 0, "tertinggi": 0, "lulus": 0}', 'hasil = {"total": 0, "valid": 0, "tidak_valid": 0, "tertinggi": 0, "lulus": 0}')), 'GAGAL')
+proj('hitung_remedial n <= batas - 1 (setara untuk bilangan bulat)', lambda r: sub(r, ('        if n < batas:', '        if n <= batas - 1:')), 'LULUS')
+
+if __name__ == '__main__':
+    require(); counts, fails = {}, {}
+    for ver, py in PYS.items():
+        for label, code, checks, want in M:
+            counts[ver] = counts.get(ver, 0) + 1
+            failed = [c.get('check_id', c.get('id'))[-3:] for c in checks if not passes(py, code, c)]
+            ok = bool(failed) if want == 'GAGAL' else not failed
+            if not ok: fails[ver] = fails.get(ver, 0) + 1; print(f'  GAGAL [{ver}] {label}: harapan {want}, test gagal {failed}')
+            elif ver == list(PYS)[0]: print(f'  OK {label}: {want}' + (f' (gagal {", ".join(failed)})' if failed else ''))
+    finish(counts, fails, label='model')

@@ -6,7 +6,7 @@ itu. Lokasi lab/proyek dicatat `lemah`: program alternatif yang TIDAK memakai ko
 import os, sys, yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
-from pyver import PYS, run, norm, MOD, require
+from pyver import PYS, run, norm, MOD, require, finish
 from xver_graded import passes, call
 ld = lambda p: yaml.safe_load(open(os.path.join(MOD, p), encoding='utf-8'))
 T = {s: {v['variant_id'][-2:]: v for v in ld(f'theory/items/{s}.yaml')['variants']} for s in ('s01', 's02', 's03', 's05', 's08', 's09', 's10', 's11', 's13', 's14', 's15', 's16', 's17', 's19', 's20')}
@@ -60,6 +60,9 @@ model('c14', 's16', 'vB', lambda c: sub(c, ('        hitung[w] += 1', '        h
 # c15 urutan sisipan: model "kunci terurut abjad" — vB membedakan, vA TIDAK (urutan kemunculan = urutan abjad)
 cases.append(('c15 teori s16 vA: model abjad = kunci (tidak membedakan)', 'sorted', (T['s16']['vA']['code'],), False))
 cases.append(('c15 teori s16 vB: model abjad ≠ kunci', 'sorted', (T['s16']['vB']['code'],), True))
+# c15 concept s05 (W12-F03): kedua varian — model "kunci terurut abjad" dijalankan dan berbeda dari urutan sisipan
+for v in ld('concept/items/s05.yaml')['variants']:
+    cases.append((f'c15 concept s05 {v["variant_id"][-2:]}: model abjad ≠ urutan sisipan', 'csorted', (v['code'],), True))
 # c16 penelusuran balik menunjuk baris error: model "baris for" ≠ baris yang dilaporkan
 for x in ('vA', 'vB'): cases.append((f'c16 teori s19 {x}: baris error ≠ baris for', 'tbline', (T['s19'][x]['code'], 4, 3), True))
 
@@ -115,6 +118,9 @@ def check(py, kind, d):
     if kind == 'sorted':
         r = run(py, d[0] + 'urut = {}\nfor k in sorted(hitung.keys()):\n    urut[k] = hitung[k]\nprint(urut)\n', [])
         o = norm(r['out']).split('\n'); return o[0] != o[1]
+    if kind == 'csorted':
+        r = run(py, d[0] + 'print(r)\nurut = {}\nfor k in sorted(r.keys()):\n    urut[k] = r[k]\nprint(urut)\n', [])
+        o = norm(r['out']).split('\n'); return r['type'] is None and o[0] != o[1]
     if kind == 'tbline':
         r = run(py, d[0], []); return r['type'] == 'IndexError' and r['line'] == d[1] and d[1] != d[2]
     if kind == 'graded': return passes(py, d[0], d[1])
@@ -123,10 +129,11 @@ def check(py, kind, d):
     if kind == 'fix': return call(py, d[0], d[2], d[3]) != call(py, d[1], d[2], d[3])
 
 if __name__ == '__main__':
-    require(); fails = 0
+    require(); counts, fails = {}, {}
     for ver, py in PYS.items():
         for label, kind, d, want in cases:
-            if check(py, kind, d) != want: fails += 1; print(f'  GAGAL [{ver}] {label}')
+            counts[ver] = counts.get(ver, 0) + 1
+            if check(py, kind, d) != want: fails[ver] = fails.get(ver, 0) + 1; print(f'  GAGAL [{ver}] {label}')
             elif ver == list(PYS)[0]: print(f'  OK {label}')
         print(f'  CPython {ver}: {len(cases)} kasus')
-    print(f'TOTAL {len(cases) * len(PYS)} pemeriksaan, {fails} gagal'); sys.exit(1 if fails else 0)
+    finish(counts, fails)

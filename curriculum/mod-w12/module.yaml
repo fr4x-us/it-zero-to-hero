@@ -5,7 +5,7 @@ week: 12
 title: "Loop, Fungsi, dan Debugging"
 locked_scope: "W12 Loop, Fungsi, dan Debugging (B01 M-02, D-01 M-02; fase 3 Python D-32; subset KA-01 W12: while, for atas list/teks/range, range(), += dan -=, def tingkat modul dengan parameter posisi dan return; debugging dengan penelusuran balik, penelusuran print, dan kasus uji; tanpa break/continue/pass, exception, atau import; lab Python, runtime O-04)"
 language: id
-content_version: "1.0"
+content_version: "2.0"   # TPL-17 mayor: concept s05, fixture lab act-03 dan proyek (W12-F03, R01, R02); klarifikasi F01, F02, F04, F05
 status:
   documentation: PRODUCED          # konten lengkap ditulis (CB-3.4, Issue #74)
   reviewed: CLAUDE_SELF_REVIEW     # review dokumentasi oleh penyusun; lihat review.md
@@ -23,7 +23,7 @@ notation: "Penelusuran balik (traceback) dibaca dari bawah: baris terakhir memua
 learning_objectives:
   - id: LO1
     competency: comp-w12-while-01
-    text: "Menulis dan menelusuri perulangan while: kondisi diperiksa sebelum setiap putaran (badan dapat dijalankan 0 kali), badan harus mengubah variabel kondisi ke arah yang membuat kondisi False, dan nilai akhir dapat melewati batas; mengenali perulangan yang tidak pernah berhenti"
+    text: "Menulis dan menelusuri perulangan while: kondisi diperiksa sebelum setiap putaran (badan dapat dijalankan 0 kali), pada perulangan yang berhenti lewat kondisinya badan harus mengubah variabel kondisi ke arah yang membuat kondisi False (return di dalam fungsi dan error juga menghentikan perulangan), dan nilai akhir dapat melewati batas; mengenali perulangan yang tidak pernah berhenti"
   - id: LO2
     competency: comp-w12-for-01
     text: "Menulis dan menelusuri perulangan for atas list, teks, dan range(): elemen diambil satu per satu dari kiri ke kanan; range(start, stop, step) dengan batas akhir tidak ikut; range(len(x)) untuk indeks; perulangan bersarang"
@@ -42,11 +42,11 @@ learning_objectives:
 
 objective_mapping:
   LO1: {lessons: [les-01], practice: [prac-01], theory_slots: [s01, s02, s03, s04], lab: [act-01.c01–c03], project: [K1.c12], concept_slots: [s01]}
-  LO2: {lessons: [les-02], practice: [prac-02], theory_slots: [s05, s06, s07, s08], lab: [act-02.c01–c05, act-03.c01–c03], project: [K1.c04–c10], concept_slots: [s02]}
-  LO3: {lessons: [les-01, les-02], practice: [prac-01, prac-02], theory_slots: [s09, s10, s11, s12], lab: [act-01.c01–c03, act-02.c01–c05], project: [K1.c04–c07, K4.q3], concept_slots: [s03]}
+  LO2: {lessons: [les-02], practice: [prac-02], theory_slots: [s05, s06, s07, s08], lab: [act-02.c01–c05, act-03.c01–c03], project: [K1.c05–c10], concept_slots: [s02]}
+  LO3: {lessons: [les-01, les-02], practice: [prac-01, prac-02], theory_slots: [s09, s10, s11, s12], lab: [act-01.c01–c03, act-02.c01–c05], project: [K1.c05–c08, K4.q3], concept_slots: [s03]}
   LO4: {lessons: [les-03], practice: [prac-03], theory_slots: [s13, s14, s15], lab: [act-03.c01–c03], project: [K1.c01–c10, K4.q2], concept_slots: [s04]}
-  LO5: {lessons: [les-03], practice: [prac-03], theory_slots: [s16, s17, s18], lab: [act-03.c01–c03], project: [K1.c01–c07, K4.q1], concept_slots: [s05]}
-  LO6: {lessons: [les-04], practice: [prac-04], theory_slots: [s19, s20], lab: [act-03.c01–c03], project: [K1.c08–c10, K1.c11, K4.q4, K4.q5], concept_slots: [s06]}
+  LO5: {lessons: [les-03], practice: [prac-03], theory_slots: [s16, s17, s18], lab: [act-03.c01–c03], project: [K1.c01–c08, K4.q1], concept_slots: [s05]}
+  LO6: {lessons: [les-04], practice: [prac-04], theory_slots: [s19, s20], lab: [act-03.c01–c03], project: [K1.c09–c10, K1.c11, K4.q4, K4.q5], concept_slots: [s06]}
 
 lessons:
   - {id: mod-w12.les-01, file: lessons/les-01.md, minutes: 40}
@@ -105,15 +105,15 @@ schedule:             # HA-A fase 3 (D-32): M 150, U 45, L 150, P 90, C 30, R 15
   outside_nominal: ["perpanjangan aksesibilitas", "attempt remedial", "review tambahan opsional"]
 
 capstone_supply:      # KA-10.8 (W12: for, def/return) + KA-10.5 + KA-03 + KA-08.4; rincian bukti: review.md §17
-  for_atas_list_teks_range: [theory s05, theory s06, theory s07, theory s08, concept s02, lab act-02, lab act-03, project K1.c04–c10]
+  for_atas_list_teks_range: [theory s05, theory s06, theory s07, theory s08, concept s02, lab act-02, lab act-03, project K1.c05–c10]
   def_return_parameter_posisi: [theory s13, theory s14, theory s15, theory s17, concept s04, concept s05, lab act-03, project K1.c01–c10, project K4.q2]
   akumulasi_per_kunci_if_k_in_d: [theory s16, concept s05, lab act-03]
-  validasi_sebelum_konversi_dalam_fungsi: [lab act-03, project K1.c01–c03, project K1.c06, project K4.q1]
+  validasi_sebelum_konversi_dalam_fungsi: [lab act-03, project K1.c01–c04, project K1.c07, project K4.q1]
   kontrak_test_fungsi_KA03: [lab act-03, project K1.c01–c10]
   debugging_kasus_uji: [theory s19, theory s20, concept s06, project K1.c09–c10, project K1.c11, project K4.q4]
 
 versioning:
-  module: "1.0"
+  module: "2.0"
   rule: "Perubahan typo/klarifikasi → minor (1.1); perubahan kunci, poin, test, atau isi soal → mayor (2.0); xp_id dan item_id tidak berubah bila tujuan belajar sama (XI-6)"
 counts:
   lessons: 4

@@ -27,7 +27,7 @@ def discover():
         try:
             r = subprocess.run([p, '-I', '-c', 'import sys; print("%d.%d.%d" % sys.version_info[:3])'], capture_output=True, text=True, timeout=10)
             full = r.stdout.strip()
-            if full.startswith(v): ok[v] = (p, full)
+            if '.'.join(full.split('.')[:2]) == v: ok[v] = (p, full)   # major.minor harus sama persis
         except Exception:
             pass
     return ok
@@ -44,7 +44,32 @@ def report_versions():
 def require():
     """Cetak interpreter yang dipakai; keluar dengan kode 2 (NOT RUN, bukan PASS) bila tidak ada satu pun."""
     print('Interpreter:'); report_versions()
+    if not PYS:
+        print('@@STATUS ' + ' '.join(f'{v}=NOT_RUN' for v in WANTED)); sys.exit(2)
+
+# W12-R03: status per versi yang konsisten untuk semua skrip lintas versi.
+#   exit 0 = keempat versi PASS; 1 = ada FAIL (di versi mana pun, atau pemeriksaan tanpa versi); 2 = tidak ada interpreter;
+#   3 = semua versi yang tersedia PASS tetapi ≥ 1 versi NOT RUN (cakupan tidak lengkap, BUKAN PASS).
+EXIT_PARTIAL = 3
+def finish(counts, fails, other_fails=0, label='pemeriksaan'):
+    """counts/fails: {versi: banyak pemeriksaan / gagal}. Cetak status per versi dan baris mesin @@STATUS, lalu keluar."""
+    st = {}
+    for v in WANTED:
+        if v not in PYS: st[v] = 'NOT_RUN'
+        elif fails.get(v, 0): st[v] = 'FAIL'
+        elif counts.get(v, 0) == 0: st[v] = 'FAIL'   # interpreter ada tetapi tidak ada pemeriksaan yang dijalankan
+        else: st[v] = 'PASS'
+    print('STATUS PER VERSI:')
+    for v in WANTED:
+        extra = f' ({counts.get(v, 0)} {label}, {fails.get(v, 0)} gagal)' if v in PYS else ' (interpreter tidak ditemukan; tidak dihitung sebagai PASS)'
+        print(f'  CPython {v} {FULL.get(v, "")}: {st[v].replace("_", " ")}{extra}')
+    if other_fails: print(f'  pemeriksaan tanpa versi: {other_fails} gagal')
+    print('@@STATUS ' + ' '.join(f'{v}={st[v]}' for v in WANTED) + (f' lain=FAIL' if other_fails else ''))
+    total = sum(counts.values()); nf = sum(fails.values()) + other_fails
+    print(f'TOTAL {total} {label} pada {len(PYS)} versi, {nf} gagal')
+    if nf or 'FAIL' in st.values(): sys.exit(1)
     if not PYS: sys.exit(2)
+    sys.exit(EXIT_PARTIAL if 'NOT_RUN' in st.values() else 0)
 
 RUNNER = r'''
 import sys, json, io, traceback
@@ -72,7 +97,8 @@ def run(py, code, stdin):
         pf, rf, sf = os.path.join(d, 'program.py'), os.path.join(d, 'runner.py'), os.path.join(d, 'stdin.json')
         open(pf, 'w', encoding='utf-8').write(code); open(rf, 'w', encoding='utf-8').write(RUNNER)
         json.dump(list(stdin), open(sf, 'w', encoding='utf-8'))
-        r = subprocess.run([py, '-I', '-B', rf, pf, sf], capture_output=True, text=True, timeout=20, cwd=d)
+        try: r = subprocess.run([py, '-I', '-B', rf, pf, sf], capture_output=True, text=True, timeout=10, cwd=d)
+        except subprocess.TimeoutExpired: return {'type': 'TIMEOUT', 'line': None, 'out': ''}   # program tidak berhenti (≈ FAIL_TIMEOUT)
     return json.loads(r.stdout)
 
 def judge(res, exp):

@@ -1,7 +1,7 @@
 ---
 activity_id: mod-w12.lab.act-03
 component: mod-w12.lab
-content_version: "1.0"
+content_version: "2.0"
 variants: [mod-w12.lab.act-03.vA, mod-w12.lab.act-03.vB]
 competencies: [comp-w12-collection-01, comp-w12-func-01, comp-w12-for-01]
 max_points: 30
@@ -50,7 +50,7 @@ Tulis fungsi `rekap_menit(catatan)`. `catatan` adalah list teks; setiap teks ber
 
 | Parameter | Isi | Domain |
 |---|---|---|
-| `catatan` | list teks ASCII | 0–50 teks; setiap teks mungkin tanpa `;`, mungkin menit memuat huruf, tanda minus, bernilai 0, kosong, atau berupa digit yang sangat panjang; boleh ada spasi di sekitar bagian |
+| `catatan` | list teks ASCII | 0–50 teks; setiap teks mungkin tanpa `;` atau dengan lebih dari satu `;`, mungkin menit memuat huruf, tanda minus, bernilai 0, kosong, atau berupa digit yang sangat panjang; boleh ada spasi di sekitar bagian |
 
 Nilai kembali: dict, misalnya `{"W10": 60, "W11": 30}`; dict kosong `{}` bila tidak ada catatan sah.
 
@@ -80,7 +80,7 @@ Tulis fungsi `rekap_belanja(catatan)`. `catatan` adalah list teks; setiap teks b
 
 | Parameter | Isi | Domain |
 |---|---|---|
-| `catatan` | list teks ASCII | 0–50 teks; setiap teks mungkin tanpa `;`, mungkin harga memuat huruf, tanda minus, bernilai 0, kosong, atau berupa digit yang sangat panjang; boleh ada spasi di sekitar bagian |
+| `catatan` | list teks ASCII | 0–50 teks; setiap teks mungkin tanpa `;` atau dengan lebih dari satu `;`, mungkin harga memuat huruf, tanda minus, bernilai 0, kosong, atau berupa digit yang sangat panjang; boleh ada spasi di sekitar bagian |
 
 Nilai kembali: dict, misalnya `{"buah": 15000, "sayur": 8000}`; dict kosong `{}` bila tidak ada catatan sah.
 

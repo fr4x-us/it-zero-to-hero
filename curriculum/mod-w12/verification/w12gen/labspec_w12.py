@@ -133,7 +133,7 @@ daya akhir: <daya setelah jam terakhir; boleh negatif>
 ```
 
 {OUT_NOTE}"""],
- '**Ingat:** kondisi `while` diperiksa **sebelum** setiap putaran, jadi badan bisa dijalankan 0 kali. Badan harus mengubah variabel kondisi ke arah yang membuat kondisi False, kalau tidak perulangan tidak pernah berhenti (`FAIL_TIMEOUT`). Uji nilai yang membuat perulangan berhenti **tepat** di batas (pelajaran 1).',
+ '**Ingat:** kondisi `while` diperiksa **sebelum** setiap putaran, jadi badan bisa dijalankan 0 kali. Program ini tidak berada di dalam fungsi (tidak ada `return`), jadi perulangan hanya berhenti bila badan mengubah variabel kondisi ke arah yang membuat kondisi False; tanpa perubahan itu perulangan tidak pernah berhenti (`FAIL_TIMEOUT`). Uji nilai yang membuat perulangan berhenti **tepat** di batas (pelajaran 1).',
  'Satu program Python (satu berkas) untuk varian yang diberikan.',
  'Materi remedial: R-WHILE (kondisi, nol putaran, berhenti), R-AKUM (`+=`, `-=`).')
 
@@ -189,7 +189,7 @@ Tulis fungsi `rekap_menit(catatan)`. `catatan` adalah list teks; setiap teks ber
 
 | Parameter | Isi | Domain |
 |---|---|---|
-| `catatan` | list teks ASCII | 0–50 teks; setiap teks mungkin tanpa `;`, mungkin menit memuat huruf, tanda minus, bernilai 0, kosong, atau berupa digit yang sangat panjang; boleh ada spasi di sekitar bagian |
+| `catatan` | list teks ASCII | 0–50 teks; setiap teks mungkin tanpa `;` atau dengan lebih dari satu `;`, mungkin menit memuat huruf, tanda minus, bernilai 0, kosong, atau berupa digit yang sangat panjang; boleh ada spasi di sekitar bagian |
 
 Nilai kembali: dict, misalnya `{{"W10": 60, "W11": 30}}`; dict kosong `{{}}` bila tidak ada catatan sah.""",
   f"""### Varian B — Rekap belanja per kategori
@@ -198,7 +198,7 @@ Tulis fungsi `rekap_belanja(catatan)`. `catatan` adalah list teks; setiap teks b
 
 | Parameter | Isi | Domain |
 |---|---|---|
-| `catatan` | list teks ASCII | 0–50 teks; setiap teks mungkin tanpa `;`, mungkin harga memuat huruf, tanda minus, bernilai 0, kosong, atau berupa digit yang sangat panjang; boleh ada spasi di sekitar bagian |
+| `catatan` | list teks ASCII | 0–50 teks; setiap teks mungkin tanpa `;` atau dengan lebih dari satu `;`, mungkin harga memuat huruf, tanda minus, bernilai 0, kosong, atau berupa digit yang sangat panjang; boleh ada spasi di sekitar bagian |
 
 Nilai kembali: dict, misalnya `{{"buah": 15000, "sayur": 8000}}`; dict kosong `{{}}` bila tidak ada catatan sah."""],
  '**Ingat:** urutan pengaman di `and` penting: `len(bagian) == 2` sebelum membaca `bagian[1]`, lalu `isdigit()` dan batas panjang dengan `len()` sebelum `int()`. `d[k] += x` untuk kunci yang belum ada menimbulkan `KeyError`; periksa `k in d` dulu. `return` ditulis **sejajar** `for`, bukan di dalamnya. Uji fungsimu sendiri dengan list kosong dan catatan rusak sebelum menyerahkan (pelajaran 4).',

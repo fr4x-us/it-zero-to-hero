@@ -8,7 +8,7 @@ competencies:
 - comp-w12-for-01
 max_points: 30
 estimated_minutes: 50
-content_version: '1.0'
+content_version: '2.0'
 xp: Tidak ada identitas XP per aktivitas; XP pada identitas komponen mod-w12.lab (D-28 XI-2)
 io_contract: 'KA-03: kode pelajar hanya berisi definisi fungsi bertanda tangan tetap (tanpa input()/print di tingkat
   modul); test memanggil fungsi dengan argumen literal dan membandingkan nilai kembali beserta tipenya (int ≠ float
@@ -132,6 +132,45 @@ variants:
                   else:
                       rekap[modul] = int(bagian[1])
           return rekap
+  - name: menolak semua angka bernol di depan
+    code: |
+      def rekap_menit(catatan):
+          rekap = {}
+          for baris in catatan:
+              bagian = baris.split(";")
+              if len(bagian) == 2 and bagian[1].strip().isdigit() and bagian[1].strip()[0] != "0" and len(bagian[1].strip()) <= 3 and int(bagian[1]) > 0:
+                  modul = bagian[0].strip()
+                  if modul in rekap:
+                      rekap[modul] += int(bagian[1])
+                  else:
+                      rekap[modul] = int(bagian[1])
+          return rekap
+  - name: panjang dihitung sebelum strip
+    code: |
+      def rekap_menit(catatan):
+          rekap = {}
+          for baris in catatan:
+              bagian = baris.split(";")
+              if len(bagian) == 2 and bagian[1].strip().isdigit() and len(bagian[1]) <= 3 and int(bagian[1]) > 0:
+                  modul = bagian[0].strip()
+                  if modul in rekap:
+                      rekap[modul] += int(bagian[1])
+                  else:
+                      rekap[modul] = int(bagian[1])
+          return rekap
+  - name: menerima catatan dengan lebih dari dua bagian (len(bagian) >= 2)
+    code: |
+      def rekap_menit(catatan):
+          rekap = {}
+          for baris in catatan:
+              bagian = baris.split(";")
+              if len(bagian) >= 2 and bagian[1].strip().isdigit() and len(bagian[1].strip()) <= 3 and int(bagian[1]) > 0:
+                  modul = bagian[0].strip()
+                  if modul in rekap:
+                      rekap[modul] += int(bagian[1])
+                  else:
+                      rekap[modul] = int(bagian[1])
+          return rekap
   checks:
   - check_id: mod-w12.lab.act-03.vA.c01
     kind: python_call
@@ -159,13 +198,17 @@ variants:
       - W11
       - W12;3a
       - W12;0045
-      - W11;0
+      - W13;0
       - W12;-5
       - ''
+      - W11;045
+      - W14;5;9
     expected_return:
       W12: 20
-    case_description: satu catatan sah berspasi di sekitar bagian; catatan lain tanpa pemisah, berhuruf, bernol
-      di depan melebihi panjang, bernilai nol, bertanda minus, atau kosong
+      W11: 45
+    case_description: dua catatan sah (berspasi di sekitar bagian; bernol di depan dalam batas panjang); catatan
+      lain tanpa pemisah, dengan tiga bagian, berhuruf, bernol di depan melebihi panjang, bernilai nol, bertanda
+      minus, atau kosong
   - check_id: mod-w12.lab.act-03.vA.c03
     kind: python_call
     test_index: 3
@@ -179,8 +222,8 @@ variants:
     case_description: daftar catatan kosong
   nongraded_length_tests:
     status: 'NON-GRADED: 0 poin, bukan bagian checks, tidak dijalankan pemeriksa aplikasi, dan tidak memakai anggaran
-      t_ms. Nilai kembali ditulis tangan lalu dicocokkan dengan solusi acuan oleh generator dan verification/xver/xver_w12.py
-      (CPython desktop, bukan runtime Android)'
+      t_ms. Nilai kembali ditulis tangan lalu dicocokkan dengan solusi acuan oleh generator (verification/w12gen/lab.py)
+      dan verification/xver/xver_length.py (CPython desktop, bukan runtime Android)'
     args_notation: Unsur argumen berbentuk {prefix, repeat, count, suffix} berarti prefix + repeat diulang count
       kali + suffix (agar berkas tidak memuat ribuan digit)
     tests:
@@ -337,6 +380,45 @@ variants:
                   else:
                       rekap[kategori] = int(bagian[1])
           return rekap
+  - name: menolak semua angka bernol di depan
+    code: |
+      def rekap_belanja(catatan):
+          rekap = {}
+          for baris in catatan:
+              bagian = baris.split(";")
+              if len(bagian) == 2 and bagian[1].strip().isdigit() and bagian[1].strip()[0] != "0" and len(bagian[1].strip()) <= 7 and int(bagian[1]) > 0:
+                  kategori = bagian[0].strip()
+                  if kategori in rekap:
+                      rekap[kategori] += int(bagian[1])
+                  else:
+                      rekap[kategori] = int(bagian[1])
+          return rekap
+  - name: panjang dihitung sebelum strip
+    code: |
+      def rekap_belanja(catatan):
+          rekap = {}
+          for baris in catatan:
+              bagian = baris.split(";")
+              if len(bagian) == 2 and bagian[1].strip().isdigit() and len(bagian[1]) <= 7 and int(bagian[1]) > 0:
+                  kategori = bagian[0].strip()
+                  if kategori in rekap:
+                      rekap[kategori] += int(bagian[1])
+                  else:
+                      rekap[kategori] = int(bagian[1])
+          return rekap
+  - name: menerima catatan dengan lebih dari dua bagian (len(bagian) >= 2)
+    code: |
+      def rekap_belanja(catatan):
+          rekap = {}
+          for baris in catatan:
+              bagian = baris.split(";")
+              if len(bagian) >= 2 and bagian[1].strip().isdigit() and len(bagian[1].strip()) <= 7 and int(bagian[1]) > 0:
+                  kategori = bagian[0].strip()
+                  if kategori in rekap:
+                      rekap[kategori] += int(bagian[1])
+                  else:
+                      rekap[kategori] = int(bagian[1])
+          return rekap
   checks:
   - check_id: mod-w12.lab.act-03.vB.c01
     kind: python_call
@@ -360,17 +442,21 @@ variants:
     points: 10
     function: rekap_belanja
     args:
-    - - ' susu ; 15000 '
+    - - ' susu ; 150000 '
       - roti
       - susu;8rb
       - susu;00012000
-      - roti;0
+      - kopi;0
       - susu;-500
       - ''
+      - roti;0012000
+      - teh;5000;2
     expected_return:
-      susu: 15000
-    case_description: satu catatan sah berspasi di sekitar bagian; catatan lain tanpa pemisah, berhuruf, bernol
-      di depan melebihi panjang, bernilai nol, bertanda minus, atau kosong
+      susu: 150000
+      roti: 12000
+    case_description: dua catatan sah (berspasi di sekitar bagian; bernol di depan dalam batas panjang); catatan
+      lain tanpa pemisah, dengan tiga bagian, berhuruf, bernol di depan melebihi panjang, bernilai nol, bertanda
+      minus, atau kosong
   - check_id: mod-w12.lab.act-03.vB.c03
     kind: python_call
     test_index: 3
@@ -384,8 +470,8 @@ variants:
     case_description: daftar catatan kosong
   nongraded_length_tests:
     status: 'NON-GRADED: 0 poin, bukan bagian checks, tidak dijalankan pemeriksa aplikasi, dan tidak memakai anggaran
-      t_ms. Nilai kembali ditulis tangan lalu dicocokkan dengan solusi acuan oleh generator dan verification/xver/xver_w12.py
-      (CPython desktop, bukan runtime Android)'
+      t_ms. Nilai kembali ditulis tangan lalu dicocokkan dengan solusi acuan oleh generator (verification/w12gen/lab.py)
+      dan verification/xver/xver_length.py (CPython desktop, bukan runtime Android)'
     args_notation: Unsur argumen berbentuk {prefix, repeat, count, suffix} berarti prefix + repeat diulang count
       kali + suffix (agar berkas tidak memuat ribuan digit)
     tests:

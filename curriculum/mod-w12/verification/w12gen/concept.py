@@ -10,7 +10,7 @@ CONCEPT = {}
 # ---- s01 CE-S4 (LO1) — perilaku while: 0 putaran, tidak berhenti (tanpa perubahan / arah salah), banyak putaran
 # Setiap item kiri = (nilai awal, kondisi, badan); verifikasi menjalankan program dengan batas pengaman 100 putaran.
 CONCEPT['s01'] = dict(lo=1, fmt='CE-S4', maxp=4, rc=['kondisi while diperiksa sebelum setiap putaran, sehingga badan dapat dijalankan 0 kali',
-    'badan perulangan harus mengubah variabel kondisi ke arah yang membuat kondisi False; bila tidak, perulangan tidak pernah berhenti',
+    'pada perulangan while yang berhenti karena kondisinya menjadi False, badan harus mengubah variabel kondisi ke arah yang membuat kondisi False; tanpa perubahan itu (dan tanpa return yang keluar dari fungsi), perulangan tidak pernah berhenti',
     'banyak putaran ditentukan nilai awal, kondisi, dan besar perubahan (+= atau -=)'], variants=[
   dict(stem='Setiap baris kiri menjelaskan satu program `while`. Cocokkan dengan perilaku program itu.', var='n',
        loops=[('n = 5', 'n < 3', 'n += 1'), ('n = 0', 'n < 3', 'print(n)'), ('n = 0', 'n < 3', 'n += 1'), ('n = 0', 'n < 3', 'n -= 1')],
@@ -18,14 +18,14 @@ CONCEPT['s01'] = dict(lo=1, fmt='CE-S4', maxp=4, rc=['kondisi while diperiksa se
               'Badan tidak dijalankan sama sekali: kondisi sudah False sebelum putaran pertama', 'Tidak pernah berhenti: `n` bergerak menjauhi batas sehingga kondisi selalu True',
               'Badan dijalankan satu kali dulu, lalu berhenti'],
        mapping={'L1': 'R3', 'L2': 'R1', 'L3': 'R2', 'L4': 'R4'}, r5='do-while',
-       feedback='Kondisi diperiksa **sebelum** setiap putaran (bisa 0 putaran). Perulangan berhenti hanya bila badan mengubah variabel kondisi ke arah yang membuat kondisi False. R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.'),
+       feedback='Kondisi diperiksa **sebelum** setiap putaran (bisa 0 putaran). Pada program-program ini (di luar fungsi, tanpa `return`), perulangan berhenti hanya bila badan mengubah variabel kondisi ke arah yang membuat kondisi False. R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.'),
   dict(stem='Setiap baris kiri menjelaskan satu program `while`. Cocokkan dengan perilaku program itu.', var='s',
        loops=[('s = 9', 's > 5', 's += 2'), ('s = 9', 's > 5', 's -= 2'), ('s = 2', 's > 5', 's -= 1'), ('s = 9', 's > 5', 'print(s)')],
        right=['Badan tidak dijalankan sama sekali: kondisi sudah False sebelum putaran pertama', 'Tidak pernah berhenti: `s` bergerak menjauhi batas sehingga kondisi selalu True',
               'Tidak pernah berhenti: `s` tidak diubah di badan perulangan', 'Berhenti setelah 2 putaran dengan `s` = 5',
               'Badan dijalankan satu kali dulu, lalu berhenti'],
        mapping={'L1': 'R2', 'L2': 'R4', 'L3': 'R1', 'L4': 'R3'}, r5='do-while',
-       feedback='Kondisi diperiksa **sebelum** setiap putaran (bisa 0 putaran). Perulangan berhenti hanya bila badan mengubah variabel kondisi ke arah yang membuat kondisi False. R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.')])
+       feedback='Kondisi diperiksa **sebelum** setiap putaran (bisa 0 putaran). Pada program-program ini (di luar fungsi, tanpa `return`), perulangan berhenti hanya bila badan mengubah variabel kondisi ke arah yang membuat kondisi False. R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.')])
 for v in CONCEPT['s01']['variants']:
     v['left'] = [f'`{a}`, lalu `while {c}:` dengan badan `{b}`' for a, c, b in v['loops']]
 
@@ -96,25 +96,25 @@ CONCEPT['s04'] = dict(lo=4, fmt='CE-S3', maxp=3, rc=['argumen dihitung lebih dul
        feedback='Saat fungsi dipanggil: argumen dihitung, dipasangkan ke parameter menurut urutan, badan dijalankan sampai `return`, lalu nilai kembali menggantikan pemanggilan di ekspresi.')])
 
 # ---- s05 CE-S2 (LO5) — fungsi akumulasi per kunci (KA-10.5): return, if k in d, urutan sisipan
-P05A = 'def hitung(daftar):\n    hasil = {}\n    for k in daftar:\n        if k in hasil:\n            hasil[k] += 1\n        else:\n            hasil[k] = 1\n    return hasil\n\nr = hitung(["kopi", "teh", "kopi"])\n'
+P05A = 'def hitung(daftar):\n    hasil = {}\n    for k in daftar:\n        if k in hasil:\n            hasil[k] += 1\n        else:\n            hasil[k] = 1\n    return hasil\n\nr = hitung(["teh", "kopi", "teh"])\n'
 P05B = 'def hitung(daftar):\n    hasil = {}\n    for k in daftar:\n        if k in hasil:\n            hasil[k] += 1\n        else:\n            hasil[k] = 1\n    return hasil\n\nr = hitung(["pena", "buku", "buku", "pena", "buku"])\n'
 CONCEPT['s05'] = dict(lo=5, fmt='CE-S2', maxp=3, rc=['fungsi mengirim hasilnya lewat return; nilai kembali dapat disimpan dan dipakai pemanggil',
     'if k in d memilih antara menambah nilai lama dan memberi nilai awal untuk kunci baru (KA-10.5)', 'urutan kunci dict mengikuti urutan kemunculan pertama (urutan sisipan)'], variants=[
   dict(prog=P05A, stem='Perhatikan program berikut. Pilih **semua** pernyataan yang benar.',
        multi=[('Tanpa `if k in hasil`, menulis `hasil[k] += 1` saja menimbulkan KeyError untuk kunci baru', None, 'in-d'),
               ('Bila baris `return hasil` dihapus, `r` tetap berisi dict hasil hitungan', 'Tanpa `return`, fungsi mengembalikan `None`, sehingga `r` bernilai `None`', None),
-              ('`r` bernilai `{\'kopi\': 2, \'teh\': 1}`', None, 'urutan'),
-              ('Kunci di `r` diurutkan menurut abjad, jadi `r` bernilai `{\'teh\': 1, \'kopi\': 2}`', 'Urutan kunci mengikuti kemunculan pertama: "kopi" muncul lebih dulu', None),
-              ('Nilai kembali disimpan di `r`, sehingga `r["kopi"]` dapat dipakai di luar fungsi dan bernilai 2', None, 'return')],
-       facts=dict(r="{'kopi': 2, 'teh': 1}", key='kopi', val='2'),
+              ('`r` bernilai `{\'teh\': 2, \'kopi\': 1}`', None, 'urutan'),
+              ('Kunci di `r` diurutkan menurut abjad, jadi `r` bernilai `{\'kopi\': 1, \'teh\': 2}`', 'Urutan kunci mengikuti kemunculan pertama, bukan abjad: "teh" muncul lebih dulu', None),
+              ('Nilai kembali disimpan di `r`, sehingga `r["teh"]` dapat dipakai di luar fungsi dan bernilai 2', None, 'return')],
+       facts=dict(r="{'teh': 2, 'kopi': 1}", key='teh', val='2', abjad="{'kopi': 1, 'teh': 2}"),
        feedback='Fungsi mengirim hasil lewat `return`; tanpa `return` nilainya `None`. `if k in d` mencegah KeyError untuk kunci baru. Urutan kunci mengikuti kemunculan pertama.'),
   dict(prog=P05B, stem='Perhatikan program berikut. Pilih **semua** pernyataan yang benar.',
        multi=[('Nilai kembali disimpan di `r`, sehingga `r["buku"]` dapat dipakai di luar fungsi dan bernilai 3', None, 'return'),
-              ('Kunci di `r` diurutkan menurut banyaknya, jadi `r` bernilai `{\'buku\': 3, \'pena\': 2}`', 'Urutan kunci mengikuti kemunculan pertama: "pena" muncul lebih dulu', None),
+              ('Kunci di `r` diurutkan menurut abjad, jadi `r` bernilai `{\'buku\': 3, \'pena\': 2}`', 'Urutan kunci mengikuti kemunculan pertama, bukan abjad: "pena" muncul lebih dulu', None),
               ('Bila baris `return hasil` dihapus, `r` tetap berisi dict hasil hitungan', 'Tanpa `return`, fungsi mengembalikan `None`, sehingga `r` bernilai `None`', None),
               ('Tanpa `if k in hasil`, menulis `hasil[k] += 1` saja menimbulkan KeyError untuk kunci baru', None, 'in-d'),
               ('`r` bernilai `{\'pena\': 2, \'buku\': 3}`', None, 'urutan')],
-       facts=dict(r="{'pena': 2, 'buku': 3}", key='buku', val='3'),
+       facts=dict(r="{'pena': 2, 'buku': 3}", key='buku', val='3', abjad="{'buku': 3, 'pena': 2}"),
        feedback='Fungsi mengirim hasil lewat `return`; tanpa `return` nilainya `None`. `if k in d` mencegah KeyError untuk kunci baru. Urutan kunci mengikuti kemunculan pertama.')])
 
 # ---- s06 CE-S1 (LO6) — debugging: penelusuran balik, penelusuran dengan print, kasus uji
@@ -142,7 +142,7 @@ CONCEPT['s06'] = dict(lo=6, fmt='CE-S1', maxp=3, rc=['penelusuran balik (traceba
        wrong_fix=('hasil += kata[i]', 'hasil += kata[0]', 'kkkkk'),
        feedback='Baca penelusuran balik (jenis error dan baris), telusuri nilai dengan `print` untuk melihat kapan nilainya salah, lalu perbaiki dan **jalankan ulang** kasus uji yang hasilnya diketahui.')])
 
-VERSION = {}   # TPL-17: semua butir 1.0 (produksi awal CB-3.4)
+VERSION = {'s01': '1.1', 's05': '2.0'}   # TPL-17: 1.0 produksi awal CB-3.4; s01 1.1 minor (rumusan konsep wajib/umpan balik dibatasi, W12-F01); s05 2.0 mayor (data dan pengecoh urutan, W12-F03)
 
 def build_concept():
     tot = 0
@@ -231,6 +231,11 @@ def verify_concept():
     for v in CONCEPT['s05']['variants']:
         f = v['facts']; p = v['prog']
         check(out(p + 'print(r)\n')[1] == f['r'], f'concept s05: r = {f["r"]} (urutan sisipan)')
+        # W12-F03: pengecoh urutan = model abjad yang DIJALANKAN (kunci diurutkan), dan berbeda dari urutan sisipan
+        ab = out(p + 'urut = {}\nfor k in sorted(r.keys()):\n    urut[k] = r[k]\nprint(urut)\n')[1]
+        check(ab == f['abjad'] and ab != f['r'], f'concept s05: model abjad → {ab} = pengecoh, ≠ urutan sisipan {f["r"]}')
+        dtext = [t for t, w, _ in v['multi'] if 'abjad' in t]
+        check(len(dtext) == 1 and f'`{ab}`' in dtext[0].replace("\\'", "'"), f'concept s05: teks pengecoh memuat keluaran model abjad {ab}')
         check(out(p + f'print(r["{f["key"]}"])\n')[1] == f['val'], f'concept s05: r["{f["key"]}"] = {f["val"]} dipakai di luar fungsi')
         check(err_of(p.replace('        if k in hasil:\n            hasil[k] += 1\n        else:\n            hasil[k] = 1\n', '        hasil[k] += 1\n')) == 'KeyError', 'concept s05: tanpa if k in d → KeyError')
         check(out(p.replace('    return hasil\n', '') + 'print(r)\n')[1] == 'None', 'concept s05: tanpa return → r = None')

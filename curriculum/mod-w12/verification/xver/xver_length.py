@@ -3,7 +3,7 @@
 Yang diuji (hasil pengujian aktual):
   1. Batas interpreter: default_max_str_digits 4300; 4301 digit dan 4301 nol → ValueError; spasi tepi tidak dihitung.
   2. Fixture BERNILAI membedakan solusi tanpa batas panjang: model "tanpa pemeriksaan panjang" gagal lab act-03 c02 (kedua
-     varian) dan proyek c02/c06, dan lulus test bernilai lainnya.
+     varian) dan proyek c02/c07, dan lulus test bernilai lainnya.
   3. Solusi alternatif yang BENAR tetap lulus semua test bernilai (perilaku, bukan struktur; D-33 CR-2): len < L+1, len
      diperiksa sebelum isdigit, perbandingan berantai, validasi bersarang.
   4. Test TIDAK DINILAI lab act-03 (5000 digit dll.): acuan = nilai kembali tulisan tangan; model tanpa batas → ValueError.
@@ -11,7 +11,7 @@ Yang diuji (hasil pengujian aktual):
 import os, sys, yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
-from pyver import PYS, run, norm, MOD, require
+from pyver import PYS, run, norm, MOD, require, finish
 from xver_graded import call, enc, passes
 ld = lambda p: yaml.safe_load(open(os.path.join(MOD, p), encoding='utf-8'))
 def expand(s): return s if isinstance(s, str) else s['prefix'] + s['repeat'] * s['count'] + s['suffix']
@@ -48,7 +48,7 @@ ref = rb['reference_solution']; cond = 't.isdigit() and len(t) <= 3 and int(t) <
 palts = {'bentuk setara (bersarang, while)': rb['equivalent_solution_example'], 'len < 4': ref.replace(cond, 't.isdigit() and len(t) < 4 and int(t) <= 100'),
          'len lebih dulu': ref.replace(cond, 'len(t) <= 3 and t.isdigit() and int(t) <= 100'), 'berantai 1 <= len <= 3': ref.replace(cond, '1 <= len(t) <= 3 and t.isdigit() and int(t) <= 100')}
 for c in pk:
-    cases.append((f'proyek {c["id"][-3:]} model tanpa batas panjang {"GAGAL" if c["id"][-3:] in ("c02", "c06") else "lulus"}', 'graded', (nolen, c, c['id'][-3:] not in ('c02', 'c06'))))
+    cases.append((f'proyek {c["id"][-3:]} model tanpa batas panjang {"GAGAL" if c["id"][-3:] in ("c02", "c07") else "lulus"}', 'graded', (nolen, c, c['id'][-3:] not in ('c02', 'c07'))))
     for nm, code in palts.items(): cases.append((f'proyek {c["id"][-3:]} alternatif benar ({nm}) lulus', 'graded', (code, c, True)))
 NV = [('9' * 5000, False), ('0' * 5000 + '1', False), ('', False), ('   ', False), (' 7 ', True), ('-5', False), ('+5', False), ('100', True), ('085', True), ('0085', False), ('101', False), ('1 0', False), ('0', True)]
 for s, want in NV:
@@ -67,9 +67,10 @@ def check(py, kind, d):
         r = call(py, d[0], 'nilai_valid', [d[1]]); return (r is None) == (d[1].strip().isdigit() and len(d[1].strip()) > 4300)
 
 if __name__ == '__main__':
-    require(); fails = 0
+    require(); counts, fails = {}, {}
     for ver, py in PYS.items():
         for label, kind, d in cases:
-            if not check(py, kind, d): fails += 1; print(f'  GAGAL [{ver}] {label}')
+            counts[ver] = counts.get(ver, 0) + 1
+            if not check(py, kind, d): fails[ver] = fails.get(ver, 0) + 1; print(f'  GAGAL [{ver}] {label}')
         print(f'  CPython {ver}: {len(cases)} kasus')
-    print(f'TOTAL {len(cases) * len(PYS)} pemeriksaan, {fails} gagal'); sys.exit(1 if fails else 0)
+    finish(counts, fails)

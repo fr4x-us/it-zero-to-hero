@@ -4,7 +4,7 @@ antarversi; TF-3 ∈ accepted_answers; F2/F3 proyek."""
 import sys, yaml, os, glob, json, subprocess, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
-from pyver import PYS, run, judge, norm, MOD, require
+from pyver import PYS, run, judge, norm, MOD, require, finish
 ld = lambda p: yaml.safe_load(open(f'{MOD}/{p}', encoding='utf-8'))
 CALL = r'''
 import json, sys
@@ -52,6 +52,10 @@ def main():
     rb = ld('project/rubric.yaml'); pk = [c for c in rb['criteria']['K1']['checks'] if c.get('kind')]
     units.append(('proyek', rb['reference_solution'], rb['negative_examples'], pk))
     units.append(('proyek bentuk setara', rb['equivalent_solution_example'], [], pk))
+    # W12-R02: test hitung_remedial yang TIDAK dinilai (list kosong, batas domain 0/100): acuan dan bentuk setara lulus
+    ng = [dict(kind='python_call', id=f'proyek-NG{i}', **t) for i, t in enumerate(rb['nongraded_function_tests']['tests'], 1)]
+    units.append(('proyek test tidak dinilai (acuan)', rb['reference_solution'], [], ng))
+    units.append(('proyek test tidak dinilai (bentuk setara)', rb['equivalent_solution_example'], [], ng))
     progs = []   # (label, kode, stdin, harapan)
     for f in sorted(glob.glob(f'{MOD}/theory/items/s*.yaml')) + sorted(glob.glob(f'{MOD}/concept/items/s*.yaml')):
         d = yaml.safe_load(open(f, encoding='utf-8'))
@@ -61,25 +65,26 @@ def main():
             else: progs.append((v['variant_id'], v['code'], v.get('input_lines') or [], ('same', None)))
     progs += [('proyek F2', rb['constants']['F2_code'], [], ('err', 'IndexError', 5, '')), ('proyek F3', rb['constants']['F3_code'], [], ('out', '81 4'))]
 
-    fails = 0; negok = {}; base = {}
+    counts, fails = {}, {}; negok = {}; base = {}
     for ver, py in PYS.items():
         npos = 0
         for label, ref, negs, checks in units:
             for c in checks:
                 npos += 1
-                if not passes(py, ref, c): fails += 1; print(f'  GAGAL [{ver}] {label} acuan {c.get("check_id") or c.get("id")}')
+                if not passes(py, ref, c): fails[ver] = fails.get(ver, 0) + 1; print(f'  GAGAL [{ver}] {label} acuan {c.get("check_id") or c.get("id")}')
             for n in negs:
-                negok[(ver, label, n['name'])] = any(not passes(py, n['code'], c) for c in checks)
+                negok[(ver, label, n['name'])] = any(not passes(py, n['code'], c) for c in checks); npos += 1
         for label, code, stdin, exp in progs:
             r = run(py, code, stdin); npos += 1
             if exp[0] == 'acc': ok = r['type'] is None and norm(r['out']) in exp[1]
             elif exp[0] == 'same': ok = base.setdefault(label, r) == r
             else: ok = judge(r, exp)
-            if not ok: fails += 1; print(f'  GAGAL [{ver}] {label}: {r}')
-        print(f'  CPython {ver}: {npos} kasus positif/identik')
+            if not ok: fails[ver] = fails.get(ver, 0) + 1; print(f'  GAGAL [{ver}] {label}: {r}')
+        counts[ver] = npos
+        print(f'  CPython {ver}: {npos} kasus (positif/identik dan contoh negatif)')
     bad = [k for k, v in negok.items() if not v]
-    for k in bad: print(f'  GAGAL negatif lulus semua test: {k}')
+    for k in bad: print(f'  GAGAL negatif lulus semua test: {k}'); fails[k[0]] = fails.get(k[0], 0) + 1
     print(f'negative_examples × versi yang gagal ≥1 test: {sum(negok.values())}/{len(negok)}')
-    print(f'TOTAL gagal: {fails + len(bad)}'); sys.exit(1 if fails or bad else 0)
+    finish(counts, fails)
 
 if __name__ == '__main__': main()

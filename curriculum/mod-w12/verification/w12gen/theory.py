@@ -130,13 +130,13 @@ T.append(('s11', 3, 'TF-1', 'D2', [
                  ('Program berhenti dengan NameError', '`skor` sudah diberi nilai di dalam perulangan, sehingga tetap ada setelah perulangan selesai')], 'a'),
      models=['poin = [3, 8, 2]\nskor = 0\nfor p in poin:\n    skor += p\nprint(skor)\n'])]))
 T.append(('s12', 3, 'TF-1', 'D3', [
-  tv('Apa output program berikut?', 'Nilai awal `terbesar` adalah 0, dan semua suhu negatif. Karena tidak ada suhu yang lebih besar dari 0, `terbesar` tidak pernah diganti dan tetap 0. Nilai awal yang aman untuk mencari nilai terbesar adalah **elemen pertama** data, bukan angka tetap.',
+  tv('Apa output program berikut?', 'Nilai awal `terbesar` adalah 0, dan semua suhu negatif. Karena tidak ada suhu yang lebih besar dari 0, `terbesar` tidak pernah diganti dan tetap 0. Nilai awal yang aman untuk mencari nilai terbesar adalah **elemen pertama** data, **dengan syarat list tidak kosong** (pada list kosong, `suhu[0]` menimbulkan IndexError, jadi list kosong harus ditangani tersendiri). Angka tetap hanya aman bila semua data yang mungkin ≥ angka itu.',
      code='suhu = [-5, -2, -9]\nterbesar = 0\nfor s in suhu:\n    if s > terbesar:\n        terbesar = s\nprint(terbesar)\n', kind='out',
      mc=('`0`', [('`-9`', '-9 adalah nilai **terkecil**, dan `s > terbesar` tidak pernah True'),
                  ('`-5`', 'Elemen pertama tidak otomatis dipakai; nilai awalnya 0'),
                  ('`-2`', 'Itu nilai terbesar sebenarnya, tetapi -2 > 0 bernilai False, jadi `terbesar` tidak pernah diganti')], 'd'),
      models=['suhu = [-5, -2, -9]\nterbesar = suhu[0]\nfor s in suhu:\n    if s > terbesar:\n        terbesar = s\nprint(terbesar)\n']),
-  tv('Apa output program berikut?', 'Nilai awal `terkecil` adalah 0, dan semua jarak positif. Karena tidak ada jarak yang lebih kecil dari 0, `terkecil` tidak pernah diganti dan tetap 0. Nilai awal yang aman untuk mencari nilai terkecil adalah **elemen pertama** data, bukan angka tetap.',
+  tv('Apa output program berikut?', 'Nilai awal `terkecil` adalah 0, dan semua jarak positif. Karena tidak ada jarak yang lebih kecil dari 0, `terkecil` tidak pernah diganti dan tetap 0. Nilai awal yang aman untuk mencari nilai terkecil adalah **elemen pertama** data, **dengan syarat list tidak kosong** (pada list kosong, `jarak[0]` menimbulkan IndexError, jadi list kosong harus ditangani tersendiri). Angka tetap hanya aman bila semua data yang mungkin ≤ angka itu.',
      code='jarak = [4, 7, 2]\nterkecil = 0\nfor j in jarak:\n    if j < terkecil:\n        terkecil = j\nprint(terkecil)\n', kind='out',
      mc=('`0`', [('`7`', '7 adalah nilai **terbesar**, dan `j < terkecil` tidak pernah True'),
                  ('`2`', 'Itu nilai terkecil sebenarnya, tetapi 2 < 0 bernilai False, jadi `terkecil` tidak pernah diganti'),
@@ -256,7 +256,7 @@ T.append(('s20', 6, 'TF-1', 'D3', [
                                          ('`hitung_huruf("bola", "o")`', 'Karakter terakhir (a) bukan "o", jadi hasil bug (1) sama dengan yang seharusnya')], 'c'))]))
 T.sort(key=lambda t: t[0])
 
-VERSION = {}   # TPL-17: semua butir 1.0 (produksi awal CB-3.4)
+VERSION = {'s12': '1.1'}   # TPL-17: 1.0 produksi awal CB-3.4; s12 1.1 minor (penjelasan menyatakan prasyarat list tidak kosong, W12-F02)
 
 def build_theory():
     slots, S = [], 0
@@ -319,6 +319,10 @@ def verify_theory():
     def V(sid): return load(f'theory/items/{sid}.yaml')['variants']
     def opt(v, k): return next(o['text'] for o in v['options'] if o['id'] == k)
     def others(v): return [unq(o['text']) for o in v['options'] if o['id'] != v['key']]
+    # W12-F02: prasyarat "list tidak kosong" pada penjelasan s12 dijalankan: elemen pertama dari list kosong → IndexError
+    for v, (nm, cmp_) in zip(V('s12'), (('suhu', '>'), ('jarak', '<'))):
+        check('list tidak kosong' in v['explanation'], f's12 {v["variant_id"][-2:]}: penjelasan menyatakan prasyarat list tidak kosong')
+        check(err_of(f'{nm} = []\nx = {nm}[0]\n') == 'IndexError', f's12: {nm}[0] pada list kosong → IndexError')
     for sid, lo, fmt_, dif, vs in T:
         for sp, v in zip(vs, V(sid)):
             vx = v['variant_id'][-2:]; kind = sp.get('kind')

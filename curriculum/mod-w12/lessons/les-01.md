@@ -2,7 +2,7 @@
 lesson_id: mod-w12.les-01
 practice_id: mod-w12.prac-01
 module_id: mod-w12
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: syarat berhenti while dibatasi (W12-F01), judul tabel penelusuran (W12-F04), jaminan masukan sentinel
 title: "Perulangan while dan Pemberian Nilai Gabungan"
 language: id
 duration_minutes: 40        # materi 28 + latihan terbimbing 12
@@ -83,10 +83,11 @@ kondisi dan memeriksanya lagi. Setiap pengulangan badan disebut satu
 
 ## 2. Menelusuri `while` dengan tabel
 
-*Deskripsi tabel dg-w12-02.* Tabel penelusuran mencatat nilai variabel
-setiap kali kondisi diperiksa:
+*Deskripsi tabel dg-w12-02.* Tabel penelusuran program di bagian 1
+(`n = 2`, `while n < 15:`, `n = n + 4`) mencatat nilai variabel setiap
+kali kondisi diperiksa:
 
-| `n` sebelum diperiksa | `n < 10` | Tindakan |
+| `n` sebelum diperiksa | `n < 15` | Tindakan |
 |---|---|---|
 | 2 | `True` | badan: `n` menjadi 6 |
 | 6 | `True` | badan: `n` menjadi 10 |
@@ -174,6 +175,9 @@ dan perulangan berhenti. Karena itu `i` bernilai 8, bukan 6.
 
 ## 5. Tiga syarat agar `while` berhenti dengan benar
 
+Di W12, perulangan `while` berhenti karena **kondisinya menjadi `False`**.
+Untuk pola ini ada tiga syarat:
+
 | Syarat | Contoh di program bagian 6 | Bila dilupakan |
 |---|---|---|
 | Variabel kondisi diberi nilai awal **sebelum** `while` | `jumlah = int(input())` | `NameError`, atau perulangan mulai dari nilai yang salah |
@@ -194,13 +198,21 @@ seperti ini dihentikan oleh batas waktu dan dinilai `FAIL_TIMEOUT`. Saat
 mencoba sendiri di komputer, hentikan program yang tidak berhenti dengan
 **Ctrl+C**.
 
+Syarat ketiga berlaku untuk perulangan yang berhenti lewat kondisinya.
+Perulangan juga dapat berakhir dengan cara lain: **error** menghentikan
+seluruh program, dan di pelajaran 3 kamu akan melihat bahwa `return` di
+dalam fungsi menghentikan perulangan sekaligus fungsinya. Perulangan tanpa
+perubahan variabel kondisi baru tidak pernah berhenti bila tidak ada cara
+lain itu, seperti pada contoh di atas.
+
 ## 6. Menghitung putaran dengan penghitung
 
 Variabel yang bertambah 1 di setiap putaran disebut **penghitung**
 (*counter*). Contoh: sebuah koloni bakteri (fiktif) berlipat dua setiap
 jam. Berapa jam sampai jumlahnya mencapai atau melewati batas? (Masukan:
 jumlah awal 1–999 dan batas 1–999999, keduanya bilangan bulat yang dijamin
-sah.)
+sah. Jumlah awal minimal 1 penting: dengan 0, `jumlah * 2` tetap 0, sehingga
+kondisi tidak pernah menjadi `False`.)
 
 ```python
 jumlah = int(input())
@@ -239,7 +251,7 @@ lalu `40`: hasilnya 3 jam (5, 10, 20, 40), karena `40 < 40` bernilai
 
 **Soal:** Baca bilangan bulat satu per baris (masing-masing 1–3 digit,
 0–999, dijamin sah). Bilangan `0` menandakan data selesai dan tidak ikut
-dijumlahkan. Cetak banyak bilangan dan jumlahnya.
+dijumlahkan; masukan dijamin diakhiri `0`. Cetak banyak bilangan dan jumlahnya.
 
 **Penyelesaian:**
 
@@ -279,7 +291,7 @@ yang membuat perulangan dapat berhenti.
 | "Badan `while` selalu dijalankan minimal sekali" | Kondisi diperiksa dulu; badan bisa dijalankan 0 kali |
 | "Perulangan berhenti sebelum nilainya melewati batas" | Kondisi diperiksa di awal putaran; nilai akhir dapat melewati batas (mis. 18 untuk `n < 15`, atau 96 untuk batas 50) |
 | "`x =+ 1` sama dengan `x += 1`" | `x =+ 1` berarti `x = +1` (nilai lama hilang) |
-| "Kondisi diperiksa terus-menerus di tengah badan" | Kondisi hanya diperiksa di awal setiap putaran; seluruh badan selesai dulu |
+| "Kondisi diperiksa terus-menerus di tengah badan" | Kondisi hanya diperiksa di awal setiap putaran; badan dijalankan sampai selesai dulu (kecuali error, atau `return` di dalam fungsi, pelajaran 3) |
 | "Variabel perulangan hilang setelah perulangan selesai" | Variabel tetap ada dengan nilai terakhirnya |
 
 ## 9. Latihan terbimbing (`mod-w12.prac-01`, tidak dinilai)
@@ -303,7 +315,7 @@ yang membuat perulangan dapat berhenti.
 ## 10. Cek pemahaman (tidak dinilai)
 
 - Mengapa `while` dapat menjalankan badannya nol kali?
-- Sebutkan tiga syarat agar `while` berhenti dengan benar.
+- Sebutkan tiga syarat agar `while` berhenti lewat kondisinya.
 
 ## Pembahasan latihan (ditampilkan setelah pelajar mencoba)
 
@@ -318,7 +330,8 @@ yang membuat perulangan dapat berhenti.
 Cek pemahaman: (1) Kondisi diperiksa sebelum putaran pertama; bila sudah
 `False`, badan dilewati. (2) Nilai awal sebelum `while`, operator batas
 yang tepat, dan perubahan variabel kondisi di badan ke arah yang membuat
-kondisi `False`.
+kondisi `False` (untuk perulangan yang berhenti lewat kondisinya; `return`
+di dalam fungsi dan error juga menghentikan perulangan).
 
 ## Ringkasan
 
@@ -327,8 +340,10 @@ kondisi `False`.
 - `x += a` sama dengan `x = x + a`; `x -= a` sama dengan `x = x - a`.
 - Nilai akhir dapat melewati batas; uji nilai yang membuat perulangan
   berhenti **tepat** di batas.
-- Badan harus mengubah variabel kondisi ke arah yang membuat kondisi
-  `False`; bila tidak, perulangan tidak pernah berhenti.
+- Agar perulangan berhenti lewat kondisinya, badan harus mengubah variabel
+  kondisi ke arah yang membuat kondisi `False`; tanpa perubahan itu (dan
+  tanpa `return` di dalam fungsi atau error), perulangan tidak pernah
+  berhenti.
 
 ## Glosarium
 
@@ -338,7 +353,7 @@ kondisi `False`.
 | Kondisi | condition | Ekspresi bernilai benar atau salah yang diperiksa sebelum setiap putaran |
 | Badan perulangan | loop body | Baris-baris yang menjorok di bawah `while` |
 | Putaran | iteration | Satu kali badan perulangan dijalankan |
-| Perulangan tak berhenti | infinite loop | Perulangan yang kondisinya tidak pernah menjadi `False` |
+| Perulangan tak berhenti | infinite loop | Perulangan yang kondisinya tidak pernah menjadi `False` dan tidak diakhiri cara lain (`return` di dalam fungsi atau error) |
 | Pemberian nilai | assignment | Menyimpan nilai ke variabel dengan `=` |
 | Pemberian nilai gabungan | augmented assignment | `+=` atau `-=`: mengubah variabel dari nilai lamanya |
 | Penghitung | counter | Variabel yang bertambah 1 di setiap putaran |

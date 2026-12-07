@@ -61,15 +61,19 @@ def neg3(ref, k, L):
             ('tanpa pemeriksaan jumlah bagian (len(bagian) == 2)', ref.replace('len(bagian) == 2 and ', '')),
             ('tanpa pemeriksaan panjang sebelum int()', ref.replace(f' and len(bagian[1].strip()) <= {L}', '')),
             ('nilai nol dianggap sah (tanpa > 0)', ref.replace(' and int(bagian[1]) > 0', '')),
-            ('kunci tidak di-strip', ref.replace(f'{k} = bagian[0].strip()', f'{k} = bagian[0]'))]
+            ('kunci tidak di-strip', ref.replace(f'{k} = bagian[0].strip()', f'{k} = bagian[0]')),
+            # W12-R01 dan audit mandiri: model yang sebelumnya lolos semua test bernilai
+            ('menolak semua angka bernol di depan', ref.replace('bagian[1].strip().isdigit() and', 'bagian[1].strip().isdigit() and bagian[1].strip()[0] != "0" and')),
+            ('panjang dihitung sebelum strip', ref.replace(f'len(bagian[1].strip()) <= {L}', f'len(bagian[1]) <= {L}')),
+            ('menerima catatan dengan lebih dari dua bagian (len(bagian) >= 2)', ref.replace('len(bagian) == 2 and ', 'len(bagian) >= 2 and '))]
 LAB['act-03'] = dict(name='Fungsi rekap per kunci dengan validasi (test fungsi)', comp=[COMP[5], COMP[4], COMP[2]], maxp=30, minutes=50, fn=True, variants=[
   dict(ref=R3A, fn='rekap_menit', L=3, negs=neg3(R3A, 'modul', 3),
        tests=[([['W10;45', 'W11;30', 'W10;15']], 'visible', None),
-              ([[' W12 ; 20 ', 'W11', 'W12;3a', 'W12;0045', 'W11;0', 'W12;-5', '']], 'hidden', 'satu catatan sah berspasi di sekitar bagian; catatan lain tanpa pemisah, berhuruf, bernol di depan melebihi panjang, bernilai nol, bertanda minus, atau kosong'),
+              ([[' W12 ; 20 ', 'W11', 'W12;3a', 'W12;0045', 'W13;0', 'W12;-5', '', 'W11;045', 'W14;5;9']], 'hidden', 'dua catatan sah (berspasi di sekitar bagian; bernol di depan dalam batas panjang); catatan lain tanpa pemisah, dengan tiga bagian, berhuruf, bernol di depan melebihi panjang, bernilai nol, bertanda minus, atau kosong'),
               ([[]], 'hidden', 'daftar catatan kosong')]),
   dict(ref=R3B, fn='rekap_belanja', L=7, negs=neg3(R3B, 'kategori', 7),
        tests=[([['buah;12000', 'sayur;8000', 'buah;3000']], 'visible', None),
-              ([[' susu ; 15000 ', 'roti', 'susu;8rb', 'susu;00012000', 'roti;0', 'susu;-500', '']], 'hidden', 'satu catatan sah berspasi di sekitar bagian; catatan lain tanpa pemisah, berhuruf, bernol di depan melebihi panjang, bernilai nol, bertanda minus, atau kosong'),
+              ([[' susu ; 150000 ', 'roti', 'susu;8rb', 'susu;00012000', 'kopi;0', 'susu;-500', '', 'roti;0012000', 'teh;5000;2']], 'hidden', 'dua catatan sah (berspasi di sekitar bagian; bernol di depan dalam batas panjang); catatan lain tanpa pemisah, dengan tiga bagian, berhuruf, bernol di depan melebihi panjang, bernilai nol, bertanda minus, atau kosong'),
               ([[]], 'hidden', 'daftar catatan kosong')])])
 # test panjang tidak dinilai act-03 (W11-F05; dipertahankan seperti W11): {prefix, repeat, count, suffix}
 def LONG(prefix, ch, n, suffix=''): return {'prefix': prefix, 'repeat': ch, 'count': n, 'suffix': suffix}
@@ -83,7 +87,7 @@ NG3 = {'A': [([LONG('W10;', '9', 5000)], {}, '5000 digit 9 (tanpa pemeriksaan pa
              (['buah;9999999'], {'buah': 9999999}, 'tepat 7 digit (batas panjang domain), sah'), (['buah;10000000'], {}, '8 digit, melewati batas panjang'),
              (['buah;0005000'], {'buah': 5000}, 'nol di depan, total 7 karakter, sah')]}
 NG_STATUS = ('NON-GRADED: 0 poin, bukan bagian checks, tidak dijalankan pemeriksa aplikasi, dan tidak memakai anggaran t_ms. Nilai kembali ditulis '
-             'tangan lalu dicocokkan dengan solusi acuan oleh generator dan verification/xver/xver_w12.py (CPython desktop, bukan runtime Android)')
+             'tangan lalu dicocokkan dengan solusi acuan oleh generator (verification/w12gen/lab.py) dan verification/xver/xver_length.py (CPython desktop, bukan runtime Android)')
 NG_NOTATION = 'Unsur argumen berbentuk {prefix, repeat, count, suffix} berarti prefix + repeat diulang count kali + suffix (agar berkas tidak memuat ribuan digit)'
 
 def lab_header(aid, act):
@@ -92,7 +96,7 @@ def lab_header(aid, act):
               'argumen literal dan membandingkan nilai kembali beserta tipenya (int ≠ float ≠ bool; dict beserta urutan kunci); print di dalam fungsi diabaikan; ' if fnb else
               'KA-02: stdin satu nilai per baris; input() tanpa prompt; stdout dinormalisasi (CRLF → LF, spasi/tab akhir baris dan baris kosong di akhir dibuang) lalu dibandingkan persis; ')
     return {'activity_id': aid, 'name': act['name'], 'lab_kind': 'python', 'competencies': act['comp'], 'max_points': act['maxp'], 'estimated_minutes': act['minutes'],
-            'content_version': '1.0', 'xp': 'Tidak ada identitas XP per aktivitas; XP pada identitas komponen mod-w12.lab (D-28 XI-2)',
+            'content_version': VERSION[aid.split('.')[-1]], 'xp': 'Tidak ada identitas XP per aktivitas; XP pada identitas komponen mod-w12.lab (D-28 XI-2)',
             'io_contract': io_txt + ASCII_NOTE,
             'result_codes': 'PASS / FAIL_OUTPUT / FAIL_ERROR / FAIL_TIMEOUT / FAIL_OUTPUT_LIMIT / NOT_RUN_LEARNER / EVALUATION_ERROR (CU-6 §5, D-24)',
             'answer_validation': 'Program kosong → setiap test FAIL_ERROR (0 poin); test lain tetap dinilai (kredit per test, LW-B)',
@@ -102,6 +106,8 @@ def lab_header(aid, act):
             'feedback_stage': 'Setelah aktivitas dievaluasi: kode hasil per test; test terlihat beserta masukan dan hasil'}
 
 NEG_FAILS = {}; NG_RES = {}
+# TPL-17: act-01 1.1 minor (catatan while di spec dibatasi, W12-F01); act-03 2.0 mayor (fixture c02 dan contoh negatif, W12-R01/R04)
+VERSION = {'act-01': '1.1', 'act-02': '1.0', 'act-03': '2.0'}
 def build_lab():
     for act_id, act in LAB.items():
         aid = f'mod-w12.lab.{act_id}'; doc = lab_header(aid, act); doc['variants'] = []
@@ -147,6 +153,9 @@ def build_lab():
         check(F('tanpa pemeriksaan jumlah bagian (len(bagian) == 2)') == {'c02': 'FAIL_ERROR'}, f'act-03 v{x}: tanpa len(bagian) == 2 → c02 FAIL_ERROR (IndexError)')
         check(F('tanpa pemeriksaan panjang sebelum int()') == {'c02': 'FAIL_OUTPUT'}, f'act-03 v{x}: tanpa batas panjang → c02 FAIL_OUTPUT (nol di depan melebihi panjang diterima)')
         check(F('return di dalam perulangan').get('c01') == 'FAIL_OUTPUT', f'act-03 v{x}: return di dalam for → c01 FAIL_OUTPUT')
+        check(F('menolak semua angka bernol di depan') == {'c02': 'FAIL_OUTPUT'}, f'act-03 v{x} (R01): menolak semua nol di depan → c02 FAIL_OUTPUT (nol di depan dalam batas panjang sah)')
+        check(F('panjang dihitung sebelum strip') == {'c02': 'FAIL_OUTPUT'}, f'act-03 v{x}: panjang sebelum strip → c02 FAIL_OUTPUT (nilai sah berspasi ditolak)')
+        check(F('menerima catatan dengan lebih dari dua bagian (len(bagian) >= 2)') == {'c02': 'FAIL_OUTPUT'}, f'act-03 v{x} (audit): len(bagian) >= 2 → c02 FAIL_OUTPUT (catatan tiga bagian diterima)')
         check(F('kondisi memakai <= (satu minggu lebih saat saldo tepat sama dengan target)' if x == 'A' else 'kondisi memakai >= (satu jam lebih saat daya tepat sama dengan batas)', 'act-01') == {'c01': 'FAIL_OUTPUT'},
               f'act-01 v{x}: operator batas salah → c01 FAIL_OUTPUT (berhenti tepat di batas)')
         check(F('badan dijalankan sekali sebelum kondisi diperiksa', 'act-01').get('c02') == 'FAIL_OUTPUT', f'act-01 v{x}: model do-while → c02 FAIL_OUTPUT (0 putaran)')

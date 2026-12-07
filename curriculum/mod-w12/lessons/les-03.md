@@ -2,7 +2,7 @@
 lesson_id: mod-w12.les-03
 practice_id: mod-w12.prac-03
 module_id: mod-w12
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: return juga menghentikan perulangan di dalam fungsi (W12-F01)
 title: "Fungsi: def, Parameter, dan return"
 language: id
 duration_minutes: 35        # materi 25 + latihan terbimbing 10
@@ -160,6 +160,11 @@ menjadi `False`.
 
 Baris yang ditulis tepat setelah `return` di badan yang sama tidak pernah
 dijalankan.
+
+Karena itu `return` juga merupakan cara lain menghentikan perulangan
+(pelajaran 1, bagian 5): perulangan `for` atau `while` di dalam fungsi
+berakhir saat `return` dijalankan, meskipun elemennya belum habis atau
+kondisinya belum `False`.
 
 ## 5. Variabel lokal
 

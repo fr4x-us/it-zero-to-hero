@@ -7,7 +7,7 @@ required_concepts:
 - urutan kunci dict mengikuti urutan kemunculan pertama (urutan sisipan)
 format: CE-S2
 max_points: 3
-content_version: '1.0'
+content_version: '2.0'
 validation:
 - CE-V1 kosong → 0 poin
 - CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
@@ -19,7 +19,7 @@ feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
 variants:
 - item_id: item-w12-c-s05-a
   variant_id: mod-w12.concept.s05.vA
-  item_version: '1.0'
+  item_version: '2.0'
   stem: Perhatikan program berikut. Pilih **semua** pernyataan yang benar.
   code: |
     def hitung(daftar):
@@ -31,32 +31,32 @@ variants:
                 hasil[k] = 1
         return hasil
 
-    r = hitung(["kopi", "teh", "kopi"])
+    r = hitung(["teh", "kopi", "teh"])
   options:
   - id: a
     text: Tanpa `if k in hasil`, menulis `hasil[k] += 1` saja menimbulkan KeyError untuk kunci baru
   - id: b
     text: Bila baris `return hasil` dihapus, `r` tetap berisi dict hasil hitungan
   - id: c
-    text: '`r` bernilai `{''kopi'': 2, ''teh'': 1}`'
+    text: '`r` bernilai `{''teh'': 2, ''kopi'': 1}`'
   - id: d
-    text: 'Kunci di `r` diurutkan menurut abjad, jadi `r` bernilai `{''teh'': 1, ''kopi'': 2}`'
+    text: 'Kunci di `r` diurutkan menurut abjad, jadi `r` bernilai `{''kopi'': 1, ''teh'': 2}`'
   - id: e
-    text: Nilai kembali disimpan di `r`, sehingga `r["kopi"]` dapat dipakai di luar fungsi dan bernilai 2
+    text: Nilai kembali disimpan di `r`, sehingga `r["teh"]` dapat dipakai di luar fungsi dan bernilai 2
   key:
   - a
   - c
   - e
   distractor_rationale:
     b: Tanpa `return`, fungsi mengembalikan `None`, sehingga `r` bernilai `None`
-    d: 'Urutan kunci mengikuti kemunculan pertama: "kopi" muncul lebih dulu'
+    d: 'Urutan kunci mengikuti kemunculan pertama, bukan abjad: "teh" muncul lebih dulu'
   credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
     hanya di soal ini, tidak pernah negatif
   feedback: Fungsi mengirim hasil lewat `return`; tanpa `return` nilainya `None`. `if k in d` mencegah KeyError
     untuk kunci baru. Urutan kunci mengikuti kemunculan pertama.
 - item_id: item-w12-c-s05-b
   variant_id: mod-w12.concept.s05.vB
-  item_version: '1.0'
+  item_version: '2.0'
   stem: Perhatikan program berikut. Pilih **semua** pernyataan yang benar.
   code: |
     def hitung(daftar):
@@ -73,7 +73,7 @@ variants:
   - id: a
     text: Nilai kembali disimpan di `r`, sehingga `r["buku"]` dapat dipakai di luar fungsi dan bernilai 3
   - id: b
-    text: 'Kunci di `r` diurutkan menurut banyaknya, jadi `r` bernilai `{''buku'': 3, ''pena'': 2}`'
+    text: 'Kunci di `r` diurutkan menurut abjad, jadi `r` bernilai `{''buku'': 3, ''pena'': 2}`'
   - id: c
     text: Bila baris `return hasil` dihapus, `r` tetap berisi dict hasil hitungan
   - id: d
@@ -85,7 +85,7 @@ variants:
   - d
   - e
   distractor_rationale:
-    b: 'Urutan kunci mengikuti kemunculan pertama: "pena" muncul lebih dulu'
+    b: 'Urutan kunci mengikuti kemunculan pertama, bukan abjad: "pena" muncul lebih dulu'
     c: Tanpa `return`, fungsi mengembalikan `None`, sehingga `r` bernilai `None`
   credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
     hanya di soal ini, tidak pernah negatif

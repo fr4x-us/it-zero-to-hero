@@ -3,7 +3,7 @@ aturan kutip di f-string per versi."""
 import sys, os, re, textwrap, yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
-from pyver import PYS, run, judge, norm, MOD, require
+from pyver import PYS, run, judge, norm, MOD, require, finish
 from xver_graded import call, enc
 from xver_lessons import run_timeout
 O = lambda s: ('out', s)
@@ -29,7 +29,7 @@ C = [
  ('R-AKUM =+ mengganti nilai', 'x = 10\nx =+ 3\nprint(x)\n', O('3')),
 ]
 TIMEOUT = [('R-WHILE c', WHILE.replace('tinggi += 8', 'tinggi -= 8'))]
-rb = yaml.safe_load(open(os.path.join(MOD, 'project/rubric.yaml'), encoding='utf-8'))
+rb = yaml.safe_load(open(os.path.join(MOD, 'project/rubric.yaml'), encoding='utf-8')); SPEC_VISIBLE = []
 CALLS = [
  ('spec proyek: contoh rekap_nilai(["90", "abc"])', rb['reference_solution'], 'rekap_nilai', [['90', 'abc']], {'valid': 1, 'tidak_valid': 1, 'total': 90, 'tertinggi': 90, 'lulus': 1}),
  ('spec proyek: versi rusak memberi 2 untuk [80, 60, 70] (laporan rekan guru)', rb['buggy_program_given'], 'hitung_remedial', [[80, 60, 70], 75], 2),
@@ -37,25 +37,38 @@ CALLS = [
 ]
 spec_txt = open(os.path.join(MOD, 'project/spec.md'), encoding='utf-8').read()
 buggy_in_spec = re.search(r'```python\n(def hitung_remedial.*?)```', spec_txt, re.S).group(1)
+# Contoh terlihat di spec proyek = test terlihat di rubric (fungsi, argumen, nilai kembali), W12-R04 (tidak ada klaim yang tidak cocok)
+vis = [c for c in rb['criteria']['K1']['checks'] if c.get('kind') and c.get('visibility') == 'visible']
+spec_calls = re.findall(r'```python\n((?:nilai_valid|rekap_nilai|hitung_remedial)\(.*?\))\n```', spec_txt, re.S)
+for c in vis:
+    want = f'{c["function"]}(' + ', '.join(repr(a) if not isinstance(a, list) else '[' + ', '.join(repr(x) for x in a) + ']' for a in c['args']).replace("'", '"') + ')'
+    CALLS.append((f'spec proyek: contoh terlihat {want} = test {c["id"][-3:]}', rb['reference_solution'], c['function'], c['args'], c['expected_return']))
+    SPEC_VISIBLE.append((want, want in spec_calls))
 labs = {a: yaml.safe_load(open(os.path.join(MOD, f'lab/{a}/checks.yaml'), encoding='utf-8')) for a in ('act-03',)}
 for v in labs['act-03']['variants']:
     c = v['checks'][0]; CALLS.append((f'spec lab act-03 {v["variant_id"][-2:]}: contoh nilai kembali = test 1', v['reference_solution'], c['function'], c['args'], c['expected_return']))
 
 if __name__ == '__main__':
-    require(); fails = 0
-    if buggy_in_spec != rb['buggy_program_given']: fails += 1; print('  GAGAL versi rusak di spec ≠ rubric.buggy_program_given')
+    require(); other = 0; counts, fails = {}, {}
+    if buggy_in_spec != rb['buggy_program_given']: other += 1; print('  GAGAL versi rusak di spec ≠ rubric.buggy_program_given')
     else: print('  versi rusak di spec = rubric.buggy_program_given (identik)')
+    for want, found in SPEC_VISIBLE:
+        if not found: other += 1; print(f'  GAGAL contoh terlihat tidak ada di spec proyek: {want}')
+        else: print(f'  contoh terlihat spec = rubric: {want}')
+    if len(SPEC_VISIBLE) != 3: other += 1; print(f'  GAGAL banyak test terlihat proyek {len(SPEC_VISIBLE)} ≠ 3')
     for ver, py in PYS.items():
+        F = lambda: fails.__setitem__(ver, fails.get(ver, 0) + 1)
         for l, c, e in C:
             r = run(py, c, [])
-            if not judge(r, e): fails += 1; print('  GAGAL', ver, l, r)
+            if not judge(r, e): F(); print('  GAGAL', ver, l, r)
         for l, c in TIMEOUT:
-            if not run_timeout(py, c): fails += 1; print('  GAGAL', ver, l, 'berhenti')
+            if not run_timeout(py, c): F(); print('  GAGAL', ver, l, 'berhenti')
         for l, code, fn, args, want in CALLS:
-            if call(py, code, fn, args) != enc(want): fails += 1; print('  GAGAL', ver, l)
-        print(f'  CPython {ver}: {len(C) + len(TIMEOUT) + len(CALLS)} kasus')
+            if call(py, code, fn, args) != enc(want): F(); print('  GAGAL', ver, l)
+        counts[ver] = len(C) + len(TIMEOUT) + len(CALLS) + 1
+        print(f'  CPython {ver}: {counts[ver]} kasus')
     same = 'k = "a"\nprint(f"{"a" in k}")\n'
     for ver, py in PYS.items():
         r = run(py, same, []); want = 'SyntaxError' if ver in ('3.10', '3.11') else None
-        ok = r['type'] == want; fails += not ok; print(f'  kutip sama di f-string, {ver}: {r["type"]} (harapan {want}) {"OK" if ok else "GAGAL"}')
-    print('TOTAL gagal', fails); sys.exit(1 if fails else 0)
+        ok = r['type'] == want; fails[ver] = fails.get(ver, 0) + (not ok); print(f'  kutip sama di f-string, {ver}: {r["type"]} (harapan {want}) {"OK" if ok else "GAGAL"}')
+    finish(counts, fails, other)

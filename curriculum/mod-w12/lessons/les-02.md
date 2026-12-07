@@ -2,7 +2,7 @@
 lesson_id: mod-w12.les-02
 practice_id: mod-w12.prac-02
 module_id: mod-w12
-content_version: "1.0"
+content_version: "1.1"   # TPL-17 minor: banyak bilangan range bila awal >= akhir (W12-F05), prasyarat list tidak kosong (W12-F02)
 title: "Perulangan for atas List, Teks, dan range"
 language: id
 duration_minutes: 40        # materi 28 + latihan terbimbing 12
@@ -103,7 +103,7 @@ print(banyak_a)
 | `range(4, 9)` | 4, 5, 6, 7, 8 | 9 tidak ikut |
 | `range(1, 12, 3)` | 1, 4, 7, 10 | langkah 3; 12 tidak ikut |
 | `range(8, 3)` | (tidak ada) | awal sudah ≥ akhir; badan `for` tidak dijalankan |
-| `range(1, n + 1)` | 1 sampai n | pola untuk "hari 1 sampai hari n" |
+| `range(1, n + 1)` | 1 sampai n (tidak ada bila n = 0) | pola untuk "hari 1 sampai hari n" |
 
 ```python
 for i in range(1, 6):
@@ -118,9 +118,18 @@ hari 4
 hari 5
 ```
 
-Banyak bilangan dari `range(awal, akhir)` adalah `akhir - awal`. Kesalahan
-"kurang satu" atau "lebih satu" (*off-by-one*) adalah bug perulangan yang
-paling sering, jadi selalu periksa nilai pertama dan terakhir.
+Banyak bilangan dari `range(awal, akhir)` (langkah bawaan 1):
+
+| Keadaan | Banyak bilangan | Contoh |
+|---|---|---|
+| `awal < akhir` | `akhir - awal` | `range(4, 9)`: 9 − 4 = 5 bilangan |
+| `awal >= akhir` | 0 (tidak ada bilangan) | `range(5, 5)` dan `range(8, 3)` |
+
+Begitu juga `range(n)`: `n` bilangan bila `n > 0`, dan tidak ada bilangan
+bila `n` ≤ 0. Untuk langkah lain, tulis deretnya satu per satu sampai
+sebelum `akhir` (`range(1, 12, 3)`: 1, 4, 7, 10). Kesalahan "kurang satu"
+atau "lebih satu" (*off-by-one*) adalah bug perulangan yang paling sering,
+jadi selalu periksa nilai pertama dan terakhir.
 
 ## 3. `range(len(x))`: mengunjungi indeks
 
@@ -182,7 +191,9 @@ awal setiap putaran, sehingga yang tersisa hanya elemen terakhir.
 
 `max` dan `min` tidak termasuk subset kursus, dan menulis sendiri polanya
 melatih logika perulangan. Bandingkan setiap elemen dengan "juara
-sementara":
+sementara". Program berikut memakai elemen pertama sebagai nilai awal,
+jadi **mensyaratkan list tidak kosong** (`selisih` di sini berisi tiga
+nilai):
 
 ```python
 selisih = [-4, -1, -7]
@@ -271,7 +282,7 @@ tercepat: 67
 | "`range(5)` dimulai dari 1" | dimulai dari 0 |
 | "Agar `for` berhenti, tulis `i += 1`" | `for` mengambil nilai berikutnya sendiri; mengubah `i` di badan tidak mengubah putaran berikutnya |
 | "Nilai awal akumulator boleh di dalam perulangan" | Ditulis sekali sebelum perulangan; di dalam perulangan ia dikosongkan setiap putaran |
-| "Nilai awal 0 selalu aman untuk mencari terbesar" | Hanya bila semua data ≥ 0; pakai elemen pertama untuk data yang bisa negatif |
+| "Nilai awal 0 selalu aman untuk mencari terbesar" | Hanya bila semua data ≥ 0; untuk data yang bisa negatif pakai elemen pertama, **asalkan list tidak kosong** |
 
 ## 10. Latihan terbimbing (`mod-w12.prac-02`, tidak dinilai)
 
@@ -313,7 +324,8 @@ adalah `len(x) - 1`. (2) Aman bila semua data yang mungkin ≥ 0 (mis. nilai
 - `range(awal, akhir, langkah)`: mulai dari `awal`, batas `akhir` tidak
   ikut; `range(len(x))` = semua indeks sah.
 - Akumulator: nilai awal sebelum perulangan, diperbarui di setiap putaran.
-- Nilai awal pencarian terbesar/terkecil dipilih menurut domain data.
+- Nilai awal pencarian terbesar/terkecil dipilih menurut domain data;
+  elemen pertama hanya dapat dipakai bila list tidak kosong.
 
 ## Glosarium
 
