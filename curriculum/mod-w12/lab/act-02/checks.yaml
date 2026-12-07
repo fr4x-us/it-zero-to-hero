@@ -1,0 +1,307 @@
+# W12 — pemeriksaan lab kode (kunci; tidak ditampilkan sebelum dievaluasi). Kontrak KA-01, KA-02, KA-03, KA-08, KA-10.5
+activity_id: mod-w12.lab.act-02
+name: Perulangan for atas range dengan akumulasi
+lab_kind: python
+competencies:
+- comp-w12-for-01
+- comp-w12-accum-01
+max_points: 40
+estimated_minutes: 50
+content_version: '1.0'
+xp: Tidak ada identitas XP per aktivitas; XP pada identitas komponen mod-w12.lab (D-28 XI-2)
+io_contract: 'KA-02: stdin satu nilai per baris; input() tanpa prompt; stdout dinormalisasi (CRLF → LF, spasi/tab
+  akhir baris dan baris kosong di akhir dibuang) lalu dibandingkan persis; domain karakter: semua masukan hanya
+  memuat karakter ASCII yang dapat diketik di keyboard biasa (huruf Latin, digit 0–9, spasi, tanda baca), sehingga
+  isdigit() bernilai True hanya untuk teks digit 0–9 (W10-F01). Itu belum menjamin int() berhasil: CPython menolak
+  teks digit lebih dari 4300 digit (nol di depan ikut dihitung) dengan ValueError, sehingga setiap nilai yang domainnya
+  tidak dijamin diperiksa isdigit() DAN panjangnya dengan len() sebelum int(); setiap nilai yang dijamin sah ditulis
+  dengan jumlah digit terbatas (KA-08.4, W11-F05, FIX-01)'
+result_codes: PASS / FAIL_OUTPUT / FAIL_ERROR / FAIL_TIMEOUT / FAIL_OUTPUT_LIMIT / NOT_RUN_LEARNER / EVALUATION_ERROR
+  (CU-6 §5, D-24)
+answer_validation: Program kosong → setiap test FAIL_ERROR (0 poin); test lain tetap dinilai (kredit per test, LW-B)
+infrastructure: Kegagalan infrastruktur → EVALUATION_ERROR, evaluasi diulang dari submission yang sama tanpa attempt
+  baru (D-24 IE-2); bukan skor 0
+hidden_test_feedback: Test tersembunyi hanya menampilkan kode hasil dan case_description; tanpa input/argumen mentah,
+  keluaran/nilai kembali yang diharapkan, atau keluaran pelajar (D-36 HF-A). Test terlihat menampilkan semuanya
+runtime: 'Lab kode Python: runtime aplikasi O-04 NOT VERIFIED (dapat diterima sebagai perencanaan, RM:RV-1); kunci
+  dan fixture diverifikasi CPython desktop (I54:K-4), bukan runtime Android'
+feedback_stage: 'Setelah aktivitas dievaluasi: kode hasil per test; test terlihat beserta masukan dan hasil'
+variants:
+- variant_id: mod-w12.lab.act-02.vA
+  reference_solution: |
+    # jadwal latihan bertahap
+    hari = int(input())
+    menit = int(input())
+    tambah = int(input())
+    total = 0
+    for h in range(1, hari + 1):
+        print(f"hari {h}: {menit} menit")
+        total += menit
+        menit += tambah
+    print(f"total: {total} menit")
+  negative_examples:
+  - name: range(hari) dimulai dari hari 0
+    code: |
+      # jadwal latihan bertahap
+      hari = int(input())
+      menit = int(input())
+      tambah = int(input())
+      total = 0
+      for h in range(hari):
+          print(f"hari {h}: {menit} menit")
+          total += menit
+          menit += tambah
+      print(f"total: {total} menit")
+  - name: range(1, hari) melewatkan hari terakhir
+    code: |
+      # jadwal latihan bertahap
+      hari = int(input())
+      menit = int(input())
+      tambah = int(input())
+      total = 0
+      for h in range(1, hari):
+          print(f"hari {h}: {menit} menit")
+          total += menit
+          menit += tambah
+      print(f"total: {total} menit")
+  - name: total diberi nilai awal di dalam perulangan
+    code: |
+      # jadwal latihan bertahap
+      hari = int(input())
+      menit = int(input())
+      tambah = int(input())
+      for h in range(1, hari + 1):
+          total = 0
+          print(f"hari {h}: {menit} menit")
+          total += menit
+          menit += tambah
+      print(f"total: {total} menit")
+  - name: menit ditambah sebelum dicetak
+    code: |
+      # jadwal latihan bertahap
+      hari = int(input())
+      menit = int(input())
+      tambah = int(input())
+      total = 0
+      for h in range(1, hari + 1):
+          menit += tambah
+          print(f"hari {h}: {menit} menit")
+          total += menit
+      print(f"total: {total} menit")
+  checks:
+  - check_id: mod-w12.lab.act-02.vA.c01
+    kind: python_io
+    test_index: 1
+    visibility: visible
+    t_ms: 600
+    points: 8
+    stdin:
+    - '3'
+    - '20'
+    - '5'
+    expected_stdout: |
+      hari 1: 20 menit
+      hari 2: 25 menit
+      hari 3: 30 menit
+      total: 75 menit
+  - check_id: mod-w12.lab.act-02.vA.c02
+    kind: python_io
+    test_index: 2
+    visibility: hidden
+    t_ms: 600
+    points: 8
+    stdin:
+    - '0'
+    - '30'
+    - '5'
+    expected_stdout: |
+      total: 0 menit
+    case_description: jumlah hari nol
+  - check_id: mod-w12.lab.act-02.vA.c03
+    kind: python_io
+    test_index: 3
+    visibility: hidden
+    t_ms: 600
+    points: 8
+    stdin:
+    - '1'
+    - '45'
+    - '10'
+    expected_stdout: |
+      hari 1: 45 menit
+      total: 45 menit
+    case_description: hanya satu hari
+  - check_id: mod-w12.lab.act-02.vA.c04
+    kind: python_io
+    test_index: 4
+    visibility: hidden
+    t_ms: 600
+    points: 8
+    stdin:
+    - '5'
+    - '10'
+    - '0'
+    expected_stdout: |
+      hari 1: 10 menit
+      hari 2: 10 menit
+      hari 3: 10 menit
+      hari 4: 10 menit
+      hari 5: 10 menit
+      total: 50 menit
+    case_description: tanpa penambahan menit
+  - check_id: mod-w12.lab.act-02.vA.c05
+    kind: python_io
+    test_index: 5
+    visibility: hidden
+    t_ms: 600
+    points: 8
+    stdin:
+    - '4'
+    - '15'
+    - '15'
+    expected_stdout: |
+      hari 1: 15 menit
+      hari 2: 30 menit
+      hari 3: 45 menit
+      hari 4: 60 menit
+      total: 150 menit
+    case_description: penambahan sama dengan menit awal
+- variant_id: mod-w12.lab.act-02.vB
+  reference_solution: |
+    # stok harian
+    hari = int(input())
+    stok = int(input())
+    pakai = int(input())
+    terpakai = 0
+    for h in range(1, hari + 1):
+        print(f"hari {h}: stok {stok}")
+        terpakai += pakai
+        stok -= pakai
+    print(f"sisa: {stok}, terpakai: {terpakai}")
+  negative_examples:
+  - name: range(hari) dimulai dari hari 0
+    code: |
+      # stok harian
+      hari = int(input())
+      stok = int(input())
+      pakai = int(input())
+      terpakai = 0
+      for h in range(hari):
+          print(f"hari {h}: stok {stok}")
+          terpakai += pakai
+          stok -= pakai
+      print(f"sisa: {stok}, terpakai: {terpakai}")
+  - name: range(1, hari) melewatkan hari terakhir
+    code: |
+      # stok harian
+      hari = int(input())
+      stok = int(input())
+      pakai = int(input())
+      terpakai = 0
+      for h in range(1, hari):
+          print(f"hari {h}: stok {stok}")
+          terpakai += pakai
+          stok -= pakai
+      print(f"sisa: {stok}, terpakai: {terpakai}")
+  - name: terpakai diberi nilai awal di dalam perulangan
+    code: |
+      # stok harian
+      hari = int(input())
+      stok = int(input())
+      pakai = int(input())
+      for h in range(1, hari + 1):
+          terpakai = 0
+          print(f"hari {h}: stok {stok}")
+          terpakai += pakai
+          stok -= pakai
+      print(f"sisa: {stok}, terpakai: {terpakai}")
+  - name: stok dikurangi sebelum dicetak
+    code: |
+      # stok harian
+      hari = int(input())
+      stok = int(input())
+      pakai = int(input())
+      terpakai = 0
+      for h in range(1, hari + 1):
+          stok -= pakai
+          print(f"hari {h}: stok {stok}")
+          terpakai += pakai
+      print(f"sisa: {stok}, terpakai: {terpakai}")
+  checks:
+  - check_id: mod-w12.lab.act-02.vB.c01
+    kind: python_io
+    test_index: 1
+    visibility: visible
+    t_ms: 600
+    points: 8
+    stdin:
+    - '3'
+    - '50'
+    - '10'
+    expected_stdout: |
+      hari 1: stok 50
+      hari 2: stok 40
+      hari 3: stok 30
+      sisa: 20, terpakai: 30
+  - check_id: mod-w12.lab.act-02.vB.c02
+    kind: python_io
+    test_index: 2
+    visibility: hidden
+    t_ms: 600
+    points: 8
+    stdin:
+    - '0'
+    - '40'
+    - '5'
+    expected_stdout: |
+      sisa: 40, terpakai: 0
+    case_description: jumlah hari nol
+  - check_id: mod-w12.lab.act-02.vB.c03
+    kind: python_io
+    test_index: 3
+    visibility: hidden
+    t_ms: 600
+    points: 8
+    stdin:
+    - '1'
+    - '9'
+    - '9'
+    expected_stdout: |
+      hari 1: stok 9
+      sisa: 0, terpakai: 9
+    case_description: hanya satu hari
+  - check_id: mod-w12.lab.act-02.vB.c04
+    kind: python_io
+    test_index: 4
+    visibility: hidden
+    t_ms: 600
+    points: 8
+    stdin:
+    - '4'
+    - '12'
+    - '0'
+    expected_stdout: |
+      hari 1: stok 12
+      hari 2: stok 12
+      hari 3: stok 12
+      hari 4: stok 12
+      sisa: 12, terpakai: 0
+    case_description: tanpa pemakaian
+  - check_id: mod-w12.lab.act-02.vB.c05
+    kind: python_io
+    test_index: 5
+    visibility: hidden
+    t_ms: 600
+    points: 8
+    stdin:
+    - '5'
+    - '100'
+    - '25'
+    expected_stdout: |
+      hari 1: stok 100
+      hari 2: stok 75
+      hari 3: stok 50
+      hari 4: stok 25
+      hari 5: stok 0
+      sisa: -25, terpakai: 125
+    case_description: stok habis dan menjadi negatif di akhir

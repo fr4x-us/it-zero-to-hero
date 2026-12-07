@@ -1,0 +1,87 @@
+# W12 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.concept.s04
+competency: comp-w12-func-01
+required_concepts:
+- argumen dihitung lebih dulu, lalu dipasangkan ke parameter menurut urutan (posisi)
+- badan fungsi dijalankan sampai return, yang menghentikan fungsi dan mengirim nilai kembali
+- nilai kembali menggantikan pemanggilan di ekspresi pemanggil
+format: CE-S3
+max_points: 3
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w12-c-s04-a
+  variant_id: mod-w12.concept.s04.vA
+  item_version: '1.0'
+  stem: Urutkan langkah yang dikerjakan Python saat baris `hasil = luas(2 + 1, 4) + 5` dijalankan, dari pertama
+    sampai terakhir.
+  code: |
+    def luas(p, l):
+        return p * l
+
+    hasil = luas(2 + 1, 4) + 5
+    print(hasil)
+  items:
+  - id: A
+    text: 'Argumen dihitung: `2 + 1` menjadi 3'
+  - id: B
+    text: 'Parameter diberi nilai: `p` = 3 dan `l` = 4'
+  - id: C
+    text: Badan fungsi dijalankan sampai `return p * l`, yang mengembalikan 12
+  - id: D
+    text: Nilai kembali 12 menggantikan pemanggilan, lalu 12 + 5 = 17 disimpan di `hasil`
+  display_order:
+  - C
+  - A
+  - D
+  - B
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  credit_rule: Skor = jumlah pasangan berurutan (x_i, x_{i+1}) yang juga berurutan di SATU urutan diterima; maksimum
+    atas urutan diterima; pasangan dari urutan berbeda tidak digabung (CE-S3a–S3c)
+  feedback: 'Saat fungsi dipanggil: argumen dihitung, dipasangkan ke parameter menurut urutan, badan dijalankan
+    sampai `return`, lalu nilai kembali menggantikan pemanggilan di ekspresi.'
+- item_id: item-w12-c-s04-b
+  variant_id: mod-w12.concept.s04.vB
+  item_version: '1.0'
+  stem: Urutkan langkah yang dikerjakan Python saat baris `sisa = kurangi(10, 3 * 2) * 2` dijalankan, dari pertama
+    sampai terakhir.
+  code: |
+    def kurangi(a, b):
+        return a - b
+
+    sisa = kurangi(10, 3 * 2) * 2
+    print(sisa)
+  items:
+  - id: A
+    text: 'Argumen dihitung: `3 * 2` menjadi 6'
+  - id: B
+    text: 'Parameter diberi nilai: `a` = 10 dan `b` = 6'
+  - id: C
+    text: Badan fungsi dijalankan sampai `return a - b`, yang mengembalikan 4
+  - id: D
+    text: Nilai kembali 4 menggantikan pemanggilan, lalu 4 × 2 = 8 disimpan di `sisa`
+  display_order:
+  - B
+  - D
+  - A
+  - C
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  credit_rule: Skor = jumlah pasangan berurutan (x_i, x_{i+1}) yang juga berurutan di SATU urutan diterima; maksimum
+    atas urutan diterima; pasangan dari urutan berbeda tidak digabung (CE-S3a–S3c)
+  feedback: 'Saat fungsi dipanggil: argumen dihitung, dipasangkan ke parameter menurut urutan, badan dijalankan
+    sampai `return`, lalu nilai kembali menggantikan pemanggilan di ekspresi.'

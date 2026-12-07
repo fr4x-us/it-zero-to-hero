@@ -1,0 +1,247 @@
+"""Bank soal penjelasan konsep W12 (D-23): 6 slot × 2 varian, 20 poin. Setiap varian menilai SEMUA konsep wajib slotnya
+(D-39 (1), pelajaran W09-F02/F03); setiap fakta butir dijalankan di CPython desktop (verify_concept), bukan runtime Android."""
+from common import *
+
+CV = ['CE-V1 kosong → 0 poin', 'CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER', 'CE-V3 ID ganda → 0 poin, INVALID_ANSWER',
+      'CE-V4 bentuk salah → 0 poin, INVALID_ANSWER', 'CE-V5 jawaban sebagian dinilai sesuai format', 'CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin']
+CFB = 'Kunci dan umpan balik ditampilkan setelah attempt dinilai'
+CONCEPT = {}
+
+# ---- s01 CE-S4 (LO1) — perilaku while: 0 putaran, tidak berhenti (tanpa perubahan / arah salah), banyak putaran
+# Setiap item kiri = (nilai awal, kondisi, badan); verifikasi menjalankan program dengan batas pengaman 100 putaran.
+CONCEPT['s01'] = dict(lo=1, fmt='CE-S4', maxp=4, rc=['kondisi while diperiksa sebelum setiap putaran, sehingga badan dapat dijalankan 0 kali',
+    'badan perulangan harus mengubah variabel kondisi ke arah yang membuat kondisi False; bila tidak, perulangan tidak pernah berhenti',
+    'banyak putaran ditentukan nilai awal, kondisi, dan besar perubahan (+= atau -=)'], variants=[
+  dict(stem='Setiap baris kiri menjelaskan satu program `while`. Cocokkan dengan perilaku program itu.', var='n',
+       loops=[('n = 5', 'n < 3', 'n += 1'), ('n = 0', 'n < 3', 'print(n)'), ('n = 0', 'n < 3', 'n += 1'), ('n = 0', 'n < 3', 'n -= 1')],
+       right=['Tidak pernah berhenti: `n` tidak diubah di badan perulangan', 'Berhenti setelah 3 putaran dengan `n` = 3',
+              'Badan tidak dijalankan sama sekali: kondisi sudah False sebelum putaran pertama', 'Tidak pernah berhenti: `n` bergerak menjauhi batas sehingga kondisi selalu True',
+              'Badan dijalankan satu kali dulu, lalu berhenti'],
+       mapping={'L1': 'R3', 'L2': 'R1', 'L3': 'R2', 'L4': 'R4'}, r5='do-while',
+       feedback='Kondisi diperiksa **sebelum** setiap putaran (bisa 0 putaran). Perulangan berhenti hanya bila badan mengubah variabel kondisi ke arah yang membuat kondisi False. R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.'),
+  dict(stem='Setiap baris kiri menjelaskan satu program `while`. Cocokkan dengan perilaku program itu.', var='s',
+       loops=[('s = 9', 's > 5', 's += 2'), ('s = 9', 's > 5', 's -= 2'), ('s = 2', 's > 5', 's -= 1'), ('s = 9', 's > 5', 'print(s)')],
+       right=['Badan tidak dijalankan sama sekali: kondisi sudah False sebelum putaran pertama', 'Tidak pernah berhenti: `s` bergerak menjauhi batas sehingga kondisi selalu True',
+              'Tidak pernah berhenti: `s` tidak diubah di badan perulangan', 'Berhenti setelah 2 putaran dengan `s` = 5',
+              'Badan dijalankan satu kali dulu, lalu berhenti'],
+       mapping={'L1': 'R2', 'L2': 'R4', 'L3': 'R1', 'L4': 'R3'}, r5='do-while',
+       feedback='Kondisi diperiksa **sebelum** setiap putaran (bisa 0 putaran). Perulangan berhenti hanya bila badan mengubah variabel kondisi ke arah yang membuat kondisi False. R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.')])
+for v in CONCEPT['s01']['variants']:
+    v['left'] = [f'`{a}`, lalu `while {c}:` dengan badan `{b}`' for a, c, b in v['loops']]
+
+# ---- s02 CE-S2 (LO2) — for atas range(len(...)): urutan, batas akhir eksklusif, berhenti sendiri
+P02A = 'nilai = [7, 4, 9]\nfor i in range(len(nilai)):\n    print(i, nilai[i])\n'
+P02B = 'kata = "pena"\nfor i in range(len(kata)):\n    print(i, kata[i])\n'
+CONCEPT['s02'] = dict(lo=2, fmt='CE-S2', maxp=3, rc=['for mengambil elemen satu per satu dari kiri ke kanan, sekali per putaran',
+    'range(a, b) menghasilkan a sampai b − 1 (batas akhir tidak ikut); range(len(x)) menghasilkan tepat semua indeks sah x',
+    'perulangan for berhenti sendiri setelah nilai terakhir; variabel perulangan tidak perlu diubah di badan'], variants=[
+  dict(prog=P02A, stem='Perhatikan program berikut. Pilih **semua** pernyataan yang benar.',
+       multi=[('Baris pertama yang dicetak adalah `0 7`', None, 'urutan'),
+              ('`range(len(nilai))` menghasilkan 0 sampai 3, sehingga program berhenti dengan IndexError', 'Batas akhir 3 tidak ikut; `range(3)` menghasilkan 0, 1, 2, tepat semua indeks sah', None),
+              ('`i` berisi 0, 1, lalu 2, sehingga setiap indeks `nilai` dipakai tepat sekali', None, 'range'),
+              ('Agar perulangan berhenti, `i += 1` harus ditulis di badan perulangan', '`for` mengambil nilai berikutnya sendiri dan berhenti setelah nilai terakhir', None),
+              ('Perulangan berhenti sendiri setelah `i` = 2, tanpa perintah tambahan', None, 'berhenti')],
+       facts=dict(first='0 7', idx='0 1 2', n=3),
+       feedback='`for` mengambil nilai berikutnya sendiri dari kiri ke kanan dan berhenti setelah nilai terakhir. `range(len(x))` menghasilkan 0 sampai len(x) − 1, yaitu semua indeks sah.'),
+  dict(prog=P02B, stem='Perhatikan program berikut. Pilih **semua** pernyataan yang benar.',
+       multi=[('Agar perulangan berhenti, `i += 1` harus ditulis di badan perulangan', '`for` mengambil nilai berikutnya sendiri dan berhenti setelah nilai terakhir', None),
+              ('Perulangan berhenti sendiri setelah `i` = 3, tanpa perintah tambahan', None, 'berhenti'),
+              ('`i` berisi 0, 1, 2, lalu 3, sehingga setiap indeks `kata` dipakai tepat sekali', None, 'range'),
+              ('Baris pertama yang dicetak adalah `0 p`', None, 'urutan'),
+              ('`range(len(kata))` menghasilkan 0 sampai 4, sehingga program berhenti dengan IndexError', 'Batas akhir 4 tidak ikut; `range(4)` menghasilkan 0, 1, 2, 3, tepat semua indeks sah', None)],
+       facts=dict(first='0 p', idx='0 1 2 3', n=4),
+       feedback='`for` mengambil nilai berikutnya sendiri dari kiri ke kanan dan berhenti setelah nilai terakhir. `range(len(x))` menghasilkan 0 sampai len(x) − 1, yaitu semua indeks sah.')])
+
+# ---- s03 CE-S5 (LO3) — akumulator: nilai awal sebelum perulangan, += / -=, nilai antara
+P03A = 'data = [3, 8, 5]\ntotal = 0\nfor x in data:\n    total += x\nprint(total)\n'
+P03B = 'stok = [10, 4, 6]\nsisa = 50\nfor s in stok:\n    sisa -= s\nprint(sisa)\n'
+CONCEPT['s03'] = dict(lo=3, fmt='CE-S5', maxp=4, rc=['akumulator diberi nilai awal sekali sebelum perulangan; nilai awal di dalam perulangan menghapus hasil di setiap putaran',
+    '+= dan -= menghitung nilai baru dari nilai lama (x += a sama dengan x = x + a)', 'nilai akumulator diperbarui di setiap putaran, sehingga nilai antaranya dapat ditelusuri'], variants=[
+  dict(prog=P03A, stem='Seorang siswa menjelaskan program berikut. Temukan baris penjelasan yang salah, lalu pilih koreksinya.',
+       lines=['`total = 0` memberi nilai awal satu kali sebelum perulangan dimulai', '`total += x` sama dengan `total = total + x`',
+              'Setelah putaran pertama `total` bernilai 3, dan setelah putaran kedua bernilai 11', 'Bila `total = 0` dipindah ke dalam perulangan (sebelum `total += x`), hasilnya tetap 16',
+              'Program mencetak `16`'],
+       error_line='4', init='total = 0', acc='total', moved_out='5', trace=['3', '11', '16'],
+       corr=('Di dalam perulangan, `total` dikosongkan di setiap putaran, sehingga yang tercetak hanya elemen terakhir (5)', [
+           ('Hasilnya menjadi 0, karena `total` dikosongkan setelah perulangan selesai', '`total = 0` dijalankan di awal setiap putaran, lalu `total += x` tetap dijalankan, sehingga sisa elemen terakhir'),
+           ('Program berhenti dengan NameError karena `total` dibuat di dalam perulangan', '`total` sudah diberi nilai di dalam perulangan, jadi tetap ada setelah perulangan'),
+           ('Hasilnya tetap 16, karena `+=` selalu menambah ke total sebelumnya', '`total = 0` di setiap putaran membuang total sebelumnya')], 'b'),
+       feedback='Akumulator diberi nilai awal **sekali**, sebelum perulangan. Bila nilai awal ditulis di dalam perulangan, total dihapus setiap putaran.'),
+  dict(prog=P03B, stem='Seorang siswa menjelaskan program berikut. Temukan baris penjelasan yang salah, lalu pilih koreksinya.',
+       lines=['`sisa = 50` memberi nilai awal satu kali sebelum perulangan dimulai', '`sisa -= s` sama dengan `sisa = sisa - s`',
+              'Setelah putaran pertama `sisa` bernilai 40, dan setelah putaran kedua bernilai 36', 'Bila `sisa = 50` dipindah ke dalam perulangan (sebelum `sisa -= s`), hasilnya tetap 30',
+              'Program mencetak `30`'],
+       error_line='4', init='sisa = 50', acc='sisa', moved_out='44', trace=['40', '36', '30'],
+       corr=('Di dalam perulangan, `sisa` dikembalikan ke 50 di setiap putaran, sehingga yang tercetak 50 − 6 = 44', [
+           ('Hasilnya menjadi 50, karena `sisa` dikembalikan ke 50 setelah perulangan selesai', '`sisa = 50` dijalankan di awal setiap putaran, lalu `sisa -= s` tetap dijalankan untuk elemen terakhir'),
+           ('Program berhenti dengan NameError karena `sisa` dibuat di dalam perulangan', '`sisa` sudah diberi nilai di dalam perulangan, jadi tetap ada setelah perulangan'),
+           ('Hasilnya tetap 30, karena `-=` selalu mengurangi dari sisa sebelumnya', '`sisa = 50` di setiap putaran membuang hasil pengurangan sebelumnya')], 'd'),
+       feedback='Akumulator diberi nilai awal **sekali**, sebelum perulangan. Bila nilai awal ditulis di dalam perulangan, hasil putaran sebelumnya hilang.')])
+
+# ---- s04 CE-S3 (LO4) — alur pemanggilan fungsi
+P04A = 'def luas(p, l):\n    return p * l\n\nhasil = luas(2 + 1, 4) + 5\nprint(hasil)\n'
+P04B = 'def kurangi(a, b):\n    return a - b\n\nsisa = kurangi(10, 3 * 2) * 2\nprint(sisa)\n'
+CONCEPT['s04'] = dict(lo=4, fmt='CE-S3', maxp=3, rc=['argumen dihitung lebih dulu, lalu dipasangkan ke parameter menurut urutan (posisi)',
+    'badan fungsi dijalankan sampai return, yang menghentikan fungsi dan mengirim nilai kembali',
+    'nilai kembali menggantikan pemanggilan di ekspresi pemanggil'], variants=[
+  dict(prog=P04A, stem='Urutkan langkah yang dikerjakan Python saat baris `hasil = luas(2 + 1, 4) + 5` dijalankan, dari pertama sampai terakhir.',
+       items=['Argumen dihitung: `2 + 1` menjadi 3', 'Parameter diberi nilai: `p` = 3 dan `l` = 4', 'Badan fungsi dijalankan sampai `return p * l`, yang mengembalikan 12',
+              'Nilai kembali 12 menggantikan pemanggilan, lalu 12 + 5 = 17 disimpan di `hasil`'], display=['C', 'A', 'D', 'B'],
+       facts=dict(arg=3, params=(3, 4), ret=12, final=17, fn='luas'),
+       feedback='Saat fungsi dipanggil: argumen dihitung, dipasangkan ke parameter menurut urutan, badan dijalankan sampai `return`, lalu nilai kembali menggantikan pemanggilan di ekspresi.'),
+  dict(prog=P04B, stem='Urutkan langkah yang dikerjakan Python saat baris `sisa = kurangi(10, 3 * 2) * 2` dijalankan, dari pertama sampai terakhir.',
+       items=['Argumen dihitung: `3 * 2` menjadi 6', 'Parameter diberi nilai: `a` = 10 dan `b` = 6', 'Badan fungsi dijalankan sampai `return a - b`, yang mengembalikan 4',
+              'Nilai kembali 4 menggantikan pemanggilan, lalu 4 × 2 = 8 disimpan di `sisa`'], display=['B', 'D', 'A', 'C'],
+       facts=dict(arg=6, params=(10, 6), ret=4, final=8, fn='kurangi'),
+       feedback='Saat fungsi dipanggil: argumen dihitung, dipasangkan ke parameter menurut urutan, badan dijalankan sampai `return`, lalu nilai kembali menggantikan pemanggilan di ekspresi.')])
+
+# ---- s05 CE-S2 (LO5) — fungsi akumulasi per kunci (KA-10.5): return, if k in d, urutan sisipan
+P05A = 'def hitung(daftar):\n    hasil = {}\n    for k in daftar:\n        if k in hasil:\n            hasil[k] += 1\n        else:\n            hasil[k] = 1\n    return hasil\n\nr = hitung(["kopi", "teh", "kopi"])\n'
+P05B = 'def hitung(daftar):\n    hasil = {}\n    for k in daftar:\n        if k in hasil:\n            hasil[k] += 1\n        else:\n            hasil[k] = 1\n    return hasil\n\nr = hitung(["pena", "buku", "buku", "pena", "buku"])\n'
+CONCEPT['s05'] = dict(lo=5, fmt='CE-S2', maxp=3, rc=['fungsi mengirim hasilnya lewat return; nilai kembali dapat disimpan dan dipakai pemanggil',
+    'if k in d memilih antara menambah nilai lama dan memberi nilai awal untuk kunci baru (KA-10.5)', 'urutan kunci dict mengikuti urutan kemunculan pertama (urutan sisipan)'], variants=[
+  dict(prog=P05A, stem='Perhatikan program berikut. Pilih **semua** pernyataan yang benar.',
+       multi=[('Tanpa `if k in hasil`, menulis `hasil[k] += 1` saja menimbulkan KeyError untuk kunci baru', None, 'in-d'),
+              ('Bila baris `return hasil` dihapus, `r` tetap berisi dict hasil hitungan', 'Tanpa `return`, fungsi mengembalikan `None`, sehingga `r` bernilai `None`', None),
+              ('`r` bernilai `{\'kopi\': 2, \'teh\': 1}`', None, 'urutan'),
+              ('Kunci di `r` diurutkan menurut abjad, jadi `r` bernilai `{\'teh\': 1, \'kopi\': 2}`', 'Urutan kunci mengikuti kemunculan pertama: "kopi" muncul lebih dulu', None),
+              ('Nilai kembali disimpan di `r`, sehingga `r["kopi"]` dapat dipakai di luar fungsi dan bernilai 2', None, 'return')],
+       facts=dict(r="{'kopi': 2, 'teh': 1}", key='kopi', val='2'),
+       feedback='Fungsi mengirim hasil lewat `return`; tanpa `return` nilainya `None`. `if k in d` mencegah KeyError untuk kunci baru. Urutan kunci mengikuti kemunculan pertama.'),
+  dict(prog=P05B, stem='Perhatikan program berikut. Pilih **semua** pernyataan yang benar.',
+       multi=[('Nilai kembali disimpan di `r`, sehingga `r["buku"]` dapat dipakai di luar fungsi dan bernilai 3', None, 'return'),
+              ('Kunci di `r` diurutkan menurut banyaknya, jadi `r` bernilai `{\'buku\': 3, \'pena\': 2}`', 'Urutan kunci mengikuti kemunculan pertama: "pena" muncul lebih dulu', None),
+              ('Bila baris `return hasil` dihapus, `r` tetap berisi dict hasil hitungan', 'Tanpa `return`, fungsi mengembalikan `None`, sehingga `r` bernilai `None`', None),
+              ('Tanpa `if k in hasil`, menulis `hasil[k] += 1` saja menimbulkan KeyError untuk kunci baru', None, 'in-d'),
+              ('`r` bernilai `{\'pena\': 2, \'buku\': 3}`', None, 'urutan')],
+       facts=dict(r="{'pena': 2, 'buku': 3}", key='buku', val='3'),
+       feedback='Fungsi mengirim hasil lewat `return`; tanpa `return` nilainya `None`. `if k in d` mencegah KeyError untuk kunci baru. Urutan kunci mengikuti kemunculan pertama.')])
+
+# ---- s06 CE-S1 (LO6) — debugging: penelusuran balik, penelusuran dengan print, kasus uji
+P06A = 'def total_akhir(data, n):\n    total = 0\n    for i in range(len(data) - n, len(data) + 1):\n        total += data[i]\n    return total\n'
+F06A = 'def total_akhir(data, n):\n    total = 0\n    for i in range(len(data) - n, len(data)):\n        total += data[i]\n    return total\n'
+P06B = 'def ambil_awal(kata, n):\n    hasil = ""\n    for i in range(n + 1):\n        hasil += kata[i]\n    return hasil\n'
+F06B = 'def ambil_awal(kata, n):\n    hasil = ""\n    for i in range(n):\n        hasil += kata[i]\n    return hasil\n'
+CONCEPT['s06'] = dict(lo=6, fmt='CE-S1', maxp=3, rc=['penelusuran balik (traceback) menunjukkan jenis error dan baris tempat error terjadi',
+    'penelusuran dengan print menampilkan nilai variabel di setiap putaran, sehingga terlihat kapan nilainya mulai salah',
+    'kasus uji dengan hasil yang diketahui membuktikan bug dan dijalankan ulang untuk memastikan perbaikan'], variants=[
+  dict(prog=P06A, fixed=F06A, call='total_akhir([2, 5, 1, 4], 2)', want='5', err=('IndexError', 4), trace='2 3 4',
+       stem='Fungsi berikut seharusnya menjumlahkan `n` elemen terakhir `data`. Kasus uji `total_akhir([2, 5, 1, 4], 2)` seharusnya menghasilkan 5. Pilih langkah debugging yang paling tepat.',
+       mc=('Penelusuran balik menyebut `IndexError` di baris 4; `print(i)` sebelum baris 4 menampilkan 2, 3, lalu 4, padahal indeks terbesar 3. Ubah batas akhir menjadi `len(data)`, lalu jalankan ulang kasus uji sampai hasilnya 5', [
+           ('Penelusuran balik selalu menunjuk baris `for`, jadi error ada di baris 3; setelah `+ 1` dihapus kasus uji tidak perlu dijalankan lagi', 'Penelusuran balik menunjuk baris tempat error terjadi (baris 4), dan perbaikan harus dibuktikan dengan menjalankan ulang kasus uji'),
+           ('`IndexError` berarti `data` kosong; perbaikannya memeriksa `len(data) > 0` sebelum perulangan', 'Data tidak kosong; `print(i)` menunjukkan indeks 4 yang melewati indeks terbesar 3'),
+           ('Ganti `total += data[i]` menjadi `total += i` karena error hilang', 'Error memang hilang, tetapi kasus uji memberi 9, bukan 5; kasus uji membuktikan perbaikan itu salah')], 'c'),
+       wrong_fix=('total += data[i]', 'total += i', '9'),
+       feedback='Baca penelusuran balik (jenis error dan baris), telusuri nilai dengan `print` untuk melihat kapan nilainya salah, lalu perbaiki dan **jalankan ulang** kasus uji yang hasilnya diketahui.'),
+  dict(prog=P06B, fixed=F06B, call='ambil_awal("kode", 4)', want='kode', err=('IndexError', 4), trace='0 1 2 3 4',
+       stem='Fungsi berikut seharusnya mengambil `n` karakter pertama `kata`. Kasus uji `ambil_awal("kode", 4)` seharusnya menghasilkan `"kode"`. Pilih langkah debugging yang paling tepat.',
+       mc=('Penelusuran balik menyebut `IndexError` di baris 4; `print(i)` sebelum baris 4 menampilkan 0 sampai 4, padahal indeks terbesar 3. Ubah menjadi `range(n)`, lalu jalankan ulang kasus uji sampai hasilnya `"kode"`', [
+           ('Penelusuran balik selalu menunjuk baris `for`, jadi error ada di baris 3; setelah `+ 1` dihapus kasus uji tidak perlu dijalankan lagi', 'Penelusuran balik menunjuk baris tempat error terjadi (baris 4), dan perbaikan harus dibuktikan dengan menjalankan ulang kasus uji'),
+           ('`IndexError` berarti `kata` kosong; perbaikannya memeriksa `len(kata) > 0` sebelum perulangan', 'Teks tidak kosong; `print(i)` menunjukkan indeks 4 yang melewati indeks terbesar 3'),
+           ('Ganti `hasil += kata[i]` menjadi `hasil += kata[0]` karena error hilang', 'Error memang hilang, tetapi kasus uji memberi `"kkkkk"`, bukan `"kode"`; kasus uji membuktikan perbaikan itu salah')], 'a'),
+       wrong_fix=('hasil += kata[i]', 'hasil += kata[0]', 'kkkkk'),
+       feedback='Baca penelusuran balik (jenis error dan baris), telusuri nilai dengan `print` untuk melihat kapan nilainya salah, lalu perbaiki dan **jalankan ulang** kasus uji yang hasilnya diketahui.')])
+
+VERSION = {}   # TPL-17: semua butir 1.0 (produksi awal CB-3.4)
+
+def build_concept():
+    tot = 0
+    for sid, c in CONCEPT.items():
+        variants = []
+        for x, v in zip('AB', c['variants']):
+            d = {'item_id': f'item-w12-c-{sid}-{x.lower()}', 'variant_id': f'mod-w12.concept.{sid}.v{x}', 'item_version': VERSION.get(sid, '1.0'), 'stem': v['stem']}
+            if 'prog' in v:
+                d['code'] = v['prog']
+                check(not W.python_topic_errors(v['prog'], '12'), f'concept {sid} v{x}: kode subset W12 {W.python_topic_errors(v["prog"], "12")}')
+            if c['fmt'] == 'CE-S3':
+                d['items'] = [{'id': L, 'text': t} for L, t in zip('ABCD', v['items'])]; d['display_order'] = v['display']; d['accepted_sequences'] = [['A', 'B', 'C', 'D']]
+                d['credit_rule'] = 'Skor = jumlah pasangan berurutan (x_i, x_{i+1}) yang juga berurutan di SATU urutan diterima; maksimum atas urutan diterima; pasangan dari urutan berbeda tidak digabung (CE-S3a–S3c)'
+            elif c['fmt'] == 'CE-S4':
+                d['left'] = [{'id': f'L{i}', 'text': t} for i, t in enumerate(v['left'], 1)]; d['right'] = [{'id': f'R{i}', 'text': t} for i, t in enumerate(v['right'], 1)]
+                d['key_mapping'] = v['mapping']; d['credit_rule'] = '1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali → INVALID_ANSWER (CE-V3)'
+            elif c['fmt'] == 'CE-S5':
+                d['lines'] = [{'id': str(i), 'text': t} for i, t in enumerate(v['lines'], 1)]; d['error_line'] = v['error_line']
+                corr, ds, key = v['corr']; opts, dr = mc(corr, ds, key); d['correction_options'] = opts; d['correction_key'] = key; d['distractor_rationale'] = dr
+                d['credit_rule'] = f'P = {c["maxp"]}: baris salah dan perbaikan benar = {c["maxp"]}; hanya baris salah benar = {c["maxp"] // 2}; selain itu 0 (CE-S5)'
+            elif c['fmt'] == 'CE-S1':
+                corr, ds, key = v['mc']; opts, dr = mc(corr, ds, key); d['options'] = opts; d['key'] = key; d['distractor_rationale'] = dr
+                d['credit_rule'] = f'{c["maxp"]} bila pilihan = kunci; selain itu 0'
+            elif c['fmt'] == 'CE-S2':
+                d['options'] = [{'id': L, 'text': t} for L, (t, _, _) in zip('abcde', v['multi'])]; d['key'] = [L for L, (t, w, _) in zip('abcde', v['multi']) if w is None]
+                d['distractor_rationale'] = {L: w for L, (t, w, _) in zip('abcde', v['multi']) if w}
+                d['credit_rule'] = 'max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan hanya di soal ini, tidak pernah negatif'
+                check(len(d['key']) == c['maxp'], f'concept {sid}: CE-S2 maks = jumlah kunci')
+            d['feedback'] = v['feedback']; variants.append(d)
+        doc = {'slot_id': f'mod-w12.concept.{sid}', 'competency': COMP[c['lo']], 'required_concepts': c['rc'], 'format': c['fmt'], 'max_points': c['maxp'],
+               'content_version': VERSION.get(sid, '1.0'), 'validation': CV, 'feedback_stage': CFB, 'variants': variants}
+        dump(f'concept/items/{sid}.yaml', doc, '# W12 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)')
+        tot += c['maxp']
+    check(tot == 20, 'concept total 20')
+    for sid in ('s02', 's05'):
+        ks = [load(f'concept/items/{sid}.yaml')['variants'][i]['key'] for i in (0, 1)]
+        check(ks[0] != ks[1], f'concept {sid}: posisi kunci CE-S2 berbeda antarvarian ({ks})')
+
+def _loop(init, cond, body, var):
+    """Jalankan satu while dengan batas pengaman 100 putaran; kembalikan (putaran, nilai akhir, berhenti?)."""
+    b = '' if body.startswith('print') else body
+    code = f'{init}\nputaran = 0\nwhile {cond} and putaran < 100:\n    {b or "putaran = putaran"}\n    putaran += 1\nprint(putaran, {var})\n'
+    o = out(code)[1].split(); return int(o[0]), int(o[1]), int(o[0]) < 100
+
+def verify_concept():
+    # s01: perilaku setiap while dijalankan (batas pengaman 100 putaran = "tidak pernah berhenti")
+    for v in CONCEPT['s01']['variants']:
+        var = v['var']
+        for i, (a, cnd, b) in enumerate(v['loops'], 1):
+            check(not W.python_topic_errors(f'{a}\nwhile {cnd}:\n    {b}\n', '12'), f'concept s01: loop L{i} subset W12')
+            n, val, stops = _loop(a, cnd, b, var); R = v['right'][int(v['mapping'][f'L{i}'][1:]) - 1]
+            if not stops: want = 'tidak diubah' in R if b.startswith('print') else 'menjauhi' in R
+            elif n == 0: want = 'tidak dijalankan sama sekali' in R
+            else: want = f'Berhenti setelah {n} putaran dengan `{var}` = {val}' == R
+            check(want, f'concept s01 {var}: L{i} ({a}; while {cnd}: {b}) → {n} putaran, {var}={val}, berhenti={stops} sesuai R')
+        check(sorted(v['mapping'].values()) == ['R1', 'R2', 'R3', 'R4'] and v['right'][4].startswith('Badan dijalankan satu kali'), f'concept s01 {var}: satu-ke-satu; R5 = model do-while (tidak dipetakan)')
+        a, cnd, b = [l for l in v['loops'] if _loop(*l, var)[0] == 0][0]
+        dw = out(f'{a}\n{b}\nputaran = 1\nwhile {cnd} and putaran < 100:\n    {b}\n    putaran += 1\nprint(putaran)\n')[1]
+        check(dw == '1', f'concept s01 {var}: model do-while (badan dulu) → 1 putaran = R5, berbeda dari kunci 0 putaran')
+    # s02: setiap pernyataan dibuktikan
+    for v in CONCEPT['s02']['variants']:
+        f = v['facts']; p = v['prog']; st, o, e = out(p)
+        check(st == 'OK' and o.split('\n')[0] == f['first'], f'concept s02: baris pertama {f["first"]} (urutan kiri ke kanan), tanpa IndexError')
+        check(' '.join(l.split()[0] for l in o.split('\n')) == f['idx'] and len(o.split('\n')) == f['n'], f'concept s02: i = {f["idx"]}, {f["n"]} putaran (range eksklusif)')
+        withinc = p + '    i += 1\n'   # i += 1 di akhir badan for
+        check(out(withinc)[1] == o, 'concept s02: menambah i += 1 tidak mengubah jalannya for (for mengambil nilai berikutnya sendiri)')
+        tags = sorted(t for _, w, t in v['multi'] if w is None); check(tags == ['berhenti', 'range', 'urutan'], f'concept s02: tiga pernyataan benar, satu per konsep {tags}')
+    # s03: hasil, nilai antara, dan model nilai awal di dalam perulangan dijalankan
+    for v in CONCEPT['s03']['variants']:
+        p = v['prog']; acc = v['acc']; st, o, _ = out(p); check(o == v['lines'][4].split('`')[1], f'concept s03: program mencetak {o}')
+        aug = 'total += x' if acc == 'total' else 'sisa -= s'; long = 'total = total + x' if acc == 'total' else 'sisa = sisa - s'
+        tr = out(p.replace(f'    {aug}\n', f'    {aug}\n    print({acc})\n').replace(f'print({acc})\n', '', 0))[1].split('\n')
+        check(tr[:3] == v['trace'], f'concept s03: nilai antara {v["trace"]} (baris 3 benar)')
+        moved = p.replace(f'{v["init"]}\n', '', 1).replace(f'    {aug}', f'    {v["init"]}\n    {aug}')
+        check(not W.python_topic_errors(moved, '12') and out(moved)[1] == v['moved_out'], f'concept s03: model nilai awal di dalam perulangan → {v["moved_out"]} (baris 4 salah; koreksi kunci)')
+        check(v['error_line'] == '4', 'concept s03: baris salah = 4')
+        check(out(p.replace(aug, long))[1] == o, f'concept s03: {aug} setara {long} (baris 2 benar)')
+    # s04: alur pemanggilan diinstrumentasi
+    for v in CONCEPT['s04']['variants']:
+        f = v['facts']; p = v['prog']; st, o, _ = out(p); check(o == str(f['final']), f'concept s04: hasil akhir {f["final"]}')
+        fn = f['fn']; params = p.split('(')[1].split(')')[0]
+        inst = p.replace(f'def {fn}({params}):\n', f'def {fn}({params}):\n    print("PARAM", {params.replace(", ", ", ")})\n')
+        lines = out(inst)[1].split('\n'); check(lines[0] == 'PARAM ' + ' '.join(str(x) for x in f['params']), f'concept s04: parameter = {f["params"]} (argumen dihitung lalu dipasangkan menurut posisi)')
+        check(out(p.split('\n\n')[0] + f'\n\nprint({fn}({f["params"][0]}, {f["params"][1]}))\n')[1] == str(f['ret']), f'concept s04: nilai kembali {f["ret"]}')
+    # s05: setiap pernyataan dibuktikan
+    for v in CONCEPT['s05']['variants']:
+        f = v['facts']; p = v['prog']
+        check(out(p + 'print(r)\n')[1] == f['r'], f'concept s05: r = {f["r"]} (urutan sisipan)')
+        check(out(p + f'print(r["{f["key"]}"])\n')[1] == f['val'], f'concept s05: r["{f["key"]}"] = {f["val"]} dipakai di luar fungsi')
+        check(err_of(p.replace('        if k in hasil:\n            hasil[k] += 1\n        else:\n            hasil[k] = 1\n', '        hasil[k] += 1\n')) == 'KeyError', 'concept s05: tanpa if k in d → KeyError')
+        check(out(p.replace('    return hasil\n', '') + 'print(r)\n')[1] == 'None', 'concept s05: tanpa return → r = None')
+        tags = sorted(t for _, w, t in v['multi'] if w is None); check(tags == ['in-d', 'return', 'urutan'], f'concept s05: tiga pernyataan benar, satu per konsep {tags}')
+    # s06: penelusuran balik, penelusuran print, kasus uji, dan perbaikan salah dijalankan
+    for v in CONCEPT['s06']['variants']:
+        p, fx = v['prog'], v['fixed']
+        st, o, e = out(p + f'print({v["call"]})\n'); typ = e.strip().splitlines()[-1].split(':')[0]; ln = [int(x) for x in re.findall(r'line (\d+)', e)]
+        check(typ == v['err'][0] and v['err'][1] in ln, f'concept s06: {v["call"]} → {typ}, baris fungsi {ln} memuat {v["err"][1]}')
+        tr = p.replace('        hasil += kata[i]', '        print(i)\n        hasil += kata[i]').replace('        total += data[i]', '        print(i)\n        total += data[i]')
+        check(' '.join(out(tr + f'print({v["call"]})\n')[1].split('\n')) == v['trace'], f'concept s06: print(i) → {v["trace"]}')
+        check(out(fx + f'print({v["call"]})\n')[1] == v['want'], f'concept s06: perbaikan → {v["want"]} (kasus uji lulus)')
+        a, b, got = v['wrong_fix']; check(out(p.replace(a, b) + f'print({v["call"]})\n')[1] == got and got != v['want'], f'concept s06: perbaikan salah tanpa error tetapi kasus uji memberi {got}')
+        check(not W.python_topic_errors(fx, '12'), 'concept s06: versi benar subset W12')

@@ -1,0 +1,72 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s04
+competency: comp-w12-while-01
+format: TF-5
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s04-a
+  variant_id: mod-w12.theory.s04.vA
+  item_version: '1.0'
+  stem: Urutkan langkah yang dikerjakan Python untuk program berikut, dari pertama sampai terakhir.
+  code: |
+    x = 2
+    while x < 6:
+        x += 3
+    print(x)
+  items:
+  - id: A
+    text: Memeriksa `x < 6` dengan `x` = 2 → True
+  - id: B
+    text: Memeriksa `x < 6` dengan `x` = 5 → True
+  - id: C
+    text: Memeriksa `x < 6` dengan `x` = 8 → False
+  - id: D
+    text: Mencetak `8`
+  display_order:
+  - D
+  - B
+  - A
+  - C
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: 'Kondisi diperiksa di awal setiap putaran: dengan `x` = 2 (True), lalu `x` = 5 (True), lalu `x` =
+    8 (False). Setelah kondisi False, Python melanjutkan ke baris sesudah perulangan dan mencetak 8.'
+- item_id: item-w12-t-s04-b
+  variant_id: mod-w12.theory.s04.vB
+  item_version: '1.0'
+  stem: Urutkan langkah yang dikerjakan Python untuk program berikut, dari pertama sampai terakhir.
+  code: |
+    y = 9
+    while y > 2:
+        y -= 4
+    print(y)
+  items:
+  - id: A
+    text: Memeriksa `y > 2` dengan `y` = 9 → True
+  - id: B
+    text: Memeriksa `y > 2` dengan `y` = 5 → True
+  - id: C
+    text: Memeriksa `y > 2` dengan `y` = 1 → False
+  - id: D
+    text: Mencetak `1`
+  display_order:
+  - C
+  - A
+  - D
+  - B
+  accepted_sequences:
+  - - A
+    - B
+    - C
+    - D
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: 'Kondisi diperiksa di awal setiap putaran: dengan `y` = 9 (True), lalu `y` = 5 (True), lalu `y` =
+    1 (False). Setelah kondisi False, Python melanjutkan ke baris sesudah perulangan dan mencetak 1.'

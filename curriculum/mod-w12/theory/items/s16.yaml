@@ -1,0 +1,52 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s16
+competency: comp-w12-collection-01
+format: TF-3
+difficulty: D2
+max_points: 3
+estimated_seconds: 90
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s16-a
+  variant_id: mod-w12.theory.s16.vA
+  item_version: '1.0'
+  stem: Tulis output program berikut persis seperti yang tampil.
+  code: |
+    kata = ["apel", "jeruk", "apel", "pir", "apel"]
+    hitung = {}
+    for k in kata:
+        if k in hitung:
+            hitung[k] += 1
+        else:
+            hitung[k] = 1
+    print(hitung)
+  accepted_answers:
+  - '{''apel'': 3, ''jeruk'': 1, ''pir'': 1}'
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, tanda kutip di dalam keluaran, dan tanda baca dibedakan; tanda kutip pembuka/penutup
+    isian tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: 'Setiap kata diperiksa dengan `if k in hitung`: kata yang sudah ada ditambah 1, kata baru diberi
+    nilai awal 1. Urutan kunci mengikuti kemunculan pertama: apel, jeruk, pir.'
+- item_id: item-w12-t-s16-b
+  variant_id: mod-w12.theory.s16.vB
+  item_version: '1.0'
+  stem: Tulis output program berikut persis seperti yang tampil.
+  code: |
+    warna = ["merah", "biru", "biru", "hijau", "biru"]
+    hitung = {}
+    for w in warna:
+        if w in hitung:
+            hitung[w] += 1
+        else:
+            hitung[w] = 1
+    print(hitung)
+  accepted_answers:
+  - '{''merah'': 1, ''biru'': 3, ''hijau'': 1}'
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, tanda kutip di dalam keluaran, dan tanda baca dibedakan; tanda kutip pembuka/penutup
+    isian tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: 'Setiap warna diperiksa dengan `if w in hitung`: warna yang sudah ada ditambah 1, warna baru diberi
+    nilai awal 1. Urutan kunci mengikuti kemunculan pertama: merah, biru, hijau.'

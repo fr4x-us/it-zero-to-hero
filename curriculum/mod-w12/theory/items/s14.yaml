@@ -1,0 +1,66 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s14
+competency: comp-w12-func-01
+format: TF-4
+difficulty: D2
+max_points: 3
+estimated_seconds: 120
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s14-a
+  variant_id: mod-w12.theory.s14.vA
+  item_version: '1.0'
+  stem: Apa output program berikut (baris dipisah ` / `)?
+  code: |
+    def tambah(a, b):
+        print(a + b)
+
+    x = tambah(2, 3)
+    print(x)
+  options:
+  - id: a
+    text: '`5 / 5`'
+  - id: b
+    text: '`5 / None`'
+  - id: c
+    text: '`5`'
+  - id: d
+    text: '`None / 5`'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Itu terjadi bila fungsi memakai `return a + b`; `print` di dalam fungsi tidak mengembalikan nilai
+    c: Baris `print(x)` juga dijalankan dan mencetak nilai `x`
+    d: '`print(a + b)` dijalankan saat fungsi dipanggil, sebelum `print(x)`'
+  explanation: '`tambah` mencetak 5, tetapi tidak memakai `return`. Fungsi tanpa `return` mengembalikan nilai khusus
+    `None`, jadi `x` bernilai `None` dan baris terakhir mencetak `None`. Mencetak (`print`) tidak sama dengan mengembalikan
+    nilai (`return`).'
+- item_id: item-w12-t-s14-b
+  variant_id: mod-w12.theory.s14.vB
+  item_version: '1.0'
+  stem: Apa output program berikut (baris dipisah ` / `)?
+  code: |
+    def sapa(nama):
+        print("Halo", nama)
+
+    h = sapa("Rina")
+    print(h)
+  options:
+  - id: a
+    text: '`Halo Rina / Halo Rina`'
+  - id: b
+    text: '`Halo Rina`'
+  - id: c
+    text: '`None / Halo Rina`'
+  - id: d
+    text: '`Halo Rina / None`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Itu terjadi bila fungsi juga mengembalikan teks yang sama; `print` di dalam fungsi tidak mengembalikan nilai
+    b: Baris `print(h)` juga dijalankan dan mencetak nilai `h`
+    c: '`print("Halo", nama)` dijalankan saat fungsi dipanggil, sebelum `print(h)`'
+  explanation: '`sapa` mencetak `Halo Rina`, tetapi tidak memakai `return`. Fungsi tanpa `return` mengembalikan
+    nilai khusus `None`, jadi `h` bernilai `None` dan baris terakhir mencetak `None`. Mencetak (`print`) tidak sama
+    dengan mengembalikan nilai (`return`).'

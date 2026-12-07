@@ -1,0 +1,84 @@
+# W12 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.concept.s06
+competency: comp-w12-debug-01
+required_concepts:
+- penelusuran balik (traceback) menunjukkan jenis error dan baris tempat error terjadi
+- penelusuran dengan print menampilkan nilai variabel di setiap putaran, sehingga terlihat kapan nilainya mulai
+  salah
+- kasus uji dengan hasil yang diketahui membuktikan bug dan dijalankan ulang untuk memastikan perbaikan
+format: CE-S1
+max_points: 3
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w12-c-s06-a
+  variant_id: mod-w12.concept.s06.vA
+  item_version: '1.0'
+  stem: Fungsi berikut seharusnya menjumlahkan `n` elemen terakhir `data`. Kasus uji `total_akhir([2, 5, 1, 4],
+    2)` seharusnya menghasilkan 5. Pilih langkah debugging yang paling tepat.
+  code: |
+    def total_akhir(data, n):
+        total = 0
+        for i in range(len(data) - n, len(data) + 1):
+            total += data[i]
+        return total
+  options:
+  - id: a
+    text: Penelusuran balik selalu menunjuk baris `for`, jadi error ada di baris 3; setelah `+ 1` dihapus kasus
+      uji tidak perlu dijalankan lagi
+  - id: b
+    text: '`IndexError` berarti `data` kosong; perbaikannya memeriksa `len(data) > 0` sebelum perulangan'
+  - id: c
+    text: Penelusuran balik menyebut `IndexError` di baris 4; `print(i)` sebelum baris 4 menampilkan 2, 3, lalu
+      4, padahal indeks terbesar 3. Ubah batas akhir menjadi `len(data)`, lalu jalankan ulang kasus uji sampai hasilnya
+      5
+  - id: d
+    text: Ganti `total += data[i]` menjadi `total += i` karena error hilang
+  key: c
+  distractor_rationale:
+    a: Penelusuran balik menunjuk baris tempat error terjadi (baris 4), dan perbaikan harus dibuktikan dengan menjalankan
+      ulang kasus uji
+    b: Data tidak kosong; `print(i)` menunjukkan indeks 4 yang melewati indeks terbesar 3
+    d: Error memang hilang, tetapi kasus uji memberi 9, bukan 5; kasus uji membuktikan perbaikan itu salah
+  credit_rule: 3 bila pilihan = kunci; selain itu 0
+  feedback: Baca penelusuran balik (jenis error dan baris), telusuri nilai dengan `print` untuk melihat kapan nilainya
+    salah, lalu perbaiki dan **jalankan ulang** kasus uji yang hasilnya diketahui.
+- item_id: item-w12-c-s06-b
+  variant_id: mod-w12.concept.s06.vB
+  item_version: '1.0'
+  stem: Fungsi berikut seharusnya mengambil `n` karakter pertama `kata`. Kasus uji `ambil_awal("kode", 4)` seharusnya
+    menghasilkan `"kode"`. Pilih langkah debugging yang paling tepat.
+  code: |
+    def ambil_awal(kata, n):
+        hasil = ""
+        for i in range(n + 1):
+            hasil += kata[i]
+        return hasil
+  options:
+  - id: a
+    text: Penelusuran balik menyebut `IndexError` di baris 4; `print(i)` sebelum baris 4 menampilkan 0 sampai 4,
+      padahal indeks terbesar 3. Ubah menjadi `range(n)`, lalu jalankan ulang kasus uji sampai hasilnya `"kode"`
+  - id: b
+    text: Penelusuran balik selalu menunjuk baris `for`, jadi error ada di baris 3; setelah `+ 1` dihapus kasus
+      uji tidak perlu dijalankan lagi
+  - id: c
+    text: '`IndexError` berarti `kata` kosong; perbaikannya memeriksa `len(kata) > 0` sebelum perulangan'
+  - id: d
+    text: Ganti `hasil += kata[i]` menjadi `hasil += kata[0]` karena error hilang
+  key: a
+  distractor_rationale:
+    b: Penelusuran balik menunjuk baris tempat error terjadi (baris 4), dan perbaikan harus dibuktikan dengan menjalankan
+      ulang kasus uji
+    c: Teks tidak kosong; `print(i)` menunjukkan indeks 4 yang melewati indeks terbesar 3
+    d: Error memang hilang, tetapi kasus uji memberi `"kkkkk"`, bukan `"kode"`; kasus uji membuktikan perbaikan
+      itu salah
+  credit_rule: 3 bila pilihan = kunci; selain itu 0
+  feedback: Baca penelusuran balik (jenis error dan baris), telusuri nilai dengan `print` untuk melihat kapan nilainya
+    salah, lalu perbaiki dan **jalankan ulang** kasus uji yang hasilnya diketahui.

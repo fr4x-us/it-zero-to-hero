@@ -1,0 +1,63 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s13
+competency: comp-w12-func-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s13-a
+  variant_id: mod-w12.theory.s13.vA
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    def dobel(x):
+        return x * 2
+
+    hasil = dobel(4) + 1
+    print(hasil)
+  options:
+  - id: a
+    text: '`9`'
+  - id: b
+    text: '`10`'
+  - id: c
+    text: '`8`'
+  - id: d
+    text: Program berhenti dengan TypeError
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Itu hasil `dobel(4 + 1)`; di sini 1 ditambahkan **setelah** nilai kembali 8
+    c: '`+ 1` juga dihitung setelah nilai kembali diterima'
+    d: Nilai kembali `dobel(4)` adalah bilangan 8, yang boleh dijumlahkan dengan 1
+  explanation: '`dobel(4)` mengembalikan 8 (`return x * 2`). Nilai kembali itu menggantikan pemanggilan di ekspresi,
+    jadi `hasil` = 8 + 1 = 9.'
+- item_id: item-w12-t-s13-b
+  variant_id: mod-w12.theory.s13.vB
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    def kurangi(a, b):
+        return a - b
+
+    print(kurangi(10, 3) * 2)
+  options:
+  - id: a
+    text: '`-14`'
+  - id: b
+    text: '`7`'
+  - id: c
+    text: '`14`'
+  - id: d
+    text: '`4`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: 'Argumen dipasangkan menurut urutan: `a` = 10 dan `b` = 3, bukan sebaliknya'
+    b: '`* 2` juga dihitung setelah nilai kembali diterima'
+    d: Itu hasil `kurangi(10, 3 * 2)`; di sini perkalian dilakukan **setelah** nilai kembali 7
+  explanation: '`kurangi(10, 3)` memasangkan argumen menurut urutan (`a` = 10, `b` = 3) dan mengembalikan 7. Nilai
+    kembali itu menggantikan pemanggilan di ekspresi, jadi tercetak 7 × 2 = 14.'

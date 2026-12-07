@@ -1,0 +1,58 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s05
+competency: comp-w12-for-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s05-a
+  variant_id: mod-w12.theory.s05.vA
+  item_version: '1.0'
+  stem: Angka **terakhir** yang dicetak program berikut adalah …
+  code: |
+    for i in range(3, 8):
+        print(i)
+  options:
+  - id: a
+    text: '`8`'
+  - id: b
+    text: '`3`'
+  - id: c
+    text: '`7`'
+  - id: d
+    text: '`5`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Batas akhir `range` tidak ikut dihasilkan
+    b: '`3` adalah angka pertama, bukan terakhir'
+    d: '`range(3, 8)` menghasilkan 5 angka, tetapi angka terakhirnya 7'
+  explanation: '`range(3, 8)` menghasilkan 3, 4, 5, 6, 7: batas akhir (8) **tidak** ikut. Jadi angka terakhir adalah
+    7.'
+- item_id: item-w12-t-s05-b
+  variant_id: mod-w12.theory.s05.vB
+  item_version: '1.0'
+  stem: Angka **terakhir** yang dicetak program berikut adalah …
+  code: |
+    for k in range(10, 15):
+        print(k)
+  options:
+  - id: a
+    text: '`14`'
+  - id: b
+    text: '`15`'
+  - id: c
+    text: '`10`'
+  - id: d
+    text: '`5`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Batas akhir `range` tidak ikut dihasilkan
+    c: '`10` adalah angka pertama, bukan terakhir'
+    d: '`range(10, 15)` menghasilkan 5 angka, tetapi angka terakhirnya 14'
+  explanation: '`range(10, 15)` menghasilkan 10, 11, 12, 13, 14: batas akhir (15) **tidak** ikut. Jadi angka terakhir
+    adalah 14.'

@@ -1,0 +1,64 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s03
+competency: comp-w12-while-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s03-a
+  variant_id: mod-w12.theory.s03.vA
+  item_version: '1.0'
+  stem: Berapa kali baris `print("ulang")` dijalankan?
+  code: |
+    n = 10
+    while n < 5:
+        print("ulang")
+        n += 1
+    print("selesai")
+  options:
+  - id: a
+    text: 1 kali
+  - id: b
+    text: 0 kali
+  - id: c
+    text: 5 kali
+  - id: d
+    text: Tidak pernah berhenti
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Badan `while` tidak dijalankan dulu baru diperiksa; kondisi diperiksa sebelum putaran pertama
+    c: '`n` tidak pernah lebih kecil dari 5, jadi tidak ada putaran'
+    d: Kondisi sudah False sejak awal, sehingga program langsung ke `print("selesai")`
+  explanation: Kondisi `while` diperiksa **sebelum** putaran pertama. `10 < 5` sudah False sejak awal, jadi badan
+    perulangan tidak dijalankan sama sekali (0 kali). Program hanya mencetak `selesai`.
+- item_id: item-w12-t-s03-b
+  variant_id: mod-w12.theory.s03.vB
+  item_version: '1.0'
+  stem: Berapa kali baris `print("jual")` dijalankan?
+  code: |
+    stok = 0
+    while stok > 0:
+        print("jual")
+        stok -= 1
+    print("habis")
+  options:
+  - id: a
+    text: 1 kali
+  - id: b
+    text: Tidak pernah berhenti
+  - id: c
+    text: Program berhenti dengan error karena `stok` bernilai 0
+  - id: d
+    text: 0 kali
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Badan `while` tidak dijalankan dulu baru diperiksa; kondisi diperiksa sebelum putaran pertama
+    b: Kondisi sudah False sejak awal, sehingga program langsung ke `print("habis")`
+    c: Membandingkan 0 dengan 0 sah dan menghasilkan False; tidak ada error
+  explanation: Kondisi `while` diperiksa **sebelum** putaran pertama. `0 > 0` sudah False sejak awal, jadi badan
+    perulangan tidak dijalankan sama sekali (0 kali). Program hanya mencetak `habis`.

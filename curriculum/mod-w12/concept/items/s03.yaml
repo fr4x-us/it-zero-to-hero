@@ -1,0 +1,100 @@
+# W12 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.concept.s03
+competency: comp-w12-accum-01
+required_concepts:
+- akumulator diberi nilai awal sekali sebelum perulangan; nilai awal di dalam perulangan menghapus hasil di setiap
+  putaran
+- += dan -= menghitung nilai baru dari nilai lama (x += a sama dengan x = x + a)
+- nilai akumulator diperbarui di setiap putaran, sehingga nilai antaranya dapat ditelusuri
+format: CE-S5
+max_points: 4
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w12-c-s03-a
+  variant_id: mod-w12.concept.s03.vA
+  item_version: '1.0'
+  stem: Seorang siswa menjelaskan program berikut. Temukan baris penjelasan yang salah, lalu pilih koreksinya.
+  code: |
+    data = [3, 8, 5]
+    total = 0
+    for x in data:
+        total += x
+    print(total)
+  lines:
+  - id: '1'
+    text: '`total = 0` memberi nilai awal satu kali sebelum perulangan dimulai'
+  - id: '2'
+    text: '`total += x` sama dengan `total = total + x`'
+  - id: '3'
+    text: Setelah putaran pertama `total` bernilai 3, dan setelah putaran kedua bernilai 11
+  - id: '4'
+    text: Bila `total = 0` dipindah ke dalam perulangan (sebelum `total += x`), hasilnya tetap 16
+  - id: '5'
+    text: Program mencetak `16`
+  error_line: '4'
+  correction_options:
+  - id: a
+    text: Hasilnya menjadi 0, karena `total` dikosongkan setelah perulangan selesai
+  - id: b
+    text: Di dalam perulangan, `total` dikosongkan di setiap putaran, sehingga yang tercetak hanya elemen terakhir
+      (5)
+  - id: c
+    text: Program berhenti dengan NameError karena `total` dibuat di dalam perulangan
+  - id: d
+    text: Hasilnya tetap 16, karena `+=` selalu menambah ke total sebelumnya
+  correction_key: b
+  distractor_rationale:
+    a: '`total = 0` dijalankan di awal setiap putaran, lalu `total += x` tetap dijalankan, sehingga sisa elemen
+      terakhir'
+    c: '`total` sudah diberi nilai di dalam perulangan, jadi tetap ada setelah perulangan'
+    d: '`total = 0` di setiap putaran membuang total sebelumnya'
+  credit_rule: 'P = 4: baris salah dan perbaikan benar = 4; hanya baris salah benar = 2; selain itu 0 (CE-S5)'
+  feedback: Akumulator diberi nilai awal **sekali**, sebelum perulangan. Bila nilai awal ditulis di dalam perulangan,
+    total dihapus setiap putaran.
+- item_id: item-w12-c-s03-b
+  variant_id: mod-w12.concept.s03.vB
+  item_version: '1.0'
+  stem: Seorang siswa menjelaskan program berikut. Temukan baris penjelasan yang salah, lalu pilih koreksinya.
+  code: |
+    stok = [10, 4, 6]
+    sisa = 50
+    for s in stok:
+        sisa -= s
+    print(sisa)
+  lines:
+  - id: '1'
+    text: '`sisa = 50` memberi nilai awal satu kali sebelum perulangan dimulai'
+  - id: '2'
+    text: '`sisa -= s` sama dengan `sisa = sisa - s`'
+  - id: '3'
+    text: Setelah putaran pertama `sisa` bernilai 40, dan setelah putaran kedua bernilai 36
+  - id: '4'
+    text: Bila `sisa = 50` dipindah ke dalam perulangan (sebelum `sisa -= s`), hasilnya tetap 30
+  - id: '5'
+    text: Program mencetak `30`
+  error_line: '4'
+  correction_options:
+  - id: a
+    text: Hasilnya menjadi 50, karena `sisa` dikembalikan ke 50 setelah perulangan selesai
+  - id: b
+    text: Program berhenti dengan NameError karena `sisa` dibuat di dalam perulangan
+  - id: c
+    text: Hasilnya tetap 30, karena `-=` selalu mengurangi dari sisa sebelumnya
+  - id: d
+    text: Di dalam perulangan, `sisa` dikembalikan ke 50 di setiap putaran, sehingga yang tercetak 50 − 6 = 44
+  correction_key: d
+  distractor_rationale:
+    a: '`sisa = 50` dijalankan di awal setiap putaran, lalu `sisa -= s` tetap dijalankan untuk elemen terakhir'
+    b: '`sisa` sudah diberi nilai di dalam perulangan, jadi tetap ada setelah perulangan'
+    c: '`sisa = 50` di setiap putaran membuang hasil pengurangan sebelumnya'
+  credit_rule: 'P = 4: baris salah dan perbaikan benar = 4; hanya baris salah benar = 2; selain itu 0 (CE-S5)'
+  feedback: Akumulator diberi nilai awal **sekali**, sebelum perulangan. Bila nilai awal ditulis di dalam perulangan,
+    hasil putaran sebelumnya hilang.

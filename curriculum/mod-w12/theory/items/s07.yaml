@@ -1,0 +1,66 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s07
+competency: comp-w12-for-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s07-a
+  variant_id: mod-w12.theory.s07.vA
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    kata = "banana"
+    jumlah = 0
+    for huruf in kata:
+        if huruf == "a":
+            jumlah += 1
+    print(jumlah)
+  options:
+  - id: a
+    text: '`6`'
+  - id: b
+    text: '`1`'
+  - id: c
+    text: '`2`'
+  - id: d
+    text: '`3`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Itu banyak semua karakter; `jumlah` hanya bertambah bila `huruf == "a"`
+    b: '`for` mengulang untuk **setiap** karakter, bukan berhenti di "a" pertama'
+    c: 'Hitung lagi: b-a-n-a-n-a memuat tiga "a"'
+  explanation: '`for` atas teks mengambil **satu karakter** setiap putaran, dari kiri ke kanan. `jumlah` hanya bertambah
+    bila karakternya `"a"`; "banana" memuat tiga huruf a.'
+- item_id: item-w12-t-s07-b
+  variant_id: mod-w12.theory.s07.vB
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    kata = "mississippi"
+    jumlah = 0
+    for huruf in kata:
+        if huruf == "s":
+            jumlah += 1
+    print(jumlah)
+  options:
+  - id: a
+    text: '`11`'
+  - id: b
+    text: '`4`'
+  - id: c
+    text: '`1`'
+  - id: d
+    text: '`2`'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Itu banyak semua karakter; `jumlah` hanya bertambah bila `huruf == "s"`
+    c: '`for` mengulang untuk **setiap** karakter, bukan berhenti di "s" pertama'
+    d: 'Hitung lagi: m-i-s-s-i-s-s-i-p-p-i memuat empat "s"'
+  explanation: '`for` atas teks mengambil **satu karakter** setiap putaran, dari kiri ke kanan. `jumlah` hanya bertambah
+    bila karakternya `"s"`; "mississippi" memuat empat huruf s.'
