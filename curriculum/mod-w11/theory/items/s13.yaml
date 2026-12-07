@@ -1,0 +1,74 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s13
+competency: comp-w11-elif-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s13-a
+  variant_id: mod-w11.theory.s13.vA
+  item_version: '1.0'
+  stem: Program berikut dijalankan dengan masukan `75`. Apa outputnya?
+  code: |
+    n = int(input())
+    if n >= 85:
+        print("A")
+    elif n >= 75:
+        print("B")
+    elif n >= 60:
+        print("C")
+    else:
+        print("D")
+  input_lines:
+  - '75'
+  options:
+  - id: a
+    text: '`B`'
+  - id: b
+    text: '`C`'
+  - id: c
+    text: '`A`'
+  - id: d
+    text: '`B` lalu `C`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: '`75 >= 75` bernilai True: `>=` mencakup sama dengan'
+    c: '`75 >= 85` bernilai False'
+    d: Hanya cabang pertama yang kondisinya True yang dijalankan
+  explanation: '`75 >= 85` False; `75 >= 75` True (`>=` mencakup sama dengan), jadi `B` dicetak dan cabang lain
+    dilewati.'
+- item_id: item-w11-t-s13-b
+  variant_id: mod-w11.theory.s13.vB
+  item_version: '1.0'
+  stem: Program berikut dijalankan dengan masukan `70`. Apa outputnya?
+  code: |
+    n = int(input())
+    if n > 90:
+        print("sangat baik")
+    elif n > 70:
+        print("baik")
+    else:
+        print("cukup")
+  input_lines:
+  - '70'
+  options:
+  - id: a
+    text: '`baik`'
+  - id: b
+    text: '`sangat baik`'
+  - id: c
+    text: '`baik` lalu `cukup`'
+  - id: d
+    text: '`cukup`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`70 > 70` bernilai False: `>` tidak mencakup sama dengan'
+    b: '`70 > 90` bernilai False'
+    c: Hanya satu cabang yang dijalankan; `else` hanya bila semua kondisi False
+  explanation: '`70 > 90` False; `70 > 70` juga False (`>` tidak mencakup sama dengan), jadi cabang `else` dijalankan
+    dan `cukup` dicetak.'

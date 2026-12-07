@@ -1,0 +1,51 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s01
+competency: comp-w11-compare-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s01-a
+  variant_id: mod-w11.theory.s01.vA
+  item_version: '1.0'
+  stem: Apa output `print(7 >= 7)`?
+  options:
+  - id: a
+    text: '`True`'
+  - id: b
+    text: '`False`'
+  - id: c
+    text: '`7`'
+  - id: d
+    text: Program berhenti dengan SyntaxError
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: '`>=` berarti lebih besar **atau sama dengan**; 7 sama dengan 7'
+    c: Operator perbandingan menghasilkan nilai `bool`, bukan bilangan
+    d: '`>=` adalah operator perbandingan yang sah'
+  explanation: '`7 >= 7` dibaca "7 lebih besar atau sama dengan 7". Pernyataan itu benar, jadi hasilnya `True` (tipe
+    `bool`).'
+- item_id: item-w11-t-s01-b
+  variant_id: mod-w11.theory.s01.vB
+  item_version: '1.0'
+  stem: Apa output `print(9 != 9)`?
+  options:
+  - id: a
+    text: '`True`'
+  - id: b
+    text: '`9`'
+  - id: c
+    text: '`False`'
+  - id: d
+    text: Program berhenti dengan SyntaxError
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`!=` berarti **tidak sama dengan**; 9 sama dengan 9, jadi pernyataannya salah'
+    b: Operator perbandingan menghasilkan nilai `bool`, bukan bilangan
+    d: '`!=` adalah operator perbandingan yang sah'
+  explanation: '`9 != 9` dibaca "9 tidak sama dengan 9". Pernyataan itu salah, jadi hasilnya `False` (tipe `bool`).'

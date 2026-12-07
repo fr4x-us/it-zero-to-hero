@@ -1,0 +1,62 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s07
+competency: comp-w11-logic-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s07-a
+  variant_id: mod-w11.theory.s07.vA
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    x = 8
+    y = 0
+    print(x > 5 and not y == 3)
+  options:
+  - id: a
+    text: '`True`'
+  - id: b
+    text: '`False`'
+  - id: c
+    text: Program berhenti dengan TypeError karena `not` dipakai pada bilangan
+  - id: d
+    text: '`8 True`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: 'Itu hasil bila `not` dikerjakan lebih dulu pada `y`: `(not y) == 3`. Perbandingan `y == 3` dihitung sebelum
+      `not`'
+    c: '`not` dipakai pada hasil perbandingan `y == 3`, yaitu nilai `bool`'
+    d: '`print` menerima satu argumen, yaitu hasil seluruh ekspresi logika'
+  explanation: 'Perbandingan dihitung sebelum operator logika: `not y == 3` berarti `not (y == 3)`. Karena `y ==
+    3` bernilai `False`, `not` membuatnya `True`; `x > 5` juga `True`, jadi hasilnya `True`.'
+- item_id: item-w11-t-s07-b
+  variant_id: mod-w11.theory.s07.vB
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    a = 4
+    b = 10
+    print(a > 5 or not b == 4)
+  options:
+  - id: a
+    text: '`False`'
+  - id: b
+    text: Program berhenti dengan TypeError karena `not` dipakai pada bilangan
+  - id: c
+    text: '`True`'
+  - id: d
+    text: '`4 True`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: 'Itu hasil bila `not` dikerjakan lebih dulu pada `b`: `(not b) == 4`. Perbandingan `b == 4` dihitung sebelum
+      `not`'
+    b: '`not` dipakai pada hasil perbandingan `b == 4`, yaitu nilai `bool`'
+    d: '`print` menerima satu argumen, yaitu hasil seluruh ekspresi logika'
+  explanation: 'Perbandingan dihitung sebelum operator logika: `not b == 4` berarti `not (b == 4)`. Karena `b ==
+    4` bernilai `False`, `not` membuatnya `True`. `a > 5` bernilai `False`, dan `False or True` bernilai `True`.'

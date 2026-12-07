@@ -1,0 +1,1024 @@
+# W11 — rubrik mini-project (MR-A, D-33). Kunci, solusi acuan, contoh evaluasi hanya untuk reviewer/penilai;
+# tidak ditampilkan kepada pelajar sebelum dinilai.
+component: mod-w11.project
+content_version: '3.0'
+max_points: 100
+project_kind: python
+reference_solution: |
+  # Penentu kategori nilai
+  nama = input().strip()
+  nilai_teks = input().strip()
+  hadir = int(input())
+  print(f"nama: {nama}")
+  if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
+      nilai = int(nilai_teks)
+      if nilai >= 85:
+          kategori = "A"
+      elif nilai >= 75:
+          kategori = "B"
+      elif nilai >= 60:
+          kategori = "C"
+      else:
+          kategori = "D"
+      if nilai >= 75 and hadir >= 80:
+          status = "LULUS"
+      else:
+          status = "TIDAK LULUS"
+      if nilai < 75 and hadir < 80:
+          catatan = "nilai dan kehadiran kurang"
+      elif nilai < 75:
+          catatan = "nilai kurang"
+      elif hadir < 80:
+          catatan = "kehadiran kurang"
+      else:
+          catatan = "-"
+      print(f"kategori: {kategori}")
+      print(f"status: {status}")
+      print(f"catatan: {catatan}")
+  else:
+      print("nilai tidak valid")
+equivalent_solution_example: |
+  nama = input().strip()
+  teks = input().strip()
+  hadir = int(input())
+  print("nama:", nama)
+  if teks.isdigit() and len(teks) <= 3:
+      n = int(teks)
+      if n <= 100:
+          if 85 <= n:
+              print("kategori: A")
+          elif 75 <= n <= 84:
+              print("kategori: B")
+          elif 60 <= n < 75:
+              print("kategori: C")
+          else:
+              print("kategori: D")
+          if n >= 75:
+              if hadir >= 80:
+                  print("status: LULUS")
+              else:
+                  print("status: TIDAK LULUS")
+          else:
+              print("status: TIDAK LULUS")
+          if not n >= 75 and not hadir >= 80:
+              print("catatan: nilai dan kehadiran kurang")
+          elif n < 75:
+              print("catatan: nilai kurang")
+          elif hadir < 80:
+              print("catatan: kehadiran kurang")
+          else:
+              print("catatan: -")
+      else:
+          print("nilai tidak valid")
+  else:
+      print("nilai tidak valid")
+negative_examples:
+- name: tanpa isdigit sebelum int() (nilai tidak divalidasi)
+  code: |
+    # Penentu kategori nilai
+    nama = input().strip()
+    nilai_teks = input().strip()
+    hadir = int(input())
+    print(f"nama: {nama}")
+    if len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
+        nilai = int(nilai_teks)
+        if nilai >= 85:
+            kategori = "A"
+        elif nilai >= 75:
+            kategori = "B"
+        elif nilai >= 60:
+            kategori = "C"
+        else:
+            kategori = "D"
+        if nilai >= 75 and hadir >= 80:
+            status = "LULUS"
+        else:
+            status = "TIDAK LULUS"
+        if nilai < 75 and hadir < 80:
+            catatan = "nilai dan kehadiran kurang"
+        elif nilai < 75:
+            catatan = "nilai kurang"
+        elif hadir < 80:
+            catatan = "kehadiran kurang"
+        else:
+            catatan = "-"
+        print(f"kategori: {kategori}")
+        print(f"status: {status}")
+        print(f"catatan: {catatan}")
+    else:
+        print("nilai tidak valid")
+- name: urutan operand and ditukar (int() dihitung sebelum isdigit())
+  code: |
+    # Penentu kategori nilai
+    nama = input().strip()
+    nilai_teks = input().strip()
+    hadir = int(input())
+    print(f"nama: {nama}")
+    if int(nilai_teks) <= 100 and nilai_teks.isdigit() and len(nilai_teks) <= 3:
+        nilai = int(nilai_teks)
+        if nilai >= 85:
+            kategori = "A"
+        elif nilai >= 75:
+            kategori = "B"
+        elif nilai >= 60:
+            kategori = "C"
+        else:
+            kategori = "D"
+        if nilai >= 75 and hadir >= 80:
+            status = "LULUS"
+        else:
+            status = "TIDAK LULUS"
+        if nilai < 75 and hadir < 80:
+            catatan = "nilai dan kehadiran kurang"
+        elif nilai < 75:
+            catatan = "nilai kurang"
+        elif hadir < 80:
+            catatan = "kehadiran kurang"
+        else:
+            catatan = "-"
+        print(f"kategori: {kategori}")
+        print(f"status: {status}")
+        print(f"catatan: {catatan}")
+    else:
+        print("nilai tidak valid")
+- name: tanpa batas atas 100
+  code: |
+    # Penentu kategori nilai
+    nama = input().strip()
+    nilai_teks = input().strip()
+    hadir = int(input())
+    print(f"nama: {nama}")
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3:
+        nilai = int(nilai_teks)
+        if nilai >= 85:
+            kategori = "A"
+        elif nilai >= 75:
+            kategori = "B"
+        elif nilai >= 60:
+            kategori = "C"
+        else:
+            kategori = "D"
+        if nilai >= 75 and hadir >= 80:
+            status = "LULUS"
+        else:
+            status = "TIDAK LULUS"
+        if nilai < 75 and hadir < 80:
+            catatan = "nilai dan kehadiran kurang"
+        elif nilai < 75:
+            catatan = "nilai kurang"
+        elif hadir < 80:
+            catatan = "kehadiran kurang"
+        else:
+            catatan = "-"
+        print(f"kategori: {kategori}")
+        print(f"status: {status}")
+        print(f"catatan: {catatan}")
+    else:
+        print("nilai tidak valid")
+- name: urutan kategori dari ambang terkecil (>= 60 diperiksa lebih dulu)
+  code: |
+    # Penentu kategori nilai
+    nama = input().strip()
+    nilai_teks = input().strip()
+    hadir = int(input())
+    print(f"nama: {nama}")
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
+        nilai = int(nilai_teks)
+        if nilai >= 60:
+            kategori = "C"
+        elif nilai >= 75:
+            kategori = "B"
+        elif nilai >= 85:
+            kategori = "A"
+        else:
+            kategori = "D"
+        if nilai >= 75 and hadir >= 80:
+            status = "LULUS"
+        else:
+            status = "TIDAK LULUS"
+        if nilai < 75 and hadir < 80:
+            catatan = "nilai dan kehadiran kurang"
+        elif nilai < 75:
+            catatan = "nilai kurang"
+        elif hadir < 80:
+            catatan = "kehadiran kurang"
+        else:
+            catatan = "-"
+        print(f"kategori: {kategori}")
+        print(f"status: {status}")
+        print(f"catatan: {catatan}")
+    else:
+        print("nilai tidak valid")
+- name: batas kategori B memakai > 75
+  code: |
+    # Penentu kategori nilai
+    nama = input().strip()
+    nilai_teks = input().strip()
+    hadir = int(input())
+    print(f"nama: {nama}")
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
+        nilai = int(nilai_teks)
+        if nilai >= 85:
+            kategori = "A"
+        elif nilai > 75:
+            kategori = "B"
+        elif nilai >= 60:
+            kategori = "C"
+        else:
+            kategori = "D"
+        if nilai >= 75 and hadir >= 80:
+            status = "LULUS"
+        else:
+            status = "TIDAK LULUS"
+        if nilai < 75 and hadir < 80:
+            catatan = "nilai dan kehadiran kurang"
+        elif nilai < 75:
+            catatan = "nilai kurang"
+        elif hadir < 80:
+            catatan = "kehadiran kurang"
+        else:
+            catatan = "-"
+        print(f"kategori: {kategori}")
+        print(f"status: {status}")
+        print(f"catatan: {catatan}")
+    else:
+        print("nilai tidak valid")
+- name: status memakai or, bukan and
+  code: |
+    # Penentu kategori nilai
+    nama = input().strip()
+    nilai_teks = input().strip()
+    hadir = int(input())
+    print(f"nama: {nama}")
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
+        nilai = int(nilai_teks)
+        if nilai >= 85:
+            kategori = "A"
+        elif nilai >= 75:
+            kategori = "B"
+        elif nilai >= 60:
+            kategori = "C"
+        else:
+            kategori = "D"
+        if nilai >= 75 or hadir >= 80:
+            status = "LULUS"
+        else:
+            status = "TIDAK LULUS"
+        if nilai < 75 and hadir < 80:
+            catatan = "nilai dan kehadiran kurang"
+        elif nilai < 75:
+            catatan = "nilai kurang"
+        elif hadir < 80:
+            catatan = "kehadiran kurang"
+        else:
+            catatan = "-"
+        print(f"kategori: {kategori}")
+        print(f"status: {status}")
+        print(f"catatan: {catatan}")
+    else:
+        print("nilai tidak valid")
+- name: catatan memeriksa nilai < 75 sebelum kondisi gabungan
+  code: |
+    # Penentu kategori nilai
+    nama = input().strip()
+    nilai_teks = input().strip()
+    hadir = int(input())
+    print(f"nama: {nama}")
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
+        nilai = int(nilai_teks)
+        if nilai >= 85:
+            kategori = "A"
+        elif nilai >= 75:
+            kategori = "B"
+        elif nilai >= 60:
+            kategori = "C"
+        else:
+            kategori = "D"
+        if nilai >= 75 and hadir >= 80:
+            status = "LULUS"
+        else:
+            status = "TIDAK LULUS"
+        if nilai < 75:
+            catatan = "nilai kurang"
+        elif nilai < 75 and hadir < 80:
+            catatan = "nilai dan kehadiran kurang"
+        elif hadir < 80:
+            catatan = "kehadiran kurang"
+        else:
+            catatan = "-"
+        print(f"kategori: {kategori}")
+        print(f"status: {status}")
+        print(f"catatan: {catatan}")
+    else:
+        print("nilai tidak valid")
+- name: nilai tidak di-strip sebelum isdigit()
+  code: |
+    # Penentu kategori nilai
+    nama = input().strip()
+    nilai_teks = input()
+    hadir = int(input())
+    print(f"nama: {nama}")
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
+        nilai = int(nilai_teks)
+        if nilai >= 85:
+            kategori = "A"
+        elif nilai >= 75:
+            kategori = "B"
+        elif nilai >= 60:
+            kategori = "C"
+        else:
+            kategori = "D"
+        if nilai >= 75 and hadir >= 80:
+            status = "LULUS"
+        else:
+            status = "TIDAK LULUS"
+        if nilai < 75 and hadir < 80:
+            catatan = "nilai dan kehadiran kurang"
+        elif nilai < 75:
+            catatan = "nilai kurang"
+        elif hadir < 80:
+            catatan = "kehadiran kurang"
+        else:
+            catatan = "-"
+        print(f"kategori: {kategori}")
+        print(f"status: {status}")
+        print(f"catatan: {catatan}")
+    else:
+        print("nilai tidak valid")
+- name: batas kehadiran memakai > 80
+  code: |
+    # Penentu kategori nilai
+    nama = input().strip()
+    nilai_teks = input().strip()
+    hadir = int(input())
+    print(f"nama: {nama}")
+    if nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks) <= 100:
+        nilai = int(nilai_teks)
+        if nilai >= 85:
+            kategori = "A"
+        elif nilai >= 75:
+            kategori = "B"
+        elif nilai >= 60:
+            kategori = "C"
+        else:
+            kategori = "D"
+        if nilai >= 75 and hadir > 80:
+            status = "LULUS"
+        else:
+            status = "TIDAK LULUS"
+        if nilai < 75 and hadir <= 80:
+            catatan = "nilai dan kehadiran kurang"
+        elif nilai < 75:
+            catatan = "nilai kurang"
+        elif hadir <= 80:
+            catatan = "kehadiran kurang"
+        else:
+            catatan = "-"
+        print(f"kategori: {kategori}")
+        print(f"status: {status}")
+        print(f"catatan: {catatan}")
+    else:
+        print("nilai tidak valid")
+- name: tanpa pemeriksaan panjang sebelum int() (solusi acuan versi 1.0)
+  code: |
+    # Penentu kategori nilai
+    nama = input().strip()
+    nilai_teks = input().strip()
+    hadir = int(input())
+    print(f"nama: {nama}")
+    if nilai_teks.isdigit() and int(nilai_teks) <= 100:
+        nilai = int(nilai_teks)
+        if nilai >= 85:
+            kategori = "A"
+        elif nilai >= 75:
+            kategori = "B"
+        elif nilai >= 60:
+            kategori = "C"
+        else:
+            kategori = "D"
+        if nilai >= 75 and hadir >= 80:
+            status = "LULUS"
+        else:
+            status = "TIDAK LULUS"
+        if nilai < 75 and hadir < 80:
+            catatan = "nilai dan kehadiran kurang"
+        elif nilai < 75:
+            catatan = "nilai kurang"
+        elif hadir < 80:
+            catatan = "kehadiran kurang"
+        else:
+            catatan = "-"
+        print(f"kategori: {kategori}")
+        print(f"status: {status}")
+        print(f"catatan: {catatan}")
+    else:
+        print("nilai tidak valid")
+constants:
+  key:
+    F2: 'True'
+    F3: C
+  F2_code: |
+    print(not 74 >= 75 and 90 >= 80)
+  F3_code: |
+    n = int(input())
+    if n > 75:
+        print("B")
+    elif n > 60:
+        print("C")
+    else:
+        print("D")
+  F3_input: '75'
+  program_tests_t_ms_total: 3000
+field_rules:
+  program: P1 = isi program Python (berkas `program.py`); dinilai lewat test I/O (KA-02); kode kosong → setiap test
+    FAIL_ERROR
+  text_readable: 'F2: nilai Boolean; dibaca setelah membuang spasi tepi dan satu pasang tanda kutip pembuka/penutup
+    bila ada, tanpa membedakan huruf besar/kecil (`True`, `true`, `"True"` dibaca sebagai True). F3: teks keluaran;
+    dibaca setelah membuang spasi tepi dan satu pasang tanda kutip pembuka/penutup bila ada (`C`, `"C"` dibaca sebagai
+    C)'
+  text_strict: 'K3 (bentuk, bukan nilai): F2 ditulis persis seperti keluaran Python (`True` atau `False`, huruf
+    awal besar, tanpa tanda kutip); F3 ditulis tanpa tanda kutip'
+  validity: Isian kosong/tidak terbaca (F2 selain True/False) → INVALID_ANSWER untuk isian itu saja; pemeriksaan
+    yang depends_on isian itu bernilai 0; isian lain tetap dinilai. Kegagalan aplikasi/konten → EVALUATION_ERROR
+    (D-24 IE-2), bukan skor 0
+  value_compare: F2 dan F3 dibandingkan dengan kunci konstanta (bukan dengan program pelajar); F3 membedakan huruf
+    besar/kecil seperti keluaran Python; program dinilai test I/O (kredit independen MR-2)
+  dependency_rule: 'MR-2: pemeriksaan bernilai 0 bila isian yang dibutuhkannya kosong atau tidak terbaca; tanpa
+    gerbang nol global. Formulir tanpa isian sama sekali = 0 untuk K1–K3 (MR-6)'
+mr_a_mapping: K1 kebenaran nilai (sepuluh test I/O + F2 + F3); K2 isian ada dan terbaca; K3 bentuk ketat F2/F3;
+  K4 penjelasan proyek (K-A, 5 × CE-S1, P = 2). Test I/O membandingkan keluaran persis (KA-02.3); pemeriksaan struktur
+  kode tidak dipakai (D-33 CR-2)
+criteria:
+  K1:
+    name: Kebenaran fungsional
+    points: 60
+    checks:
+    - id: mod-w11.project.K1.c01
+      kind: python_io
+      test_index: 1
+      visibility: visible
+      t_ms: 300
+      points: 5
+      stdin:
+      - Rina Wijaya
+      - '84'
+      - '90'
+      expected_stdout: |
+        nama: Rina Wijaya
+        kategori: B
+        status: LULUS
+        catatan: -
+    - id: mod-w11.project.K1.c02
+      kind: python_io
+      test_index: 2
+      visibility: hidden
+      t_ms: 300
+      points: 5
+      stdin:
+      - '  Budi Santoso '
+      - '74'
+      - '95'
+      expected_stdout: |
+        nama: Budi Santoso
+        kategori: C
+        status: TIDAK LULUS
+        catatan: nilai kurang
+      case_description: nilai satu di bawah batas lulus; nama berspasi di tepi
+    - id: mod-w11.project.K1.c03
+      kind: python_io
+      test_index: 3
+      visibility: hidden
+      t_ms: 300
+      points: 5
+      stdin:
+      - Sri
+      - '75'
+      - '80'
+      expected_stdout: |
+        nama: Sri
+        kategori: B
+        status: LULUS
+        catatan: -
+      case_description: nilai dan kehadiran tepat pada batas lulus
+    - id: mod-w11.project.K1.c04
+      kind: python_io
+      test_index: 4
+      visibility: hidden
+      t_ms: 300
+      points: 5
+      stdin:
+      - Agus
+      - '85'
+      - '79'
+      expected_stdout: |
+        nama: Agus
+        kategori: A
+        status: TIDAK LULUS
+        catatan: kehadiran kurang
+      case_description: nilai tepat pada batas kategori tertinggi; kehadiran satu di bawah batas
+    - id: mod-w11.project.K1.c05
+      kind: python_io
+      test_index: 5
+      visibility: hidden
+      t_ms: 300
+      points: 5
+      stdin:
+      - Nia
+      - 0085
+      - '100'
+      expected_stdout: |
+        nama: Nia
+        nilai tidak valid
+      case_description: nilai berupa digit dengan nol di depan sehingga lebih panjang dari domain nilai
+    - id: mod-w11.project.K1.c06
+      kind: python_io
+      test_index: 6
+      visibility: hidden
+      t_ms: 300
+      points: 5
+      stdin:
+      - Dewi
+      - '60'
+      - '70'
+      expected_stdout: |
+        nama: Dewi
+        kategori: C
+        status: TIDAK LULUS
+        catatan: nilai dan kehadiran kurang
+      case_description: nilai tepat pada batas kategori ketiga; nilai dan kehadiran sama-sama kurang
+    - id: mod-w11.project.K1.c07
+      kind: python_io
+      test_index: 7
+      visibility: hidden
+      t_ms: 300
+      points: 5
+      stdin:
+      - Tono
+      - '59'
+      - '85'
+      expected_stdout: |
+        nama: Tono
+        kategori: D
+        status: TIDAK LULUS
+        catatan: nilai kurang
+      case_description: nilai satu di bawah batas kategori ketiga
+    - id: mod-w11.project.K1.c08
+      kind: python_io
+      test_index: 8
+      visibility: hidden
+      t_ms: 300
+      points: 5
+      stdin:
+      - Ika
+      - ' 100 '
+      - '80'
+      expected_stdout: |
+        nama: Ika
+        kategori: A
+        status: LULUS
+        catatan: -
+      case_description: nilai maksimum dengan spasi di tepi; kehadiran tepat pada batas
+    - id: mod-w11.project.K1.c09
+      kind: python_io
+      test_index: 9
+      visibility: hidden
+      t_ms: 300
+      points: 5
+      stdin:
+      - Joko
+      - 8O
+      - '90'
+      expected_stdout: |
+        nama: Joko
+        nilai tidak valid
+      case_description: nilai memuat huruf O (salah ketik)
+    - id: mod-w11.project.K1.c10
+      kind: python_io
+      test_index: 10
+      visibility: hidden
+      t_ms: 300
+      points: 5
+      stdin:
+      - Lina
+      - '101'
+      - '90'
+      expected_stdout: |
+        nama: Lina
+        nilai tidak valid
+      case_description: nilai berupa angka tetapi melebihi batas atas
+    - id: mod-w11.project.K1.c11
+      rule: F2 = True (setelah text_readable)
+      depends_on:
+      - F2 terbaca
+      points: 5
+    - id: mod-w11.project.K1.c12
+      rule: F3 = C (setelah text_readable; huruf besar)
+      depends_on:
+      - F3 terbaca
+      points: 5
+  K2:
+    name: Kelengkapan deliverable
+    points: 20
+    checks:
+    - id: mod-w11.project.K2.c01
+      rule: P1 tidak kosong (memuat minimal satu baris selain komentar)
+      depends_on:
+      - P1
+      points: 6
+    - id: mod-w11.project.K2.c02
+      rule: F2 terbaca menurut text_readable
+      depends_on:
+      - F2
+      points: 7
+    - id: mod-w11.project.K2.c03
+      rule: F3 terbaca menurut text_readable
+      depends_on:
+      - F3
+      points: 7
+  K3:
+    name: Struktur dan format
+    points: 10
+    checks:
+    - id: mod-w11.project.K3.c01
+      rule: F2 terbaca DAN text_strict (`True`/`False` persis, tanpa tanda kutip)
+      depends_on:
+      - F2
+      points: 5
+    - id: mod-w11.project.K3.c02
+      rule: F3 terbaca DAN text_strict (tanpa tanda kutip)
+      depends_on:
+      - F3
+      points: 5
+  K4:
+    name: Penjelasan proyek (komposisi K-A, 5 × CE-S1, P = 2)
+    points: 10
+    note: 'Soal tentang tugas proyek ini; terpisah dari komponen Concept explanation W11 (D-33 A.2a). Posisi kunci:
+      c, a, d, b, c'
+    items:
+    - id: mod-w11.project.K4.q1
+      lo: comp-w11-validate-01
+      stem: Mengapa kondisi validasi ditulis `nilai_teks.isdigit() and len(nilai_teks) <= 3 and int(nilai_teks)
+        <= 100`, dengan `int()` di operand paling kanan?
+      options:
+        a: Karena `and` selalu menghitung semua operand, jadi urutannya hanya soal gaya
+        b: Karena `isdigit()` harus ditulis sebelum perbandingan apa pun
+        c: Karena `and` menghitung operand dari kiri dan berhenti pada operand pertama yang False, sehingga `int()`
+          tidak dijalankan untuk teks seperti `8O` atau teks digit yang terlalu panjang (tidak ada ValueError)
+        d: Karena `isdigit()` mengubah teks menjadi bilangan sebelum dibandingkan
+      key: c
+      points: 2
+      feedback: 'Evaluasi hubung-singkat: operand berikutnya pada `and` tidak dihitung setelah ada operand yang
+        False (pelajaran 2 dan 4).'
+    - id: mod-w11.project.K4.q2
+      lo: comp-w11-elif-01
+      stem: Mengapa kategori diperiksa mulai dari `nilai >= 85`, lalu `>= 75`, lalu `>= 60`?
+      options:
+        a: Karena Python menjalankan cabang pertama yang kondisinya True; bila `>= 60` diperiksa lebih dulu, nilai
+          90 juga menjadi C
+        b: Karena Python mengurutkan kondisi dari yang terbesar secara otomatis
+        c: Karena `elif` hanya boleh memakai bilangan yang makin kecil
+        d: Karena urutan kondisi tidak memengaruhi hasil; urutan itu hanya kebiasaan
+      key: a
+      points: 2
+      feedback: Rantai if–elif diperiksa dari atas; cabang pertama yang True dijalankan (pelajaran 3).
+    - id: mod-w11.project.K4.q3
+      lo: comp-w11-logic-01
+      stem: Status LULUS memakai `nilai >= 75 and hadir >= 80`. Mengapa `and`, bukan `or`?
+      options:
+        a: Karena `or` tidak boleh dipakai di dalam `if`
+        b: Karena `and` dihitung lebih cepat daripada `or`
+        c: Karena `or` menghasilkan bilangan, bukan `True`/`False`
+        d: Karena lulus menuntut kedua syarat terpenuhi; dengan `or`, nilai 85 dengan kehadiran 79 ikut LULUS
+      key: d
+      points: 2
+      feedback: '`and` True hanya bila kedua operand True (pelajaran 2).'
+    - id: mod-w11.project.K4.q4
+      lo: comp-w11-compare-01
+      stem: Mengapa batas kategori B ditulis `nilai >= 75`, bukan `nilai > 75`?
+      options:
+        a: Karena `>` tidak boleh dipakai untuk bilangan bulat
+        b: Karena nilai tepat 75 termasuk kategori B; dengan `> 75`, nilai 75 menjadi C
+        c: Karena `>=` lebih cepat dihitung daripada `>`
+        d: Karena untuk bilangan bulat `> 75` sama dengan `>= 75`
+      key: b
+      points: 2
+      feedback: '`>=` mencakup sama dengan; `>` tidak (pelajaran 1).'
+    - id: mod-w11.project.K4.q5
+      lo: comp-w11-elif-01
+      stem: Mengapa kondisi `nilai < 75 and hadir < 80` diperiksa paling awal dalam rantai catatan?
+      options:
+        a: Karena kondisi dengan `and` wajib ditulis pertama
+        b: Karena kondisi itu paling sering bernilai True
+        c: Karena bila `nilai < 75` diperiksa lebih dulu, siswa yang nilai dan kehadirannya sama-sama kurang hanya
+          mendapat catatan `nilai kurang`
+        d: Karena Python memeriksa `elif` dari bawah ke atas
+      key: c
+      points: 2
+      feedback: Kondisi yang lebih khusus ditulis sebelum kondisi yang lebih umum (pelajaran 3).
+point_check: K1 10×5 + 5 + 5 = 60; K2 6 + 7 + 7 = 20; K3 5 + 5 = 10; K4 5×2 = 10; total 100
+solution_analysis:
+  program: Solusi acuan menghasilkan sepuluh keluaran test (CPython desktop 3.10–3.13). Test memvariasikan batas
+    setiap kategori (85/84, 75/74, 60/59), batas kehadiran (80/79), keempat catatan, spasi tepi, dan tiga jenis
+    nilai tidak valid (huruf, di atas 100, dan nol di depan yang melebihi panjang domain 1–3 digit). Batas 84 ada
+    di test terlihat; test 5 (`0085`) membedakan solusi tanpa pemeriksaan panjang (W11-F05 batch 2)
+  validation: 'Validasi otomatis sebelum konversi (KA-08.4): `isdigit()` lalu `len(nilai_teks) <= 3` di kiri `and`,
+    sehingga `int()` tidak dijalankan untuk teks bukan angka atau teks digit yang lebih panjang dari domain nilai
+    (hubung-singkat). Pemeriksaan panjang diperlukan karena CPython yang diuji menolak teks digit lebih dari 4300
+    digit dengan ValueError (W11-F05). Kehadiran dijamin domain bilangan bulat 1–3 digit, sehingga dikonversi tanpa
+    pemeriksaan'
+  equivalent_forms: 'Bentuk setara yang lulus semua test: validasi bersarang (`if teks.isdigit() and len(teks) <=
+    3:` lalu `if n <= 100:`), rentang berantai (`75 <= n <= 84`), status bersarang, dan negasi `not n >= 75`'
+  t_ms: 10 test × 300 ms = 3.000 ms (batas D-24/D-35). Waktu jalan solusi acuan di CPython desktop dicetak generator
+    sebagai informasi, bukan asersi dan bukan pengukuran runtime Android (O-04 NOT VERIFIED)
+  reference_strict:
+    F2: 'True'
+    F3: C
+reviewer_examples:
+- id: E01
+  case: Isian acuan
+  K1: 60
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 100
+- id: E02
+  case: Tanpa isdigit sebelum int()
+  K1: 55
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 95
+- id: E03
+  case: Operand and ditukar (int() lebih dulu)
+  K1: 55
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 95
+- id: E04
+  case: Tanpa batas atas 100
+  K1: 55
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 95
+- id: E05
+  case: Urutan kategori dari ambang terkecil
+  K1: 40
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 80
+- id: E06
+  case: Status memakai or
+  K1: 45
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 85
+- id: E07
+  case: Bentuk setara (bersarang, rentang berantai)
+  K1: 60
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 100
+- id: E08
+  case: F2 = `true` (huruf kecil)
+  K1: 60
+  K2: 20
+  K3: 5
+  K4: 10
+  total: 95
+- id: E09
+  case: F2 = `False`
+  K1: 55
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 95
+- id: E10
+  case: F3 = `"C"` (bertanda kutip)
+  K1: 60
+  K2: 20
+  K3: 5
+  K4: 10
+  total: 95
+- id: E11
+  case: F3 = `B`
+  K1: 55
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 95
+- id: E12
+  case: Program memakai prompt di input()
+  K1: 10
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 50
+- id: E13
+  case: Program kosong, isian lain benar
+  K1: 10
+  K2: 14
+  K3: 10
+  K4: 10
+  total: 44
+- id: E14
+  case: Semua isian kosong
+  K1: 0
+  K2: 0
+  K3: 0
+  K4: 0
+  total: 0
+- id: E15
+  case: K4 dua jawaban salah
+  K1: 60
+  K2: 20
+  K3: 10
+  K4: 6
+  total: 96
+- id: E16
+  case: Tanpa pemeriksaan panjang (solusi acuan 1.0)
+  K1: 55
+  K2: 20
+  K3: 10
+  K4: 10
+  total: 95
+nongraded_length_tests:
+  status: 'NON-GRADED (W11-F05): 0 poin, bukan bagian kriteria K1–K4, tidak dijalankan pemeriksa aplikasi, dan tidak
+    memakai anggaran t_ms. Keluaran ditulis tangan lalu dicocokkan dengan solusi acuan oleh generator dan verification/xver/f05_length.py
+    (CPython desktop, bukan runtime Android). Jumlah test bernilai, bobot, dan anggaran waktu tidak berubah'
+  stdin_notation: Unsur stdin berbentuk {prefix, repeat, count, suffix} berarti prefix + repeat diulang count kali
+    + suffix (agar berkas tidak memuat ribuan digit)
+  tests:
+  - id: L01
+    case: nilai tepat 3 digit dan tepat batas atas, sah
+    stdin:
+    - Uji
+    - '100'
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      kategori: A
+      status: LULUS
+      catatan: -
+  - id: L02
+    case: nol di depan, total 3 karakter, sah (85)
+    stdin:
+    - Uji
+    - 085
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      kategori: A
+      status: LULUS
+      catatan: -
+  - id: L03
+    case: nol di depan, total 4 karakter, melewati batas panjang
+    stdin:
+    - Uji
+    - 0085
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L04
+    case: nilai 4 digit
+    stdin:
+    - Uji
+    - '1000'
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L05
+    case: nilai 3 digit tetapi di atas 100
+    stdin:
+    - Uji
+    - '999'
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L06
+    case: '5000 digit 9 (tanpa pemeriksaan panjang: ValueError di int())'
+    stdin:
+    - Uji
+    - prefix: ''
+      repeat: '9'
+      count: 5000
+      suffix: ''
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L07
+    case: 5000 nol di depan lalu 75 (nol di depan ikut dihitung batas int())
+    stdin:
+    - Uji
+    - prefix: ''
+      repeat: '0'
+      count: 5000
+      suffix: '75'
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L08
+    case: nilai kosong
+    stdin:
+    - Uji
+    - ''
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L09
+    case: nilai hanya spasi (kosong setelah strip)
+    stdin:
+    - Uji
+    - '   '
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L10
+    case: nilai satu digit berspasi di tepi, sah
+    stdin:
+    - Uji
+    - ' 7 '
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      kategori: D
+      status: TIDAK LULUS
+      catatan: nilai kurang
+  - id: L11
+    case: tanda minus (bukan digit)
+    stdin:
+    - Uji
+    - '-5'
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  - id: L12
+    case: nilai minimum, sah
+    stdin:
+    - Uji
+    - '0'
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      kategori: D
+      status: TIDAK LULUS
+      catatan: nilai kurang
+  - id: L13
+    case: spasi di tengah (bukan digit)
+    stdin:
+    - Uji
+    - 7 5
+    - '90'
+    expected_stdout: |-
+      nama: Uji
+      nilai tidak valid
+  without_length_check:
+    name: tanpa pemeriksaan panjang (len) sebelum int() — solusi acuan versi 1.0
+    code: |
+      # Penentu kategori nilai
+      nama = input().strip()
+      nilai_teks = input().strip()
+      hadir = int(input())
+      print(f"nama: {nama}")
+      if nilai_teks.isdigit() and int(nilai_teks) <= 100:
+          nilai = int(nilai_teks)
+          if nilai >= 85:
+              kategori = "A"
+          elif nilai >= 75:
+              kategori = "B"
+          elif nilai >= 60:
+              kategori = "C"
+          else:
+              kategori = "D"
+          if nilai >= 75 and hadir >= 80:
+              status = "LULUS"
+          else:
+              status = "TIDAK LULUS"
+          if nilai < 75 and hadir < 80:
+              catatan = "nilai dan kehadiran kurang"
+          elif nilai < 75:
+              catatan = "nilai kurang"
+          elif hadir < 80:
+              catatan = "kehadiran kurang"
+          else:
+              catatan = "-"
+          print(f"kategori: {kategori}")
+          print(f"status: {status}")
+          print(f"catatan: {catatan}")
+      else:
+          print("nilai tidak valid")
+    graded_result: FAIL_OUTPUT pada test bernilai c05 (`0085` diterima sebagai 85); PASS pada sembilan test lain.
+      Model ini juga tercantum di negative_examples (W11-F05 batch 2)
+    nongraded_result: FAIL_ERROR (ValueError) pada L06, L07; FAIL_OUTPUT pada L03 (`0085` diterima sebagai 85)

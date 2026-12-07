@@ -1,0 +1,68 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s12
+competency: comp-w11-if-01
+format: TF-4
+difficulty: D1
+max_points: 2
+estimated_seconds: 90
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s12-a
+  variant_id: mod-w11.theory.s12.vA
+  item_version: '1.0'
+  stem: Telusuri program berikut dengan masukan `7`. Apa outputnya (baris dipisah ` / `)?
+  code: |
+    stok = int(input())
+    if stok < 5:
+        print("pesan ulang")
+        print("stok menipis")
+    print("cek selesai")
+  input_lines:
+  - '7'
+  options:
+  - id: a
+    text: '`pesan ulang / stok menipis / cek selesai`'
+  - id: b
+    text: '`stok menipis / cek selesai`'
+  - id: c
+    text: Tidak ada output
+  - id: d
+    text: '`cek selesai`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`7 < 5` bernilai False, jadi blok if dilewati'
+    b: Semua baris yang menjorok sama di bawah `if` adalah satu blok; dilewati bersama
+    c: '`print("cek selesai")` tidak menjorok, jadi di luar blok if dan selalu dijalankan'
+  explanation: Kedua baris yang menjorok di bawah `if` membentuk **satu blok**. Karena `7 < 5` bernilai `False`,
+    seluruh blok dilewati. `print("cek selesai")` tidak menjorok, jadi selalu dijalankan.
+- item_id: item-w11-t-s12-b
+  variant_id: mod-w11.theory.s12.vB
+  item_version: '1.0'
+  stem: Telusuri program berikut dengan masukan `90`. Apa outputnya (baris dipisah ` / `)?
+  code: |
+    poin = int(input())
+    if poin >= 100:
+        print("hadiah")
+        print("poin dikurangi 100")
+    print("terima kasih")
+  input_lines:
+  - '90'
+  options:
+  - id: a
+    text: '`hadiah / poin dikurangi 100 / terima kasih`'
+  - id: b
+    text: '`terima kasih`'
+  - id: c
+    text: '`poin dikurangi 100 / terima kasih`'
+  - id: d
+    text: Tidak ada output
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`90 >= 100` bernilai False, jadi blok if dilewati'
+    c: Semua baris yang menjorok sama di bawah `if` adalah satu blok; dilewati bersama
+    d: '`print("terima kasih")` tidak menjorok, jadi di luar blok if dan selalu dijalankan'
+  explanation: Kedua baris yang menjorok di bawah `if` membentuk **satu blok**. Karena `90 >= 100` bernilai `False`,
+    seluruh blok dilewati. `print("terima kasih")` tidak menjorok, jadi selalu dijalankan.

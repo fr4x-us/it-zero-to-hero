@@ -1,0 +1,124 @@
+# W11 — ikhtisar modul (TPL-01, TPL-02, TPL-03, TPL-15, TPL-17, TPL-18). Dokumentasi konten; bukan kode aplikasi.
+module_id: mod-w11
+phase: phase-3
+week: 11
+title: "Kondisi"
+locked_scope: "W11 Kondisi (B01 M-02, D-01 M-02; fase 3 Python D-32; subset KA-01 W11: if, if–else, if–elif–else, kondisi bersarang, perbandingan == != < <= > >=, logika and/or/not, not in; tanpa perulangan, fungsi, atau exception; lab Python, runtime O-04)"
+language: id
+content_version: "1.1"   # TPL-17 minor: io_contract — batas int() pada teks digit panjang dan jumlah digit domain (W11-F05)
+status:
+  documentation: PRODUCED          # konten lengkap ditulis (CB-3.3, Issue #68)
+  reviewed: CLAUDE_SELF_REVIEW     # review dokumentasi oleh penyusun; lihat review.md
+  owner_accepted: NO               # belum diterima owner; penerimaan dicatat tugas INT jangkar (MULTI_AGENT_PROTOCOL MA-P8)
+  runtime_verified: NOT_VERIFIED   # runtime Python aplikasi O-04/LB-2 NOT VERIFIED; kunci diverifikasi CPython desktop (I54:K-4), bukan runtime Android
+  learner_tested: NO               # estimasi durasi belum diuji dengan pelajar
+audience: "Pelajar yang telah menyelesaikan W1–W10 (dapat menulis program Python berurutan yang mengonversi input dan mengolah teks, list, dan dict)"
+prerequisites: [mod-w10]
+nominal_minutes: 480
+objective_source: "Kerangka W11 \"Kondisi\" (D-01 M-02), subset Python W11 kontrak KA-01 (I54:K-3), jembatan KA-07.2 (W6 AND/OR/NOT → and/or/not, prioritas not > and > or), validasi sebelum konversi KA-08.4, pola pengecekan kunci KA-10.5, dan kebutuhan capstone KA-10.8 (kondisi dan and/or/not). Rumusan LO rinci disusun penyusun mengikuti pola W1–W10 (CU-1 tetap PROPOSED) — bukan keputusan owner baru"
+python_scope: "Subset kumulatif W9–W11 (KA-01): W10 + pernyataan if, if–else, if–elif–else, if bersarang; perbandingan == != < <= > >= (termasuk perbandingan berantai); logika and, or, not; operator not in. Tanpa perulangan, fungsi buatan sendiri, ekspresi kondisional a if c else b, is/is not, None, round(), import, atau try/except (D-32, KA-01, KA-08). Builtin dan metode sama dengan W10"
+io_contract: "Lab dan proyek mengikuti KA-02 (stdin per baris, input() tanpa prompt, normalisasi stdout) dan KA-08 (error dinilai dari jenis dan nomor baris; validasi otomatis sebelum konversi dengan if + isdigit/len/perbandingan, KA-08.4). Domain karakter semua masukan: ASCII yang dapat diketik di keyboard biasa (huruf Latin, digit 0–9, spasi, tanda baca); dalam domain ini isdigit() bernilai True hanya untuk digit 0–9 (W10-F01). isdigit() True belum menjamin int() berhasil: CPython yang diuji (3.10.20–3.13.18) menolak teks digit lebih dari 4300 digit dengan ValueError, sehingga nilai yang tidak dijamin juga diperiksa panjangnya dengan len() sebelum int() memakai batas dari domain data (W11-F05). Nilai yang dijamin domain berupa bilangan bulat ditulis dengan jumlah digit terbatas dan dikonversi tanpa pemeriksaan"
+notation: "Nilai Boolean Python True/False (W6 menulis 1/0 dan BENAR/SALAH); operator W6 AND/OR/NOT ditulis and/or/not dengan prioritas not → and → or (jembatan KA-07.2 di pelajaran 2). Perbandingan dikelompokkan sebelum not"
+
+learning_objectives:
+  - id: LO1
+    competency: comp-w11-compare-01
+    text: "Menulis dan mengevaluasi perbandingan == != < <= > >= pada bilangan dan teks: hasilnya bool; int dan float dibandingkan menurut nilai; teks dibandingkan karakter demi karakter menurut kode karakter (ASCII); urutan bilangan dengan teks menghasilkan TypeError; membedakan = dari =="
+  - id: LO2
+    competency: comp-w11-logic-01
+    text: "Menggabungkan kondisi dengan and, or, not, dan not in sesuai tabel kebenaran W6 dan prioritas perbandingan → not → and → or; menjelaskan evaluasi hubung-singkat dan menegasikan kondisi gabungan (De Morgan)"
+  - id: LO3
+    competency: comp-w11-if-01
+    text: "Menulis if dan if–else dengan titik dua dan indentasi yang benar; menelusuri blok mana yang dijalankan; mengenali SyntaxError karena = di kondisi"
+  - id: LO4
+    competency: comp-w11-elif-01
+    text: "Menyusun dan menelusuri if–elif–else: kondisi diperiksa dari atas, hanya cabang pertama yang True dijalankan, else bila semua False; memilih urutan dan operator batas (>= atau >) untuk rentang nilai"
+  - id: LO5
+    competency: comp-w11-nested-01
+    text: "Menulis dan menelusuri kondisi bersarang: kondisi dalam hanya diperiksa bila kondisi luar True; else berpasangan dengan if yang indentasinya sama; bentuk bersarang tanpa else setara dengan and"
+  - id: LO6
+    competency: comp-w11-validate-01
+    text: "Memvalidasi masukan secara otomatis sebelum konversi (strip, len, isdigit, perbandingan rentang) untuk masukan ASCII, memakai hubung-singkat and sebagai pengaman, dan memakai if k in d untuk menambah atau memberi nilai awal di dict"
+
+objective_mapping:
+  LO1: {lessons: [les-01], practice: [prac-01], theory_slots: [s01, s02, s04], lab: [act-01.c01–c03, act-02.c01–c05], project: [K1.c01–c10, K4.q4], concept_slots: [s01]}
+  LO2: {lessons: [les-02], practice: [prac-02], theory_slots: [s05, s06, s07, s08, s09], lab: [act-02.c01–c05, act-03.c01–c03], project: [K1.c01–c10, K1.c11, K4.q1, K4.q3], concept_slots: [s02]}
+  LO3: {lessons: [les-03], practice: [prac-03], theory_slots: [s03, s10, s12], lab: [act-01.c01–c03], project: [K1.c01–c10], concept_slots: [s03]}
+  LO4: {lessons: [les-03], practice: [prac-03], theory_slots: [s11, s13, s14, s15, s16], lab: [act-02.c01–c05], project: [K1.c01–c10, K1.c12, K4.q2, K4.q5], concept_slots: [s04]}
+  LO5: {lessons: [les-04], practice: [prac-04], theory_slots: [s17, s18], lab: [act-03.c01–c03], project: [K1.c01–c10], concept_slots: [s05]}
+  LO6: {lessons: [les-04], practice: [prac-04], theory_slots: [s19, s20], lab: [act-03.c01–c03], project: [K1.c01–c10, K4.q1], concept_slots: [s06]}
+
+lessons:
+  - {id: mod-w11.les-01, file: lessons/les-01.md, minutes: 40}
+  - {id: mod-w11.les-02, file: lessons/les-02.md, minutes: 40}
+  - {id: mod-w11.les-03, file: lessons/les-03.md, minutes: 35}
+  - {id: mod-w11.les-04, file: lessons/les-04.md, minutes: 35}
+practice_sets:
+  - {id: mod-w11.prac-01, lesson: mod-w11.les-01}
+  - {id: mod-w11.prac-02, lesson: mod-w11.les-02}
+  - {id: mod-w11.prac-03, lesson: mod-w11.les-03}
+  - {id: mod-w11.prac-04, lesson: mod-w11.les-04}
+
+components:
+  - {id: mod-w11.theory, weight_percent: 30, max_points: 56, blueprint: theory/blueprint.yaml, items_dir: theory/items, slots: 20, variants_per_slot: 2, items: 40}
+  - {id: mod-w11.lab, weight_percent: 40, max_points: 100, activities: [lab/act-01, lab/act-02, lab/act-03], activity_max_points: [30, 40, 30], variants_per_activity: 2, specifications: 6, attempt_scope: "RA-1 (seluruh komponen)", lab_kind: python}
+  - {id: mod-w11.project, weight_percent: 20, max_points: 100, spec: project/spec.md, rubric: project/rubric.yaml, remedial: MPV-A, project_kind: python}
+  - {id: mod-w11.concept, weight_percent: 10, max_points: 20, items_dir: concept/items, slots: 6, variants_per_slot: 2, items: 12, slot_max_points: {s01: 4, s02: 3, s03: 4, s04: 3, s05: 3, s06: 3}}
+pass_rule: "PASSED ⇔ 4·e ≥ 3·m untuk setiap komponen (skor terbaik) DAN Σ bobot·e/m ≥ 80% secara eksak (NP-4, D-04, D-12)"
+
+unscored_reflection:
+  id: mod-w11.reflection
+  prompt: "Tuliskan satu aturan dari kehidupan sehari-hari (mis. syarat ikut lomba atau aturan diskon) yang memakai 'dan' atau 'atau'. Tulis aturan itu sebagai kondisi Python, lalu sebutkan nilai batas yang perlu diuji."
+  scored: false
+  xp: none
+
+xp:
+  identities:
+    - {xp_id: mod-w11.les-01, amount: 5, eligibility: "Pelajaran dibuka sampai bagian akhir untuk pertama kali (XE-4)"}
+    - {xp_id: mod-w11.les-02, amount: 5, eligibility: "idem"}
+    - {xp_id: mod-w11.les-03, amount: 5, eligibility: "idem"}
+    - {xp_id: mod-w11.les-04, amount: 5, eligibility: "idem"}
+    - {xp_id: mod-w11.prac-01, amount: 10, eligibility: "Set latihan diselesaikan pertama kali, berapa pun hasilnya (XE-4)"}
+    - {xp_id: mod-w11.prac-02, amount: 10, eligibility: "idem"}
+    - {xp_id: mod-w11.prac-03, amount: 10, eligibility: "idem"}
+    - {xp_id: mod-w11.prac-04, amount: 10, eligibility: "idem"}
+    - {xp_id: mod-w11.theory, amount: 50, eligibility: "Attempt selesai pertama dengan 4·e ≥ 3·56 (e ≥ 42) (XE-B, XE-1)"}
+    - {xp_id: mod-w11.lab, amount: 70, eligibility: "Attempt komponen selesai pertama (LA-2) dengan 4·e ≥ 3·100 (e ≥ 75)"}
+    - {xp_id: mod-w11.project, amount: 50, eligibility: "Attempt selesai pertama dengan 4·e ≥ 3·100 (e ≥ 75)"}
+    - {xp_id: mod-w11.concept, amount: 25, eligibility: "Attempt selesai pertama dengan 4·e ≥ 3·20 (e ≥ 15)"}
+    - {xp_id: mod-w11.passed, amount: 50, eligibility: "Modul W11 pertama kali berstatus PASSED (XE-5)"}
+  total_obtainable: 305
+  not_identities: ["aktivitas lab individual (XI-2)", "varian soal (XI-5)", "Jalankan/latihan lab (menjalankan kode tanpa menyerahkan)", "refleksi tanpa skor", "attempt remedial atau perbaikan setelah award"]
+
+schedule:             # HA-A fase 3 (D-32): M 150, U 45, L 150, P 90, C 30, R 15 = 480 menit
+  allocation_minutes: {material_and_practice: 150, theory_exam_and_review: 45, laboratory: 150, mini_project: 90, concept_explanation: 30, scheduled_review_and_remedial_preparation: 15}
+  total_minutes: 480
+  lab_activity_minutes: {act-01: 50, act-02: 50, act-03: 50}
+  theory_exam:
+    standard_minutes: 33                 # rumus A.4 dari blueprint W11: S = 1.680 → ⌈1.848/60⌉ + 2
+    scheduled_feedback_review_minutes: 12
+    accessibility_TA_B_minutes: 50      # ⌈33 × 3/2⌉; di luar 480 menit nominal (TA-3)
+    optional_additional_review: "Di luar nominal; bergantung pelajar"
+  suggested_sessions:
+    - {session: 1, minutes: 200, content: "les-01 (40) · les-02 (40) · les-03 (35) · les-04 (35) · lab act-01 (50)"}
+    - {session: 2, minutes: 280, content: "lab act-02 (50) · lab act-03 (50) · mini-project (90) · concept (30) · review terjadwal (15) · ujian teori (33) + review umpan balik (12)"}
+  outside_nominal: ["perpanjangan aksesibilitas", "attempt remedial", "review tambahan opsional"]
+
+capstone_supply:      # KA-10.8 (W11: kondisi dan and/or/not) + KA-08.4 + KA-10.5; rincian bukti: review.md §16
+  kondisi_if_elif_else: [theory s10, theory s11, theory s13, theory s14, theory s15, concept s03, concept s04, lab act-01, lab act-02, project K1, project K4.q2]
+  and_or_not: [theory s05, theory s06, theory s07, theory s09, theory s16, concept s02, lab act-02, project K1, project K4.q3]
+  hubung_singkat_pengaman: [theory s08, concept s06, lab act-03, project K1.c09, project K4.q1]
+  validasi_sebelum_konversi: [theory s19, concept s06, lab act-03, project K1.c09–c10]
+  if_k_in_d: [theory s20, concept s06, lab act-03]
+  perbandingan_batas: [theory s01, theory s02, theory s13, theory s16, concept s01, lab act-01, lab act-02, project K1, project K4.q4]
+
+versioning:
+  module: "1.0"
+  rule: "Perubahan typo/klarifikasi → minor (1.1); perubahan kunci, poin, test, atau isi soal → mayor (2.0); xp_id dan item_id tidak berubah bila tujuan belajar sama (XI-6)"
+counts:
+  lessons: 4
+  practice_sets: 4
+  theory_items: 40
+  lab_specifications: 6
+  mini_projects: 1
+  concept_items: 12

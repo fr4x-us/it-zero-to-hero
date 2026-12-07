@@ -1,0 +1,62 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s16
+competency: comp-w11-elif-01
+format: TF-2
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s16-a
+  variant_id: mod-w11.theory.s16.vA
+  item_version: '1.0'
+  stem: '`n` adalah bilangan bulat 0–100. Pilih **semua** kondisi yang bernilai `True` **tepat** untuk n = 75 sampai
+    84 (dan `False` untuk nilai lain).'
+  options:
+  - id: a
+    text: '`n >= 75 and n < 85`'
+  - id: b
+    text: '`75 <= n <= 84`'
+  - id: c
+    text: '`n > 75 and n < 84`'
+  - id: d
+    text: '`n >= 75 or n <= 84`'
+  - id: e
+    text: '`not (n < 75 or n > 84)`'
+  key:
+  - a
+  - b
+  - e
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    c: '`>` dan `<` tidak mencakup 75 dan 84'
+    d: Dengan `or`, setiap n bernilai True (setiap bilangan ≥ 75 atau ≤ 84)
+  explanation: 75 sampai 84 berarti n ≥ 75 **dan** n ≤ 84 (sama dengan n < 85). Perbandingan berantai `75 <= n <=
+    84` berarti `75 <= n and n <= 84`. Negasi "di luar rentang" juga tepat.
+- item_id: item-w11-t-s16-b
+  variant_id: mod-w11.theory.s16.vB
+  item_version: '1.0'
+  stem: '`n` adalah bilangan bulat 0–100. Pilih **semua** kondisi yang bernilai `True` **tepat** untuk n = 60 sampai
+    74 (dan `False` untuk nilai lain).'
+  options:
+  - id: a
+    text: '`n >= 60 or n < 75`'
+  - id: b
+    text: '`60 <= n < 75`'
+  - id: c
+    text: '`n >= 60 and n <= 74`'
+  - id: d
+    text: '`n > 60 and n < 74`'
+  - id: e
+    text: '`not (n < 60 or n >= 75)`'
+  key:
+  - b
+  - c
+  - e
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Dengan `or`, setiap n bernilai True (setiap bilangan ≥ 60 atau < 75)
+    d: '`>` dan `<` tidak mencakup 60 dan 74'
+  explanation: 60 sampai 74 berarti n ≥ 60 **dan** n ≤ 74 (sama dengan n < 75). Perbandingan berantai `60 <= n <
+    75` berarti `60 <= n and n < 75`. Negasi "di luar rentang" juga tepat.

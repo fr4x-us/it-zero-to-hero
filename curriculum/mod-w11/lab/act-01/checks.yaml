@@ -1,0 +1,229 @@
+# W11 — pemeriksaan lab kode (kunci; tidak ditampilkan sebelum dievaluasi). Kontrak KA-01, KA-02, KA-08, KA-10.5
+activity_id: mod-w11.lab.act-01
+name: Tarif dengan if–else dan perbandingan (<, ==, normalisasi teks)
+lab_kind: python
+competencies:
+- comp-w11-compare-01
+- comp-w11-if-01
+max_points: 30
+estimated_minutes: 50
+content_version: '1.1'
+xp: Tidak ada identitas XP per aktivitas; XP pada identitas komponen mod-w11.lab (D-28 XI-2)
+io_contract: 'KA-02: stdin satu nilai per baris; input() tanpa prompt; stdout dinormalisasi (CRLF → LF, spasi/tab
+  akhir baris dan baris kosong di akhir dibuang) lalu dibandingkan persis; domain karakter: semua masukan hanya
+  memuat karakter ASCII yang dapat diketik di keyboard biasa (huruf Latin, digit 0–9, spasi, tanda baca), sehingga
+  isdigit() bernilai True hanya untuk teks digit 0–9 (W10-F01). Itu belum menjamin int() berhasil: CPython yang
+  diuji (3.10.20, 3.11.18, 3.12.3, 3.13.18) menolak teks digit lebih dari 4300 digit (nol di depan ikut dihitung)
+  dengan ValueError. Karena itu setiap nilai yang domainnya tidak dijamin diperiksa isdigit() DAN panjangnya dengan
+  len() sebelum int(), dan setiap nilai yang dijamin sah ditulis dengan jumlah digit terbatas (KA-08.4, W11-F05)'
+result_codes: PASS / FAIL_OUTPUT / FAIL_ERROR / FAIL_TIMEOUT / FAIL_OUTPUT_LIMIT / NOT_RUN_LEARNER / EVALUATION_ERROR
+  (CU-6 §5, D-24)
+answer_validation: Program kosong → setiap test FAIL_ERROR (0 poin); test lain tetap dinilai (kredit per test, LW-B)
+infrastructure: Kegagalan infrastruktur → EVALUATION_ERROR, evaluasi diulang dari submission yang sama tanpa attempt
+  baru (D-24 IE-2); bukan skor 0
+hidden_test_feedback: Test tersembunyi hanya menampilkan kode hasil dan case_description; tanpa input mentah, output
+  diharapkan, atau output pelajar (D-36 HF-A). Test terlihat menampilkan semuanya
+runtime: 'Lab kode Python: runtime aplikasi O-04 NOT VERIFIED (dapat diterima sebagai perencanaan, RM:RV-1); kunci
+  dan fixture diverifikasi CPython desktop (I54:K-4), bukan runtime Android'
+feedback_stage: 'Setelah aktivitas dievaluasi: kode hasil per test; test terlihat beserta input dan output'
+variants:
+- variant_id: mod-w11.lab.act-01.vA
+  reference_solution: |
+    # tiket wahana
+    usia = int(input())
+    kode = input().strip().upper()
+    if usia < 12:
+        jenis = "anak"
+        harga = 20000
+    else:
+        jenis = "dewasa"
+        harga = 35000
+    if kode == "HEMAT":
+        harga = harga - 5000
+    print(f"tiket: {jenis}")
+    print(f"harga: {harga}")
+  negative_examples:
+  - name: batas usia memakai <= (usia 12 dianggap anak)
+    code: |
+      # tiket wahana
+      usia = int(input())
+      kode = input().strip().upper()
+      if usia <= 12:
+          jenis = "anak"
+          harga = 20000
+      else:
+          jenis = "dewasa"
+          harga = 35000
+      if kode == "HEMAT":
+          harga = harga - 5000
+      print(f"tiket: {jenis}")
+      print(f"harga: {harga}")
+  - name: kode promo tidak dinormalisasi (tanpa strip dan upper)
+    code: |
+      # tiket wahana
+      usia = int(input())
+      kode = input()
+      if usia < 12:
+          jenis = "anak"
+          harga = 20000
+      else:
+          jenis = "dewasa"
+          harga = 35000
+      if kode == "HEMAT":
+          harga = harga - 5000
+      print(f"tiket: {jenis}")
+      print(f"harga: {harga}")
+  - name: kode promo diperiksa dengan in, bukan ==
+    code: |
+      # tiket wahana
+      usia = int(input())
+      kode = input().strip().upper()
+      if usia < 12:
+          jenis = "anak"
+          harga = 20000
+      else:
+          jenis = "dewasa"
+          harga = 35000
+      if "HEMAT" in kode:
+          harga = harga - 5000
+      print(f"tiket: {jenis}")
+      print(f"harga: {harga}")
+  checks:
+  - check_id: mod-w11.lab.act-01.vA.c01
+    kind: python_io
+    test_index: 1
+    visibility: visible
+    t_ms: 600
+    points: 10
+    stdin:
+    - '8'
+    - hemat
+    expected_stdout: |
+      tiket: anak
+      harga: 15000
+  - check_id: mod-w11.lab.act-01.vA.c02
+    kind: python_io
+    test_index: 2
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '12'
+    - ' HEMAT '
+    expected_stdout: |
+      tiket: dewasa
+      harga: 30000
+    case_description: usia tepat pada batas; kode promo benar dengan spasi di tepi
+  - check_id: mod-w11.lab.act-01.vA.c03
+    kind: python_io
+    test_index: 3
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '11'
+    - HEMAT10
+    expected_stdout: |
+      tiket: anak
+      harga: 20000
+    case_description: usia satu di bawah batas; kode memuat kata promo tetapi tidak sama persis
+- variant_id: mod-w11.lab.act-01.vB
+  reference_solution: |
+    # ongkos kirim
+    berat = int(input())
+    kode = input().strip().upper()
+    if berat < 5:
+        paket = "ringan"
+        ongkir = 9000
+    else:
+        paket = "berat"
+        ongkir = 16000
+    if kode == "KIRIM":
+        ongkir = ongkir - 4000
+    print(f"paket: {paket}")
+    print(f"ongkir: {ongkir}")
+  negative_examples:
+  - name: batas berat memakai <= (berat 5 dianggap ringan)
+    code: |
+      # ongkos kirim
+      berat = int(input())
+      kode = input().strip().upper()
+      if berat <= 5:
+          paket = "ringan"
+          ongkir = 9000
+      else:
+          paket = "berat"
+          ongkir = 16000
+      if kode == "KIRIM":
+          ongkir = ongkir - 4000
+      print(f"paket: {paket}")
+      print(f"ongkir: {ongkir}")
+  - name: kode diskon tidak dinormalisasi (tanpa strip dan upper)
+    code: |
+      # ongkos kirim
+      berat = int(input())
+      kode = input()
+      if berat < 5:
+          paket = "ringan"
+          ongkir = 9000
+      else:
+          paket = "berat"
+          ongkir = 16000
+      if kode == "KIRIM":
+          ongkir = ongkir - 4000
+      print(f"paket: {paket}")
+      print(f"ongkir: {ongkir}")
+  - name: kode diskon diperiksa dengan in, bukan ==
+    code: |
+      # ongkos kirim
+      berat = int(input())
+      kode = input().strip().upper()
+      if berat < 5:
+          paket = "ringan"
+          ongkir = 9000
+      else:
+          paket = "berat"
+          ongkir = 16000
+      if "KIRIM" in kode:
+          ongkir = ongkir - 4000
+      print(f"paket: {paket}")
+      print(f"ongkir: {ongkir}")
+  checks:
+  - check_id: mod-w11.lab.act-01.vB.c01
+    kind: python_io
+    test_index: 1
+    visibility: visible
+    t_ms: 600
+    points: 10
+    stdin:
+    - '3'
+    - kirim
+    expected_stdout: |
+      paket: ringan
+      ongkir: 5000
+  - check_id: mod-w11.lab.act-01.vB.c02
+    kind: python_io
+    test_index: 2
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '5'
+    - ' KIRIM '
+    expected_stdout: |
+      paket: berat
+      ongkir: 12000
+    case_description: berat tepat pada batas; kode diskon benar dengan spasi di tepi
+  - check_id: mod-w11.lab.act-01.vB.c03
+    kind: python_io
+    test_index: 3
+    visibility: hidden
+    t_ms: 600
+    points: 10
+    stdin:
+    - '4'
+    - KIRIM2
+    expected_stdout: |
+      paket: ringan
+      ongkir: 9000
+    case_description: berat satu di bawah batas; kode memuat kata diskon tetapi tidak sama persis

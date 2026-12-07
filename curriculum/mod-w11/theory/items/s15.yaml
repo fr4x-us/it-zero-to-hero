@@ -1,0 +1,56 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s15
+competency: comp-w11-elif-01
+format: TF-3
+difficulty: D1
+max_points: 2
+estimated_seconds: 60
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s15-a
+  variant_id: mod-w11.theory.s15.vA
+  item_version: '1.0'
+  stem: Program berikut dijalankan dengan masukan ` b ` (huruf b dengan spasi di kiri dan kanan). Tulis outputnya
+    persis seperti yang tampil.
+  code: |
+    kode = input().strip().upper()
+    if kode == "A":
+        print("Aula")
+    elif kode == "B":
+        print("Bengkel")
+    else:
+        print("ruang tidak dikenal")
+  input_lines:
+  - ' b '
+  accepted_answers:
+  - Bengkel
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, tanda kutip di dalam keluaran, dan tanda baca dibedakan; tanda kutip pembuka/penutup
+    isian tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: Masukan diubah menjadi `"B"` oleh `strip()` dan `upper()`. `"B" == "A"` False, `"B" == "B"` True,
+    jadi cabang `elif` dijalankan.
+- item_id: item-w11-t-s15-b
+  variant_id: mod-w11.theory.s15.vB
+  item_version: '1.0'
+  stem: Program berikut dijalankan dengan masukan ` r` (huruf r dengan spasi di kiri). Tulis outputnya persis seperti
+    yang tampil.
+  code: |
+    hari = input().strip().upper()
+    if hari == "S":
+        print("Senin")
+    elif hari == "R":
+        print("Rabu")
+    else:
+        print("libur")
+  input_lines:
+  - ' r'
+  accepted_answers:
+  - Rabu
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, tanda kutip di dalam keluaran, dan tanda baca dibedakan; tanda kutip pembuka/penutup
+    isian tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: Masukan diubah menjadi `"R"` oleh `strip()` dan `upper()`. `"R" == "S"` False, `"R" == "R"` True,
+    jadi cabang `elif` dijalankan.

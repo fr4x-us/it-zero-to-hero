@@ -1,0 +1,70 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s10
+competency: comp-w11-if-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s10-a
+  variant_id: mod-w11.theory.s10.vA
+  item_version: '1.0'
+  stem: Program berikut dijalankan dengan masukan `30`. Apa outputnya (baris dipisah ` / `)?
+  code: |
+    suhu = int(input())
+    if suhu > 30:
+        print("panas")
+    else:
+        print("sejuk")
+    print("selesai")
+  input_lines:
+  - '30'
+  options:
+  - id: a
+    text: '`panas / selesai`'
+  - id: b
+    text: '`sejuk`'
+  - id: c
+    text: '`sejuk / selesai`'
+  - id: d
+    text: '`panas / sejuk / selesai`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`>` tidak mencakup sama dengan; `30 > 30` bernilai False'
+    b: '`print("selesai")` tidak menjorok, jadi di luar if–else dan selalu dijalankan'
+    d: if–else menjalankan **tepat satu** cabang
+  explanation: '`30 > 30` bernilai `False` (lebih besar, tidak termasuk sama dengan), jadi cabang `else` dijalankan.
+    `print("selesai")` tidak menjorok, jadi berada di luar if–else dan selalu dijalankan.'
+- item_id: item-w11-t-s10-b
+  variant_id: mod-w11.theory.s10.vB
+  item_version: '1.0'
+  stem: Program berikut dijalankan dengan masukan `17`. Apa outputnya (baris dipisah ` / `)?
+  code: |
+    umur = int(input())
+    if umur >= 17:
+        print("boleh")
+    else:
+        print("belum")
+    print("cek selesai")
+  input_lines:
+  - '17'
+  options:
+  - id: a
+    text: '`boleh / cek selesai`'
+  - id: b
+    text: '`belum / cek selesai`'
+  - id: c
+    text: '`boleh`'
+  - id: d
+    text: '`boleh / belum / cek selesai`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: '`>=` mencakup sama dengan; `17 >= 17` bernilai True'
+    c: '`print("cek selesai")` tidak menjorok, jadi di luar if–else dan selalu dijalankan'
+    d: if–else menjalankan **tepat satu** cabang
+  explanation: '`17 >= 17` bernilai `True` (`>=` mencakup sama dengan), jadi cabang `if` dijalankan dan cabang `else`
+    dilewati. `print("cek selesai")` tidak menjorok, jadi berada di luar if–else dan selalu dijalankan.'

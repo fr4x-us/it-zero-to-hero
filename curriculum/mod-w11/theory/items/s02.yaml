@@ -1,0 +1,42 @@
+# W11 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.theory.s02
+competency: comp-w11-compare-01
+format: TF-3
+difficulty: D1
+max_points: 2
+estimated_seconds: 60
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w11-t-s02-a
+  variant_id: mod-w11.theory.s02.vA
+  item_version: '1.0'
+  stem: Tulis output program berikut persis seperti yang tampil.
+  code: |
+    a = 10
+    b = 10.0
+    print(a == b, a != b)
+  accepted_answers:
+  - True False
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, tanda kutip di dalam keluaran, dan tanda baca dibedakan; tanda kutip pembuka/penutup
+    isian tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: '`int` dan `float` dibandingkan menurut **nilainya**: 10 dan 10.0 bernilai sama, jadi `a == b` bernilai
+    `True` dan `a != b` bernilai `False`.'
+- item_id: item-w11-t-s02-b
+  variant_id: mod-w11.theory.s02.vB
+  item_version: '1.0'
+  stem: Tulis output program berikut persis seperti yang tampil.
+  code: |
+    p = 3
+    q = 3.0
+    print(p < q, p <= q)
+  accepted_answers:
+  - False True
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, tanda kutip di dalam keluaran, dan tanda baca dibedakan; tanda kutip pembuka/penutup
+    isian tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: '`int` dan `float` dibandingkan menurut **nilainya**: 3 dan 3.0 bernilai sama, jadi `p < q` bernilai
+    `False` dan `p <= q` bernilai `True`.'

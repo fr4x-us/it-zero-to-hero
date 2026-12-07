@@ -1,0 +1,86 @@
+# W11 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.concept.s01
+competency: comp-w11-compare-01
+required_concepts:
+- <= dan >= mencakup nilai yang sama, sedangkan < dan > tidak
+- == membandingkan nilai, sehingga int dan float yang nilainya sama bernilai True
+- teks dibandingkan karakter demi karakter menurut kode karakter
+- membandingkan urutan bilangan dengan teks menghasilkan TypeError
+format: CE-S4
+max_points: 4
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w11-c-s01-a
+  variant_id: mod-w11.concept.s01.vA
+  item_version: '1.0'
+  stem: Cocokkan setiap ekspresi dengan hasil dan alasannya.
+  left:
+  - id: L1
+    text: '`8 >= 8`'
+  - id: L2
+    text: '`5 == 5.0`'
+  - id: L3
+    text: '`"Zaki" < "ani"`'
+  - id: L4
+    text: '`5 < "6"`'
+  right:
+  - id: R1
+    text: '`True`: nilai kedua bilangan sama walaupun tipenya berbeda (`int` dan `float`)'
+  - id: R2
+    text: '`True`: teks dibandingkan karakter demi karakter menurut kode karakter'
+  - id: R3
+    text: '`TypeError`: urutan bilangan dan teks tidak dapat dibandingkan'
+  - id: R4
+    text: '`True`: `>=` mencakup nilai yang sama'
+  - id: R5
+    text: '`False`: `>=` hanya bernilai True bila sisi kiri lebih besar'
+  key_mapping:
+    L1: R4
+    L2: R1
+    L3: R2
+    L4: R3
+  credit_rule: 1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali
+    → INVALID_ANSWER (CE-V3)
+  feedback: 'R5 adalah pengecoh: `>=` berarti lebih besar **atau sama dengan**, jadi `8 >= 8` bernilai True. `"Z"`
+    berkode 90 dan `"a"` berkode 97.'
+- item_id: item-w11-c-s01-b
+  variant_id: mod-w11.concept.s01.vB
+  item_version: '1.0'
+  stem: Cocokkan setiap ekspresi dengan hasil dan alasannya.
+  left:
+  - id: L1
+    text: '`7 <= "7"`'
+  - id: L2
+    text: '`"10" < "9"`'
+  - id: L3
+    text: '`6 < 6`'
+  - id: L4
+    text: '`2.0 == 2`'
+  right:
+  - id: R1
+    text: '`True`: nilai kedua bilangan sama walaupun tipenya berbeda (`int` dan `float`)'
+  - id: R2
+    text: '`True`: teks dibandingkan karakter demi karakter menurut kode karakter'
+  - id: R3
+    text: '`TypeError`: urutan bilangan dan teks tidak dapat dibandingkan'
+  - id: R4
+    text: '`False`: `<` tidak mencakup nilai yang sama'
+  - id: R5
+    text: '`True`: `<` juga bernilai True bila kedua nilai sama'
+  key_mapping:
+    L1: R3
+    L2: R2
+    L3: R4
+    L4: R1
+  credit_rule: 1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali
+    → INVALID_ANSWER (CE-V3)
+  feedback: 'R5 adalah pengecoh: `<` berarti kurang dari dan **tidak** mencakup nilai yang sama, jadi `6 < 6` bernilai
+    False. `"1"` berkode 49 dan `"9"` berkode 57.'

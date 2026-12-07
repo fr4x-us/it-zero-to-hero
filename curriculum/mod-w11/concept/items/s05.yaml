@@ -1,0 +1,93 @@
+# W11 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w11.concept.s05
+competency: comp-w11-nested-01
+required_concepts:
+- if di dalam if hanya diperiksa bila kondisi luarnya True
+- if bersarang tanpa else setara dengan satu kondisi and
+- else berpasangan dengan if yang indentasinya sama
+format: CE-S2
+max_points: 3
+content_version: '1.0'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w11-c-s05-a
+  variant_id: mod-w11.concept.s05.vA
+  item_version: '1.0'
+  stem: Perhatikan program berikut. Pilih **semua** pernyataan yang benar.
+  code: |
+    umur = int(input())
+    kartu = input().strip()
+    if umur >= 17:
+        if kartu == "ada":
+            print("boleh masuk")
+        else:
+            print("bawa kartu")
+    else:
+        print("belum cukup umur")
+  options:
+  - id: a
+    text: Untuk umur 15, kondisi `kartu == "ada"` tidak diperiksa sama sekali
+  - id: b
+    text: '`else` yang mencetak `bawa kartu` berpasangan dengan `if kartu == "ada"` karena indentasinya sama'
+  - id: c
+    text: Kondisi dalam selalu diperiksa lebih dulu daripada kondisi luar
+  - id: d
+    text: Bila kedua `else` dihapus, program mencetak `boleh masuk` pada keadaan yang sama dengan `if umur >= 17
+      and kartu == "ada":`
+  - id: e
+    text: '`else` terakhir berpasangan dengan `if` terdekat di atasnya, apa pun indentasinya'
+  key:
+  - a
+  - b
+  - d
+  distractor_rationale:
+    c: Kondisi luar diperiksa lebih dulu; kondisi dalam hanya bila kondisi luar True
+    e: 'Pasangan `else` ditentukan indentasi: `else` terakhir sejajar dengan `if umur >= 17`'
+  credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
+    hanya di soal ini, tidak pernah negatif
+  feedback: Kondisi dalam hanya diperiksa bila kondisi luar True; `else` berpasangan dengan `if` yang indentasinya
+    sama; if bersarang tanpa else setara dengan `and`.
+- item_id: item-w11-c-s05-b
+  variant_id: mod-w11.concept.s05.vB
+  item_version: '1.0'
+  stem: Perhatikan program berikut. Pilih **semua** pernyataan yang benar.
+  code: |
+    sandi = input().strip()
+    aktif = input().strip()
+    if sandi == "rahasia":
+        if aktif == "ya":
+            print("masuk")
+        else:
+            print("akun nonaktif")
+    else:
+        print("sandi salah")
+  options:
+  - id: a
+    text: Kondisi dalam selalu diperiksa lebih dulu daripada kondisi luar
+  - id: b
+    text: '`else` terakhir berpasangan dengan `if` terdekat di atasnya, apa pun indentasinya'
+  - id: c
+    text: Untuk sandi `abc`, kondisi `aktif == "ya"` tidak diperiksa sama sekali
+  - id: d
+    text: '`else` yang mencetak `akun nonaktif` berpasangan dengan `if aktif == "ya"` karena indentasinya sama'
+  - id: e
+    text: Bila kedua `else` dihapus, program mencetak `masuk` pada keadaan yang sama dengan `if sandi == "rahasia"
+      and aktif == "ya":`
+  key:
+  - c
+  - d
+  - e
+  distractor_rationale:
+    a: Kondisi luar diperiksa lebih dulu; kondisi dalam hanya bila kondisi luar True
+    b: 'Pasangan `else` ditentukan indentasi: `else` terakhir sejajar dengan `if sandi == "rahasia"`'
+  credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
+    hanya di soal ini, tidak pernah negatif
+  feedback: Kondisi dalam hanya diperiksa bila kondisi luar True; `else` berpasangan dengan `if` yang indentasinya
+    sama; if bersarang tanpa else setara dengan `and`.
