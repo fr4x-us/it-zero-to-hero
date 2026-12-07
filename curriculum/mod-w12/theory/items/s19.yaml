@@ -1,0 +1,68 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s19
+competency: comp-w12-debug-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s19-a
+  variant_id: mod-w12.theory.s19.vA
+  item_version: '1.0'
+  stem: Program berikut berhenti dengan error. Jenis error dan nomor baris yang disebut **penelusuran balik** (traceback)
+    adalah …
+  code: |
+    data = [5, 6, 7]
+    total = 0
+    for i in range(len(data) + 1):
+        total += data[i]
+    print(total)
+  options:
+  - id: a
+    text: '`IndexError` di baris 3'
+  - id: b
+    text: '`ValueError` di baris 4'
+  - id: c
+    text: Tidak ada error; program mencetak `18`
+  - id: d
+    text: '`IndexError` di baris 4'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Baris 3 hanya membuat `range`; error terjadi saat `data[i]` dibaca di baris 4
+    b: Indeks di luar jangkauan list adalah `IndexError`, bukan `ValueError`
+    c: '`range(len(data) + 1)` menghasilkan satu indeks terlalu banyak (3)'
+  explanation: '`range(len(data) + 1)` menghasilkan 0, 1, 2, 3, padahal indeks terbesar `data` adalah 2. Pada putaran
+    keempat `data[3]` dibaca di **baris 4**, sehingga terjadi `IndexError`. Penelusuran balik menyebut baris tempat
+    error terjadi, bukan baris `for`.'
+- item_id: item-w12-t-s19-b
+  variant_id: mod-w12.theory.s19.vB
+  item_version: '1.0'
+  stem: Program berikut berhenti dengan error. Jenis error dan nomor baris yang disebut **penelusuran balik** (traceback)
+    adalah …
+  code: |
+    kata = "abc"
+    hasil = ""
+    for i in range(1, len(kata) + 1):
+        hasil += kata[i]
+    print(hasil)
+  options:
+  - id: a
+    text: '`IndexError` di baris 3'
+  - id: b
+    text: '`IndexError` di baris 4'
+  - id: c
+    text: '`TypeError` di baris 4'
+  - id: d
+    text: Tidak ada error; program mencetak `bc`
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Baris 3 hanya membuat `range`; error terjadi saat `kata[i]` dibaca di baris 4
+    c: Indeks di luar jangkauan teks adalah `IndexError`, bukan `TypeError`
+    d: '`range(1, len(kata) + 1)` menghasilkan indeks 3 yang tidak ada'
+  explanation: '`range(1, len(kata) + 1)` menghasilkan 1, 2, 3, padahal indeks terbesar `kata` adalah 2. Pada putaran
+    ketiga `kata[3]` dibaca di **baris 4**, sehingga terjadi `IndexError`. Penelusuran balik menyebut baris tempat
+    error terjadi, bukan baris `for`.'

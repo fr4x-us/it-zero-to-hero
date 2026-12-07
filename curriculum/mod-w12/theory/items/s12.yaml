@@ -1,0 +1,70 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s12
+competency: comp-w12-accum-01
+format: TF-1
+difficulty: D3
+max_points: 4
+estimated_seconds: 105
+content_version: '1.1'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s12-a
+  variant_id: mod-w12.theory.s12.vA
+  item_version: '1.1'
+  stem: Apa output program berikut?
+  code: |
+    suhu = [-5, -2, -9]
+    terbesar = 0
+    for s in suhu:
+        if s > terbesar:
+            terbesar = s
+    print(terbesar)
+  options:
+  - id: a
+    text: '`-9`'
+  - id: b
+    text: '`-5`'
+  - id: c
+    text: '`-2`'
+  - id: d
+    text: '`0`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: -9 adalah nilai **terkecil**, dan `s > terbesar` tidak pernah True
+    b: Elemen pertama tidak otomatis dipakai; nilai awalnya 0
+    c: Itu nilai terbesar sebenarnya, tetapi -2 > 0 bernilai False, jadi `terbesar` tidak pernah diganti
+  explanation: Nilai awal `terbesar` adalah 0, dan semua suhu negatif. Karena tidak ada suhu yang lebih besar dari
+    0, `terbesar` tidak pernah diganti dan tetap 0. Nilai awal yang aman untuk mencari nilai terbesar adalah **elemen
+    pertama** data, **dengan syarat list tidak kosong** (pada list kosong, `suhu[0]` menimbulkan IndexError, jadi
+    list kosong harus ditangani tersendiri). Angka tetap hanya aman bila semua data yang mungkin ≥ angka itu.
+- item_id: item-w12-t-s12-b
+  variant_id: mod-w12.theory.s12.vB
+  item_version: '1.1'
+  stem: Apa output program berikut?
+  code: |
+    jarak = [4, 7, 2]
+    terkecil = 0
+    for j in jarak:
+        if j < terkecil:
+            terkecil = j
+    print(terkecil)
+  options:
+  - id: a
+    text: '`7`'
+  - id: b
+    text: '`0`'
+  - id: c
+    text: '`2`'
+  - id: d
+    text: '`4`'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: 7 adalah nilai **terbesar**, dan `j < terkecil` tidak pernah True
+    c: Itu nilai terkecil sebenarnya, tetapi 2 < 0 bernilai False, jadi `terkecil` tidak pernah diganti
+    d: Elemen pertama tidak otomatis dipakai; nilai awalnya 0
+  explanation: Nilai awal `terkecil` adalah 0, dan semua jarak positif. Karena tidak ada jarak yang lebih kecil
+    dari 0, `terkecil` tidak pernah diganti dan tetap 0. Nilai awal yang aman untuk mencari nilai terkecil adalah
+    **elemen pertama** data, **dengan syarat list tidak kosong** (pada list kosong, `jarak[0]` menimbulkan IndexError,
+    jadi list kosong harus ditangani tersendiri). Angka tetap hanya aman bila semua data yang mungkin ≤ angka itu.

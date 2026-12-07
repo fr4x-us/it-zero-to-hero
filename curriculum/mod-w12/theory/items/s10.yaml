@@ -1,0 +1,48 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s10
+competency: comp-w12-accum-01
+format: TF-3
+difficulty: D2
+max_points: 3
+estimated_seconds: 90
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s10-a
+  variant_id: mod-w12.theory.s10.vA
+  item_version: '1.0'
+  stem: Tulis output program berikut persis seperti yang tampil.
+  code: |
+    nilai = [70, 75, 60, 90]
+    total = 0
+    for n in nilai:
+        if n >= 75:
+            total += n
+    print(total)
+  accepted_answers:
+  - '165'
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, tanda kutip di dalam keluaran, dan tanda baca dibedakan; tanda kutip pembuka/penutup
+    isian tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: '`total` mulai dari 0 dan hanya ditambah bila `n >= 75`. Nilai 75 ikut (`>=` mencakup sama dengan)
+    dan 90 ikut: 75 + 90 = 165. Nilai 70 dan 60 dilewati.'
+- item_id: item-w12-t-s10-b
+  variant_id: mod-w12.theory.s10.vB
+  item_version: '1.0'
+  stem: Tulis output program berikut persis seperti yang tampil.
+  code: |
+    harga = [5000, 12000, 8000, 15000]
+    total = 0
+    for h in harga:
+        if h > 8000:
+            total += h
+    print(total)
+  accepted_answers:
+  - '27000'
+  normalization: Buang spasi di awal dan akhir isian; selebihnya dibandingkan persis seperti keluaran Python (huruf
+    besar/kecil, spasi di tengah, titik, tanda kutip di dalam keluaran, dan tanda baca dibedakan; tanda kutip pembuka/penutup
+    isian tidak ditulis)
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  explanation: '`total` mulai dari 0 dan hanya ditambah bila `h > 8000`. Nilai 8000 **tidak** ikut (`>` tidak mencakup
+    sama dengan); 12000 dan 15000 ikut: 12000 + 15000 = 27000.'

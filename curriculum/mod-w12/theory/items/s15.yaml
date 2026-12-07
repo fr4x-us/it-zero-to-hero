@@ -1,0 +1,76 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s15
+competency: comp-w12-func-01
+format: TF-2
+difficulty: D1
+max_points: 2
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s15-a
+  variant_id: mod-w12.theory.s15.vA
+  item_version: '1.0'
+  stem: Perhatikan program berikut. Pilih **semua** pernyataan yang benar.
+  code: |
+    def luas(p, l):
+        hasil = p * l
+        return hasil
+        print("selesai")
+
+    print(luas(3, 4))
+  options:
+  - id: a
+    text: '`luas(3, 4)` mengembalikan 12'
+  - id: b
+    text: Baris `print("selesai")` tidak pernah dijalankan karena `return` sudah menghentikan fungsi
+  - id: c
+    text: Pada pemanggilan `luas(3, 4)`, `p` bernilai 4 dan `l` bernilai 3
+  - id: d
+    text: Menambahkan `print(hasil)` di akhir program (di luar fungsi) mencetak 12
+  - id: e
+    text: Argumen pertama `3` diberikan ke parameter pertama `p`
+  key:
+  - a
+  - b
+  - e
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    c: 'Argumen dipasangkan menurut urutan: argumen pertama (3) ke `p`, kedua (4) ke `l`'
+    d: '`hasil` hanya ada di dalam fungsi; di luar fungsi `print(hasil)` menghasilkan NameError'
+  explanation: '`return` mengembalikan nilai dan langsung menghentikan fungsi, sehingga baris sesudahnya tidak dijalankan.
+    Argumen dipasangkan ke parameter menurut **urutan** (posisi). Variabel yang dibuat di dalam fungsi (`hasil`)
+    hanya ada di dalam fungsi itu.'
+- item_id: item-w12-t-s15-b
+  variant_id: mod-w12.theory.s15.vB
+  item_version: '1.0'
+  stem: Perhatikan program berikut. Pilih **semua** pernyataan yang benar.
+  code: |
+    def selisih(a, b):
+        beda = a - b
+        return beda
+        print("beres")
+
+    print(selisih(9, 2))
+  options:
+  - id: a
+    text: Menambahkan `print(beda)` di akhir program (di luar fungsi) mencetak 7
+  - id: b
+    text: '`selisih(9, 2)` mengembalikan 7'
+  - id: c
+    text: Baris `print("beres")` tidak pernah dijalankan karena `return` sudah menghentikan fungsi
+  - id: d
+    text: Pada pemanggilan `selisih(9, 2)`, `a` bernilai 2 dan `b` bernilai 9
+  - id: e
+    text: Argumen pertama `9` diberikan ke parameter pertama `a`
+  key:
+  - b
+  - c
+  - e
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`beda` hanya ada di dalam fungsi; di luar fungsi `print(beda)` menghasilkan NameError'
+    d: 'Argumen dipasangkan menurut urutan: argumen pertama (9) ke `a`, kedua (2) ke `b`'
+  explanation: '`return` mengembalikan nilai dan langsung menghentikan fungsi, sehingga baris sesudahnya tidak dijalankan.
+    Argumen dipasangkan ke parameter menurut **urutan** (posisi). Variabel yang dibuat di dalam fungsi (`beda`)
+    hanya ada di dalam fungsi itu.'

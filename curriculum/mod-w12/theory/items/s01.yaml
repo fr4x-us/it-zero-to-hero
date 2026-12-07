@@ -1,0 +1,66 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s01
+competency: comp-w12-while-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s01-a
+  variant_id: mod-w12.theory.s01.vA
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    n = 1
+    while n < 10:
+        n += 3
+    print(n)
+  options:
+  - id: a
+    text: '`10`'
+  - id: b
+    text: '`7`'
+  - id: c
+    text: '`13`'
+  - id: d
+    text: '`9`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: 'Perulangan tidak berhenti "sebelum melewati batas": saat `n` = 7, `7 < 10` masih True sehingga badan dijalankan
+      sekali lagi'
+    c: Saat `n` = 10, kondisi `10 < 10` sudah False, jadi `n += 3` tidak dijalankan lagi
+    d: '`n` bertambah 3 setiap putaran (1, 4, 7, 10), sehingga tidak pernah bernilai 9'
+  explanation: '`while` memeriksa kondisi **sebelum** setiap putaran. Nilai `n` menjadi 4, 7, lalu 10. Saat `n`
+    = 10, `10 < 10` bernilai False sehingga perulangan berhenti, dan `print(n)` mencetak 10. Nilai terakhir boleh
+    melewati batas, karena kondisi baru diperiksa setelah badan perulangan selesai.'
+- item_id: item-w12-t-s01-b
+  variant_id: mod-w12.theory.s01.vB
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    n = 20
+    while n > 5:
+        n -= 4
+    print(n)
+  options:
+  - id: a
+    text: '`8`'
+  - id: b
+    text: '`0`'
+  - id: c
+    text: '`4`'
+  - id: d
+    text: '`5`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: 'Perulangan tidak berhenti "sebelum melewati batas": saat `n` = 8, `8 > 5` masih True sehingga badan dijalankan
+      sekali lagi'
+    b: Saat `n` = 4, kondisi `4 > 5` sudah False, jadi `n -= 4` tidak dijalankan lagi
+    d: '`n` berkurang 4 setiap putaran (20, 16, 12, 8, 4), sehingga tidak pernah bernilai 5'
+  explanation: '`while` memeriksa kondisi **sebelum** setiap putaran. Nilai `n` menjadi 16, 12, 8, lalu 4. Saat
+    `n` = 4, `4 > 5` bernilai False sehingga perulangan berhenti, dan `print(n)` mencetak 4. Nilai terakhir boleh
+    melewati batas, karena kondisi baru diperiksa setelah badan perulangan selesai.'

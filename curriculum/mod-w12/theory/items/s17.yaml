@@ -1,0 +1,72 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s17
+competency: comp-w12-collection-01
+format: TF-4
+difficulty: D3
+max_points: 4
+estimated_seconds: 150
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s17-a
+  variant_id: mod-w12.theory.s17.vA
+  item_version: '1.0'
+  stem: Apa output program berikut (baris dipisah ` / `)?
+  code: |
+    def posisi(data, cari):
+        for i in range(len(data)):
+            if data[i] == cari:
+                return i
+        return -1
+
+    print(posisi([4, 7, 2, 7], 7))
+    print(posisi([4, 7], 9))
+  options:
+  - id: a
+    text: '`3 / -1`'
+  - id: b
+    text: '`2 / -1`'
+  - id: c
+    text: '`1 / -1`'
+  - id: d
+    text: '`-1 / -1`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Itu indeks kecocokan **terakhir**; `return` menghentikan fungsi pada kecocokan pertama
+    b: Indeks dihitung dari 0, jadi elemen kedua berindeks 1
+    d: Itu terjadi bila `return -1` berada di dalam perulangan; di sini `return -1` sejajar `for`, jadi baru dijalankan
+      setelah semua elemen diperiksa
+  explanation: '`return i` langsung menghentikan fungsi pada kecocokan **pertama** (indeks 1). Bila perulangan selesai
+    tanpa kecocokan, baris `return -1` (sejajar `for`) dijalankan. Indeks dihitung dari 0.'
+- item_id: item-w12-t-s17-b
+  variant_id: mod-w12.theory.s17.vB
+  item_version: '1.0'
+  stem: Apa output program berikut (baris dipisah ` / `)?
+  code: |
+    def cari_huruf(teks, h):
+        for i in range(len(teks)):
+            if teks[i] == h:
+                return i
+        return -1
+
+    print(cari_huruf("kakak", "a"))
+    print(cari_huruf("kakak", "u"))
+  options:
+  - id: a
+    text: '`1 / -1`'
+  - id: b
+    text: '`3 / -1`'
+  - id: c
+    text: '`2 / -1`'
+  - id: d
+    text: '`-1 / -1`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Itu indeks kecocokan **terakhir**; `return` menghentikan fungsi pada kecocokan pertama
+    c: Indeks dihitung dari 0, jadi karakter kedua berindeks 1
+    d: Itu terjadi bila `return -1` berada di dalam perulangan; di sini `return -1` sejajar `for`, jadi baru dijalankan
+      setelah semua karakter diperiksa
+  explanation: '`return i` langsung menghentikan fungsi pada kecocokan **pertama** (indeks 1). Bila perulangan selesai
+    tanpa kecocokan, baris `return -1` (sejajar `for`) dijalankan. Indeks dihitung dari 0.'

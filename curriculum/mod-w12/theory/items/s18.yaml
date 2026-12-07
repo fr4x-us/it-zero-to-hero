@@ -1,0 +1,84 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s18
+competency: comp-w12-collection-01
+format: TF-2
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s18-a
+  variant_id: mod-w12.theory.s18.vA
+  item_version: '1.0'
+  stem: Perhatikan program berikut. Pilih **semua** pernyataan yang benar.
+  code: |
+    def lulus(nilai, batas):
+        hasil = []
+        for n in nilai:
+            if n >= batas:
+                hasil.append(n)
+        return hasil
+
+    data = [80, 65, 75]
+    baru = lulus(data, 75)
+  options:
+  - id: a
+    text: '`baru` bernilai `[80, 75]`'
+  - id: b
+    text: '`data` tetap `[80, 65, 75]` setelah pemanggilan'
+  - id: c
+    text: '`lulus([], 75)` mengembalikan `[]`'
+  - id: d
+    text: '`lulus(data, 75)` mengembalikan `2`, yaitu banyak nilai yang lulus'
+  - id: e
+    text: Bila `return hasil` dipindah ke dalam `for` (sejajar `if`), `lulus(data, 75)` tetap mengembalikan `[80,
+      75]`
+  key:
+  - a
+  - b
+  - c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    d: Nilai kembali adalah list `hasil` (`[80, 75]`), bukan bilangan
+    e: '`return` di dalam perulangan menghentikan fungsi pada putaran pertama, sehingga hasilnya `[80]`'
+  explanation: Fungsi membuat list **baru** `hasil` dan hanya menambahkan nilai ≥ `batas`; list masukan tidak diubah.
+    List kosong menghasilkan list kosong. Nilai kembali berupa list, bukan banyaknya elemen. `return` yang dipindah
+    ke dalam perulangan menghentikan fungsi pada putaran pertama.
+- item_id: item-w12-t-s18-b
+  variant_id: mod-w12.theory.s18.vB
+  item_version: '1.0'
+  stem: Perhatikan program berikut. Pilih **semua** pernyataan yang benar.
+  code: |
+    def panjang(kata, minimal):
+        hasil = []
+        for k in kata:
+            if len(k) >= minimal:
+                hasil.append(k)
+        return hasil
+
+    daftar = ["meja", "ac", "kursi"]
+    baru = panjang(daftar, 4)
+  options:
+  - id: a
+    text: '`panjang(daftar, 4)` mengembalikan `2`, yaitu banyak kata yang cukup panjang'
+  - id: b
+    text: '`baru` bernilai `[''meja'', ''kursi'']`'
+  - id: c
+    text: Bila `return hasil` dipindah ke dalam `for` (sejajar `if`), `panjang(daftar, 4)` tetap mengembalikan `['meja',
+      'kursi']`
+  - id: d
+    text: '`daftar` tetap `[''meja'', ''ac'', ''kursi'']` setelah pemanggilan'
+  - id: e
+    text: '`panjang([], 4)` mengembalikan `[]`'
+  key:
+  - b
+  - d
+  - e
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Nilai kembali adalah list `hasil` (`['meja', 'kursi']`), bukan bilangan
+    c: '`return` di dalam perulangan menghentikan fungsi pada putaran pertama, sehingga hasilnya `[''meja'']`'
+  explanation: Fungsi membuat list **baru** `hasil` dan hanya menambahkan teks yang panjangnya ≥ `minimal`; list
+    masukan tidak diubah. List kosong menghasilkan list kosong. Nilai kembali berupa list, bukan banyaknya elemen.
+    `return` yang dipindah ke dalam perulangan menghentikan fungsi pada putaran pertama.

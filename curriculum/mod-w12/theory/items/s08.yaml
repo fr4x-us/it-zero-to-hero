@@ -1,0 +1,66 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s08
+competency: comp-w12-for-01
+format: TF-4
+difficulty: D3
+max_points: 4
+estimated_seconds: 150
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s08-a
+  variant_id: mod-w12.theory.s08.vA
+  item_version: '1.0'
+  stem: Apa output program berikut (baris dipisah ` / `)?
+  code: |
+    for i in range(1, 4):
+        baris = ""
+        for j in range(i):
+            baris += "*"
+        print(baris)
+  options:
+  - id: a
+    text: '`* / ** / ***`'
+  - id: b
+    text: '`* / *** / ******`'
+  - id: c
+    text: '`* / ** / *** / ****`'
+  - id: d
+    text: '`** / *** / ****`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Itu terjadi bila `baris` tidak dikosongkan di setiap putaran luar; di sini `baris = ""` ada di dalam perulangan
+      luar
+    c: Batas akhir `range(1, 4)` (4) tidak ikut, jadi hanya tiga baris
+    d: '`range(i)` menghasilkan tepat `i` angka (0 sampai i − 1), bukan i + 1'
+  explanation: Perulangan luar berjalan untuk `i` = 1, 2, 3. Setiap putaran luar mengosongkan `baris`, lalu perulangan
+    dalam menambahkan `"*"` sebanyak `i` kali (`range(i)` menghasilkan i angka). Jadi tercetak 1, 2, lalu 3 bintang.
+- item_id: item-w12-t-s08-b
+  variant_id: mod-w12.theory.s08.vB
+  item_version: '1.0'
+  stem: Apa output program berikut (baris dipisah ` / `)?
+  code: |
+    for i in range(2, 5):
+        baris = ""
+        for j in range(i):
+            baris += "*"
+        print(baris)
+  options:
+  - id: a
+    text: '`** / ***** / *********`'
+  - id: b
+    text: '`** / *** / **** / *****`'
+  - id: c
+    text: '`** / *** / ****`'
+  - id: d
+    text: '`*** / **** / *****`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Itu terjadi bila `baris` tidak dikosongkan di setiap putaran luar; di sini `baris = ""` ada di dalam perulangan
+      luar
+    b: Batas akhir `range(2, 5)` (5) tidak ikut, jadi hanya tiga baris
+    d: '`range(i)` menghasilkan tepat `i` angka (0 sampai i − 1), bukan i + 1'
+  explanation: Perulangan luar berjalan untuk `i` = 2, 3, 4. Setiap putaran luar mengosongkan `baris`, lalu perulangan
+    dalam menambahkan `"*"` sebanyak `i` kali (`range(i)` menghasilkan i angka). Jadi tercetak 2, 3, lalu 4 bintang.

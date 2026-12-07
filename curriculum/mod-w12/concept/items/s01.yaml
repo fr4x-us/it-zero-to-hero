@@ -1,0 +1,105 @@
+# W12 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.concept.s01
+competency: comp-w12-while-01
+required_concepts:
+- kondisi while diperiksa sebelum setiap putaran, sehingga badan dapat dijalankan 0 kali
+- bila kondisi while masih True saat pertama diperiksa, perulangan tanpa return dan tanpa error hanya berhenti bila
+  badan mengubah variabel kondisi sampai kondisi menjadi False; tanpa perubahan ke arah itu, perulangan tidak pernah
+  berhenti
+- banyak putaran ditentukan nilai awal, kondisi, dan besar perubahan (+= atau -=)
+format: CE-S4
+max_points: 4
+content_version: '1.2'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w12-c-s01-a
+  variant_id: mod-w12.concept.s01.vA
+  item_version: '1.2'
+  stem: Setiap baris kiri menjelaskan satu program `while`. Cocokkan dengan perilaku program itu.
+  left:
+  - id: L1
+    text: '`n = 5`, lalu `while n < 3:` dengan badan `n += 1`'
+  - id: L2
+    text: '`n = 0`, lalu `while n < 3:` dengan badan `print(n)`'
+  - id: L3
+    text: '`n = 0`, lalu `while n < 3:` dengan badan `n += 1`'
+  - id: L4
+    text: '`n = 0`, lalu `while n < 3:` dengan badan `n -= 1`'
+  right:
+  - id: R1
+    text: 'Tidak pernah berhenti: `n` tidak diubah di badan perulangan'
+  - id: R2
+    text: Berhenti setelah 3 putaran dengan `n` = 3
+  - id: R3
+    text: 'Badan tidak dijalankan sama sekali: kondisi sudah False sebelum putaran pertama'
+  - id: R4
+    text: 'Tidak pernah berhenti: `n` bergerak menjauhi batas sehingga kondisi selalu True'
+  - id: R5
+    text: Badan dijalankan satu kali dulu, lalu berhenti
+  key_mapping:
+    L1: R3
+    L2: R1
+    L3: R2
+    L4: R4
+  credit_rule: 1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali
+    → INVALID_ANSWER (CE-V3)
+  reachable_values:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  feedback: 'Kondisi diperiksa **sebelum** setiap putaran: bila sudah False sejak awal, badan dijalankan 0 kali,
+    ke mana pun arah perubahannya. Bila kondisi True di awal, program-program ini (di luar fungsi, tanpa `return`,
+    tanpa error) hanya berhenti bila badan mengubah variabel kondisi sampai kondisi menjadi False; tanpa perubahan
+    ke arah itu, perulangan tidak pernah berhenti. (Di dalam fungsi, `return` juga mengakhiri perulangan; error
+    menghentikan seluruh program.) R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.'
+- item_id: item-w12-c-s01-b
+  variant_id: mod-w12.concept.s01.vB
+  item_version: '1.2'
+  stem: Setiap baris kiri menjelaskan satu program `while`. Cocokkan dengan perilaku program itu.
+  left:
+  - id: L1
+    text: '`s = 9`, lalu `while s > 5:` dengan badan `s += 2`'
+  - id: L2
+    text: '`s = 9`, lalu `while s > 5:` dengan badan `s -= 2`'
+  - id: L3
+    text: '`s = 2`, lalu `while s > 5:` dengan badan `s -= 1`'
+  - id: L4
+    text: '`s = 9`, lalu `while s > 5:` dengan badan `print(s)`'
+  right:
+  - id: R1
+    text: 'Badan tidak dijalankan sama sekali: kondisi sudah False sebelum putaran pertama'
+  - id: R2
+    text: 'Tidak pernah berhenti: `s` bergerak menjauhi batas sehingga kondisi selalu True'
+  - id: R3
+    text: 'Tidak pernah berhenti: `s` tidak diubah di badan perulangan'
+  - id: R4
+    text: Berhenti setelah 2 putaran dengan `s` = 5
+  - id: R5
+    text: Badan dijalankan satu kali dulu, lalu berhenti
+  key_mapping:
+    L1: R2
+    L2: R4
+    L3: R1
+    L4: R3
+  credit_rule: 1 poin per item kiri yang dipetakan ke pasangan benarnya; satu-ke-satu; opsi kanan dipakai dua kali
+    → INVALID_ANSWER (CE-V3)
+  reachable_values:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  feedback: 'Kondisi diperiksa **sebelum** setiap putaran: bila sudah False sejak awal, badan dijalankan 0 kali,
+    ke mana pun arah perubahannya. Bila kondisi True di awal, program-program ini (di luar fungsi, tanpa `return`,
+    tanpa error) hanya berhenti bila badan mengubah variabel kondisi sampai kondisi menjadi False; tanpa perubahan
+    ke arah itu, perulangan tidak pernah berhenti. (Di dalam fungsi, `return` juga mengakhiri perulangan; error
+    menghentikan seluruh program.) R5 adalah pengecoh: `while` tidak menjalankan badan dulu sebelum memeriksa kondisi.'

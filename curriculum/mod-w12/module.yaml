@@ -1,0 +1,124 @@
+# W12 — ikhtisar modul (TPL-01, TPL-02, TPL-03, TPL-15, TPL-17, TPL-18). Dokumentasi konten; bukan kode aplikasi.
+module_id: mod-w12
+phase: phase-3
+week: 12
+title: "Loop, Fungsi, dan Debugging"
+locked_scope: "W12 Loop, Fungsi, dan Debugging (B01 M-02, D-01 M-02; fase 3 Python D-32; subset KA-01 W12: while, for atas list/teks/range, range(), += dan -=, def tingkat modul dengan parameter posisi dan return; debugging dengan penelusuran balik, penelusuran print, dan kasus uji; tanpa break/continue/pass, exception, atau import; lab Python, runtime O-04)"
+language: id
+content_version: "6.0"   # 6.0 mayor: redaksi kunci K4.q1 rubrik proyek (N14). 5.0 mayor: concept s06 opsi dan kunci (N11), aturan nilai F2/bentuk F3 rubrik proyek (N12, N13). TPL-17 mayor: 2.0 concept s05, fixture lab act-03 dan proyek (W12-F03, R01, R02); 3.0 fixture proyek (N02); 4.0 fixture proyek c13–c16 dan poin per test (putaran 3); klarifikasi F01–F05, N03, N05, reachable_values (N04)
+status:
+  documentation: PRODUCED          # konten lengkap ditulis (CB-3.4, Issue #74)
+  reviewed: CLAUDE_SELF_REVIEW     # review dokumentasi oleh penyusun; lihat review.md
+  owner_accepted: NO               # belum diterima owner; penerimaan dicatat tugas INT jangkar (MULTI_AGENT_PROTOCOL MA-P8)
+  runtime_verified: NOT_VERIFIED   # runtime Python aplikasi O-04/LB-2 NOT VERIFIED; kunci diverifikasi CPython desktop (I54:K-4), bukan runtime Android
+  learner_tested: NO               # estimasi durasi belum diuji dengan pelajar
+audience: "Pelajar yang telah menyelesaikan W1–W11 (dapat menulis program Python dengan konversi input, teks, list, dict, dan kondisi if–elif–else)"
+prerequisites: [mod-w11]
+nominal_minutes: 480
+objective_source: "Kerangka W12 \"Loop, fungsi, debugging\" (D-01 M-02), brief W12 \"rekap nilai + perbaikan bug\" (D-33 A.3), subset Python W12 kontrak KA-01 (I54:K-3), kontrak test fungsi KA-03, validasi sebelum konversi KA-08.4, pola akumulasi per kunci KA-10.5, dan kebutuhan capstone KA-10.8 (for, def/return). Rumusan LO rinci disusun penyusun mengikuti pola W1–W11 (CU-1 tetap PROPOSED) — bukan keputusan owner baru"
+python_scope: "Subset kumulatif W9–W12 (KA-01): W11 + while; for atas list, teks, dan range(); range(stop), range(start, stop), range(start, stop, step); pemberian nilai gabungan += dan -=; def di tingkat modul dengan parameter posisi, pemanggilan fungsi, return. Tanpa break, continue, pass, fungsi bersarang, parameter bawaan/kata kunci/*args, lambda, comprehension, tuple/unpacking, a if c else b, is/is not, literal None, round(), sum/max/min/sorted/enumerate/zip, import, atau try/except (D-32, KA-01, KA-08). Metode sama dengan W10"
+io_contract: "Lab act-01/act-02 mengikuti KA-02 (stdin per baris, input() tanpa prompt, normalisasi stdout); lab act-03 dan mini-project mengikuti KA-03 (kode hanya definisi fungsi bertanda tangan tetap, test memanggil fungsi dan membandingkan nilai kembali beserta tipe dan urutan kunci dict); keduanya tunduk KA-08 (error dinilai dari jenis dan nomor baris). Domain karakter semua masukan: ASCII yang dapat diketik di keyboard biasa; dalam domain ini isdigit() bernilai True hanya untuk digit 0–9 (W10-F01). isdigit() True belum menjamin int() berhasil: CPython yang diuji menolak teks digit lebih dari 4300 digit dengan ValueError, sehingga nilai yang tidak dijamin diperiksa isdigit() dan panjangnya dengan len() sebelum int() memakai batas dari domain data (KA-08.4, W11-F05, FIX-01). Nilai yang dijamin domain berupa bilangan bulat ditulis dengan jumlah digit terbatas dan dikonversi tanpa pemeriksaan"
+notation: "Penelusuran balik (traceback) dibaca dari bawah: baris terakhir memuat jenis error, baris 'line N' terakhir menunjuk tempat error terjadi; hanya jenis error dan nomor baris yang dinilai (KA-08.2). Keluaran beberapa baris di opsi soal ditulis dalam satu baris dengan pemisah ' / '"
+
+learning_objectives:
+  - id: LO1
+    competency: comp-w12-while-01
+    text: "Menulis dan menelusuri perulangan while: kondisi diperiksa sebelum setiap putaran (badan dapat dijalankan 0 kali), bila kondisi True di awal, perulangan tanpa return dan tanpa error hanya berhenti bila badan mengubah variabel kondisi ke arah yang membuat kondisi False (return di dalam fungsi dan error juga menghentikan perulangan), dan nilai akhir dapat melewati batas; mengenali perulangan yang tidak pernah berhenti"
+  - id: LO2
+    competency: comp-w12-for-01
+    text: "Menulis dan menelusuri perulangan for atas list, teks, dan range(): elemen diambil satu per satu dari kiri ke kanan; range(start, stop, step) dengan batas akhir tidak ikut; range(len(x)) untuk indeks; perulangan bersarang"
+  - id: LO3
+    competency: comp-w12-accum-01
+    text: "Memakai pemberian nilai gabungan += dan -= dan pola akumulasi di dalam perulangan: nilai awal sebelum perulangan, menjumlah dan menghitung dengan syarat, mencari nilai terbesar/terkecil tanpa max/min dengan nilai awal yang aman"
+  - id: LO4
+    competency: comp-w12-func-01
+    text: "Mendefinisikan dan memanggil fungsi def tingkat modul dengan parameter posisi: argumen dipasangkan menurut urutan, return mengirim nilai kembali dan menghentikan fungsi, variabel di dalam fungsi bersifat lokal, dan fungsi tanpa return mengembalikan None (print tidak sama dengan return)"
+  - id: LO5
+    competency: comp-w12-collection-01
+    text: "Menulis fungsi bertanda tangan tetap yang memproses list/teks dengan for dan mengembalikan hasil (nilai, list baru, atau dict per kunci dengan if k in d, KA-10.5), termasuk validasi isdigit dan panjang sebelum int(); menelusuri return lebih awal di dalam perulangan dan kontrak test fungsi (KA-03)"
+  - id: LO6
+    competency: comp-w12-debug-01
+    text: "Men-debug program: membaca jenis error dan nomor baris dari penelusuran balik, menelusuri nilai variabel dengan print, memilih kasus uji yang menunjukkan bug (termasuk nilai batas dan elemen pertama/terakhir), memperbaiki bug, dan menjalankan ulang kasus uji"
+
+objective_mapping:
+  LO1: {lessons: [les-01], practice: [prac-01], theory_slots: [s01, s02, s03, s04], lab: [act-01.c01–c03], project: [K1.c12], concept_slots: [s01]}
+  LO2: {lessons: [les-02], practice: [prac-02], theory_slots: [s05, s06, s07, s08], lab: [act-02.c01–c05, act-03.c01–c03], project: [K1.c06–c10, K1.c15–c16], concept_slots: [s02]}
+  LO3: {lessons: [les-01, les-02], practice: [prac-01, prac-02], theory_slots: [s09, s10, s11, s12], lab: [act-01.c01–c03, act-02.c01–c05], project: [K1.c06–c08, K4.q3], concept_slots: [s03]}
+  LO4: {lessons: [les-03], practice: [prac-03], theory_slots: [s13, s14, s15], lab: [act-03.c01–c03], project: [K1.c01–c10, K1.c13–c16, K4.q2], concept_slots: [s04]}
+  LO5: {lessons: [les-03], practice: [prac-03], theory_slots: [s16, s17, s18], lab: [act-03.c01–c03], project: [K1.c01–c08, K1.c13–c14, K4.q1], concept_slots: [s05]}
+  LO6: {lessons: [les-04], practice: [prac-04], theory_slots: [s19, s20], lab: [act-03.c01–c03], project: [K1.c09–c10, K1.c15–c16, K1.c11, K4.q4, K4.q5], concept_slots: [s06]}
+
+lessons:
+  - {id: mod-w12.les-01, file: lessons/les-01.md, minutes: 40}
+  - {id: mod-w12.les-02, file: lessons/les-02.md, minutes: 40}
+  - {id: mod-w12.les-03, file: lessons/les-03.md, minutes: 35}
+  - {id: mod-w12.les-04, file: lessons/les-04.md, minutes: 35}
+practice_sets:
+  - {id: mod-w12.prac-01, lesson: mod-w12.les-01}
+  - {id: mod-w12.prac-02, lesson: mod-w12.les-02}
+  - {id: mod-w12.prac-03, lesson: mod-w12.les-03}
+  - {id: mod-w12.prac-04, lesson: mod-w12.les-04}
+
+components:
+  - {id: mod-w12.theory, weight_percent: 30, max_points: 56, blueprint: theory/blueprint.yaml, items_dir: theory/items, slots: 20, variants_per_slot: 2, items: 40}
+  - {id: mod-w12.lab, weight_percent: 40, max_points: 100, activities: [lab/act-01, lab/act-02, lab/act-03], activity_max_points: [30, 40, 30], variants_per_activity: 2, specifications: 6, attempt_scope: "RA-1 (seluruh komponen)", lab_kind: python}
+  - {id: mod-w12.project, weight_percent: 20, max_points: 100, spec: project/spec.md, rubric: project/rubric.yaml, remedial: MPV-A, project_kind: python}
+  - {id: mod-w12.concept, weight_percent: 10, max_points: 20, items_dir: concept/items, slots: 6, variants_per_slot: 2, items: 12, slot_max_points: {s01: 4, s02: 3, s03: 4, s04: 3, s05: 3, s06: 3}}
+pass_rule: "PASSED ⇔ 4·e ≥ 3·m untuk setiap komponen (skor terbaik) DAN Σ bobot·e/m ≥ 80% secara eksak (NP-4, D-04, D-12)"
+
+unscored_reflection:
+  id: mod-w12.reflection
+  prompt: "Ceritakan satu bug yang pernah kamu temui saat mengerjakan perulangan atau fungsi minggu ini. Bagaimana kamu menemukannya (penelusuran balik, print, atau kasus uji), dan kasus uji apa yang sekarang akan kamu tulis lebih dulu?"
+  scored: false
+  xp: none
+
+xp:
+  identities:
+    - {xp_id: mod-w12.les-01, amount: 5, eligibility: "Pelajaran dibuka sampai bagian akhir untuk pertama kali (XE-4)"}
+    - {xp_id: mod-w12.les-02, amount: 5, eligibility: "idem"}
+    - {xp_id: mod-w12.les-03, amount: 5, eligibility: "idem"}
+    - {xp_id: mod-w12.les-04, amount: 5, eligibility: "idem"}
+    - {xp_id: mod-w12.prac-01, amount: 10, eligibility: "Set latihan diselesaikan pertama kali, berapa pun hasilnya (XE-4)"}
+    - {xp_id: mod-w12.prac-02, amount: 10, eligibility: "idem"}
+    - {xp_id: mod-w12.prac-03, amount: 10, eligibility: "idem"}
+    - {xp_id: mod-w12.prac-04, amount: 10, eligibility: "idem"}
+    - {xp_id: mod-w12.theory, amount: 50, eligibility: "Attempt selesai pertama dengan 4·e ≥ 3·56 (e ≥ 42) (XE-B, XE-1)"}
+    - {xp_id: mod-w12.lab, amount: 70, eligibility: "Attempt komponen selesai pertama (LA-2) dengan 4·e ≥ 3·100 (e ≥ 75)"}
+    - {xp_id: mod-w12.project, amount: 50, eligibility: "Attempt selesai pertama dengan 4·e ≥ 3·100 (e ≥ 75)"}
+    - {xp_id: mod-w12.concept, amount: 25, eligibility: "Attempt selesai pertama dengan 4·e ≥ 3·20 (e ≥ 15)"}
+    - {xp_id: mod-w12.passed, amount: 50, eligibility: "Modul W12 pertama kali berstatus PASSED (XE-5)"}
+  total_obtainable: 305
+  not_identities: ["aktivitas lab individual (XI-2)", "varian soal (XI-5)", "Jalankan/latihan lab (menjalankan kode tanpa menyerahkan)", "refleksi tanpa skor", "attempt remedial atau perbaikan setelah award"]
+
+schedule:             # HA-A fase 3 (D-32): M 150, U 45, L 150, P 90, C 30, R 15 = 480 menit
+  allocation_minutes: {material_and_practice: 150, theory_exam_and_review: 45, laboratory: 150, mini_project: 90, concept_explanation: 30, scheduled_review_and_remedial_preparation: 15}
+  total_minutes: 480
+  lab_activity_minutes: {act-01: 50, act-02: 50, act-03: 50}
+  theory_exam:
+    standard_minutes: 33                 # rumus A.4 dari blueprint W12: S = 1.680 → ⌈1.848/60⌉ + 2
+    scheduled_feedback_review_minutes: 12
+    accessibility_TA_B_minutes: 50      # ⌈33 × 3/2⌉; di luar 480 menit nominal (TA-3)
+    optional_additional_review: "Di luar nominal; bergantung pelajar"
+  suggested_sessions:
+    - {session: 1, minutes: 200, content: "les-01 (40) · les-02 (40) · les-03 (35) · les-04 (35) · lab act-01 (50)"}
+    - {session: 2, minutes: 280, content: "lab act-02 (50) · lab act-03 (50) · mini-project (90) · concept (30) · review terjadwal (15) · ujian teori (33) + review umpan balik (12)"}
+  outside_nominal: ["perpanjangan aksesibilitas", "attempt remedial", "review tambahan opsional"]
+
+capstone_supply:      # KA-10.8 (W12: for, def/return) + KA-10.5 + KA-03 + KA-08.4; rincian bukti: review.md §17
+  for_atas_list_teks_range: [theory s05, theory s06, theory s07, theory s08, concept s02, lab act-02, lab act-03, project K1.c06–c10, project K1.c15–c16]
+  def_return_parameter_posisi: [theory s13, theory s14, theory s15, theory s17, concept s04, concept s05, lab act-03, project K1.c01–c10, project K1.c13–c16, project K4.q2]
+  akumulasi_per_kunci_if_k_in_d: [theory s16, concept s05, lab act-03]
+  validasi_sebelum_konversi_dalam_fungsi: [lab act-03, project K1.c01–c05, project K1.c08, project K1.c13–c14, project K4.q1]
+  kontrak_test_fungsi_KA03: [lab act-03, project K1.c01–c10, project K1.c13–c16]
+  debugging_kasus_uji: [theory s19, theory s20, concept s06, project K1.c09–c10, project K1.c15–c16, project K1.c11, project K4.q4]
+
+versioning:
+  module: "6.0"
+  rule: "Perubahan typo/klarifikasi → minor (1.1); perubahan kunci, poin, test, atau isi soal → mayor (2.0); xp_id dan item_id tidak berubah bila tujuan belajar sama (XI-6)"
+counts:
+  lessons: 4
+  practice_sets: 4
+  theory_items: 40
+  lab_specifications: 6
+  mini_projects: 1
+  concept_items: 12

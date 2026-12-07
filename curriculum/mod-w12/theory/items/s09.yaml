@@ -1,0 +1,62 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s09
+competency: comp-w12-accum-01
+format: TF-1
+difficulty: D1
+max_points: 2
+estimated_seconds: 45
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s09-a
+  variant_id: mod-w12.theory.s09.vA
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    x = 5
+    x += 3
+    x -= 2
+    print(x)
+  options:
+  - id: a
+    text: '`-2`'
+  - id: b
+    text: '`6`'
+  - id: c
+    text: '`5`'
+  - id: d
+    text: '`8`'
+  key: b
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`+=` dan `-=` tidak mengganti nilai dengan `3` lalu `-2`; keduanya memakai nilai lama `x`'
+    c: '`x += 3` dan `x -= 2` mengubah nilai `x`'
+    d: Baris `x -= 2` juga dijalankan setelah `x += 3`
+  explanation: '`x += 3` sama dengan `x = x + 3`: nilai lama (5) ditambah 3 menjadi 8. `x -= 2` sama dengan `x =
+    x - 2`: 8 dikurangi 2 menjadi 6.'
+- item_id: item-w12-t-s09-b
+  variant_id: mod-w12.theory.s09.vB
+  item_version: '1.0'
+  stem: Apa output program berikut?
+  code: |
+    y = 10
+    y -= 4
+    y += 7
+    print(y)
+  options:
+  - id: a
+    text: '`7`'
+  - id: b
+    text: '`10`'
+  - id: c
+    text: '`6`'
+  - id: d
+    text: '`13`'
+  key: d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: '`-=` dan `+=` tidak mengganti nilai dengan `-4` lalu `7`; keduanya memakai nilai lama `y`'
+    b: '`y -= 4` dan `y += 7` mengubah nilai `y`'
+    c: Baris `y += 7` juga dijalankan setelah `y -= 4`
+  explanation: '`y -= 4` sama dengan `y = y - 4`: nilai lama (10) dikurangi 4 menjadi 6. `y += 7` sama dengan `y
+    = y + 7`: 6 ditambah 7 menjadi 13.'

@@ -1,0 +1,60 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s06
+competency: comp-w12-for-01
+format: TF-2
+difficulty: D2
+max_points: 3
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s06-a
+  variant_id: mod-w12.theory.s06.vA
+  item_version: '1.0'
+  stem: Pilih **semua** pernyataan yang benar.
+  options:
+  - id: a
+    text: '`range(4)` menghasilkan 0, 1, 2, 3'
+  - id: b
+    text: '`range(2, 10, 3)` menghasilkan 2, 5, 8'
+  - id: c
+    text: '`range(1, 5)` menghasilkan 1, 2, 3, 4, 5'
+  - id: d
+    text: '`range(6, 2)` tidak menghasilkan nilai apa pun, sehingga badan `for` tidak dijalankan'
+  - id: e
+    text: '`range(0, 7, 2)` menghasilkan 0, 2, 4, 6, 8'
+  key:
+  - a
+  - b
+  - d
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    c: Batas akhir 5 tidak ikut; hasilnya 1, 2, 3, 4
+    e: 8 sudah melewati batas akhir 7; hasilnya 0, 2, 4, 6
+  explanation: '`range(stop)` mulai dari 0; batas akhir tidak ikut; langkah (argumen ketiga) menambah nilai setiap
+    kali; bila awal sudah ≥ akhir dengan langkah positif, `range` kosong dan badan `for` tidak dijalankan.'
+- item_id: item-w12-t-s06-b
+  variant_id: mod-w12.theory.s06.vB
+  item_version: '1.0'
+  stem: Pilih **semua** pernyataan yang benar.
+  options:
+  - id: a
+    text: '`range(2, 6)` menghasilkan 2, 3, 4, 5, 6'
+  - id: b
+    text: '`range(3)` menghasilkan 0, 1, 2'
+  - id: c
+    text: '`range(1, 12, 4)` menghasilkan 1, 5, 9'
+  - id: d
+    text: '`range(5, 15, 5)` menghasilkan 5, 10, 15'
+  - id: e
+    text: '`range(9, 4)` tidak menghasilkan nilai apa pun, sehingga badan `for` tidak dijalankan'
+  key:
+  - b
+  - c
+  - e
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Batas akhir 6 tidak ikut; hasilnya 2, 3, 4, 5
+    d: 15 adalah batas akhir dan tidak ikut; hasilnya 5, 10
+  explanation: '`range(stop)` mulai dari 0; batas akhir tidak ikut; langkah (argumen ketiga) menambah nilai setiap
+    kali; bila awal sudah ≥ akhir dengan langkah positif, `range` kosong dan badan `for` tidak dijalankan.'

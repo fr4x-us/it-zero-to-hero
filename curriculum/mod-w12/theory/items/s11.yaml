@@ -1,0 +1,66 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s11
+competency: comp-w12-accum-01
+format: TF-1
+difficulty: D2
+max_points: 3
+estimated_seconds: 75
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s11-a
+  variant_id: mod-w12.theory.s11.vA
+  item_version: '1.0'
+  stem: Program berikut dimaksudkan menjumlahkan isi `data`. Apa outputnya?
+  code: |
+    data = [4, 6, 5]
+    for x in data:
+        jumlah = 0
+        jumlah += x
+    print(jumlah)
+  options:
+  - id: a
+    text: '`15`'
+  - id: b
+    text: '`4`'
+  - id: c
+    text: '`5`'
+  - id: d
+    text: Program berhenti dengan NameError
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Itu hasil yang dimaksud, tetapi `jumlah = 0` di dalam perulangan menghapus total setiap putaran
+    b: '`jumlah` diisi ulang setiap putaran, sehingga yang tersisa adalah elemen **terakhir**, bukan pertama'
+    d: '`jumlah` sudah diberi nilai di dalam perulangan, sehingga tetap ada setelah perulangan selesai'
+  explanation: '`jumlah = 0` berada **di dalam** perulangan, jadi `jumlah` dikosongkan di awal setiap putaran. Setelah
+    putaran terakhir, `jumlah` hanya berisi elemen terakhir (5). Nilai awal akumulator harus diberikan **sebelum**
+    perulangan.'
+- item_id: item-w12-t-s11-b
+  variant_id: mod-w12.theory.s11.vB
+  item_version: '1.0'
+  stem: Program berikut dimaksudkan menjumlahkan isi `poin`. Apa outputnya?
+  code: |
+    poin = [3, 8, 2]
+    for p in poin:
+        skor = 0
+        skor += p
+    print(skor)
+  options:
+  - id: a
+    text: '`2`'
+  - id: b
+    text: '`13`'
+  - id: c
+    text: '`3`'
+  - id: d
+    text: Program berhenti dengan NameError
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Itu hasil yang dimaksud, tetapi `skor = 0` di dalam perulangan menghapus total setiap putaran
+    c: '`skor` diisi ulang setiap putaran, sehingga yang tersisa adalah elemen **terakhir**, bukan pertama'
+    d: '`skor` sudah diberi nilai di dalam perulangan, sehingga tetap ada setelah perulangan selesai'
+  explanation: '`skor = 0` berada **di dalam** perulangan, jadi `skor` dikosongkan di awal setiap putaran. Setelah
+    putaran terakhir, `skor` hanya berisi elemen terakhir (2). Nilai awal akumulator harus diberikan **sebelum**
+    perulangan.'

@@ -1,0 +1,70 @@
+# W12 — bank soal teori (kunci jawaban; tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.theory.s20
+competency: comp-w12-debug-01
+format: TF-1
+difficulty: D3
+max_points: 4
+estimated_seconds: 105
+content_version: '1.0'
+feedback_stage: Kunci dan pembahasan hanya ditampilkan setelah attempt GRADED (FB-A, D-26)
+variants:
+- item_id: item-w12-t-s20-a
+  variant_id: mod-w12.theory.s20.vA
+  item_version: '1.0'
+  stem: Fungsi berikut seharusnya menjumlahkan **semua** bilangan positif di `data`, tetapi ada bug. Kasus uji mana
+    yang **menunjukkan** bug itu (nilai kembalinya berbeda dari yang seharusnya)?
+  code: |
+    def jumlah_positif(data):
+        total = 0
+        for i in range(1, len(data)):
+            if data[i] > 0:
+                total += data[i]
+        return total
+  options:
+  - id: a
+    text: '`jumlah_positif([3, -1, 2])`'
+  - id: b
+    text: '`jumlah_positif([-4, 5, 6])`'
+  - id: c
+    text: '`jumlah_positif([])`'
+  - id: d
+    text: '`jumlah_positif([0, 2, 3])`'
+  key: a
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    b: Elemen pertama negatif tidak dijumlahkan, jadi hasil bug (11) sama dengan yang seharusnya
+    c: List kosong memberi 0 pada versi bug maupun versi benar
+    d: Elemen pertama 0 tidak menambah total, jadi hasil bug (5) sama dengan yang seharusnya
+  explanation: '`range(1, len(data))` mulai dari indeks 1, sehingga elemen **pertama** tidak pernah diperiksa. Bug
+    hanya terlihat bila elemen pertama positif: `[3, -1, 2]` menghasilkan 2, padahal seharusnya 5. Kasus uji yang
+    baik dipilih agar bagian yang dicurigai benar-benar diuji.'
+- item_id: item-w12-t-s20-b
+  variant_id: mod-w12.theory.s20.vB
+  item_version: '1.0'
+  stem: Fungsi berikut seharusnya menghitung berapa kali huruf `h` muncul di **seluruh** `teks`, tetapi ada bug.
+    Kasus uji mana yang **menunjukkan** bug itu (nilai kembalinya berbeda dari yang seharusnya)?
+  code: |
+    def hitung_huruf(teks, h):
+        jumlah = 0
+        for i in range(len(teks) - 1):
+            if teks[i] == h:
+                jumlah += 1
+        return jumlah
+  options:
+  - id: a
+    text: '`hitung_huruf("adam", "a")`'
+  - id: b
+    text: '`hitung_huruf("", "a")`'
+  - id: c
+    text: '`hitung_huruf("data", "a")`'
+  - id: d
+    text: '`hitung_huruf("bola", "o")`'
+  key: c
+  scoring_note: 'TP-B: semua-atau-tidak; poin penuh hanya bila jawaban tepat sama dengan kunci'
+  distractor_rationale:
+    a: Karakter terakhir (m) bukan "a", jadi hasil bug (2) sama dengan yang seharusnya
+    b: Teks kosong memberi 0 pada versi bug maupun versi benar
+    d: Karakter terakhir (a) bukan "o", jadi hasil bug (1) sama dengan yang seharusnya
+  explanation: '`range(len(teks) - 1)` berhenti satu indeks terlalu cepat, sehingga karakter **terakhir** tidak
+    pernah diperiksa. Bug hanya terlihat bila karakter terakhir sama dengan `h`: `hitung_huruf("data", "a")` menghasilkan
+    1, padahal seharusnya 2. Kasus uji yang baik dipilih agar bagian yang dicurigai benar-benar diuji.'

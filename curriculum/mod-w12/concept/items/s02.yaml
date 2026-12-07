@@ -1,0 +1,91 @@
+# W12 — bank soal penjelasan konsep (D-23; kunci tidak ditampilkan sebelum dinilai)
+slot_id: mod-w12.concept.s02
+competency: comp-w12-for-01
+required_concepts:
+- for mengambil elemen satu per satu dari kiri ke kanan, sekali per putaran
+- range(a, b) menghasilkan a sampai b − 1 (batas akhir tidak ikut); range(len(x)) menghasilkan tepat semua indeks
+  sah x
+- perulangan for berhenti sendiri setelah nilai terakhir bila tidak diakhiri lebih awal oleh return atau error;
+  variabel perulangan tidak perlu diubah di badan
+format: CE-S2
+max_points: 3
+content_version: '1.1'
+validation:
+- CE-V1 kosong → 0 poin
+- CE-V2 ID tidak dikenal → 0 poin, INVALID_ANSWER
+- CE-V3 ID ganda → 0 poin, INVALID_ANSWER
+- CE-V4 bentuk salah → 0 poin, INVALID_ANSWER
+- CE-V5 jawaban sebagian dinilai sesuai format
+- CE-V7 kunci hilang/konten rusak → EVALUATION_ERROR, bukan 0 poin
+feedback_stage: Kunci dan umpan balik ditampilkan setelah attempt dinilai
+variants:
+- item_id: item-w12-c-s02-a
+  variant_id: mod-w12.concept.s02.vA
+  item_version: '1.1'
+  stem: Perhatikan program berikut. Pilih **semua** pernyataan yang benar.
+  code: |
+    nilai = [7, 4, 9]
+    for i in range(len(nilai)):
+        print(i, nilai[i])
+  options:
+  - id: a
+    text: Baris pertama yang dicetak adalah `0 7`
+  - id: b
+    text: '`range(len(nilai))` menghasilkan 0 sampai 3, sehingga program berhenti dengan IndexError'
+  - id: c
+    text: '`i` berisi 0, 1, lalu 2, sehingga setiap indeks `nilai` dipakai tepat sekali'
+  - id: d
+    text: Agar perulangan berhenti, `i += 1` harus ditulis di badan perulangan
+  - id: e
+    text: Perulangan berhenti sendiri setelah `i` = 2, tanpa perintah tambahan
+  key:
+  - a
+  - c
+  - e
+  distractor_rationale:
+    b: Batas akhir 3 tidak ikut; `range(3)` menghasilkan 0, 1, 2, tepat semua indeks sah
+    d: '`for` mengambil nilai berikutnya sendiri dan berhenti setelah nilai terakhir'
+  credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
+    hanya di soal ini, tidak pernah negatif
+  reachable_values:
+  - 0
+  - 1
+  - 2
+  - 3
+  feedback: '`for` mengambil nilai berikutnya sendiri dari kiri ke kanan dan berhenti setelah nilai terakhir. `range(len(x))`
+    menghasilkan 0 sampai len(x) − 1, yaitu semua indeks sah.'
+- item_id: item-w12-c-s02-b
+  variant_id: mod-w12.concept.s02.vB
+  item_version: '1.1'
+  stem: Perhatikan program berikut. Pilih **semua** pernyataan yang benar.
+  code: |
+    kata = "pena"
+    for i in range(len(kata)):
+        print(i, kata[i])
+  options:
+  - id: a
+    text: Agar perulangan berhenti, `i += 1` harus ditulis di badan perulangan
+  - id: b
+    text: Perulangan berhenti sendiri setelah `i` = 3, tanpa perintah tambahan
+  - id: c
+    text: '`i` berisi 0, 1, 2, lalu 3, sehingga setiap indeks `kata` dipakai tepat sekali'
+  - id: d
+    text: Baris pertama yang dicetak adalah `0 p`
+  - id: e
+    text: '`range(len(kata))` menghasilkan 0 sampai 4, sehingga program berhenti dengan IndexError'
+  key:
+  - b
+  - c
+  - d
+  distractor_rationale:
+    a: '`for` mengambil nilai berikutnya sendiri dan berhenti setelah nilai terakhir'
+    e: Batas akhir 4 tidak ikut; `range(4)` menghasilkan 0, 1, 2, 3, tepat semua indeks sah
+  credit_rule: max(0, benar_dipilih − salah_dipilih); penuh hanya bila himpunan tepat sama dengan kunci; pengurangan
+    hanya di soal ini, tidak pernah negatif
+  reachable_values:
+  - 0
+  - 1
+  - 2
+  - 3
+  feedback: '`for` mengambil nilai berikutnya sendiri dari kiri ke kanan dan berhenti setelah nilai terakhir. `range(len(x))`
+    menghasilkan 0 sampai len(x) − 1, yaitu semua indeks sah.'
